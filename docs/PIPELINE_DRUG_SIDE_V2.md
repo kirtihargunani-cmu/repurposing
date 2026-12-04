@@ -356,6 +356,8 @@ flowchart LR
   exclusions are kept in `scripts/fda_rows.py` (D112). Per disease the eligible FDA drugs
   ranked by `spec_mech`, per subgroup by `spec_sib_mech`. Outputs `results/lincs/fda_ranking_v2_tf.tsv`,
   `fda_ranking_strata_v2_tf.tsv`, `fda_matches.tsv`.
+- **Superseded pages (D211 / D213):** the `79q`, `79x` and `79x2` pages show the earlier lead score and carry a banner
+  saying so. The production ranking page is `79as`: https://claude.ai/artifact/86j6Ns4BozZ6TrjZcHgrxm
 - **Page (`79q`):** `results/lincs/fda_rankings_v2.html`, self-contained (template `scripts/templates/fda_rankings.html`);
   published copy https://claude.ai/artifact/AMk5E9yEXv1JhN8qf3FG96 (private).
 - **Receptor evidence gate (`79w`, step `receptor_gate`; C26):** per cohort / subgroup x drug x expressed receptor

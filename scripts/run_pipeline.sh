@@ -56,8 +56,8 @@ if [[ "${SKIP_GATE:-0}" != 1 ]]; then
     exit 1; }
 fi
 
-# D188 parameter gate. DELIBERATELY NOT under SKIP_GATE: the staleness gate is skipped routinely
-# (d108's manual readings keep it red), and if a parameter check rode on the same switch it would
+# D188 parameter gate. DELIBERATELY NOT under SKIP_GATE: the staleness gate was skipped routinely
+# (d108's manual readings kept it red until D213), and if a parameter check rode on the same switch it would
 # be skipped routinely too - which is precisely how the TAS floor's state went unverified. A stale
 # build is a bookkeeping problem; a build that used the wrong threshold is a wrong result.
 # It needs pyyaml, so it runs under $PY rather than the bare interpreter.
