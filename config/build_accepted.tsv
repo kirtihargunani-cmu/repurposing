@@ -1,0 +1,27 @@
+# Files with no logged run that are known and accepted. Read by scripts/check_builds.py.
+# An acceptance holds only while the content matches sha256: any change brings the finding back.
+# Accepted means "known gap", not "verified": do not use these as inputs without checking the reason.
+path	sha256	reason
+results/lincs/d108/reading_prompt.md	cd381cf7e929c9bdfc27b92b9a251829550f58f995a3e9f6baac229a34f0f44b	D108 manual trial readings: hand-made input, not a build output
+results/lincs/d108/stopped_role_queue.jsonl	0cfbddc2d5159ae2c66615b009f7d99fc65c84c3d82ece5cc1d4b8ab097f05cb	D108 manual trial readings: hand-made input, not a build output
+results/lincs/d108/stopped_role_queue_2.jsonl	3285de0baa8d337e3f4c9cd3d4ce5795174757fead7d471f3265c8528523ae4c	D108 manual trial readings: hand-made input, not a build output
+results/lincs/d108/stopped_role_queue_3.jsonl	b149e03211b1973c3def6a2bd4ae8bc06bf38267f77cca3ea9e277cb8eace383	D108 manual trial readings: hand-made input, not a build output
+results/lincs/d108/trials_read.tsv	9ba65e37938ed6c1c50c74a89e7ff50ba1715a88812aadc4e32f1ae011afd69e	D108 manual trial readings: hand-made input, not a build output
+results/lincs/d108/reading_queue_blind.jsonl	21b4a02dd6c619758849a78ed078231f207caa8f4fce9f61e3bcbe41fed3bc42	D108 manual trial readings: hand-made input, not a build output
+results/lincs/d108/blind_chunk1.jsonl	f84b48a1bc73cc2fae22785aebf99f1527ace04f54416c87e2460d3c8edc3cdf	D108 manual trial readings: hand-made input, not a build output
+results/lincs/d108/blind_chunk2.jsonl	75fd1b82210d62baa3fb4af4dae25ae0516711ca1ef342c84ff56730a8a42cad	D108 manual trial readings: hand-made input, not a build output
+results/lincs/d108/blind_chunk3.jsonl	29ee8b3be95830655a67451c4d1e7a7d57df6819376fe0616d2d4d5fbd2a47e7	D108 manual trial readings: hand-made input, not a build output
+results/lincs/d108/blind_chunk4.jsonl	bf69899c878ddfc3b569330716b7eced13c7d949cd83325047c1847f7fc14749	D108 manual trial readings: hand-made input, not a build output
+results/lincs/d108/blind_key.json	ad48260d8fe90ab80e78f39bbab1306162dca2f813191671181bc44b01092fab	D108 manual trial readings: hand-made input, not a build output
+results/lincs/interpretation/d203_auc.tsv	a3102c51a88786f447f58c76bf21dbcc65986fec9d57e9bcda26721b5156dde5	D203 exploratory: 79an run outside runlog
+results/lincs/interpretation/d203_rev_gene.tsv.gz	513ab46f1645d54d801928d1ad92c06ceac027bb753b061ad32502d8d112df2f	D203 exploratory: 79an run outside runlog
+results/lincs/interpretation/d203_target_role.tsv	8d6f4c7248dbab13afb67a39986e2a6c058baef6e7daf7071260d0d2757cb7a5	D203 exploratory: no producing script in the repo
+results/lincs/interpretation/d205_decomp.tsv.gz	80c7f41b75c1c290f90a12fde0f27564cc7b677d7197f4c2f1e35ce6c7fa5ade	D205 exploratory: no logged run; no producing script found
+results/lincs/interpretation/d206_prism.tsv	bdd8ca6827fd6f186d26a252b37ee967705bc116f5304cb6a279bb215f4287b0	D206: recorded as NOT REPRODUCIBLE in DECISIONS
+results/lincs/programs/drug_activity_norm.tsv.gz	8ce519037cca5161638e3e6cf312c06aa735e92fb83b609d75b7da335731200e	program exploration (D196-D201): no producing script found
+results/lincs/regulon_contributions_v2_tf/query_window_BRCA-LumA_fulvestrant.tsv	779f452a3ee287e133e1b635ec5a1806c210973e07aa2bb9f39766d671df7092	one-off 79e3 QUERY output of 2026-11-22; NOT part of the 2026-11-23 build
+results/systems_validation/integrated/nested_cosine_window/controls.tsv	29d8f1d075c697a725bd8d5ace55f53adbd15b4e5f3d37625303dcacf738b544	D193 four-cohort rerun (run.json mode=spec) started outside runlog
+results/systems_validation/integrated/nested_cosine_window/per_drug.tsv.gz	3ff22e40fdf1585e4e97795f9f55fd2518e08dd42c78f9c66348b2245d79e4c4	D193 four-cohort rerun (run.json mode=spec) started outside runlog
+results/systems_validation/integrated/nested_cosine_window/per_regulator.tsv.gz	317657d83a80c89510f42f5bd905c1b2a868bb4a1a425056d1aa731364740188	D193 four-cohort rerun (run.json mode=spec) started outside runlog
+results/systems_validation/integrated/nested_cosine_window/run.json	c7058b3abe7859094aaec2481453c0680ccbcc801e8be9690d980b9b9051c562	D193 four-cohort rerun (run.json mode=spec) started outside runlog
+results/systems_validation/integrated/nested_cosine_window/summary.tsv	bb6924a60c4af65d300c47bb49f149096a4b3168d71b93b52f9fd1b0ba8ffca2	D193 four-cohort rerun (run.json mode=spec) started outside runlog

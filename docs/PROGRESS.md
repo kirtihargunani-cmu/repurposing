@@ -1073,14 +1073,16 @@ Moved to [`DECISIONS.md`](DECISIONS.md), section 2 (A1-A43, with current status)
 (numbered 1-16) is in this file's git history.
 
 ## Next
-Status 2026-10-31. Full list with owners: [`DECISIONS.md`](DECISIONS.md) section 3; step status: [`PIPELINE_V2.md`](PIPELINE_V2.md).
-- Answer the Step 7 questions (D18 confirmed rule; TF-only edge confounding), then rerun `86` (variability) for the D79
-  subgroups, then Step 9 replication (cohorts to choose; COAD can start with GSE39582 / CPTAC-COAD).
-- PI: D26 (recurring module), D60 (kidney reference). User: A37 (LGG, tabled). BRCA_LUM test (D81) running.
-- Decide on signaling-only regulons (D82 follow-up); implement lineage-matched scoring (C24).
-- Drug side: PRISM / GDSC validation on hold; check the recurring oddities in specificity lists.
-- Later: CPTAC-HNSCC as an HNSC replication cohort (GDC CPTAC-3, open STAR counts, GENCODE v36; do not pool with Toil);
-  subtype splits for mixed cohorts; recount3 non-cancer diseases.
+Status 2026-12-04. Full list with owners: [`DECISIONS.md`](DECISIONS.md) section 3 (the October list that was here is in
+this file's git history).
+- **Review and merge the perturbation study.** `mechanistic_incremental_v1` (Stage 0, Experiments A-F) finished on
+  2026-11-24 on branch `study/mechanistic-incremental-v1`; not merged into `main`. Start with
+  `F_synthesis/F_final_report.md` and `F_decision_matrix.md` on that branch.
+- **Review the D211 production ranking.** D127 does not hold on it (2/8 targets early, 1/8 late; lead score 16/20); the
+  study measured mechanism signal, not ranking quality, so it does not settle this.
+- **Follow-ups the study names:** time-resolved experiment for the PI3K / CDK / HDAC / HSP90 classes and for 24 h
+  feedback; flag rewired regulators in reporting; the B4 and knockdown controls it did not run.
+- Open with the user or PI: the Step 7 questions, Step 9 replication cohorts, D60 kidney reference, D26 recurring module.
 
 ## 2026-11-02 Receptor evidence gate (79w, C26) and full FDA rankings page (79x)
 
@@ -2486,3 +2488,11 @@ against these scores (C16, C28), its producer already exists (`79k_sensitivity_v
 the primary outcome is not fixed, and B's uncertainty-based sign rule fails for 90% of conditions (median 1
 signature; 400 drug x line pairs with >= 2 conditions in both windows). Coverage for A passes (10-12 cohorts with
 >= 20 ingredients per dataset and window). Only coverage was computed; no proposed outcome was examined.
+
+## 2026-12-04 — Cleanup: staleness gate green, old ranking pages marked (D213)
+
+`check_builds.py --strict` had 17 errors; it now has 0, so `run_pipeline.sh` no longer needs `SKIP_GATE=1`. Seven were
+crashed or killed runs already redone successfully; most of the rest were files written by logged runs that the checker
+did not credit. 23 files with no logged run are listed, with reasons and checksums, in `config/build_accepted.tsv`.
+No result was rebuilt. The pages that show the earlier lead score now say so and link to the production ranking; the
+published copies on claude.ai are unchanged.
