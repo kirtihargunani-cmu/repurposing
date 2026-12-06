@@ -1,0 +1,50 @@
+{
+  "step": "s2_run_admet",
+  "run_id": "20261206T190206Z-c8744db6",
+  "run_at": "2026-12-06T19:02:31.471235+00:00",
+  "model_version": "admet-ai==2.0.1; chemprop==2.3.1; torch==2.15.0+cu132",
+  "python": "3.11.18",
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "cuda_available": true,
+  "checkpoints": {
+    "admet_classification": {
+      "members": {
+        "model_0.pt": "9a5fb298a6564e8ef739890c90b02e831521073f49eefd2310fb56cdb61a2378",
+        "model_1.pt": "2bf047553eef397060af376e78dd4e990114df8428e05f734c4e4aca284280ca",
+        "model_2.pt": "0e9d7eb3ff0b53bd2f20e43a75e0872c682b0ee27059dd50735c416d97a3fd24",
+        "model_3.pt": "4b35cb5686f23c6e3e5a4c587a5c4dd79b7f1f46be26684260c0b78366145d58",
+        "model_4.pt": "9fdac559e3058b5f7b03780f9c696223d27adb94c78f9eb9aba6154e2dbff492"
+      },
+      "ensemble_sha256": "bb0f0439bca2ed22409a764c6596a46c8eeaa4aeccfd9180b0ff63f22afe3cbf",
+      "n_members": 5
+    },
+    "admet_regression": {
+      "members": {
+        "model_0.pt": "c709dc4526dc7f6cf39cea64190f63adbb2b95e280d34582c492fc53da64a1a4",
+        "model_1.pt": "57e8011a180cddf8acf66f94f5b123023c3fed503e3870a2f3f6f5300a7f3c82",
+        "model_2.pt": "05e8509fea4ddc4686c521d75ee2fe770113cb93f09a849a6378b0a0e3ce113e",
+        "model_3.pt": "04b265ff444190247b159932ab2225afc844bae9552299bf1ddf99b336c28d71",
+        "model_4.pt": "b58c76493744edfb022e50e531a8ad82453bdf543c2195d878ecfd248795c7c8"
+      },
+      "ensemble_sha256": "d8f7fa399dda5636d88dd3c2d5d82e63389ca46bbc0ffc4dc97a164323bb8e85",
+      "n_members": 5
+    }
+  },
+  "entities_submitted": 277,
+  "entities_predicted": 277,
+  "source_records_without_structure": 0,
+  "endpoints_total": 52,
+  "endpoints_model": 41,
+  "endpoints_physchem": 11,
+  "long_rows": 14404,
+  "model_rows": 11357,
+  "nonfinite_predictions": 0,
+  "drugbank_reference_molecules": 2845,
+  "calibration_evaluated": false,
+  "notes": [
+    "ensemble_sd is disagreement among 5 members; it is not a calibrated interval",
+    "calibrated_probability is empty for every endpoint: no calibration was evaluated",
+    "applicability is nearest-neighbour similarity to the DrugBank approved reference set, which is not the training set and does not establish training-domain coverage",
+    "predictions are molecule-level; no cohort-specific ADMET is implied"
+  ]
+}

@@ -1,0 +1,111 @@
+unit	window	ranked_rows	top5_rows	coverage_status	run_ranked_rows	drugs_with_admet	admet_coverage_note
+BLCA-basal-squamous-like	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+BLCA-basal-squamous-like	late	1	1	available	1	1	all ranked drugs predicted
+BLCA-luminal-like	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+BLCA-luminal-like	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+BRCA-Basal	early	42	5	available	42	42	all ranked drugs predicted
+BRCA-Basal	late	62	5	available	62	62	all ranked drugs predicted
+BRCA-Her2	early	56	5	available	56	56	all ranked drugs predicted
+BRCA-Her2	late	77	5	available	77	77	all ranked drugs predicted
+BRCA-LumA	early	47	5	available	47	47	all ranked drugs predicted
+BRCA-LumA	late	67	5	available	67	67	all ranked drugs predicted
+BRCA-LumB	early	55	5	available	55	55	all ranked drugs predicted
+BRCA-LumB	late	69	5	available	69	69	all ranked drugs predicted
+CESC-AD	early	6	5	available	6	6	all ranked drugs predicted
+CESC-AD	late	36	5	available	36	36	all ranked drugs predicted
+CESC-SCC	early	5	5	available	5	5	all ranked drugs predicted
+CESC-SCC	late	36	5	available	36	36	all ranked drugs predicted
+COAD-CIN-like	early	35	5	available	35	35	all ranked drugs predicted
+COAD-CIN-like	late	53	5	available	53	53	all ranked drugs predicted
+COAD-MSI-like	early	33	5	available	33	33	all ranked drugs predicted
+COAD-MSI-like	late	45	5	available	45	45	all ranked drugs predicted
+ESCA-AD	early	4	4	available	4	4	all ranked drugs predicted
+ESCA-AD	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+ESCA-SCC	early	4	4	available	4	4	all ranked drugs predicted
+ESCA-SCC	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+HNSC-atypical-classical-like	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+HNSC-atypical-classical-like	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+HNSC-basal-mesenchymal-like	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+HNSC-basal-mesenchymal-like	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+LGG-IDHmut-codel	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+LGG-IDHmut-codel	late	1	1	available	1	1	all ranked drugs predicted
+LGG-IDHmut-noncodel	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+LGG-IDHmut-noncodel	late	1	1	available	1	1	all ranked drugs predicted
+LGG-IDHwt	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+LGG-IDHwt	late	1	1	available	1	1	all ranked drugs predicted
+LGG-noncodel-LGr2	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+LGG-noncodel-LGr2	late	1	1	available	1	1	all ranked drugs predicted
+LGG-noncodel-LGr3	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+LGG-noncodel-LGr3	late	1	1	available	1	1	all ranked drugs predicted
+PCPG-PGL	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+PCPG-PGL	late	2	2	available	2	2	all ranked drugs predicted
+PCPG-PHEO	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+PCPG-PHEO	late	2	2	available	2	2	all ranked drugs predicted
+PHEO-kinase-signaling	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+PHEO-kinase-signaling	late	2	2	available	2	2	all ranked drugs predicted
+PHEO-pseudohypoxia-Wnt	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+PHEO-pseudohypoxia-Wnt	late	2	2	available	2	2	all ranked drugs predicted
+SARC-DDLPS	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+SARC-DDLPS	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+SARC-LMS	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+SARC-LMS	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+SARC-UPS	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+SARC-UPS	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TARGET-NBL	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TARGET-NBL	late	3	3	available	3	3	all ranked drugs predicted
+TARGET-WT	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TARGET-WT	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TCGA-ACC	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TCGA-ACC	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TCGA-BLCA	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TCGA-BLCA	late	1	1	available	1	1	all ranked drugs predicted
+TCGA-COAD	early	34	5	available	34	34	all ranked drugs predicted
+TCGA-COAD	late	51	5	available	51	51	all ranked drugs predicted
+TCGA-GBM	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TCGA-GBM	late	1	1	available	1	1	all ranked drugs predicted
+TCGA-HNSC	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TCGA-HNSC	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TCGA-KICH	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TCGA-KICH	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TCGA-KIRC	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TCGA-KIRC	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TCGA-KIRP	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TCGA-KIRP	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TCGA-LIHC	early	18	5	available	18	18	all ranked drugs predicted
+TCGA-LIHC	late	15	5	available	15	15	all ranked drugs predicted
+TCGA-LUAD	early	72	5	available	72	72	all ranked drugs predicted
+TCGA-LUAD	late	66	5	available	66	66	all ranked drugs predicted
+TCGA-LUSC	early	73	5	available	73	73	all ranked drugs predicted
+TCGA-LUSC	late	73	5	available	73	73	all ranked drugs predicted
+TCGA-OV	early	3	3	available	3	3	all ranked drugs predicted
+TCGA-OV	late	2	2	available	2	2	all ranked drugs predicted
+TCGA-PAAD	early	4	4	available	4	4	all ranked drugs predicted
+TCGA-PAAD	late	33	5	available	33	33	all ranked drugs predicted
+TCGA-PRAD	early	49	5	available	49	49	all ranked drugs predicted
+TCGA-PRAD	late	67	5	available	67	67	all ranked drugs predicted
+TCGA-READ	early	32	5	available	32	32	all ranked drugs predicted
+TCGA-READ	late	50	5	available	50	50	all ranked drugs predicted
+TCGA-SKCM	early	36	5	available	36	36	all ranked drugs predicted
+TCGA-SKCM	late	57	5	available	57	57	all ranked drugs predicted
+TCGA-STAD	early	7	5	available	7	7	all ranked drugs predicted
+TCGA-STAD	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TCGA-THCA	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TCGA-THCA	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TCGA-UCS	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TCGA-UCS	late	1	1	available	1	1	all ranked drugs predicted
+TGCT-NSGCT	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TGCT-NSGCT	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TGCT-SEM	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TGCT-SEM	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TGCT-SEM-C1	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TGCT-SEM-C1	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TGCT-SEM-C2	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+TGCT-SEM-C2	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+THCA-BRAF-like-classical	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+THCA-BRAF-like-classical	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+THCA-RAS-like-follicular	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+THCA-RAS-like-follicular	late	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+UCEC-EEC	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+UCEC-EEC	late	1	1	available	1	1	all ranked drugs predicted
+UCEC-SER	early	0	0	no_ranked_output	0	0	no ranked rows in this unit/window; nothing to predict
+UCEC-SER	late	2	2	available	2	2	all ranked drugs predicted

@@ -1,0 +1,19 @@
+{
+  "step": "s1_resolve_identity",
+  "run_at": "2026-12-06T18:59:50.631509+00:00",
+  "source_file": "docs/validation/lab_gpu_handoff/admet_compounds.tsv",
+  "source_records": 278,
+  "source_distinct_inchikeys": 277,
+  "identity_status": {
+    "exact_match": 277,
+    "stereochemistry_differs": 1
+  },
+  "resolved_source": {
+    "chembl_inchikey": 233,
+    "pubchem_inchikey": 45
+  },
+  "exact_records": 277,
+  "distinct_model_inputs_exact": 276,
+  "fda_ingredient_divergences": 144,
+  "rdkit_version": "2026.09.2"
+}

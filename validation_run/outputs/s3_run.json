@@ -1,0 +1,30 @@
+{
+  "step": "s3_map_to_rows",
+  "run_at": "2026-12-06T19:03:49.919155+00:00",
+  "ranked_rows_in": 1497,
+  "ranked_rows_out": 1497,
+  "rows_with_prediction": 1497,
+  "rows_without_prediction": 0,
+  "distinct_drugs_in_ranked_rows": 278,
+  "distinct_entities_used": 277,
+  "coverage_rows": 110,
+  "units_in_coverage": 55,
+  "units_with_ranked_rows": 36,
+  "headline_endpoints": [
+    "hERG",
+    "DILI",
+    "AMES",
+    "BBB_Martins",
+    "Bioavailability_Ma",
+    "CYP3A4_Veith",
+    "Pgp_Broccatelli",
+    "ClinTox",
+    "Half_Life_Obach",
+    "Clearance_Hepatocyte_AZ",
+    "Solubility_AqSolDB",
+    "Lipophilicity_AstraZeneca",
+    "PPBR_AZ",
+    "VDss_Lombardo"
+  ],
+  "note": "ADMET values are molecule-level and repeat across cohorts by design; they are not cohort-specific measurements"
+}
