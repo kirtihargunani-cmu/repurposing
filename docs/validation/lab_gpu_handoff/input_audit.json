@@ -1,0 +1,43 @@
+{
+  "snapshot_revision": "db45df29d124f517305dde1e1c1d55b0e9b21afb",
+  "source_build_revision": "5d9f33c",
+  "source_build_git_state": "dirty",
+  "source_build_finished_at": "2026-11-23T15:16:00-05:00",
+  "source_files": {
+    "results/lincs/gene_ranking_v2_tf.tsv": {
+      "sha256": "552a42c9fa9e7244cc8ffb5e40f4eefefc757ed2d2fa7b23faf2488140b477a5",
+      "bytes": 1414855
+    },
+    "results/lincs/drug_annotations.tsv": {
+      "sha256": "a7d3c0146d5878c8809c339e7b0e2bcfbc32df3d40dfd7e51eaae79808a0e158",
+      "bytes": 691140
+    },
+    "results/lincs/gene_ranking_v2_tf.tsv.build_manifest.json": {
+      "sha256": "e206c08e0b7910d148ae2cec0ad1d0d46c15be02317d8c6b23d31bd7b6bc0204",
+      "bytes": 679
+    },
+    "scripts/79ar_gene_ranking.py": {
+      "sha256": "49bac85af3d67e0b96f571a62d3b82675aa54c97ed4f3f3846ba24d857f2a2e3",
+      "bytes": 9197
+    },
+    "results/lincs/gene_ranking_run_v2_tf.json": {
+      "sha256": "22ba857ab657441ffac93a48f6ce577dd1055771ddcd4f2cb9e446bd1bab7b9a",
+      "bytes": 643
+    }
+  },
+  "pipeline_rows": 8595,
+  "pipeline_units": 55,
+  "ranked_rows": 1497,
+  "ranked_compounds": 278,
+  "ranked_exact_inchikeys": 277,
+  "ranked_units": 36,
+  "top5_rows": 200,
+  "top5_compounds": 79,
+  "top5_units": 36,
+  "top5_target_units": 94,
+  "target_component_review_rows": 179,
+  "missing_chembl_ids": 78,
+  "admet_selection": "all nonmissing production gene_rank; no top-k or positive-reversal exclusion",
+  "boltz_selection": "production gene_rank <= 5 in each unit and window",
+  "execution_status": "No ADMET or Boltz predictions have been run."
+}

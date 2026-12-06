@@ -1,0 +1,14 @@
+{
+  "admet_input_scope": "all_nonmissing_production_gene_rank",
+  "admet_output_policy": "retain_all_predictions_and_flag_uncertainty_and_missing_evidence",
+  "binding_candidate_scope": "gene_rank_lte_5_per_cohort_window",
+  "downstream_statuses": ["pass", "fail", "review", "unknown"],
+  "unknown_is_pass": false,
+  "unknown_is_fail": false,
+  "numerical_admet_gates": [],
+  "numerical_binding_gates": [],
+  "threshold_status": "not_yet_validated_or_selected",
+  "free_energy_pilot_pairs_proposed": [5, 10],
+  "free_energy_controls_required": true,
+  "free_energy_independent_repeats_initial": 3
+}
