@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADMET and binding validation — D211</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root {
+  --bg:#f6f7f5; --panel:#fff; --ink:#18211f; --muted:#5b6764; --line:#dde2df; --soft:#eef1ee;
+  --accent:#0f6e60; --accent-soft:#dcefea;
+  --early:#b4710c; --early-soft:#f6e8cf; --late:#4552a8; --late-soft:#e2e5f6;
+  --warn:#9a5b00; --warn-soft:#fbefd9; --bad:#a23b32; --bad-soft:#f7e3e1; --ok:#2f6d4f;
+  --f-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121816; --panel:#18201e; --ink:#e5ece9; --muted:#9aa8a4; --line:#2b3633; --soft:#1f2926;
+  --accent:#4fc2ad; --accent-soft:#173a34;
+  --early:#e3a43f; --early-soft:#3a2c14; --late:#8f9cf0; --late-soft:#232848;
+  --warn:#e3a43f; --warn-soft:#3a2c14; --bad:#ef8a80; --bad-soft:#3a1f1d; --ok:#6fc296;
+  color-scheme:dark;}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:14px/1.55 var(--f-body);margin:0}
+.wrap{max-width:1500px;margin:0 auto;padding:22px 18px 56px;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);margin:0;letter-spacing:-0.01em;text-wrap:balance}
+h1{font-size:1.65rem;font-weight:600}
+h2{font-size:1.18rem;font-weight:600}
+h3{font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+a{color:var(--accent)}
+p.lede{color:var(--muted);max-width:80ch;margin:0}
+.mono,.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.tile .v{font-family:var(--f-display);font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums}
+.tile .k{color:var(--muted);font-size:.78rem}
+table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;
+   position:sticky;top:0;background:var(--panel)}
+tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.sec{display:grid;gap:10px}
+.win{display:inline-flex;gap:6px;align-items:center;font-size:.74rem;font-weight:600;
+     padding:3px 9px;border-radius:999px;border:1px solid}
+.win.early{color:var(--early);background:var(--early-soft);border-color:var(--early)}
+.win.late{color:var(--late);background:var(--late-soft);border-color:var(--late)}
+.meter{display:inline-grid;grid-template-columns:52px auto;gap:7px;align-items:center;min-width:104px}
+.bar{height:7px;border-radius:4px;background:var(--soft);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.bar.hot>i{background:var(--bad)}
+.flag{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 7px;border-radius:5px;
+      border:1px solid var(--bad);color:var(--bad);background:var(--bad-soft);margin:1px 3px 1px 0}
+.flag.none{border-color:var(--line);color:var(--muted);background:var(--soft)}
+.note{border:1px solid var(--warn);background:var(--warn-soft);border-radius:7px;padding:10px 13px;max-width:104ch}
+.note b{color:var(--warn)}
+.unavail{color:var(--muted);font-style:italic}
+.shared{font-size:.72rem;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;align-items:start}
+.unitlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}
+.unitcard{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;
+          display:grid;gap:4px;text-decoration:none;color:inherit}
+.unitcard:hover{border-color:var(--accent)}
+.unitcard .u{font-weight:600}
+.scroll{max-height:none;overflow:visible}
+footer{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:12px}
+</style></head><body><div class="wrap"><header><h1>ADMET and binding validation of the D211 ranking</h1>
+<p class="lede">Model predictions added alongside the frozen production ranking
+(<span class="mono">gene_ranking_v2_tf.tsv</span>, snapshot
+<span class="mono">db45df2</span>). Production ranks, reversal values and target selection are
+unchanged. ADMET predictions are complete; binding predictions are in progress.</p></header>
+
+<div class="tiles">
+  <div class="tile"><div class="v">277</div><div class="k">chemical entities predicted</div></div>
+  <div class="tile"><div class="v">1497</div><div class="k">ranked rows annotated</div></div>
+  <div class="tile"><div class="v">41</div><div class="k">model endpoints</div></div>
+  <div class="tile"><div class="v">36</div><div class="k">cohorts with ranked output</div></div>
+  <div class="tile"><div class="v">148/200</div><div class="k">top-five rows with a flag</div></div>
+  <div class="tile"><div class="v">153</div><div class="k">binding jobs built</div></div>
+</div>
+
+<div class="note"><b>What these pages do not claim.</b> 19 of the 55 units in the primary
+table have no ranked output in either window, so this is coverage of 36 units, not 55.
+ADMET numbers are molecule-level and repeat across cohorts by design. No value here is a calibrated
+probability: calibration was not evaluated, so every <span class="mono">calibrated_probability</span>
+field is empty, and the ensemble spread reported in the machine-readable output is disagreement
+among five members, not a confidence interval. Rank, reversal, ADMET and binding are kept as
+separate columns; no combined score has been introduced.</div>
+
+<div class="grid2">
+<div class="sec"><h2>Endpoints a decision can rest on</h2>
+<p class="lede">Classification endpoints whose reported AUROC in the installed release is at least
+0.83. The candidate flags use four of them &mdash; liver injury, mutagenicity, clinical tox and
+hERG &mdash; and nothing from the unusable group on the right.</p>
+<table><thead><tr><th>endpoint</th><th>category</th><th class="n">AUROC</th><th class="n">median spread</th></tr></thead>
+<tbody><tr><td>HIA_Hou</td><td>Absorption</td><td class="n">0.994</td><td class="n">0.000</td></tr><tr><td>Pgp_Broccatelli</td><td>Absorption</td><td class="n">0.947</td><td class="n">0.073</td></tr><tr><td>CYP1A2_Veith</td><td>Metabolism</td><td class="n">0.941</td><td class="n">0.054</td></tr><tr><td>ClinTox</td><td>Toxicity</td><td class="n">0.928</td><td class="n">0.053</td></tr><tr><td>SR-MMP</td><td>Toxicity</td><td class="n">0.925</td><td class="n">0.067</td></tr><tr><td>NR-PPAR-gamma</td><td>Toxicity</td><td class="n">0.916</td><td class="n">0.012</td></tr><tr><td>CYP3A4_Veith</td><td>Metabolism</td><td class="n">0.912</td><td class="n">0.077</td></tr><tr><td>CYP2C9_Veith</td><td>Metabolism</td><td class="n">0.908</td><td class="n">0.042</td></tr><tr><td>CYP2C19_Veith</td><td>Metabolism</td><td class="n">0.906</td><td class="n">0.069</td></tr><tr><td>NR-Aromatase</td><td>Toxicity</td><td class="n">0.906</td><td class="n">0.038</td></tr><tr><td>NR-AhR</td><td>Toxicity</td><td class="n">0.904</td><td class="n">0.025</td></tr><tr><td>BBB_Martins</td><td>Distribution</td><td class="n">0.900</td><td class="n">0.083</td></tr><tr><td>CYP2D6_Veith</td><td>Metabolism</td><td class="n">0.886</td><td class="n">0.030</td></tr><tr><td>NR-AR-LBD</td><td>Toxicity</td><td class="n">0.883</td><td class="n">0.017</td></tr><tr><td>AMES</td><td>Toxicity</td><td class="n">0.882</td><td class="n">0.119</td></tr><tr><td>DILI</td><td>Toxicity</td><td class="n">0.881</td><td class="n">0.070</td></tr><tr><td>SR-p53</td><td>Toxicity</td><td class="n">0.880</td><td class="n">0.041</td></tr><tr><td>SR-ATAD5</td><td>Toxicity</td><td class="n">0.879</td><td class="n">0.014</td></tr><tr><td>SR-HSE</td><td>Toxicity</td><td class="n">0.843</td><td class="n">0.020</td></tr><tr><td>hERG</td><td>Toxicity</td><td class="n">0.839</td><td class="n">0.073</td></tr><tr><td>SR-ARE</td><td>Toxicity</td><td class="n">0.838</td><td class="n">0.061</td></tr></tbody></table></div>
+
+<div class="sec"><h2>Endpoints that cannot carry a decision</h2>
+<p class="lede">Reported on the molecule in the machine-readable output, but never used for a flag.
+A negative R&sup2; means the model performs worse than predicting the dataset mean.</p>
+<table><thead><tr><th>endpoint</th><th>category</th><th class="n">R&sup2;</th><th>why</th></tr></thead>
+<tbody><tr><td>VDss_Lombardo</td><td>Distribution</td><td class="n">-1.211</td><td>worse than predicting the mean</td></tr><tr><td>Half_Life_Obach</td><td>Excretion</td><td class="n">-2.386</td><td>worse than predicting the mean</td></tr><tr><td>Clearance_Hepatocyte_AZ</td><td>Excretion</td><td class="n">0.264</td><td>too weak to gate on</td></tr><tr><td>Clearance_Microsome_AZ</td><td>Excretion</td><td class="n">0.277</td><td>too weak to gate on</td></tr></tbody></table></div>
+</div>
+
+<div class="sec"><h2>Rank and predicted liability</h2>
+<p class="lede">Top-ranked drugs carry more predicted liability than lower-ranked ones
+(liver injury +0.161, p&nbsp;=&nbsp;0.0004 at drug level). That association is explained by
+drug class, not by the score: kinase inhibitors are
+37% of top-five drugs against
+6% of the rest, and carry predicted liver-injury
+0.87 against 0.48. Within the kinase and
+non-kinase groups separately the difference is not resolved (p&nbsp;=&nbsp;0.30 and 0.50).</p></div>
+
+<div class="sec"><h2>Binding: units with no job built</h2>
+<p class="lede">A parent drug against an isolated protein cannot represent these mechanisms, so no
+job was built rather than producing a pose that would look like evidence.</p>
+<table><thead><tr><th>drug</th><th>annotated target</th><th>why no job</th></tr></thead>
+<tbody><tr><td><b>etoposide</b></td><td class="mono">TOP2A|TOP2B</td><td>Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.</td></tr><tr><td><b>teniposide</b></td><td class="mono">TOP2A|TOP2B</td><td>Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.</td></tr><tr><td><b>azacitidine</b></td><td class="mono">DNMT3A</td><td>Azanucleoside DNMT inhibitors act after incorporation into DNA, trapping the enzyme covalently. There is no parent-drug orthosteric pose to predict.</td></tr><tr><td><b>fluorouracil</b></td><td class="mono">TYMS</td><td>Fluorouracil does not bind TYMS. Its active species is the metabolite FdUMP, which forms a covalent ternary complex with TYMS and the cofactor CH2-tetrahydrofolate. A parent 5-FU pose against apo TYMS tests nothing; the metabolite would have to be added as an explicitly labelled supplemental entity.</td></tr><tr><td><b>floxuridine</b></td><td class="mono">TYMS</td><td>Fluorouracil does not bind TYMS. Its active species is the metabolite FdUMP, which forms a covalent ternary complex with TYMS and the cofactor CH2-tetrahydrofolate. A parent 5-FU pose against apo TYMS tests nothing; the metabolite would have to be added as an explicitly labelled supplemental entity.</td></tr></tbody></table></div>
+
+<div class="sec"><h2>Cohorts</h2><div class="unitlist"><a class="unitcard" href="cohorts/BLCA-basal-squamous-like.html"><span class="u">BLCA-basal-squamous-like</span><span class="shared">1 ranked &middot; 1 in top five</span></a><a class="unitcard" href="cohorts/BRCA-Basal.html"><span class="u">BRCA-Basal</span><span class="shared">104 ranked &middot; 10 in top five</span></a><a class="unitcard" href="cohorts/BRCA-Her2.html"><span class="u">BRCA-Her2</span><span class="shared">133 ranked &middot; 10 in top five</span></a><a class="unitcard" href="cohorts/BRCA-LumA.html"><span class="u">BRCA-LumA</span><span class="shared">114 ranked &middot; 10 in top five</span></a><a class="unitcard" href="cohorts/BRCA-LumB.html"><span class="u">BRCA-LumB</span><span class="shared">124 ranked &middot; 10 in top five</span></a><a class="unitcard" href="cohorts/CESC-AD.html"><span class="u">CESC-AD</span><span class="shared">42 ranked &middot; 10 in top five</span></a><a class="unitcard" href="cohorts/CESC-SCC.html"><span class="u">CESC-SCC</span><span class="shared">41 ranked &middot; 10 in top five</span></a><a class="unitcard" href="cohorts/COAD-CIN-like.html"><span class="u">COAD-CIN-like</span><span class="shared">88 ranked &middot; 10 in top five</span></a><a class="unitcard" href="cohorts/COAD-MSI-like.html"><span class="u">COAD-MSI-like</span><span class="shared">78 ranked &middot; 10 in top five</span></a><a class="unitcard" href="cohorts/ESCA-AD.html"><span class="u">ESCA-AD</span><span class="shared">4 ranked &middot; 4 in top five</span></a><a class="unitcard" href="cohorts/ESCA-SCC.html"><span class="u">ESCA-SCC</span><span class="shared">4 ranked &middot; 4 in top five</span></a><a class="unitcard" href="cohorts/LGG-IDHmut-codel.html"><span class="u">LGG-IDHmut-codel</span><span class="shared">1 ranked &middot; 1 in top five</span></a><a class="unitcard" href="cohorts/LGG-IDHmut-noncodel.html"><span class="u">LGG-IDHmut-noncodel</span><span class="shared">1 ranked &middot; 1 in top five</span></a><a class="unitcard" href="cohorts/LGG-IDHwt.html"><span class="u">LGG-IDHwt</span><span class="shared">1 ranked &middot; 1 in top five</span></a><a class="unitcard" href="cohorts/LGG-noncodel-LGr2.html"><span class="u">LGG-noncodel-LGr2</span><span class="shared">1 ranked &middot; 1 in top five</span></a><a class="unitcard" href="cohorts/LGG-noncodel-LGr3.html"><span class="u">LGG-noncodel-LGr3</span><span class="shared">1 ranked &middot; 1 in top five</span></a><a class="unitcard" href="cohorts/PCPG-PGL.html"><span class="u">PCPG-PGL</span><span class="shared">2 ranked &middot; 2 in top five</span></a><a class="unitcard" href="cohorts/PCPG-PHEO.html"><span class="u">PCPG-PHEO</span><span class="shared">2 ranked &middot; 2 in top five</span></a><a class="unitcard" href="cohorts/PHEO-kinase-signaling.html"><span class="u">PHEO-kinase-signaling</span><span class="shared">2 ranked &middot; 2 in top five</span></a><a class="unitcard" href="cohorts/PHEO-pseudohypoxia-Wnt.html"><span class="u">PHEO-pseudohypoxia-Wnt</span><span class="shared">2 ranked &middot; 2 in top five</span></a><a class="unitcard" href="cohorts/TARGET-NBL.html"><span class="u">TARGET-NBL</span><span class="shared">3 ranked &middot; 3 in top five</span></a><a class="unitcard" href="cohorts/TCGA-BLCA.html"><span class="u">TCGA-BLCA</span><span class="shared">1 ranked &middot; 1 in top five</span></a><a class="unitcard" href="cohorts/TCGA-COAD.html"><span class="u">TCGA-COAD</span><span class="shared">85 ranked &middot; 10 in top five</span></a><a class="unitcard" href="cohorts/TCGA-GBM.html"><span class="u">TCGA-GBM</span><span class="shared">1 ranked &middot; 1 in top five</span></a><a class="unitcard" href="cohorts/TCGA-LIHC.html"><span class="u">TCGA-LIHC</span><span class="shared">33 ranked &middot; 10 in top five</span></a><a class="unitcard" href="cohorts/TCGA-LUAD.html"><span class="u">TCGA-LUAD</span><span class="shared">138 ranked &middot; 10 in top five</span></a><a class="unitcard" href="cohorts/TCGA-LUSC.html"><span class="u">TCGA-LUSC</span><span class="shared">146 ranked &middot; 10 in top five</span></a><a class="unitcard" href="cohorts/TCGA-OV.html"><span class="u">TCGA-OV</span><span class="shared">5 ranked &middot; 5 in top five</span></a><a class="unitcard" href="cohorts/TCGA-PAAD.html"><span class="u">TCGA-PAAD</span><span class="shared">37 ranked &middot; 9 in top five</span></a><a class="unitcard" href="cohorts/TCGA-PRAD.html"><span class="u">TCGA-PRAD</span><span class="shared">116 ranked &middot; 10 in top five</span></a><a class="unitcard" href="cohorts/TCGA-READ.html"><span class="u">TCGA-READ</span><span class="shared">82 ranked &middot; 10 in top five</span></a><a class="unitcard" href="cohorts/TCGA-SKCM.html"><span class="u">TCGA-SKCM</span><span class="shared">93 ranked &middot; 10 in top five</span></a><a class="unitcard" href="cohorts/TCGA-STAD.html"><span class="u">TCGA-STAD</span><span class="shared">7 ranked &middot; 5 in top five</span></a><a class="unitcard" href="cohorts/TCGA-UCS.html"><span class="u">TCGA-UCS</span><span class="shared">1 ranked &middot; 1 in top five</span></a><a class="unitcard" href="cohorts/UCEC-EEC.html"><span class="u">UCEC-EEC</span><span class="shared">1 ranked &middot; 1 in top five</span></a><a class="unitcard" href="cohorts/UCEC-SER.html"><span class="u">UCEC-SER</span><span class="shared">2 ranked &middot; 2 in top five</span></a></div></div>
+
+<footer>Generated 2026-12-06 &middot;
+admet-ai==2.0.1; chemprop==2.3.1; torch==2.15.0+cu132 &middot; GPU NVIDIA RTX 6000 Ada Generation &middot; run 20261206T190206Z-c8744db6.
+Tables are generated from the same files as the machine-readable output in
+<span class="mono">validation_run/outputs/</span>.</footer></div></body></html>

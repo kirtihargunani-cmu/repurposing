@@ -1,0 +1,25 @@
+{
+  "step": "s7_analyze_admet",
+  "run_at": "2026-12-06T21:31:24.399845+00:00",
+  "gate_auroc_min": 0.83,
+  "endpoints_gate_eligible": 21,
+  "endpoints_unusable_negative_r2": [
+    "Half_Life_Obach",
+    "VDss_Lombardo"
+  ],
+  "endpoints_weak": [
+    "Clearance_Hepatocyte_AZ",
+    "Clearance_Microsome_AZ"
+  ],
+  "drugs_ranked": 278,
+  "drugs_reaching_top5": 79,
+  "kinase_share_top5": 0.3670886075949367,
+  "kinase_share_rest": 0.05527638190954774,
+  "dili_kinase_mean": 0.8737652420997619,
+  "dili_nonkinase_mean": 0.480310211974067,
+  "top5_rows": 200,
+  "top5_rows_with_flags": 148,
+  "top5_rows_3plus_flags": 28,
+  "single_row_cohorts": 10,
+  "interpretation": "Top-ranked drugs carry more predicted liability than lower-ranked ones, but the association is confounded by drug class: kinase inhibitors are far more common in the top five and carry much higher predicted DILI. Within kinase and non-kinase strata separately the difference is not resolved, so this is a property of which chemistry D211 selects, not evidence that the score prefers toxic molecules."
+}

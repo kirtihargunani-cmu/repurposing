@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UCEC-EEC — ADMET validation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root {
+  --bg:#f6f7f5; --panel:#fff; --ink:#18211f; --muted:#5b6764; --line:#dde2df; --soft:#eef1ee;
+  --accent:#0f6e60; --accent-soft:#dcefea;
+  --early:#b4710c; --early-soft:#f6e8cf; --late:#4552a8; --late-soft:#e2e5f6;
+  --warn:#9a5b00; --warn-soft:#fbefd9; --bad:#a23b32; --bad-soft:#f7e3e1; --ok:#2f6d4f;
+  --f-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121816; --panel:#18201e; --ink:#e5ece9; --muted:#9aa8a4; --line:#2b3633; --soft:#1f2926;
+  --accent:#4fc2ad; --accent-soft:#173a34;
+  --early:#e3a43f; --early-soft:#3a2c14; --late:#8f9cf0; --late-soft:#232848;
+  --warn:#e3a43f; --warn-soft:#3a2c14; --bad:#ef8a80; --bad-soft:#3a1f1d; --ok:#6fc296;
+  color-scheme:dark;}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:14px/1.55 var(--f-body);margin:0}
+.wrap{max-width:1500px;margin:0 auto;padding:22px 18px 56px;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);margin:0;letter-spacing:-0.01em;text-wrap:balance}
+h1{font-size:1.65rem;font-weight:600}
+h2{font-size:1.18rem;font-weight:600}
+h3{font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+a{color:var(--accent)}
+p.lede{color:var(--muted);max-width:80ch;margin:0}
+.mono,.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.tile .v{font-family:var(--f-display);font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums}
+.tile .k{color:var(--muted);font-size:.78rem}
+table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;
+   position:sticky;top:0;background:var(--panel)}
+tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.sec{display:grid;gap:10px}
+.win{display:inline-flex;gap:6px;align-items:center;font-size:.74rem;font-weight:600;
+     padding:3px 9px;border-radius:999px;border:1px solid}
+.win.early{color:var(--early);background:var(--early-soft);border-color:var(--early)}
+.win.late{color:var(--late);background:var(--late-soft);border-color:var(--late)}
+.meter{display:inline-grid;grid-template-columns:52px auto;gap:7px;align-items:center;min-width:104px}
+.bar{height:7px;border-radius:4px;background:var(--soft);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.bar.hot>i{background:var(--bad)}
+.flag{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 7px;border-radius:5px;
+      border:1px solid var(--bad);color:var(--bad);background:var(--bad-soft);margin:1px 3px 1px 0}
+.flag.none{border-color:var(--line);color:var(--muted);background:var(--soft)}
+.note{border:1px solid var(--warn);background:var(--warn-soft);border-radius:7px;padding:10px 13px;max-width:104ch}
+.note b{color:var(--warn)}
+.unavail{color:var(--muted);font-style:italic}
+.shared{font-size:.72rem;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;align-items:start}
+.unitlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}
+.unitcard{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;
+          display:grid;gap:4px;text-decoration:none;color:inherit}
+.unitcard:hover{border-color:var(--accent)}
+.unitcard .u{font-weight:600}
+.scroll{max-height:none;overflow:visible}
+footer{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:12px}
+</style></head><body><div class="wrap"><header><h1>UCEC-EEC</h1>
+<p class="lede">Production D211 ranking with ADMET annotations. Ranks, <span class="mono">rev_gene</span>
+and target selection are the frozen production values and are unchanged here; the ADMET columns are
+model predictions added alongside them.</p>
+<p><a href="../index.html">&larr; all cohorts</a></p></header>
+<div class="note"><b>ADMET values are molecule-level.</b> They describe the compound, not this
+cohort. The same drug in another cohort carries the identical number, and that repetition is not
+independent evidence. Flag thresholds: liver injury &gt; 0.90, hERG &gt; 0.90, mutagenicity &gt; 0.80,
+clinical tox &gt; 0.70. A flag is a model score, not a measured finding and not a patient risk.</div>
+<div class="sec"><span class="win early">early</span><p class="lede">No ranked rows in this window for this unit.</p></div><div class="sec"><h2><span class="win late">late</span>
+ &nbsp;1 ranked drugs</h2>
+<table><thead><tr><th class="n">rank</th><th>drug</th><th>selected target</th>
+<th class="n">rev_gene</th><th>liver injury</th><th>hERG</th><th>mutagenicity</th>
+<th>bioavailability</th><th>flags</th><th>binding</th></tr></thead>
+<tbody><tr>
+<td class="n">1</td>
+<td><b>afatinib</b><div class="shared">shared &middot; 18 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ERBB2</td>
+<td class="n">0.582</td>
+<td><span class="meter"><span class="n">0.94</span><span class="bar hot"><i style="width:94%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.87</span><span class="bar"><i style="width:87%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.68</span><span class="bar"><i style="width:68%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="flag">liver injury</span><span class="flag">clinical tox</span></td>
+<td style="font-size:.8rem">3 job(s)</td></tr></tbody></table></div>
+<footer>Generated 2026-12-06 &middot;
+admet-ai==2.0.1; chemprop==2.3.1; torch==2.15.0+cu132 &middot; run 20261206T190206Z-c8744db6</footer></div></body></html>

@@ -1,0 +1,41 @@
+{
+  "n": 5,
+  "dir": "inputs/boltz/pilot",
+  "jobs": [
+    {
+      "job_id": "0122ddfa3cc1b68a",
+      "file": "inputs/boltz/pilot/0122ddfa3cc1b68a.yaml",
+      "chains": "CACNA1C",
+      "cmap_name": "nicardipine",
+      "total_residues": 2221
+    },
+    {
+      "job_id": "a3be42d274e51241",
+      "file": "inputs/boltz/pilot/a3be42d274e51241.yaml",
+      "chains": "ATP1A1+ATP1B1",
+      "cmap_name": "digoxin",
+      "total_residues": 1326
+    },
+    {
+      "job_id": "5464206f1ac84232",
+      "file": "inputs/boltz/pilot/5464206f1ac84232.yaml",
+      "chains": "BRAF",
+      "cmap_name": "dabrafenib",
+      "total_residues": 766
+    },
+    {
+      "job_id": "8487dc34624d4982",
+      "file": "inputs/boltz/pilot/8487dc34624d4982.yaml",
+      "chains": "PNP",
+      "cmap_name": "acyclovir",
+      "total_residues": 289
+    },
+    {
+      "job_id": "237dcb0035265cd7",
+      "file": "inputs/boltz/pilot/237dcb0035265cd7.yaml",
+      "chains": "CDK4+CCND1",
+      "cmap_name": "palbociclib",
+      "total_residues": 598
+    }
+  ]
+}

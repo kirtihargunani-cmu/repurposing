@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRCA-LumA — ADMET validation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root {
+  --bg:#f6f7f5; --panel:#fff; --ink:#18211f; --muted:#5b6764; --line:#dde2df; --soft:#eef1ee;
+  --accent:#0f6e60; --accent-soft:#dcefea;
+  --early:#b4710c; --early-soft:#f6e8cf; --late:#4552a8; --late-soft:#e2e5f6;
+  --warn:#9a5b00; --warn-soft:#fbefd9; --bad:#a23b32; --bad-soft:#f7e3e1; --ok:#2f6d4f;
+  --f-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121816; --panel:#18201e; --ink:#e5ece9; --muted:#9aa8a4; --line:#2b3633; --soft:#1f2926;
+  --accent:#4fc2ad; --accent-soft:#173a34;
+  --early:#e3a43f; --early-soft:#3a2c14; --late:#8f9cf0; --late-soft:#232848;
+  --warn:#e3a43f; --warn-soft:#3a2c14; --bad:#ef8a80; --bad-soft:#3a1f1d; --ok:#6fc296;
+  color-scheme:dark;}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:14px/1.55 var(--f-body);margin:0}
+.wrap{max-width:1500px;margin:0 auto;padding:22px 18px 56px;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);margin:0;letter-spacing:-0.01em;text-wrap:balance}
+h1{font-size:1.65rem;font-weight:600}
+h2{font-size:1.18rem;font-weight:600}
+h3{font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+a{color:var(--accent)}
+p.lede{color:var(--muted);max-width:80ch;margin:0}
+.mono,.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.tile .v{font-family:var(--f-display);font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums}
+.tile .k{color:var(--muted);font-size:.78rem}
+table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;
+   position:sticky;top:0;background:var(--panel)}
+tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.sec{display:grid;gap:10px}
+.win{display:inline-flex;gap:6px;align-items:center;font-size:.74rem;font-weight:600;
+     padding:3px 9px;border-radius:999px;border:1px solid}
+.win.early{color:var(--early);background:var(--early-soft);border-color:var(--early)}
+.win.late{color:var(--late);background:var(--late-soft);border-color:var(--late)}
+.meter{display:inline-grid;grid-template-columns:52px auto;gap:7px;align-items:center;min-width:104px}
+.bar{height:7px;border-radius:4px;background:var(--soft);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.bar.hot>i{background:var(--bad)}
+.flag{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 7px;border-radius:5px;
+      border:1px solid var(--bad);color:var(--bad);background:var(--bad-soft);margin:1px 3px 1px 0}
+.flag.none{border-color:var(--line);color:var(--muted);background:var(--soft)}
+.note{border:1px solid var(--warn);background:var(--warn-soft);border-radius:7px;padding:10px 13px;max-width:104ch}
+.note b{color:var(--warn)}
+.unavail{color:var(--muted);font-style:italic}
+.shared{font-size:.72rem;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;align-items:start}
+.unitlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}
+.unitcard{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;
+          display:grid;gap:4px;text-decoration:none;color:inherit}
+.unitcard:hover{border-color:var(--accent)}
+.unitcard .u{font-weight:600}
+.scroll{max-height:none;overflow:visible}
+footer{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:12px}
+</style></head><body><div class="wrap"><header><h1>BRCA-LumA</h1>
+<p class="lede">Production D211 ranking with ADMET annotations. Ranks, <span class="mono">rev_gene</span>
+and target selection are the frozen production values and are unchanged here; the ADMET columns are
+model predictions added alongside them.</p>
+<p><a href="../index.html">&larr; all cohorts</a></p></header>
+<div class="note"><b>ADMET values are molecule-level.</b> They describe the compound, not this
+cohort. The same drug in another cohort carries the identical number, and that repetition is not
+independent evidence. Flag thresholds: liver injury &gt; 0.90, hERG &gt; 0.90, mutagenicity &gt; 0.80,
+clinical tox &gt; 0.70. A flag is a model score, not a measured finding and not a patient risk.</div>
+<div class="sec"><h2><span class="win early">early</span>
+ &nbsp;47 ranked drugs</h2>
+<table><thead><tr><th class="n">rank</th><th>drug</th><th>selected target</th>
+<th class="n">rev_gene</th><th>liver injury</th><th>hERG</th><th>mutagenicity</th>
+<th>bioavailability</th><th>flags</th><th>binding</th></tr></thead>
+<tbody><tr>
+<td class="n">1</td>
+<td><b>alpelisib</b><div class="shared">shared &middot; 3 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">PIK3CA</td>
+<td class="n">0.405</td>
+<td><span class="meter"><span class="n">0.93</span><span class="bar hot"><i style="width:93%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.47</span><span class="bar"><i style="width:47%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.08</span><span class="bar"><i style="width:8%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.83</span><span class="bar"><i style="width:83%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem">1 job(s)</td></tr><tr>
+<td class="n">2</td>
+<td><b>clomifene</b><div class="shared">shared &middot; 4 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ESR1</td>
+<td class="n">0.342</td>
+<td><span class="meter"><span class="n">0.48</span><span class="bar"><i style="width:48%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.95</span><span class="bar hot"><i style="width:95%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.60</span><span class="bar"><i style="width:60%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.70</span><span class="bar"><i style="width:70%"></i></span></span></td>
+<td><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem">1 job(s)</td></tr><tr>
+<td class="n">3</td>
+<td><b>sibutramine</b><div class="shared">shared &middot; 3 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">SLC6A4</td>
+<td class="n">0.275</td>
+<td><span class="meter"><span class="n">0.07</span><span class="bar"><i style="width:7%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.93</span><span class="bar hot"><i style="width:93%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.05</span><span class="bar"><i style="width:5%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.71</span><span class="bar"><i style="width:71%"></i></span></span></td>
+<td><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem">1 job(s)</td></tr><tr>
+<td class="n">4</td>
+<td><b>bosutinib</b><div class="shared">shared &middot; 14 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">LYN</td>
+<td class="n">0.233</td>
+<td><span class="meter"><span class="n">0.87</span><span class="bar"><i style="width:87%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.96</span><span class="bar hot"><i style="width:96%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.46</span><span class="bar"><i style="width:46%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="flag">clinical tox</span><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem">2 job(s)</td></tr><tr>
+<td class="n">5</td>
+<td><b>lapatinib</b><div class="shared">shared &middot; 11 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ERBB2</td>
+<td class="n">0.219</td>
+<td><span class="meter"><span class="n">0.97</span><span class="bar hot"><i style="width:97%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.98</span><span class="bar hot"><i style="width:98%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.81</span><span class="bar hot"><i style="width:81%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.83</span><span class="bar"><i style="width:83%"></i></span></span></td>
+<td><span class="flag">liver injury</span><span class="flag">mutagenicity</span><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem">2 job(s)</td></tr><tr>
+<td class="n">6</td>
+<td><b>fulvestrant</b><div class="shared">shared &middot; 3 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ESR1</td>
+<td class="n">0.194</td>
+<td><span class="meter"><span class="n">0.12</span><span class="bar"><i style="width:12%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.84</span><span class="bar"><i style="width:84%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.10</span><span class="bar"><i style="width:10%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.29</span><span class="bar"><i style="width:29%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">7</td>
+<td><b>AZD-5363</b><div class="shared">shared &middot; 3 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">AKT1|AKT2|AKT3</td>
+<td class="n">0.167</td>
+<td><span class="meter"><span class="n">0.68</span><span class="bar"><i style="width:68%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.22</span><span class="bar"><i style="width:22%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.81</span><span class="bar"><i style="width:81%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">8</td>
+<td><b>digoxin</b><div class="shared">shared &middot; 6 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2</td>
+<td class="n">0.142</td>
+<td><span class="meter"><span class="n">0.20</span><span class="bar"><i style="width:20%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.67</span><span class="bar"><i style="width:67%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.55</span><span class="bar"><i style="width:55%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">9</td>
+<td><b>cyproheptadine</b><div class="shared">shared &middot; 9 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">HRH1</td>
+<td class="n">0.118</td>
+<td><span class="meter"><span class="n">0.24</span><span class="bar"><i style="width:24%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.94</span><span class="bar hot"><i style="width:94%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.42</span><span class="bar"><i style="width:42%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.86</span><span class="bar"><i style="width:86%"></i></span></span></td>
+<td><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">10</td>
+<td><b>etoposide</b><div class="shared">shared &middot; 4 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">TOP2A|TOP2B</td>
+<td class="n">0.117</td>
+<td><span class="meter"><span class="n">0.92</span><span class="bar hot"><i style="width:92%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.41</span><span class="bar"><i style="width:41%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.62</span><span class="bar"><i style="width:62%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.82</span><span class="bar"><i style="width:82%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class='flag'>blocked</span></td></tr><tr>
+<td class="n">11</td>
+<td><b>azacitidine</b><div class="shared">shared &middot; 7 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">DNMT3A</td>
+<td class="n">0.116</td>
+<td><span class="meter"><span class="n">0.61</span><span class="bar"><i style="width:61%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.02</span><span class="bar"><i style="width:2%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.37</span><span class="bar"><i style="width:37%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.57</span><span class="bar"><i style="width:57%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">12</td>
+<td><b>rucaparib</b><div class="shared">shared &middot; 7 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">PARP1|PARP2|PARP3</td>
+<td class="n">0.106</td>
+<td><span class="meter"><span class="n">0.81</span><span class="bar"><i style="width:81%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.78</span><span class="bar"><i style="width:78%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.65</span><span class="bar"><i style="width:65%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.90</span><span class="bar"><i style="width:90%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">13</td>
+<td><b>olaparib</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">PARP1|PARP2|PARP3</td>
+<td class="n">0.091</td>
+<td><span class="meter"><span class="n">0.90</span><span class="bar hot"><i style="width:90%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.36</span><span class="bar"><i style="width:36%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.06</span><span class="bar"><i style="width:6%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.75</span><span class="bar"><i style="width:75%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">14</td>
+<td><b>sunitinib</b><div class="shared">shared &middot; 11 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FLT3</td>
+<td class="n">0.065</td>
+<td><span class="meter"><span class="n">0.57</span><span class="bar"><i style="width:57%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.89</span><span class="bar"><i style="width:89%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.83</span><span class="bar hot"><i style="width:83%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.84</span><span class="bar"><i style="width:84%"></i></span></span></td>
+<td><span class="flag">mutagenicity</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">15</td>
+<td><b>tetracaine</b><div class="shared">shared &middot; 3 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">SCN4A</td>
+<td class="n">0.060</td>
+<td><span class="meter"><span class="n">0.22</span><span class="bar"><i style="width:22%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.76</span><span class="bar"><i style="width:76%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.17</span><span class="bar"><i style="width:17%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.92</span><span class="bar"><i style="width:92%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">16</td>
+<td><b>digitoxin</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2</td>
+<td class="n">0.050</td>
+<td><span class="meter"><span class="n">0.17</span><span class="bar"><i style="width:17%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.80</span><span class="bar"><i style="width:80%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.61</span><span class="bar"><i style="width:61%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.49</span><span class="bar"><i style="width:49%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">17</td>
+<td><b>nisoldipine</b><div class="shared">shared &middot; 4 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">CACNA1S</td>
+<td class="n">0.033</td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.40</span><span class="bar"><i style="width:40%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.22</span><span class="bar"><i style="width:22%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.51</span><span class="bar"><i style="width:51%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">18</td>
+<td><b>pacritinib</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FLT3</td>
+<td class="n">0.033</td>
+<td><span class="meter"><span class="n">0.55</span><span class="bar"><i style="width:55%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.99</span><span class="bar hot"><i style="width:99%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.72</span><span class="bar"><i style="width:72%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.76</span><span class="bar"><i style="width:76%"></i></span></span></td>
+<td><span class="flag">clinical tox</span><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">19</td>
+<td><b>teniposide</b><div class="shared">shared &middot; 16 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">TOP2A|TOP2B</td>
+<td class="n">0.033</td>
+<td><span class="meter"><span class="n">0.94</span><span class="bar hot"><i style="width:94%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.83</span><span class="bar"><i style="width:83%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.83</span><span class="bar hot"><i style="width:83%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.79</span><span class="bar"><i style="width:79%"></i></span></span></td>
+<td><span class="flag">liver injury</span><span class="flag">mutagenicity</span></td>
+<td style="font-size:.8rem"><span class='flag'>blocked</span></td></tr><tr>
+<td class="n">20</td>
+<td><b>sorafenib</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">RET</td>
+<td class="n">0.024</td>
+<td><span class="meter"><span class="n">0.97</span><span class="bar hot"><i style="width:97%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.60</span><span class="bar"><i style="width:60%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.16</span><span class="bar"><i style="width:16%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">21</td>
+<td><b>clemastine</b><div class="shared">shared &middot; 3 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">HRH1</td>
+<td class="n">0.019</td>
+<td><span class="meter"><span class="n">0.15</span><span class="bar"><i style="width:15%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.95</span><span class="bar hot"><i style="width:95%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.09</span><span class="bar"><i style="width:9%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.79</span><span class="bar"><i style="width:79%"></i></span></span></td>
+<td><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">22</td>
+<td><b>palbociclib</b><div class="shared">shared &middot; 12 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">CCND1|CDK4</td>
+<td class="n">0.018</td>
+<td><span class="meter"><span class="n">0.98</span><span class="bar hot"><i style="width:98%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.88</span><span class="bar"><i style="width:88%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.41</span><span class="bar"><i style="width:41%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.92</span><span class="bar"><i style="width:92%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">23</td>
+<td><b>regorafenib</b><div class="shared">shared &middot; 15 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FGFR2</td>
+<td class="n">0.006</td>
+<td><span class="meter"><span class="n">0.99</span><span class="bar hot"><i style="width:99%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.55</span><span class="bar"><i style="width:55%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.13</span><span class="bar"><i style="width:13%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.92</span><span class="bar"><i style="width:92%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">24</td>
+<td><b>amlodipine</b></td>
+<td class="mono" style="font-size:.8rem">CACNA1C|CACNA1D|CACNA1F|CACNA1S</td>
+<td class="n">-0.003</td>
+<td><span class="meter"><span class="n">0.69</span><span class="bar"><i style="width:69%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.74</span><span class="bar"><i style="width:74%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.08</span><span class="bar"><i style="width:8%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.48</span><span class="bar"><i style="width:48%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">25</td>
+<td><b>diclofenac</b><div class="shared">shared &middot; 5 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">SCN4A</td>
+<td class="n">-0.023</td>
+<td><span class="meter"><span class="n">0.88</span><span class="bar"><i style="width:88%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.18</span><span class="bar"><i style="width:18%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.06</span><span class="bar"><i style="width:6%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.89</span><span class="bar"><i style="width:89%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">26</td>
+<td><b>temsirolimus</b><div class="shared">shared &middot; 6 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FKBP1A</td>
+<td class="n">-0.032</td>
+<td><span class="meter"><span class="n">0.94</span><span class="bar hot"><i style="width:94%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.83</span><span class="bar"><i style="width:83%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.02</span><span class="bar"><i style="width:2%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.65</span><span class="bar"><i style="width:65%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">27</td>
+<td><b>sirolimus</b><div class="shared">shared &middot; 6 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FKBP1A</td>
+<td class="n">-0.044</td>
+<td><span class="meter"><span class="n">0.96</span><span class="bar hot"><i style="width:96%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.77</span><span class="bar"><i style="width:77%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.02</span><span class="bar"><i style="width:2%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.74</span><span class="bar"><i style="width:74%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">28</td>
+<td><b>masoprocol</b><div class="shared">shared &middot; 6 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ERBB2</td>
+<td class="n">-0.069</td>
+<td><span class="meter"><span class="n">0.16</span><span class="bar"><i style="width:16%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.64</span><span class="bar"><i style="width:64%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.26</span><span class="bar"><i style="width:26%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.51</span><span class="bar"><i style="width:51%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">29</td>
+<td><b>pazopanib</b><div class="shared">shared &middot; 9 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">CSF1R</td>
+<td class="n">-0.075</td>
+<td><span class="meter"><span class="n">0.97</span><span class="bar hot"><i style="width:97%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.84</span><span class="bar"><i style="width:84%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.32</span><span class="bar"><i style="width:32%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.94</span><span class="bar"><i style="width:94%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">30</td>
+<td><b>quizartinib</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FLT3</td>
+<td class="n">-0.080</td>
+<td><span class="meter"><span class="n">0.99</span><span class="bar hot"><i style="width:99%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.88</span><span class="bar"><i style="width:88%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.66</span><span class="bar"><i style="width:66%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.82</span><span class="bar"><i style="width:82%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">31</td>
+<td><b>fluoxetine</b><div class="shared">shared &middot; 3 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">SLC6A4</td>
+<td class="n">-0.096</td>
+<td><span class="meter"><span class="n">0.22</span><span class="bar"><i style="width:22%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.89</span><span class="bar"><i style="width:89%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.05</span><span class="bar"><i style="width:5%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.88</span><span class="bar"><i style="width:88%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">32</td>
+<td><b>everolimus</b><div class="shared">shared &middot; 5 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FKBP1A</td>
+<td class="n">-0.097</td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.89</span><span class="bar"><i style="width:89%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.40</span><span class="bar"><i style="width:40%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.78</span><span class="bar"><i style="width:78%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">33</td>
+<td><b>midostaurin</b><div class="shared">shared &middot; 14 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FLT3</td>
+<td class="n">-0.102</td>
+<td><span class="meter"><span class="n">1.00</span><span class="bar hot"><i style="width:100%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.87</span><span class="bar"><i style="width:87%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.55</span><span class="bar"><i style="width:55%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.78</span><span class="bar"><i style="width:78%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">34</td>
+<td><b>calcipotriol</b><div class="shared">shared &middot; 5 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">VDR</td>
+<td class="n">-0.110</td>
+<td><span class="meter"><span class="n">0.06</span><span class="bar"><i style="width:6%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.71</span><span class="bar"><i style="width:71%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.22</span><span class="bar"><i style="width:22%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.51</span><span class="bar"><i style="width:51%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">35</td>
+<td><b>afatinib</b><div class="shared">shared &middot; 18 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ERBB2</td>
+<td class="n">-0.110</td>
+<td><span class="meter"><span class="n">0.94</span><span class="bar hot"><i style="width:94%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.87</span><span class="bar"><i style="width:87%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.68</span><span class="bar"><i style="width:68%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="flag">liver injury</span><span class="flag">clinical tox</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">36</td>
+<td><b>paroxetine</b><div class="shared">shared &middot; 7 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">SLC6A4</td>
+<td class="n">-0.110</td>
+<td><span class="meter"><span class="n">0.20</span><span class="bar"><i style="width:20%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.98</span><span class="bar hot"><i style="width:98%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.40</span><span class="bar"><i style="width:40%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.86</span><span class="bar"><i style="width:86%"></i></span></span></td>
+<td><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">37</td>
+<td><b>neratinib</b><div class="shared">shared &middot; 16 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ERBB2</td>
+<td class="n">-0.133</td>
+<td><span class="meter"><span class="n">0.98</span><span class="bar hot"><i style="width:98%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.81</span><span class="bar"><i style="width:81%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.33</span><span class="bar"><i style="width:33%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.84</span><span class="bar"><i style="width:84%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">38</td>
+<td><b>valdecoxib</b><div class="shared">shared &middot; 11 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">PTGS2</td>
+<td class="n">-0.136</td>
+<td><span class="meter"><span class="n">0.96</span><span class="bar hot"><i style="width:96%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.23</span><span class="bar"><i style="width:23%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.10</span><span class="bar"><i style="width:10%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.96</span><span class="bar"><i style="width:96%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">39</td>
+<td><b>chlorotrianisene</b><div class="shared">shared &middot; 3 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ESR1</td>
+<td class="n">-0.140</td>
+<td><span class="meter"><span class="n">0.87</span><span class="bar"><i style="width:87%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.50</span><span class="bar"><i style="width:50%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.27</span><span class="bar"><i style="width:27%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.70</span><span class="bar"><i style="width:70%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">40</td>
+<td><b>TG-101348</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FLT3</td>
+<td class="n">-0.142</td>
+<td><span class="meter"><span class="n">0.83</span><span class="bar"><i style="width:83%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.96</span><span class="bar hot"><i style="width:96%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.16</span><span class="bar"><i style="width:16%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="flag">clinical tox</span><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">41</td>
+<td><b>vorinostat</b><div class="shared">shared &middot; 13 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">HDAC1</td>
+<td class="n">-0.156</td>
+<td><span class="meter"><span class="n">0.49</span><span class="bar"><i style="width:49%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.56</span><span class="bar"><i style="width:56%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.89</span><span class="bar hot"><i style="width:89%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.87</span><span class="bar"><i style="width:87%"></i></span></span></td>
+<td><span class="flag">mutagenicity</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">42</td>
+<td><b>fostamatinib</b><div class="shared">shared &middot; 6 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">SYK</td>
+<td class="n">-0.166</td>
+<td><span class="meter"><span class="n">1.00</span><span class="bar hot"><i style="width:100%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.30</span><span class="bar"><i style="width:30%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.92</span><span class="bar"><i style="width:92%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">43</td>
+<td><b>raloxifene</b><div class="shared">shared &middot; 4 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ESR1</td>
+<td class="n">-0.169</td>
+<td><span class="meter"><span class="n">0.75</span><span class="bar"><i style="width:75%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.84</span><span class="bar"><i style="width:84%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.46</span><span class="bar"><i style="width:46%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.51</span><span class="bar"><i style="width:51%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">44</td>
+<td><b>vandetanib</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">EGFR|ERBB2|ERBB3|ERBB4</td>
+<td class="n">-0.189</td>
+<td><span class="meter"><span class="n">0.77</span><span class="bar"><i style="width:77%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.96</span><span class="bar hot"><i style="width:96%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.43</span><span class="bar"><i style="width:43%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.92</span><span class="bar"><i style="width:92%"></i></span></span></td>
+<td><span class="flag">clinical tox</span><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">45</td>
+<td><b>tamoxifen</b><div class="shared">shared &middot; 5 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ESR1</td>
+<td class="n">-0.226</td>
+<td><span class="meter"><span class="n">0.47</span><span class="bar"><i style="width:47%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.95</span><span class="bar hot"><i style="width:95%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.22</span><span class="bar"><i style="width:22%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.76</span><span class="bar"><i style="width:76%"></i></span></span></td>
+<td><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">46</td>
+<td><b>crizotinib</b><div class="shared">shared &middot; 16 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ROS1</td>
+<td class="n">-0.248</td>
+<td><span class="meter"><span class="n">0.81</span><span class="bar"><i style="width:81%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.96</span><span class="bar hot"><i style="width:96%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.20</span><span class="bar"><i style="width:20%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.86</span><span class="bar"><i style="width:86%"></i></span></span></td>
+<td><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">47</td>
+<td><b>zafirlukast</b><div class="shared">shared &middot; 4 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">CYSLTR1</td>
+<td class="n">-0.380</td>
+<td><span class="meter"><span class="n">0.97</span><span class="bar hot"><i style="width:97%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.78</span><span class="bar"><i style="width:78%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.02</span><span class="bar"><i style="width:2%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.82</span><span class="bar"><i style="width:82%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr></tbody></table></div><div class="sec"><h2><span class="win late">late</span>
+ &nbsp;67 ranked drugs</h2>
+<table><thead><tr><th class="n">rank</th><th>drug</th><th>selected target</th>
+<th class="n">rev_gene</th><th>liver injury</th><th>hERG</th><th>mutagenicity</th>
+<th>bioavailability</th><th>flags</th><th>binding</th></tr></thead>
+<tbody><tr>
+<td class="n">1</td>
+<td><b>prednisone</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">NR3C1</td>
+<td class="n">0.252</td>
+<td><span class="meter"><span class="n">0.17</span><span class="bar"><i style="width:17%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.16</span><span class="bar"><i style="width:16%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.28</span><span class="bar"><i style="width:28%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.76</span><span class="bar"><i style="width:76%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem">1 job(s)</td></tr><tr>
+<td class="n">2</td>
+<td><b>methylprednisolone</b><div class="shared">shared &middot; 6 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">NR3C1</td>
+<td class="n">0.215</td>
+<td><span class="meter"><span class="n">0.17</span><span class="bar"><i style="width:17%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.36</span><span class="bar"><i style="width:36%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.31</span><span class="bar"><i style="width:31%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.77</span><span class="bar"><i style="width:77%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem">1 job(s)</td></tr><tr>
+<td class="n">3</td>
+<td><b>sunitinib</b><div class="shared">shared &middot; 14 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FLT3</td>
+<td class="n">0.203</td>
+<td><span class="meter"><span class="n">0.57</span><span class="bar"><i style="width:57%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.89</span><span class="bar"><i style="width:89%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.83</span><span class="bar hot"><i style="width:83%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.84</span><span class="bar"><i style="width:84%"></i></span></span></td>
+<td><span class="flag">mutagenicity</span></td>
+<td style="font-size:.8rem">4 job(s)</td></tr><tr>
+<td class="n">4</td>
+<td><b>sertraline</b><div class="shared">shared &middot; 6 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">SLC6A4</td>
+<td class="n">0.168</td>
+<td><span class="meter"><span class="n">0.41</span><span class="bar"><i style="width:41%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.92</span><span class="bar hot"><i style="width:92%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.40</span><span class="bar"><i style="width:40%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.86</span><span class="bar"><i style="width:86%"></i></span></span></td>
+<td><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem">1 job(s)</td></tr><tr>
+<td class="n">5</td>
+<td><b>allopurinol</b><div class="shared">shared &middot; 2 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">XDH</td>
+<td class="n">0.165</td>
+<td><span class="meter"><span class="n">0.89</span><span class="bar"><i style="width:89%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.01</span><span class="bar"><i style="width:1%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.04</span><span class="bar"><i style="width:4%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.90</span><span class="bar"><i style="width:90%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem">1 job(s)</td></tr><tr>
+<td class="n">6</td>
+<td><b>dexamethasone</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">NR3C1</td>
+<td class="n">0.161</td>
+<td><span class="meter"><span class="n">0.19</span><span class="bar"><i style="width:19%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.31</span><span class="bar"><i style="width:31%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.28</span><span class="bar"><i style="width:28%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.77</span><span class="bar"><i style="width:77%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">7</td>
+<td><b>AZD-5363</b><div class="shared">shared &middot; 3 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">AKT1|AKT2|AKT3</td>
+<td class="n">0.160</td>
+<td><span class="meter"><span class="n">0.68</span><span class="bar"><i style="width:68%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.22</span><span class="bar"><i style="width:22%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.81</span><span class="bar"><i style="width:81%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">8</td>
+<td><b>temsirolimus</b><div class="shared">shared &middot; 6 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FKBP1A</td>
+<td class="n">0.135</td>
+<td><span class="meter"><span class="n">0.94</span><span class="bar hot"><i style="width:94%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.83</span><span class="bar"><i style="width:83%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.02</span><span class="bar"><i style="width:2%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.65</span><span class="bar"><i style="width:65%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">9</td>
+<td><b>triamcinolone</b><div class="shared">shared &middot; 7 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">NR3C1</td>
+<td class="n">0.120</td>
+<td><span class="meter"><span class="n">0.15</span><span class="bar"><i style="width:15%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.16</span><span class="bar"><i style="width:16%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.20</span><span class="bar"><i style="width:20%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.76</span><span class="bar"><i style="width:76%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">10</td>
+<td><b>fluticasone-propionate</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">NR3C1</td>
+<td class="n">0.098</td>
+<td><span class="meter"><span class="n">0.24</span><span class="bar"><i style="width:24%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.26</span><span class="bar"><i style="width:26%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.24</span><span class="bar"><i style="width:24%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.78</span><span class="bar"><i style="width:78%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">11</td>
+<td><b>afatinib</b><div class="shared">shared &middot; 18 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ERBB2</td>
+<td class="n">0.089</td>
+<td><span class="meter"><span class="n">0.94</span><span class="bar hot"><i style="width:94%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.87</span><span class="bar"><i style="width:87%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.68</span><span class="bar"><i style="width:68%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="flag">liver injury</span><span class="flag">clinical tox</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">12</td>
+<td><b>sorafenib</b><div class="shared">shared &middot; 16 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">RET</td>
+<td class="n">0.078</td>
+<td><span class="meter"><span class="n">0.99</span><span class="bar hot"><i style="width:99%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.57</span><span class="bar"><i style="width:57%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.16</span><span class="bar"><i style="width:16%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.92</span><span class="bar"><i style="width:92%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">13</td>
+<td><b>lapatinib</b><div class="shared">shared &middot; 11 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ERBB2</td>
+<td class="n">0.076</td>
+<td><span class="meter"><span class="n">0.97</span><span class="bar hot"><i style="width:97%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.98</span><span class="bar hot"><i style="width:98%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.81</span><span class="bar hot"><i style="width:81%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.83</span><span class="bar"><i style="width:83%"></i></span></span></td>
+<td><span class="flag">liver injury</span><span class="flag">mutagenicity</span><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">14</td>
+<td><b>digoxin</b><div class="shared">shared &middot; 6 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2</td>
+<td class="n">0.076</td>
+<td><span class="meter"><span class="n">0.20</span><span class="bar"><i style="width:20%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.67</span><span class="bar"><i style="width:67%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.55</span><span class="bar"><i style="width:55%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">15</td>
+<td><b>clemastine</b><div class="shared">shared &middot; 3 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">HRH1</td>
+<td class="n">0.075</td>
+<td><span class="meter"><span class="n">0.15</span><span class="bar"><i style="width:15%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.95</span><span class="bar hot"><i style="width:95%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.09</span><span class="bar"><i style="width:9%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.79</span><span class="bar"><i style="width:79%"></i></span></span></td>
+<td><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">16</td>
+<td><b>fluocinolone-acetonide</b><div class="shared">shared &middot; 10 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">NR3C1</td>
+<td class="n">0.070</td>
+<td><span class="meter"><span class="n">0.34</span><span class="bar"><i style="width:34%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.32</span><span class="bar"><i style="width:32%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.69</span><span class="bar"><i style="width:69%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.87</span><span class="bar"><i style="width:87%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">17</td>
+<td><b>regorafenib</b><div class="shared">shared &middot; 15 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FGFR2</td>
+<td class="n">0.070</td>
+<td><span class="meter"><span class="n">0.99</span><span class="bar hot"><i style="width:99%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.55</span><span class="bar"><i style="width:55%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.13</span><span class="bar"><i style="width:13%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.92</span><span class="bar"><i style="width:92%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">18</td>
+<td><b>digitoxin</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2</td>
+<td class="n">0.068</td>
+<td><span class="meter"><span class="n">0.17</span><span class="bar"><i style="width:17%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.80</span><span class="bar"><i style="width:80%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.61</span><span class="bar"><i style="width:61%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.49</span><span class="bar"><i style="width:49%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">19</td>
+<td><b>amcinonide</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">NR3C1</td>
+<td class="n">0.065</td>
+<td><span class="meter"><span class="n">0.30</span><span class="bar"><i style="width:30%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.45</span><span class="bar"><i style="width:45%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.52</span><span class="bar"><i style="width:52%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.83</span><span class="bar"><i style="width:83%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">20</td>
+<td><b>warfarin</b><div class="shared">shared &middot; 2 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">VKORC1</td>
+<td class="n">0.054</td>
+<td><span class="meter"><span class="n">0.86</span><span class="bar"><i style="width:86%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.28</span><span class="bar"><i style="width:28%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.08</span><span class="bar"><i style="width:8%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.82</span><span class="bar"><i style="width:82%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">21</td>
+<td><b>estramustine</b><div class="shared">shared &middot; 7 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ESR1</td>
+<td class="n">0.048</td>
+<td><span class="meter"><span class="n">0.24</span><span class="bar"><i style="width:24%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.60</span><span class="bar"><i style="width:60%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.74</span><span class="bar"><i style="width:74%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.55</span><span class="bar"><i style="width:55%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">22</td>
+<td><b>everolimus</b><div class="shared">shared &middot; 5 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FKBP1A</td>
+<td class="n">0.040</td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.89</span><span class="bar"><i style="width:89%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.40</span><span class="bar"><i style="width:40%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.78</span><span class="bar"><i style="width:78%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">23</td>
+<td><b>pemetrexed</b><div class="shared">shared &middot; 6 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">GART</td>
+<td class="n">0.039</td>
+<td><span class="meter"><span class="n">0.82</span><span class="bar"><i style="width:82%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.06</span><span class="bar"><i style="width:6%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.28</span><span class="bar"><i style="width:28%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.45</span><span class="bar"><i style="width:45%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">24</td>
+<td><b>fostamatinib</b><div class="shared">shared &middot; 6 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">SYK</td>
+<td class="n">0.034</td>
+<td><span class="meter"><span class="n">1.00</span><span class="bar hot"><i style="width:100%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.30</span><span class="bar"><i style="width:30%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.92</span><span class="bar"><i style="width:92%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">25</td>
+<td><b>pacritinib</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FLT3</td>
+<td class="n">0.031</td>
+<td><span class="meter"><span class="n">0.55</span><span class="bar"><i style="width:55%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.99</span><span class="bar hot"><i style="width:99%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.72</span><span class="bar"><i style="width:72%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.76</span><span class="bar"><i style="width:76%"></i></span></span></td>
+<td><span class="flag">clinical tox</span><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">26</td>
+<td><b>piroxicam</b><div class="shared">shared &middot; 4 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">PTGS1|PTGS2</td>
+<td class="n">0.031</td>
+<td><span class="meter"><span class="n">0.98</span><span class="bar hot"><i style="width:98%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.07</span><span class="bar"><i style="width:7%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.09</span><span class="bar"><i style="width:9%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.87</span><span class="bar"><i style="width:87%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">27</td>
+<td><b>alpelisib</b><div class="shared">shared &middot; 3 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">PIK3CA</td>
+<td class="n">0.029</td>
+<td><span class="meter"><span class="n">0.93</span><span class="bar hot"><i style="width:93%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.47</span><span class="bar"><i style="width:47%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.08</span><span class="bar"><i style="width:8%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.83</span><span class="bar"><i style="width:83%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">28</td>
+<td><b>defactinib</b><div class="shared">shared &middot; 5 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">PTK2</td>
+<td class="n">0.024</td>
+<td><span class="meter"><span class="n">0.99</span><span class="bar hot"><i style="width:99%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.47</span><span class="bar"><i style="width:47%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.05</span><span class="bar"><i style="width:5%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.94</span><span class="bar"><i style="width:94%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">29</td>
+<td><b>pazopanib</b><div class="shared">shared &middot; 9 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">CSF1R</td>
+<td class="n">0.011</td>
+<td><span class="meter"><span class="n">0.97</span><span class="bar hot"><i style="width:97%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.84</span><span class="bar"><i style="width:84%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.32</span><span class="bar"><i style="width:32%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.94</span><span class="bar"><i style="width:94%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">30</td>
+<td><b>sirolimus</b><div class="shared">shared &middot; 6 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FKBP1A</td>
+<td class="n">0.008</td>
+<td><span class="meter"><span class="n">0.96</span><span class="bar hot"><i style="width:96%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.77</span><span class="bar"><i style="width:77%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.02</span><span class="bar"><i style="width:2%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.74</span><span class="bar"><i style="width:74%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">31</td>
+<td><b>neratinib</b><div class="shared">shared &middot; 16 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ERBB2</td>
+<td class="n">0.003</td>
+<td><span class="meter"><span class="n">0.98</span><span class="bar hot"><i style="width:98%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.81</span><span class="bar"><i style="width:81%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.33</span><span class="bar"><i style="width:33%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.84</span><span class="bar"><i style="width:84%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">32</td>
+<td><b>dorzolamide</b><div class="shared">shared &middot; 4 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">CA2</td>
+<td class="n">-0.009</td>
+<td><span class="meter"><span class="n">0.63</span><span class="bar"><i style="width:63%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.11</span><span class="bar"><i style="width:11%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.57</span><span class="bar"><i style="width:57%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.91</span><span class="bar"><i style="width:91%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">33</td>
+<td><b>nintedanib</b><div class="shared">shared &middot; 10 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FGFR1|FGFR2|FGFR3|FGFR4</td>
+<td class="n">-0.019</td>
+<td><span class="meter"><span class="n">0.89</span><span class="bar"><i style="width:89%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.93</span><span class="bar hot"><i style="width:93%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.45</span><span class="bar"><i style="width:45%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.77</span><span class="bar"><i style="width:77%"></i></span></span></td>
+<td><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">34</td>
+<td><b>paroxetine</b><div class="shared">shared &middot; 7 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">SLC6A4</td>
+<td class="n">-0.041</td>
+<td><span class="meter"><span class="n">0.20</span><span class="bar"><i style="width:20%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.98</span><span class="bar hot"><i style="width:98%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.40</span><span class="bar"><i style="width:40%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.86</span><span class="bar"><i style="width:86%"></i></span></span></td>
+<td><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">35</td>
+<td><b>clomifene</b><div class="shared">shared &middot; 3 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ESR1</td>
+<td class="n">-0.046</td>
+<td><span class="meter"><span class="n">0.52</span><span class="bar"><i style="width:52%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.91</span><span class="bar hot"><i style="width:91%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.68</span><span class="bar"><i style="width:68%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.67</span><span class="bar"><i style="width:67%"></i></span></span></td>
+<td><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">36</td>
+<td><b>bosutinib</b><div class="shared">shared &middot; 14 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">LYN</td>
+<td class="n">-0.048</td>
+<td><span class="meter"><span class="n">0.87</span><span class="bar"><i style="width:87%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.96</span><span class="bar hot"><i style="width:96%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.46</span><span class="bar"><i style="width:46%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="flag">clinical tox</span><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">37</td>
+<td><b>crizotinib</b><div class="shared">shared &middot; 16 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ROS1</td>
+<td class="n">-0.058</td>
+<td><span class="meter"><span class="n">0.81</span><span class="bar"><i style="width:81%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.96</span><span class="bar hot"><i style="width:96%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.20</span><span class="bar"><i style="width:20%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.86</span><span class="bar"><i style="width:86%"></i></span></span></td>
+<td><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">38</td>
+<td><b>vorinostat</b><div class="shared">shared &middot; 13 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">HDAC1</td>
+<td class="n">-0.059</td>
+<td><span class="meter"><span class="n">0.49</span><span class="bar"><i style="width:49%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.56</span><span class="bar"><i style="width:56%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.89</span><span class="bar hot"><i style="width:89%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.87</span><span class="bar"><i style="width:87%"></i></span></span></td>
+<td><span class="flag">mutagenicity</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">39</td>
+<td><b>fulvestrant</b><div class="shared">shared &middot; 3 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ESR1</td>
+<td class="n">-0.070</td>
+<td><span class="meter"><span class="n">0.09</span><span class="bar"><i style="width:9%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.68</span><span class="bar"><i style="width:68%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.12</span><span class="bar"><i style="width:12%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.47</span><span class="bar"><i style="width:47%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">40</td>
+<td><b>quizartinib</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FLT3</td>
+<td class="n">-0.070</td>
+<td><span class="meter"><span class="n">0.99</span><span class="bar hot"><i style="width:99%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.88</span><span class="bar"><i style="width:88%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.66</span><span class="bar"><i style="width:66%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.82</span><span class="bar"><i style="width:82%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">41</td>
+<td><b>azacitidine</b><div class="shared">shared &middot; 7 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">DNMT3A</td>
+<td class="n">-0.081</td>
+<td><span class="meter"><span class="n">0.61</span><span class="bar"><i style="width:61%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.02</span><span class="bar"><i style="width:2%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.37</span><span class="bar"><i style="width:37%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.57</span><span class="bar"><i style="width:57%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">42</td>
+<td><b>etoposide</b><div class="shared">shared &middot; 9 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">TOP2A|TOP2B</td>
+<td class="n">-0.084</td>
+<td><span class="meter"><span class="n">0.89</span><span class="bar"><i style="width:89%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.77</span><span class="bar"><i style="width:77%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.84</span><span class="bar hot"><i style="width:84%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.80</span><span class="bar"><i style="width:80%"></i></span></span></td>
+<td><span class="flag">mutagenicity</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">43</td>
+<td><b>meloxicam</b><div class="shared">shared &middot; 10 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">PTGS2</td>
+<td class="n">-0.086</td>
+<td><span class="meter"><span class="n">0.99</span><span class="bar hot"><i style="width:99%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.07</span><span class="bar"><i style="width:7%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.09</span><span class="bar"><i style="width:9%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.82</span><span class="bar"><i style="width:82%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">44</td>
+<td><b>palbociclib</b><div class="shared">shared &middot; 12 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">CCND1|CDK4</td>
+<td class="n">-0.088</td>
+<td><span class="meter"><span class="n">0.98</span><span class="bar hot"><i style="width:98%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.88</span><span class="bar"><i style="width:88%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.41</span><span class="bar"><i style="width:41%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.92</span><span class="bar"><i style="width:92%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">45</td>
+<td><b>talazoparib</b><div class="shared">shared &middot; 7 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">PARP1</td>
+<td class="n">-0.090</td>
+<td><span class="meter"><span class="n">0.98</span><span class="bar hot"><i style="width:98%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.45</span><span class="bar"><i style="width:45%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.36</span><span class="bar"><i style="width:36%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.95</span><span class="bar"><i style="width:95%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">46</td>
+<td><b>valdecoxib</b><div class="shared">shared &middot; 11 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">PTGS2</td>
+<td class="n">-0.095</td>
+<td><span class="meter"><span class="n">0.96</span><span class="bar hot"><i style="width:96%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.23</span><span class="bar"><i style="width:23%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.10</span><span class="bar"><i style="width:10%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.96</span><span class="bar"><i style="width:96%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">47</td>
+<td><b>dacomitinib</b><div class="shared">shared &middot; 14 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ERBB2</td>
+<td class="n">-0.104</td>
+<td><span class="meter"><span class="n">0.91</span><span class="bar hot"><i style="width:91%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.93</span><span class="bar hot"><i style="width:93%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.46</span><span class="bar"><i style="width:46%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.72</span><span class="bar"><i style="width:72%"></i></span></span></td>
+<td><span class="flag">liver injury</span><span class="flag">clinical tox</span><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">48</td>
+<td><b>midostaurin</b><div class="shared">shared &middot; 14 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FLT3</td>
+<td class="n">-0.107</td>
+<td><span class="meter"><span class="n">1.00</span><span class="bar hot"><i style="width:100%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.87</span><span class="bar"><i style="width:87%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.55</span><span class="bar"><i style="width:55%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.78</span><span class="bar"><i style="width:78%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">49</td>
+<td><b>floxuridine</b><div class="shared">shared &middot; 4 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">TYMS</td>
+<td class="n">-0.108</td>
+<td><span class="meter"><span class="n">0.80</span><span class="bar"><i style="width:80%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.02</span><span class="bar"><i style="width:2%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.56</span><span class="bar"><i style="width:56%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.78</span><span class="bar"><i style="width:78%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">50</td>
+<td><b>TG-101348</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">FLT3</td>
+<td class="n">-0.108</td>
+<td><span class="meter"><span class="n">0.83</span><span class="bar"><i style="width:83%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.96</span><span class="bar hot"><i style="width:96%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.16</span><span class="bar"><i style="width:16%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="flag">clinical tox</span><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">51</td>
+<td><b>raloxifene</b><div class="shared">shared &middot; 4 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ESR1</td>
+<td class="n">-0.115</td>
+<td><span class="meter"><span class="n">0.75</span><span class="bar"><i style="width:75%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.84</span><span class="bar"><i style="width:84%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.46</span><span class="bar"><i style="width:46%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.51</span><span class="bar"><i style="width:51%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">52</td>
+<td><b>mycophenolate-mofetil</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">IMPDH1|IMPDH2</td>
+<td class="n">-0.117</td>
+<td><span class="meter"><span class="n">0.57</span><span class="bar"><i style="width:57%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.86</span><span class="bar"><i style="width:86%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.58</span><span class="bar"><i style="width:58%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.70</span><span class="bar"><i style="width:70%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">53</td>
+<td><b>teniposide</b><div class="shared">shared &middot; 16 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">TOP2A|TOP2B</td>
+<td class="n">-0.120</td>
+<td><span class="meter"><span class="n">0.94</span><span class="bar hot"><i style="width:94%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.83</span><span class="bar"><i style="width:83%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.83</span><span class="bar hot"><i style="width:83%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.79</span><span class="bar"><i style="width:79%"></i></span></span></td>
+<td><span class="flag">liver injury</span><span class="flag">mutagenicity</span></td>
+<td style="font-size:.8rem"><span class='flag'>blocked</span></td></tr><tr>
+<td class="n">54</td>
+<td><b>decitabine</b><div class="shared">shared &middot; 6 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">DNMT3A</td>
+<td class="n">-0.123</td>
+<td><span class="meter"><span class="n">0.79</span><span class="bar"><i style="width:79%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.01</span><span class="bar"><i style="width:1%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.38</span><span class="bar"><i style="width:38%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.84</span><span class="bar"><i style="width:84%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">55</td>
+<td><b>cyproheptadine</b><div class="shared">shared &middot; 9 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">HRH1</td>
+<td class="n">-0.125</td>
+<td><span class="meter"><span class="n">0.24</span><span class="bar"><i style="width:24%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.94</span><span class="bar hot"><i style="width:94%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.42</span><span class="bar"><i style="width:42%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.86</span><span class="bar"><i style="width:86%"></i></span></span></td>
+<td><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">56</td>
+<td><b>bazedoxifene</b><div class="shared">shared &middot; 3 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ESR1|ESR2</td>
+<td class="n">-0.142</td>
+<td><span class="meter"><span class="n">0.40</span><span class="bar"><i style="width:40%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.96</span><span class="bar hot"><i style="width:96%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.27</span><span class="bar"><i style="width:27%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.50</span><span class="bar"><i style="width:50%"></i></span></span></td>
+<td><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">57</td>
+<td><b>tamoxifen</b><div class="shared">shared &middot; 5 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ESR1</td>
+<td class="n">-0.146</td>
+<td><span class="meter"><span class="n">0.47</span><span class="bar"><i style="width:47%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.95</span><span class="bar hot"><i style="width:95%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.22</span><span class="bar"><i style="width:22%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.76</span><span class="bar"><i style="width:76%"></i></span></span></td>
+<td><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">58</td>
+<td><b>vandetanib</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">EGFR|ERBB2|ERBB3|ERBB4</td>
+<td class="n">-0.152</td>
+<td><span class="meter"><span class="n">0.77</span><span class="bar"><i style="width:77%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.96</span><span class="bar hot"><i style="width:96%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.43</span><span class="bar"><i style="width:43%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.92</span><span class="bar"><i style="width:92%"></i></span></span></td>
+<td><span class="flag">clinical tox</span><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">59</td>
+<td><b>amlodipine</b></td>
+<td class="mono" style="font-size:.8rem">CACNA1C|CACNA1D|CACNA1F|CACNA1S</td>
+<td class="n">-0.154</td>
+<td><span class="meter"><span class="n">0.69</span><span class="bar"><i style="width:69%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.74</span><span class="bar"><i style="width:74%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.08</span><span class="bar"><i style="width:8%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.48</span><span class="bar"><i style="width:48%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">60</td>
+<td><b>fluorouracil</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">TYMS</td>
+<td class="n">-0.159</td>
+<td><span class="meter"><span class="n">0.81</span><span class="bar"><i style="width:81%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.01</span><span class="bar"><i style="width:1%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.13</span><span class="bar"><i style="width:13%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.87</span><span class="bar"><i style="width:87%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class='flag'>blocked</span></td></tr><tr>
+<td class="n">61</td>
+<td><b>reserpine</b></td>
+<td class="mono" style="font-size:.8rem">SLC18A2</td>
+<td class="n">-0.167</td>
+<td><span class="meter"><span class="n">0.78</span><span class="bar"><i style="width:78%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.96</span><span class="bar hot"><i style="width:96%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.51</span><span class="bar"><i style="width:51%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.94</span><span class="bar"><i style="width:94%"></i></span></span></td>
+<td><span class="flag">clinical tox</span><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">62</td>
+<td><b>pioglitazone</b><div class="shared">shared &middot; 11 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">PPARG</td>
+<td class="n">-0.173</td>
+<td><span class="meter"><span class="n">0.90</span><span class="bar"><i style="width:90%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.33</span><span class="bar"><i style="width:33%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.07</span><span class="bar"><i style="width:7%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.84</span><span class="bar"><i style="width:84%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">63</td>
+<td><b>rucaparib</b><div class="shared">shared &middot; 7 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">PARP1|PARP2|PARP3</td>
+<td class="n">-0.180</td>
+<td><span class="meter"><span class="n">0.81</span><span class="bar"><i style="width:81%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.78</span><span class="bar"><i style="width:78%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.65</span><span class="bar"><i style="width:65%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.90</span><span class="bar"><i style="width:90%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">64</td>
+<td><b>toremifene</b><div class="shared">shared &middot; 3 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">ESR1|ESR2</td>
+<td class="n">-0.183</td>
+<td><span class="meter"><span class="n">0.59</span><span class="bar"><i style="width:59%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.94</span><span class="bar hot"><i style="width:94%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.49</span><span class="bar"><i style="width:49%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.69</span><span class="bar"><i style="width:69%"></i></span></span></td>
+<td><span class="flag">hERG block</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">65</td>
+<td><b>olaparib</b><div class="shared">shared &middot; 8 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">PARP1|PARP2|PARP3</td>
+<td class="n">-0.190</td>
+<td><span class="meter"><span class="n">0.90</span><span class="bar hot"><i style="width:90%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.36</span><span class="bar"><i style="width:36%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.06</span><span class="bar"><i style="width:6%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.75</span><span class="bar"><i style="width:75%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">66</td>
+<td><b>halcinonide</b><div class="shared">shared &middot; 6 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">NR3C1</td>
+<td class="n">-0.191</td>
+<td><span class="meter"><span class="n">0.26</span><span class="bar"><i style="width:26%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.26</span><span class="bar"><i style="width:26%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.58</span><span class="bar"><i style="width:58%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.85</span><span class="bar"><i style="width:85%"></i></span></span></td>
+<td><span class="flag none">none</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr><tr>
+<td class="n">67</td>
+<td><b>thioguanine</b><div class="shared">shared &middot; 5 cohorts</div></td>
+<td class="mono" style="font-size:.8rem">IMPDH1|IMPDH2</td>
+<td class="n">-0.237</td>
+<td><span class="meter"><span class="n">0.93</span><span class="bar hot"><i style="width:93%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.08</span><span class="bar"><i style="width:8%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.78</span><span class="bar"><i style="width:78%"></i></span></span></td>
+<td><span class="meter"><span class="n">0.70</span><span class="bar"><i style="width:70%"></i></span></span></td>
+<td><span class="flag">liver injury</span></td>
+<td style="font-size:.8rem"><span class="unavail">not in top five</span></td></tr></tbody></table></div>
+<footer>Generated 2026-12-06 &middot;
+admet-ai==2.0.1; chemprop==2.3.1; torch==2.15.0+cu132 &middot; run 20261206T190206Z-c8744db6</footer></div></body></html>

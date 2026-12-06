@@ -1,0 +1,42 @@
+endpoint	task_type	endpoint_category	units	reported_AUROC	reported_R2	reported_MAE	median_ensemble_sd	usability
+HIA_Hou	classification	Absorption	-	0.9940232101885412			0.00048674189019948244	gate_eligible
+Pgp_Broccatelli	classification	Absorption	-	0.9474505385046356			0.07343805581331253	gate_eligible
+BBB_Martins	classification	Distribution	-	0.9003816994239712			0.08250527083873749	gate_eligible
+CYP1A2_Veith	classification	Metabolism	-	0.9410729533100876			0.05374688655138016	gate_eligible
+CYP2C19_Veith	classification	Metabolism	-	0.9062325677287462			0.06918559968471527	gate_eligible
+CYP2C9_Veith	classification	Metabolism	-	0.9076776897689186			0.0417935885488987	gate_eligible
+CYP2D6_Veith	classification	Metabolism	-	0.8861374248891597			0.029807552695274353	gate_eligible
+CYP3A4_Veith	classification	Metabolism	-	0.9116457077306306			0.07701639831066132	gate_eligible
+AMES	classification	Toxicity	-	0.8815869913780047			0.1192799061536789	gate_eligible
+ClinTox	classification	Toxicity	-	0.9275087330093084			0.052836157381534576	gate_eligible
+DILI	classification	Toxicity	-	0.8814562005384994			0.07033402472734451	gate_eligible
+NR-AR-LBD	classification	Toxicity	-	0.8833775261961652			0.01707969419658184	gate_eligible
+NR-AhR	classification	Toxicity	-	0.9043922118028404			0.025321779772639275	gate_eligible
+NR-Aromatase	classification	Toxicity	-	0.9055872473619092			0.038499943912029266	gate_eligible
+NR-PPAR-gamma	classification	Toxicity	-	0.9163781570174218			0.011751665733754635	gate_eligible
+SR-ARE	classification	Toxicity	-	0.8377680366814685			0.06107150763273239	gate_eligible
+SR-ATAD5	classification	Toxicity	-	0.8790823594219473			0.0140542546287179	gate_eligible
+SR-HSE	classification	Toxicity	-	0.8426772634912544			0.019876651465892792	gate_eligible
+SR-MMP	classification	Toxicity	-	0.92474050186623			0.06674136966466904	gate_eligible
+SR-p53	classification	Toxicity	-	0.880314338237026			0.04072844982147217	gate_eligible
+hERG	classification	Toxicity	-	0.8387915076676851			0.07265956699848175	gate_eligible
+Bioavailability_Ma	classification	Absorption	-	0.7163512034578641			0.07067472487688065	report_only
+Caco2_Wang	regression	Absorption	log(10^-6 cm/s)		0.7065060857230016	0.3114522384781544	0.11452894657850266	report_only
+HydrationFreeEnergy_FreeSolv	regression	Absorption	kcal/mol		0.8876539579865786	0.7826281766672228	1.4736143350601196	report_only
+Lipophilicity_AstraZeneca	regression	Absorption	log-ratio		0.7711741108080836	0.4069769084746869	0.22881560027599335	report_only
+PAMPA_NCATS	classification	Absorption	-	0.7863669156852404			0.03990424796938896	report_only
+Solubility_AqSolDB	regression	Absorption	log(mol/L)		0.8166316273439673	0.6921369647155847	0.286860853433609	report_only
+PPBR_AZ	regression	Distribution	%		0.5888679381304678	6.851690451293895	3.299295663833618	report_only
+CYP2C9_Substrate_CarbonMangels	classification	Metabolism	-	0.6278973930359049			0.04376106336712837	report_only
+CYP2D6_Substrate_CarbonMangels	classification	Metabolism	-	0.8200422282192378			0.036494649946689606	report_only
+CYP3A4_Substrate_CarbonMangels	classification	Metabolism	-	0.7048194823279468			0.062244962900877	report_only
+Carcinogens_Lagunin	classification	Toxicity	-	0.7722614379084967			0.04620242491364479	report_only
+LD50_Zhu	regression	Toxicity	log(1/(mol/kg))		0.5959243623284032	0.4515061714343698	0.2186141163110733	report_only
+NR-AR	classification	Toxicity	-	0.7794796279772097			0.015232945792376995	report_only
+NR-ER	classification	Toxicity	-	0.7488198624538707			0.03936450555920601	report_only
+NR-ER-LBD	classification	Toxicity	-	0.826487896094781			0.01960391364991665	report_only
+Skin_Reaction	classification	Toxicity	-	0.7179946827366182			0.12511299550533295	report_only
+VDss_Lombardo	regression	Distribution	L/kg		-1.2107082831685434	5.039386413798697	2.427553176879883	unusable_negative_r2
+Half_Life_Obach	regression	Excretion	hr		-2.385712736530985	31.847395032315593	11.198453903198242	unusable_negative_r2
+Clearance_Hepatocyte_AZ	regression	Excretion	uL/min/10^6 cells		0.2639755817093195	32.72573699277887	13.138566017150879	weak_report_only
+Clearance_Microsome_AZ	regression	Excretion	uL/min/mg		0.276741790995323	26.73759681256409	12.925610542297363	weak_report_only
