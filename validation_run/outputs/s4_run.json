@@ -1,0 +1,22 @@
+{
+  "step": "s4_resolve_targets",
+  "run_at": "2026-12-06T19:08:22.515282+00:00",
+  "genes_queried": 106,
+  "genes_resolved": 106,
+  "genes_unresolved": [],
+  "units": 94,
+  "classification": {
+    "single_protein": 66,
+    "family_alternatives": 17,
+    "physical_complex": 6,
+    "mechanism_unsupported": 5
+  },
+  "units_blocked": 5,
+  "jobs_total": 153,
+  "jobs_ready": 153,
+  "jobs_blocked": 0,
+  "jobs_with_cofactor_caveat": 152,
+  "largest_job_residues": 2347,
+  "component_rows_in_handoff": 179,
+  "note": "179 component rows are not 179 jobs: families split into candidates, complexes build from the subunits that carry the site, unsupported mechanisms build none"
+}

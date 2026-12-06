@@ -1,0 +1,95 @@
+target_unit_id	pert_id	cmap_name	layered_genes	n_components	classification	rationale	excluded_components	annotation_note	cofactor_caveat	mechanism_note	unresolved_genes	n_top5_rows	cohorts	n_jobs	job_status
+3234f83710e1d8e6	BRD-A02180903	betamethasone	NR3C1	1	single_protein	single annotated protein						1	TCGA-LUSC	1	jobs_built
+943a37cc94784813	BRD-A02579693	etoposide	TOP2A|TOP2B	2	mechanism_unsupported	Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.			requires duplex DNA in the cleavage complex, plus Mg2+			1	BRCA-Basal	0	blocked_mechanism_not_representable
+1d594ed69d287bc8	BRD-A08545410	doxycycline	MMP13	1	single_protein	single annotated protein						1	TCGA-SKCM	1	jobs_built
+0ec2fb131629d89b	BRD-A15297126	fluocinolone-acetonide	NR3C1	1	single_protein	single annotated protein						1	TCGA-PAAD	1	jobs_built
+fa1beb546a33eae8	BRD-A20126139	medrysone	NR3C1	1	single_protein	single annotated protein						1	CESC-SCC	1	jobs_built
+1408afe043455823	BRD-A23359898	sibutramine	SLC6A4	1	single_protein	single annotated protein						2	BRCA-Her2|BRCA-LumA	1	jobs_built
+dd92b1a707236c9c	BRD-A26711594	nicardipine	CACNA1C|CACNA1D|CACNA1F|CACNA1S	4	family_alternatives	target-family annotation: each paralog is a separate candidate job						2	TCGA-OV|TCGA-STAD	4	jobs_built
+ffde3f59ec346d23	BRD-A35588707	teniposide	TOP2A|TOP2B	2	mechanism_unsupported	Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.			requires duplex DNA in the cleavage complex, plus Mg2+			7	BRCA-Basal|ESCA-AD|ESCA-SCC|TCGA-SKCM|TCGA-STAD	0	blocked_mechanism_not_representable
+100751211d02b6ed	BRD-A47598013	citalopram	SLC6A4	1	single_protein	single annotated protein						1	TCGA-SKCM	1	jobs_built
+8eede4122d70c2dd	BRD-A48430263	pioglitazone	PPARG	1	single_protein	single annotated protein						1	TCGA-SKCM	1	jobs_built
+f5560952e50e66de	BRD-A53176877	methylprednisolone	NR3C1	1	single_protein	single annotated protein						1	BRCA-LumA	1	jobs_built
+46e5e2de18b39ec1	BRD-A53576514	orphenadrine	SLC6A2	1	single_protein	single annotated protein						1	CESC-SCC	1	jobs_built
+25d931355e09ca6f	BRD-A57382968	piroxicam	PTGS1|PTGS2	2	family_alternatives	target-family annotation: each paralog is a separate candidate job						1	BRCA-Basal	2	jobs_built
+4bc60a162afc1675	BRD-A62525898	prednisone	NR3C1	1	single_protein	single annotated protein						1	BRCA-LumA	1	jobs_built
+218eaaa490c8d9e9	BRD-A65767837	hydrocortisone-acetate	NR3C1	1	single_protein	single annotated protein						2	TCGA-LUAD|TCGA-SKCM	1	jobs_built
+74cc9f06735bad96	BRD-A66559694	naltrexone	OPRD1|OPRK1|OPRM1	3	family_alternatives	target-family annotation: each paralog is a separate candidate job						1	BRCA-Basal	3	jobs_built
+657fb698d8512fad	BRD-A69512159	carbidopa	DDC	1	single_protein	single annotated protein						1	TCGA-PRAD	1	jobs_built
+f7fdfd18344dc86f	BRD-A75144621	digoxin	ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2	8	physical_complex	Na+/K+-ATPase is an obligate alpha/beta heterodimer. The cardiac-glycoside site lies on the alpha subunit's extracellular face, so each alpha isoform is paired with beta1 as a separate candidate rather than concatenating eight genes.	ATP1A4: testis-specific alpha isoform; not expressed in these cohorts;ATP1B2: alternative beta; alpha1/beta1 is the canonical assembly, kept as the primary job;ATP1B3: alternative beta; as ATP1B2;FXYD2: regulatory gamma subunit, modulates affinity but is not part of the cardiac-glycoside site; including it would assert binding to a regulator		membrane protein; the physiological site depends on the E2P state with Mg2+ and K+ occlusion, which a default prediction does not reproduce			1	TCGA-SKCM	3	jobs_built
+02281e7bd7c717d3	BRD-A93236127	digitoxin	ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2	8	physical_complex	Na+/K+-ATPase is an obligate alpha/beta heterodimer. The cardiac-glycoside site lies on the alpha subunit's extracellular face, so each alpha isoform is paired with beta1 as a separate candidate rather than concatenating eight genes.	ATP1A4: testis-specific alpha isoform; not expressed in these cohorts;ATP1B2: alternative beta; alpha1/beta1 is the canonical assembly, kept as the primary job;ATP1B3: alternative beta; as ATP1B2;FXYD2: regulatory gamma subunit, modulates affinity but is not part of the cardiac-glycoside site; including it would assert binding to a regulator		membrane protein; the physiological site depends on the E2P state with Mg2+ and K+ occlusion, which a default prediction does not reproduce			3	TCGA-LIHC|TCGA-LUAD|TCGA-SKCM	3	jobs_built
+f8db13b93918ac52	BRD-A94756469	digoxin	ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2	8	physical_complex	Na+/K+-ATPase is an obligate alpha/beta heterodimer. The cardiac-glycoside site lies on the alpha subunit's extracellular face, so each alpha isoform is paired with beta1 as a separate candidate rather than concatenating eight genes.	ATP1A4: testis-specific alpha isoform; not expressed in these cohorts;ATP1B2: alternative beta; alpha1/beta1 is the canonical assembly, kept as the primary job;ATP1B3: alternative beta; as ATP1B2;FXYD2: regulatory gamma subunit, modulates affinity but is not part of the cardiac-glycoside site; including it would assert binding to a regulator		membrane protein; the physiological site depends on the E2P state with Mg2+ and K+ occlusion, which a default prediction does not reproduce			1	TCGA-LIHC	3	jobs_built
+1f25ebcecc8b8d1d	BRD-A97437073	rosiglitazone	PPARG	1	single_protein	single annotated protein						1	TCGA-SKCM	1	jobs_built
+ac9b3b5d2c3b4d37	BRD-K02113016	olaparib	PARP1|PARP2|PARP3	3	family_alternatives	target-family annotation: each paralog is a separate candidate job						1	BRCA-LumB	3	jobs_built
+928ba45a924fe3ee	BRD-K03406345	azacitidine	DNMT3A	1	mechanism_unsupported	Azanucleoside DNMT inhibitors act after incorporation into DNA, trapping the enzyme covalently. There is no parent-drug orthosteric pose to predict.						3	TARGET-NBL|TCGA-PRAD|TCGA-SKCM	0	blocked_mechanism_not_representable
+937a7e3387e29b9c	BRD-K06980535	promazine	HTR2A	1	single_protein	single annotated protein						3	ESCA-SCC|TCGA-PRAD|TCGA-STAD	1	jobs_built
+3a0e46dbe1bcbc1e	BRD-K09951645	dabrafenib	BRAF	1	single_protein	single annotated protein						1	TCGA-LIHC	1	jobs_built
+c9cc493f50c2a343	BRD-K10852020	tolcapone	COMT	1	single_protein	single annotated protein						1	CESC-SCC	1	jobs_built
+d37ef1f6b805432c	BRD-K12343256	trametinib	MAP2K1	1	single_protein	single annotated protein						1	COAD-MSI-like	1	jobs_built
+26e1097691260b26	BRD-K12502280	TG-101348	FLT3	1	single_protein	single annotated protein						1	TCGA-PRAD	1	jobs_built
+c205aee6f291bd9c	BRD-K12994359	valdecoxib	PTGS2	1	single_protein	single annotated protein						3	BRCA-Basal|BRCA-LumB|TCGA-OV	1	jobs_built
+114a01ac4e57eced	BRD-K13646352	midostaurin	FLT3	1	single_protein	single annotated protein						1	TCGA-PRAD	1	jobs_built
+d1f52b6674feff68	BRD-K13646352	midostaurin	PRKCA|PRKCB|PRKCD|PRKCE|PRKCG|PRKCH|PRKCI|PRKCQ|PRKCZ|PRKD1|PRKD3	11	family_alternatives	target-family annotation: each paralog is a separate candidate job		PRKD1 and PRKD3 are protein kinase D, a CAMK-group family distinct from the PKC (AGC) genes they are grouped with here; they are kept as separate candidates, not as PKC members.				1	TCGA-PAAD	11	jobs_built
+c12640d60ae5a8b3	BRD-K16406336	methylene-blue	GUCY1A1|GUCY1A2|GUCY1B1|GUCY1B2	4	physical_complex	Soluble guanylate cyclase is an obligate alpha/beta heterodimer; neither subunit is a functional target alone.	GUCY1B2: not part of the canonical alpha/beta1 soluble guanylate cyclase		requires the beta1 H-NOX heme. Methylene blue acts by oxidising that heme, not by occupying an orthosteric pocket, so an apo pose does not test the mechanism	oxidising mechanism: a binding score here is not evidence of inhibition		2	ESCA-AD|ESCA-SCC	2	jobs_built
+61d8cb11387159f6	BRD-K17743125	belinostat	HDAC1|HDAC10|HDAC11|HDAC2|HDAC3|HDAC4|HDAC5|HDAC6|HDAC7|HDAC8|HDAC9	11	family_alternatives	target-family annotation: each paralog is a separate candidate job		class IIa members (HDAC4/5/7/9) have a near-inactive catalytic site and are poor binding candidates for a hydroxamate; they are retained as candidates but flagged.				4	PCPG-PGL|PCPG-PHEO|PHEO-kinase-signaling|PHEO-pseudohypoxia-Wnt	11	jobs_built
+51fe584d33e024f1	BRD-K19352500	prochlorperazine	DRD2	1	single_protein	single annotated protein						1	CESC-AD	1	jobs_built
+bfc93a2ccb2b53fa	BRD-K19687926	lapatinib	EGFR	1	single_protein	single annotated protein						6	BRCA-Basal|COAD-CIN-like|COAD-MSI-like|TCGA-COAD|TCGA-READ	1	jobs_built
+0831483c869f5e28	BRD-K19687926	lapatinib	ERBB2	1	single_protein	single annotated protein						6	BRCA-Her2|BRCA-LumA|BRCA-LumB|TCGA-OV	1	jobs_built
+c3a8fd4818cb0c22	BRD-K20285085	fostamatinib	SYK	1	single_protein	single annotated protein						1	BRCA-LumB	1	jobs_built
+f7796aee67e35d6c	BRD-K22149900	ceritinib	ALK	1	single_protein	single annotated protein						2	TCGA-LUAD|TCGA-LUSC	1	jobs_built
+6edc069b08f77c4f	BRD-K24844714	fluorouracil	TYMS	1	mechanism_unsupported	Fluorouracil does not bind TYMS. Its active species is the metabolite FdUMP, which forms a covalent ternary complex with TYMS and the cofactor CH2-tetrahydrofolate. A parent 5-FU pose against apo TYMS tests nothing; the metabolite would have to be added as an explicitly labelled supplemental entity.						2	TCGA-LUAD|TCGA-LUSC	0	blocked_mechanism_not_representable
+ae0408f83e788471	BRD-K28731095	calcitriol	VDR	1	single_protein	single annotated protein						1	TCGA-PRAD	1	jobs_built
+f1e60ad60fbf5f66	BRD-K28984613	dutasteride	SRD5A1|SRD5A2|SRD5A3	3	family_alternatives	target-family annotation: each paralog is a separate candidate job						2	CESC-AD|CESC-SCC	3	jobs_built
+ede751af3ab5e001	BRD-K29905972	axitinib	FLT1|FLT4|KDR	3	family_alternatives	target-family annotation: each paralog is a separate candidate job						1	TCGA-LUSC	3	jobs_built
+8e5de8c5bb0cb0b5	BRD-K29950728	clomifene	ESR1	1	single_protein	single annotated protein						4	BRCA-Her2|BRCA-LumA|BRCA-LumB|TCGA-LUAD	1	jobs_built
+22b18052f1afa963	BRD-K31627533	rimexolone	NR3C1	1	single_protein	single annotated protein						2	CESC-AD|CESC-SCC	1	jobs_built
+94d89c6ee98faeda	BRD-K32318651	acyclovir	PNP	1	single_protein	single annotated protein						1	COAD-MSI-like	1	jobs_built
+0cdf6c02d3883836	BRD-K32744045	disulfiram	ALDH2	1	single_protein	single annotated protein						1	TARGET-NBL	1	jobs_built
+de0c72ad97cffbbb	BRD-K35245662	ciclesonide	NR3C1	1	single_protein	single annotated protein						2	CESC-AD|CESC-SCC	1	jobs_built
+9982d36b49e1417a	BRD-K36280065	tofacitinib	JAK1|JAK2|JAK3|TYK2	4	family_alternatives	target-family annotation: each paralog is a separate candidate job						4	CESC-AD|CESC-SCC	4	jobs_built
+faeeccf91d71494a	BRD-K42805893	AZD-9291	EGFR	1	single_protein	single annotated protein						16	BLCA-basal-squamous-like|CESC-AD|COAD-CIN-like|COAD-MSI-like|LGG-IDHmut-codel|LGG-IDHmut-noncodel|LGG-IDHwt|LGG-noncodel-LGr2|LGG-noncodel-LGr3|TCGA-BLCA|TCGA-COAD|TCGA-GBM|TCGA-LUAD|TCGA-PAAD|TCGA-READ|UCEC-SER	1	jobs_built
+848ca9a0940bcc9e	BRD-K42828737	sunitinib	FLT1|FLT4|KDR	3	family_alternatives	target-family annotation: each paralog is a separate candidate job						1	TCGA-LUSC	3	jobs_built
+88bfe9de7e186d5c	BRD-K42828737	sunitinib	FLT3	1	single_protein	single annotated protein						3	BRCA-Her2|BRCA-LumA|BRCA-LumB	1	jobs_built
+dcfd930e753ca5b2	BRD-K49328571	dasatinib	BLK|FGR|FRK|FYN|HCK|LCK|LYN|SRC|SRMS|YES1	10	family_alternatives	target-family annotation: each paralog is a separate candidate job		a SRC-family annotation: ten paralogs sharing a highly similar ATP site. Ranking among them is not expected to be informative without measured selectivity data.				1	TCGA-PRAD	10	jobs_built
+2a3a0fd8252968a8	BRD-K49810818	sorafenib	BRAF	1	single_protein	single annotated protein						2	COAD-MSI-like|TCGA-COAD	1	jobs_built
+fa9cfbcfd1592710	BRD-K49810818	sorafenib	FLT1|FLT4|KDR	3	family_alternatives	target-family annotation: each paralog is a separate candidate job						1	TCGA-READ	3	jobs_built
+7fa8ec45e199c075	BRD-K49810818	sorafenib	FLT3	1	single_protein	single annotated protein						1	COAD-CIN-like	1	jobs_built
+febe4d3e6f3b7305	BRD-K49865102	PD-0325901	MAP2K1	1	single_protein	single annotated protein						6	COAD-CIN-like|COAD-MSI-like|TCGA-COAD|TCGA-PAAD|TCGA-READ	1	jobs_built
+fb137196de6d3b03	BRD-K51143828	lurasidone	HTR2A	1	single_protein	single annotated protein						1	TCGA-PRAD	1	jobs_built
+a55fc7e1797a395e	BRD-K51313569	palbociclib	CCND1|CDK4	2	physical_complex	CDK4 is catalytically meaningful only in complex with cyclin D1; the inhibitor binds the CDK4 ATP site, and cyclin D1 sets the active conformation.			ATP-site ligand: the pocket is normally occupied by ATP/Mg2+			4	COAD-CIN-like|COAD-MSI-like|TCGA-COAD|TCGA-READ	1	jobs_built
+6f7c1a3bb0ebd129	BRD-K51313569	palbociclib	CCND1|CDK6	2	physical_complex	As CDK4/cyclin D1.			ATP-site ligand: the pocket is normally occupied by ATP/Mg2+			2	TCGA-LUSC|TCGA-PAAD	1	jobs_built
+b5a401fc7c228ca8	BRD-K51544265	cabozantinib	KDR	1	single_protein	single annotated protein						2	BRCA-Basal|TCGA-LUSC	1	jobs_built
+168a3b71527df9d1	BRD-K51544265	cabozantinib	MET	1	single_protein	single annotated protein						2	CESC-AD|CESC-SCC	1	jobs_built
+8fe07820c45793bd	BRD-K53414658	tivozanib	FLT1|FLT4|KDR	3	family_alternatives	target-family annotation: each paralog is a separate candidate job						3	ESCA-AD|TCGA-PAAD|TCGA-STAD	3	jobs_built
+f15b089b02bbca0a	BRD-K53972329	ruxolitinib	JAK1	1	single_protein	single annotated protein						1	TCGA-PRAD	1	jobs_built
+a05eceabf063c1ec	BRD-K54997624	alpelisib	PIK3CA	1	single_protein	single annotated protein						3	BRCA-Her2|BRCA-LumA|BRCA-LumB	1	jobs_built
+756ad14c113e4662	BRD-K56343971	vemurafenib	BRAF	1	single_protein	single annotated protein						6	BRCA-Basal|COAD-CIN-like|COAD-MSI-like|TCGA-COAD|TCGA-LIHC|TCGA-READ	1	jobs_built
+4c14ca0057657186	BRD-K57080016	selumetinib	MAP2K1	1	single_protein	single annotated protein						1	TCGA-PAAD	1	jobs_built
+783ba7f371f746be	BRD-K57886322	fluocinonide	NR3C1	1	single_protein	single annotated protein						1	TCGA-LUAD	1	jobs_built
+d3fe44c59459a51a	BRD-K60640630	mometasone	NR3C1	1	single_protein	single annotated protein						1	TCGA-LUAD	1	jobs_built
+0c8516946b7eaa57	BRD-K60762818	desipramine	SLC6A2	1	single_protein	single annotated protein						1	TCGA-LUSC	1	jobs_built
+155c74c471173092	BRD-K66175015	afatinib	EGFR	1	single_protein	single annotated protein						4	COAD-CIN-like|TCGA-COAD|TCGA-READ|UCEC-SER	1	jobs_built
+07ef10d2b1dfeb81	BRD-K66175015	afatinib	ERBB2	1	single_protein	single annotated protein						2	TCGA-LIHC|UCEC-EEC	1	jobs_built
+30a493695ba3d0f7	BRD-K66175015	afatinib	ERBB4	1	single_protein	single annotated protein						2	TCGA-OV|TCGA-UCS	1	jobs_built
+18e22c3e26fac49d	BRD-K70401845	erlotinib	EGFR	1	single_protein	single annotated protein						3	COAD-CIN-like|TCGA-COAD|TCGA-READ	1	jobs_built
+6b6b4c3644cf3cb0	BRD-K70464547	sertraline	SLC6A4	1	single_protein	single annotated protein						3	BRCA-Her2|BRCA-LumA|BRCA-LumB	1	jobs_built
+af3d0d9e5e15ed5b	BRD-K71289571	zafirlukast	CYSLTR1	1	single_protein	single annotated protein						1	TCGA-PRAD	1	jobs_built
+b543666f052fddf4	BRD-K73088654	floxuridine	TYMS	1	mechanism_unsupported	Fluorouracil does not bind TYMS. Its active species is the metabolite FdUMP, which forms a covalent ternary complex with TYMS and the cofactor CH2-tetrahydrofolate. A parent 5-FU pose against apo TYMS tests nothing; the metabolite would have to be added as an explicitly labelled supplemental entity.						1	TCGA-LUAD	0	blocked_mechanism_not_representable
+6adabe4276515055	BRD-K74514084	pazopanib	FLT1|FLT4|KDR	3	family_alternatives	target-family annotation: each paralog is a separate candidate job						2	TCGA-PAAD	3	jobs_built
+23704f12a075512a	BRD-K74514084	pazopanib	ITK	1	single_protein	single annotated protein						1	TCGA-LIHC	1	jobs_built
+a08d33595f3a2a7d	BRD-K77625799	vandetanib	RET	1	single_protein	single annotated protein						1	TCGA-LUSC	1	jobs_built
+18bde0891546d36c	BRD-K78431006	crizotinib	MET	1	single_protein	single annotated protein						1	TCGA-LIHC	1	jobs_built
+8bc20a5a447fdd50	BRD-K78431006	crizotinib	ROS1	1	single_protein	single annotated protein						2	CESC-AD|CESC-SCC	1	jobs_built
+41e24822e8ebe749	BRD-K81418486	vorinostat	HDAC1	1	single_protein	single annotated protein						2	CESC-AD|TCGA-STAD	1	jobs_built
+e5707eeaaf7e1ce1	BRD-K81418486	vorinostat	HDAC2	1	single_protein	single annotated protein						5	PCPG-PGL|PCPG-PHEO|PHEO-kinase-signaling|PHEO-pseudohypoxia-Wnt|TARGET-NBL	1	jobs_built
+d9adf93bef15993b	BRD-K81418486	vorinostat	HDAC6	1	single_protein	single annotated protein						1	TCGA-OV	1	jobs_built
+71a889ab5f75259c	BRD-K82244583	MEK-162	MAP2K1	1	single_protein	single annotated protein						1	COAD-MSI-like	1	jobs_built
+8165f08075dc733b	BRD-K85606544	neratinib	EGFR	1	single_protein	single annotated protein						5	COAD-CIN-like|ESCA-AD|ESCA-SCC|TCGA-COAD|TCGA-READ	1	jobs_built
+74a1bcb2ca48935d	BRD-K85606544	neratinib	ERBB2	1	single_protein	single annotated protein						2	TCGA-LIHC	1	jobs_built
+0410dd0936f54294	BRD-K86307448	allopurinol	XDH	1	single_protein	single annotated protein						2	BRCA-Her2|BRCA-LumA	1	jobs_built
+759ef3b1c7b84594	BRD-K88560311	rucaparib	PARP1|PARP2|PARP3	3	family_alternatives	target-family annotation: each paralog is a separate candidate job						1	BRCA-LumB	3	jobs_built
+c81def15dfb34739	BRD-K92428153	mycophenolate-mofetil	IMPDH1|IMPDH2	2	family_alternatives	target-family annotation: each paralog is a separate candidate job						2	TCGA-LUAD|TCGA-LUSC	2	jobs_built
+03cf570d62c35c5c	BRD-K99023089	AZD-5363	AKT1|AKT2|AKT3	3	family_alternatives	target-family annotation: each paralog is a separate candidate job						2	BRCA-Her2	3	jobs_built
+bf57d29c810023af	BRD-K99964838	bosutinib	HCK	1	single_protein	single annotated protein						3	COAD-CIN-like|TCGA-COAD|TCGA-READ	1	jobs_built
+a00c8c10e6ef07e2	BRD-K99964838	bosutinib	LYN	1	single_protein	single annotated protein						1	BRCA-LumA	1	jobs_built
+c6b59415eec36c66	BRD-M64432851	sunitinib	FLT1	1	single_protein	single annotated protein						1	TCGA-LIHC	1	jobs_built
