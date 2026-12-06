@@ -1,0 +1,26 @@
+{
+  "coverage": {
+    "entities": 277,
+    "ranked_rows": 1497,
+    "unique_unit_drug_pairs": 1164,
+    "units": 36,
+    "unit_windows": 53,
+    "top5_entities": 78,
+    "undefined_stereo_entities": 93,
+    "any_exact_label_entities": 168,
+    "any_connectivity_label_entities": 240,
+    "benchmark_rows": 81809,
+    "unique_benchmark_smiles": 46202
+  },
+  "test_point_estimate_wins": 21,
+  "scaffold_bootstrap_95_interval_excludes_zero_for_minimol": 15,
+  "scaffold_bootstrap_95_interval_excludes_zero_for_morgan": 0,
+  "bootstrap_replicates": 200,
+  "multiple_testing_adjusted": false,
+  "exact_entity_endpoint_label_combinations": 847,
+  "exact_entity_endpoint_groups_with_multiple_distinct_labels": 47,
+  "trained_heads": 44,
+  "minimol_entity_endpoint_predictions": 6094,
+  "joined_ranked_rows": 1497,
+  "production_changed": false
+}

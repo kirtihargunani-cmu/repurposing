@@ -1,0 +1,23 @@
+endpoint	train_rows	validation_rows	test_rows	train_connectivity_overlap_removed	transform	train_positive_fraction
+ames	5818	604	1457	3	none	0.5331729116534891
+bbb_martins	1623	228	406	1	none	0.7535428219346888
+bioavailability_ma	512	105	128	0	none	0.771484375
+caco2_wang	728	144	182	0	none	
+clearance_hepatocyte_az	970	194	243	0	log10	
+clearance_microsome_az	881	175	221	0	log10	
+cyp2c9_substrate_carbonmangels	534	83	135	0	none	0.19288389513108614
+cyp2c9_veith	9672	1832	2419	1	none	0.33860628618693134
+cyp2d6_substrate_carbonmangels	532	104	135	0	none	0.2781954887218045
+cyp2d6_veith	10503	2133	2626	1	none	0.19718175759306864
+cyp3a4_substrate_carbonmangels	535	145	135	0	none	0.5158878504672897
+cyp3a4_veith	9860	2307	2467	1	none	0.40851926977687625
+dili	379	67	96	0	none	0.49076517150395776
+half_life_obach	532	90	135	0	log10	
+herg	517	101	132	6	none	0.6731141199226306
+hia_hou	461	80	117	0	none	0.8893709327548807
+ld50_zhu	5907	509	1478	0	none	
+lipophilicity_astrazeneca	3360	572	840	0	none	
+pgp_broccatelli	973	237	245	0	none	0.5405960945529291
+ppbr_az	2231	465	559	0	logit_fraction	
+solubility_aqsoldb	7985	539	1995	0	none	
+vdss_lombardo	904	169	226	0	log10	

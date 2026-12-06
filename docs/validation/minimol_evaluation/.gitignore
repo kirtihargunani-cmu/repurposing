@@ -1,0 +1,10 @@
+env/
+datasets/
+cache/
+logs/
+page_blocks.json
+tdc_archive.tar.gz
+results/benchmark_records.tsv
+results/benchmark_smiles.csv
+results/benchmark_embeddings.npy
+results/benchmark_embeddings_rows.tsv

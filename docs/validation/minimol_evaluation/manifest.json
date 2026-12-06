@@ -1,0 +1,403 @@
+{
+  "repository_base_commit": "4bee7e0bd79e99ed09140b9eef415da2c5650520",
+  "source_inputs": [
+    {
+      "path": "validation_run/inputs/admet_resolved.csv",
+      "bytes": 36752,
+      "sha256": "b52c2dda3d97de106ee5bda52109544002527ee2235d5939f5038bd17ce75980"
+    },
+    {
+      "path": "validation_run/outputs/ranked_rows_with_admet.tsv",
+      "bytes": 1150042,
+      "sha256": "1c2a450ab6175df7740ac5427e483604fb5fad34288f0b5cadc2a24052c98964"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/validation/minimol_evaluation/.gitignore",
+      "bytes": 194,
+      "sha256": "01aae8d252a606e4894c1bd55557623fa4fd6a155eed5de221eec6bcd121be44"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/README.md",
+      "bytes": 1651,
+      "sha256": "5286f1ae833a5e8269baf76c89a1a21777369dc367508bd369d81dff9435f1ab"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/REPORT.md",
+      "bytes": 14273,
+      "sha256": "a5c603cb12c04b1eb454de2099a12268cdba68b34668e938fcd53d63eb145c29"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/REPRODUCE.md",
+      "bytes": 5213,
+      "sha256": "0299a2b3cab8b79c1a5c7ec8ad67e9d78e0c588d859a8f826ea2032abf82edb6"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/comparison.png",
+      "bytes": 178803,
+      "sha256": "a4df0bc54dbceeb6033004885e7c6f760b8f47ea7f1a4bceed523f81d040dd65"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/environment-lock.txt",
+      "bytes": 3910,
+      "sha256": "71a07bf1f49191b2f48bd9c98c0b7d41953b741d4ccefe8447663a2cf200ec47"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/ames__minimol_frozen.joblib",
+      "bytes": 17849,
+      "sha256": "65fd66d32f972a1c8cf105da5660bef0a8f28ec87eb7709f570d751c4b10141c"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/ames__morgan_chiral.joblib",
+      "bytes": 67000,
+      "sha256": "bc28042794dae03a95795fab59e18900eae85d6490ca334ecfb38fe1511b26e6"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/bbb_martins__minimol_frozen.joblib",
+      "bytes": 17856,
+      "sha256": "c9b1cfd59b958c657370070a329cc3048c445d04e2bf695251833da187d95974"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/bbb_martins__morgan_chiral.joblib",
+      "bytes": 67007,
+      "sha256": "11755d277e0ee21b01e873f248f04d90ebe5e85df1f35b7b2a14566f83abd9ed"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/bioavailability_ma__minimol_frozen.joblib",
+      "bytes": 17863,
+      "sha256": "b4f9d719d308561b52365186c311811efe981194f098f84ac668c8425ed13ec7"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/bioavailability_ma__morgan_chiral.joblib",
+      "bytes": 67014,
+      "sha256": "ab4bec4fd6c1208e63f68111494df260796665adfb9e22d0970530a2874fb66e"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/caco2_wang__minimol_frozen.joblib",
+      "bytes": 15571,
+      "sha256": "f058a997f96888c1d88283e278a290eefb8eb6183150cd61bdf0c943465851eb"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/caco2_wang__morgan_chiral.joblib",
+      "bytes": 58578,
+      "sha256": "13d931df3acc49523f0585aa627c6c071a673b5c47cc56f039370b35c081486f"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/clearance_hepatocyte_az__minimol_frozen.joblib",
+      "bytes": 15585,
+      "sha256": "e14a076687d174dfb65f1512a0fff9eaae24ff19b0673a802500df2725cf37f8"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/clearance_hepatocyte_az__morgan_chiral.joblib",
+      "bytes": 58592,
+      "sha256": "7515c35f61de3a9601367e27a3211c6a0d3565eadff7278fc53ddddb045cdda9"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/clearance_microsome_az__minimol_frozen.joblib",
+      "bytes": 15584,
+      "sha256": "1e6c2a8360aca5d7ad1ad2ff65933301d5487ead389ce00f2a339fb270be07d8"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/clearance_microsome_az__morgan_chiral.joblib",
+      "bytes": 58591,
+      "sha256": "38f21f9f57c3291877a4a08f93704078eec4de64a242147b01f966b533a913b5"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/cyp2c9_substrate_carbonmangels__minimol_frozen.joblib",
+      "bytes": 17875,
+      "sha256": "c793a3bc6f2139fa193f1dd26d057cdd8a1e15aca95be254fbcf7b8b02ed39e6"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/cyp2c9_substrate_carbonmangels__morgan_chiral.joblib",
+      "bytes": 67026,
+      "sha256": "b47b15f88f28378132bcdf4da4e6197dd2e3f8f2d7680fa646dcd8827de19a48"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/cyp2c9_veith__minimol_frozen.joblib",
+      "bytes": 17857,
+      "sha256": "b7a3a0518b2ace55e181c2491596db521cfb5da097ca6d62b1de000689eafbf0"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/cyp2c9_veith__morgan_chiral.joblib",
+      "bytes": 67008,
+      "sha256": "06765253be81891a6af7b6265faa6d51bf8506f99a3a7273ef5dcf71ed293cd7"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/cyp2d6_substrate_carbonmangels__minimol_frozen.joblib",
+      "bytes": 17875,
+      "sha256": "b48c2da8ac516326bf80ca5d0790c013536da4df31378e21401da1f2c14bc46e"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/cyp2d6_substrate_carbonmangels__morgan_chiral.joblib",
+      "bytes": 67026,
+      "sha256": "a0c53f66fe830a697ae78811e90c0735cd6b36918c0cd745a035b71c338e0ef7"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/cyp2d6_veith__minimol_frozen.joblib",
+      "bytes": 17857,
+      "sha256": "f3805f01c3f8c5b07a5dfb0fe57e03ebcf6282471f7897e4afc3c220bd1eac08"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/cyp2d6_veith__morgan_chiral.joblib",
+      "bytes": 67008,
+      "sha256": "2d41400167e8a3f57d9c4f280df425b9b7c6746545c2563bd5841e1c1380bb1b"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/cyp3a4_substrate_carbonmangels__minimol_frozen.joblib",
+      "bytes": 17875,
+      "sha256": "d2ed2ab2e008f43b5f8aa026e2f22b15ad578167f5812b305d1bc6b26ed00199"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/cyp3a4_substrate_carbonmangels__morgan_chiral.joblib",
+      "bytes": 67026,
+      "sha256": "e636d1b44d7987f8297de580004ea7f92cd5d1ee501024135054d0a553856e01"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/cyp3a4_veith__minimol_frozen.joblib",
+      "bytes": 17857,
+      "sha256": "8e236042b3ffc3b8d65fe3184aa6b5ece757828b37fd4f30d82af1e07f375929"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/cyp3a4_veith__morgan_chiral.joblib",
+      "bytes": 67008,
+      "sha256": "20ebbad89d98e7926b9b6dae6dd9a1c0074d934457019ea492710e5a5f47ca03"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/dili__minimol_frozen.joblib",
+      "bytes": 17849,
+      "sha256": "3f50c5a7d96ca726e3e08ff6129634155a09c8f4e2d9b60e7f398023b21e4e89"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/dili__morgan_chiral.joblib",
+      "bytes": 67000,
+      "sha256": "41eb6418633bdeb6a75a1904fcebdaf2161615624b55a591a2e469ecefceeb01"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/half_life_obach__minimol_frozen.joblib",
+      "bytes": 15577,
+      "sha256": "586d082eb14f23ec82e47910a1340d02f3cb2ae2cdfd991dfe97fa8437753149"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/half_life_obach__morgan_chiral.joblib",
+      "bytes": 58584,
+      "sha256": "770be7edfc06eee202a720c6438dae5ed504e1892c0dcec141d648a382d63e8c"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/herg__minimol_frozen.joblib",
+      "bytes": 17849,
+      "sha256": "529a3d307623cc879ae3650649ed0446fbd5136e31bc99b48dd3dd188b7e4b95"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/herg__morgan_chiral.joblib",
+      "bytes": 67000,
+      "sha256": "4431cbb20583458a25c29b663fb046497f3ca4a6273babfb2b104c6de5056f8a"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/hia_hou__minimol_frozen.joblib",
+      "bytes": 17852,
+      "sha256": "c29c094d9f778fa6b89d7b2800628a39d32a8036b63b6ac4ffe62d744ed3421e"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/hia_hou__morgan_chiral.joblib",
+      "bytes": 67003,
+      "sha256": "2b8feed28963911c86dadaf56c36cdb8d87e83f626f0f8d133cd5497d573dae3"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/ld50_zhu__minimol_frozen.joblib",
+      "bytes": 15569,
+      "sha256": "0cf69ecf397b114725eac19a1d3502217e06ed1331f66bd3ae75b23eb22193ec"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/ld50_zhu__morgan_chiral.joblib",
+      "bytes": 58576,
+      "sha256": "dd7b96dd7a7703e57687d1a367971e91e4a98dd5265e39684ddf152d5823e3c0"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/lipophilicity_astrazeneca__minimol_frozen.joblib",
+      "bytes": 15586,
+      "sha256": "aa3a918dc70f9d9e608092b26a8f1eb8cdbf711b8a5f7ac2d53d13f199609800"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/lipophilicity_astrazeneca__morgan_chiral.joblib",
+      "bytes": 58593,
+      "sha256": "c03910e2b44d3c8173cc7ed56220b64eccf85c58524003b89e6db4010db749c3"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/pgp_broccatelli__minimol_frozen.joblib",
+      "bytes": 17860,
+      "sha256": "7588443e90b843c0600d62da080eea62aeb9a9ec072cb2b4af21f6121929d901"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/pgp_broccatelli__morgan_chiral.joblib",
+      "bytes": 67011,
+      "sha256": "6bcd653aef5ad8774acb06a3e5034dbdfdb7ba2a7f440a3d3c3dfa828f9c4bd3"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/ppbr_az__minimol_frozen.joblib",
+      "bytes": 15578,
+      "sha256": "8fcf063fc973e3c5c107785d6eb587d7748e6c70a2d382389c29ece420b88ccf"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/ppbr_az__morgan_chiral.joblib",
+      "bytes": 58585,
+      "sha256": "b8b52625d12d7f0a3722f6ec6f1feecc323411e359c98b64eb3352e5431d8d04"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/solubility_aqsoldb__minimol_frozen.joblib",
+      "bytes": 15579,
+      "sha256": "35c2dd96f98d60bdb49b57e80565eacd264f04196d8bddbe93cdc8a4baeb4312"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/solubility_aqsoldb__morgan_chiral.joblib",
+      "bytes": 58586,
+      "sha256": "39403aa3a2f1a60ed7a450335186419c69d8df226d97e18b2403caa3c7f89cb4"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/vdss_lombardo__minimol_frozen.joblib",
+      "bytes": 15575,
+      "sha256": "53c16c68417039fc0a457d3e9f76d1d8320c3b9f0875049315b42eec982d1deb"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/models/vdss_lombardo__morgan_chiral.joblib",
+      "bytes": 58582,
+      "sha256": "0a1166467fe6ffe1d30f74c01d744970e3112aa9cdf57727e76a8c815fa272bd"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/benchmark_embeddings_run.json",
+      "bytes": 255,
+      "sha256": "fd3527eb593dc7c1a4d64978d2d613948b50cbeb0e98f03b5485f1fe9364be36"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/chemical_applicability.tsv",
+      "bytes": 1007486,
+      "sha256": "907a6d88ac4d79b828b01d6ce426ff7b4187e2909c29924f7793f7b07c7111d5"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/comparison.tsv",
+      "bytes": 4172,
+      "sha256": "b5065f296a47b45d3a0b521082ada0a44a0f7b033568fe5231fa2188545bd7e1"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/drug_embeddings.npy",
+      "bytes": 567424,
+      "sha256": "2e0c7fc60b61598509eb240924942288e435b939cbffd8c34643c79d7d2cd4b6"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/drug_embeddings_rows.tsv",
+      "bytes": 36752,
+      "sha256": "f0811ff9d3d2e6257c1af1f8969da4a05c9809cb9e6d0ca844a016f94ab528e8"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/drug_embeddings_run.json",
+      "bytes": 251,
+      "sha256": "860018fb32f5e9b6ec9a41fcfa06a73930189f1f0dec33b0af9b30918c619d6a"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/drug_endpoint_predictions.tsv",
+      "bytes": 1928231,
+      "sha256": "0c0e0fa9d5995ac54e0b0206329099eadef2b74916c2886f18a0a2c22daa9e2d"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/embedding_checks.json",
+      "bytes": 263,
+      "sha256": "905bb16eb511410e6a9d10eed0624f632590a8d8a216c9d5d01481869bb18820"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/endpoint_data_audit.tsv",
+      "bytes": 1265,
+      "sha256": "47d5b11ca63f36529bb22fe5ec27e9dc33e7ac48437ddab92eff932768a6b2bd"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/entity_audit.tsv",
+      "bytes": 62241,
+      "sha256": "680add8ed2d0215c0da923e0038dffd0d967acdbc29ed2a2596aa277eaad9431"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/evaluation_design.tsv",
+      "bytes": 1167,
+      "sha256": "3ab5a8f79e579870ab4b7f1a173175218f7c39dc21e5e973db866745ce2040af"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/evaluation_summary.json",
+      "bytes": 838,
+      "sha256": "5378db286175fb68f32c06314a9f1ab2c0b6d258fdf81857256f480d25a0b5b2"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/experimental_label_matches.tsv",
+      "bytes": 544622,
+      "sha256": "02eb5acf0f205670a7d303a6640302832a2b18f5439db69fbf11fb03f1dbdddb"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/head_metrics.tsv",
+      "bytes": 9975,
+      "sha256": "d38cecf04d5c40c0b4429e9f08afdf2da2548eba846bb30fad6bbc30cc7e6528"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/head_run.json",
+      "bytes": 288,
+      "sha256": "ab56919411ae96e0e7f689b7bad55ab9945ff6b4ca4dc514f6b0ce0a816af7ba"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/head_test_predictions.tsv",
+      "bytes": 4233162,
+      "sha256": "99959e99ab8bb0035c8e0c41a05464a7036ef8c03eab0851332eab6ed39c852d"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/input_audit.json",
+      "bytes": 8290,
+      "sha256": "041f4aec6206fb7c75bb285488add8eb9df03ac4a1d5bcaa0a4528e104451ed7"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/ranked_rows_with_minimol.tsv",
+      "bytes": 1798517,
+      "sha256": "b568e93e672d8b134e0e6c5cf0cac8be83629094edc8828e3e15373efdb6692c"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/results/same_name_embedding_comparisons.tsv",
+      "bytes": 4407,
+      "sha256": "97416e43384b4962e51d5cbd42eeaff1bd1ab12dbdb3e9a967e52ff690ebefdd"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/scripts/applicability.py",
+      "bytes": 1593,
+      "sha256": "f1bc2b2600b476f1a51bd6743b442416665676a36d1e57a6f7038a74dee5389c"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/scripts/audit_inputs.py",
+      "bytes": 4707,
+      "sha256": "594c9fadce69bc90fb64ff7117bd76c375f605f86743a46ede55cee7b079452d"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/scripts/check_embeddings.py",
+      "bytes": 1930,
+      "sha256": "ee2b1fa9fe5287d7b92f2e7741d7050e33c1be90f0b4cbf5d8bc1ad32410a6c6"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/scripts/embed.py",
+      "bytes": 2377,
+      "sha256": "dd32eceae93b4cee4d9425960cd48e98393551213d58e7dfae742ff5fea5eb9c"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/scripts/evaluate_heads.py",
+      "bytes": 7884,
+      "sha256": "5eb56956679574f01ec2a8b680a5729f7541b6dbb07ca490914985842e1a5df0"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/scripts/prepare_data.py",
+      "bytes": 1385,
+      "sha256": "2acb09c952803f8d8a5075b806088174ef525c44edb0b6cc40c783026b7bb7fb"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/scripts/report.py",
+      "bytes": 15947,
+      "sha256": "c41456412a24062c281a3ecef05a46f951b6893c2f9261ea2fcb6ba01c200027"
+    },
+    {
+      "path": "docs/validation/minimol_evaluation/scripts/summarize.py",
+      "bytes": 4611,
+      "sha256": "183bf48bfa430b09b3ca6e8a4b74f3341df888df3ba0e13d606d509528c0197e"
+    }
+  ],
+  "note": "Paths relative to repository root; manifest excludes itself. Predictions are exploratory and uncalibrated."
+}

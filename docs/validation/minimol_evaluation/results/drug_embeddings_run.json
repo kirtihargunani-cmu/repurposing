@@ -1,0 +1,11 @@
+{
+  "rows": 277,
+  "dimensions": 512,
+  "seconds": 5.996172904968262,
+  "finite_rows": 277,
+  "errors": [],
+  "device": "cpu",
+  "torch": "2.3.1+cpu",
+  "seed": 42,
+  "input_sha256": "b52c2dda3d97de106ee5bda52109544002527ee2235d5939f5038bd17ce75980"
+}

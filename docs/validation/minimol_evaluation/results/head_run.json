@@ -1,0 +1,9 @@
+{
+  "elapsed_seconds": 170.25995755195618,
+  "endpoints": 22,
+  "seed": 42,
+  "outer_split": "archived official TDC test",
+  "validation": "one scaffold-group split of train_val; test overlap removed from train",
+  "calibration": "not performed",
+  "published_model_reproduction": false
+}
