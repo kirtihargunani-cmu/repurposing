@@ -142,17 +142,18 @@ presented as "the models are equivalent".
 
 ### 1.4a Deep-PK emits numerically invalid values
 
-Found while checking why Deep-PK's lipophilicity MAE was 16.7 when the other two models were near
-0.3. It is not an accuracy difference. `validation_run/outputs/deeppk_output_sanity.tsv`:
+Found while checking why Deep-PK's lipophilicity MAE was an order of magnitude above the other two
+models'. It is not an accuracy difference. `validation_run/outputs/deeppk_output_sanity.tsv`, at
+final coverage:
 
-- **259 numeric blow-ups** (|value| > 1e6) across **15 of 24** regression fields, with log D values
+- **273 numeric blow-ups** (|value| > 1e6) across **15 of 24** regression fields, with log D values
   observed down to **−5.2 × 10²⁶**.
-- **325 of 3,518 plasma-protein-binding predictions (9.24%) fall outside the physically possible
-  0–100% range**, from −29% to +121%.
+- **346 of 3,774 plasma-protein-binding predictions (9.17%) fall outside the physically possible
+  0–100% range**, reaching +121%.
 
-On lipophilicity, Deep-PK's **median** absolute error is **0.135 — the best of the three models**
-(ADMET-AI 0.232, MiniMol 0.437, Spearman 0.850), while its *mean* absolute error is 16.7 and its
-RMSE is 176. A handful of broken outputs, not poor prediction, drives the mean.
+On lipophilicity (n=149), Deep-PK's **median** absolute error is **0.140 — the best of the three
+models** (ADMET-AI 0.219, MiniMol 0.450), with Spearman 0.869, while its *mean* absolute error is
+13.1 and its RMSE is 155. A handful of broken outputs, not poor prediction, drives the mean.
 
 Two consequences, both applied:
 
@@ -606,3 +607,53 @@ right structure was sent and the right prediction came back. It does not revisit
 unpublished training composition, which remains the dominant unverified assumption in §1.5. And the
 unit probe is distributional: it would not detect a unit error that happens to preserve both centre
 and spread, such as a consistent sign-preserving rescaling.
+
+---
+
+## 6. Applicability domain: do these accuracies apply to our own compounds?
+
+Everything above measures accuracy on TDC test molecules. The production ranking scores a different
+set — **278 chemical entities across 36 disease units**, covering all 1,497 ranked rows. An accuracy
+figure transfers only to compounds inside the chemical space it was measured on; this is the standard
+applicability-domain argument (Sheridan et al., *J Chem Inf Model* 2004; Tetko et al. 2008).
+
+Script: `s24_applicability_domain.py`. Outputs: `applicability_domain.tsv` (per production ADMET
+column), `applicability_domain_compounds.tsv` (3,614 compound × endpoint rows),
+`s24_applicability_domain.json`.
+
+Two things are measured per production column: how many of our 278 compounds have a **measured**
+value in that endpoint's TDC test split, and how close the rest sit to it (maximum ECFP4 Tanimoto,
+with 0.4 as the in-domain cutoff — a conventional choice, not one derived from these data, which is
+why the full distribution is written out).
+
+**Result: the median production endpoint has only 22% of our compounds inside the domain its
+accuracy was measured on**, and direct measured coverage ranges from 3 to 17 compounds out of 278.
+Worst: `PPBR_AZ` 4.7% and `hERG` 5.8% in domain. Best: `Solubility_AqSolDB` 32.4% and
+`CYP3A4_Veith` 31.3%.
+
+Three consequences, stated rather than smoothed over:
+
+1. The endpoint verdicts in §1.4 are **evidence about the models, not warranties on our specific
+   predictions**. They remain the right basis for choosing an ADMET arm; they are not a per-compound
+   error bar.
+2. **`ClinTox` feeds the production ranking and was never validated at all** — it has no counterpart
+   in the TDC ADMET Benchmark Group, so none of the 22 endpoints scored here covers it. It is
+   currently carrying weight on no measured evidence from this run. This is the most actionable gap
+   the applicability analysis found.
+3. Between 8 and 63 of our 278 compounds appear in each endpoint's `train_val` split. Those were
+   seen in training by MiniMol (heads fit here) and ADMET-AI (authors trained on these splits), so
+   for those compounds a good prediction is not evidence of generalisation. They are identified
+   per compound in `applicability_domain_compounds.tsv`.
+
+The in-domain fractions are low partly because TDC test splits are scaffold splits and deliberately
+chemically distant from train, and partly because an approved-drug panel is more diverse than any
+single assay's chemical series. That explains the number; it does not change what it implies.
+
+---
+
+## 7. HTML report
+
+`s25_validation_html.py` renders `validation_run/outputs/html/validation_report.html`, a single-page
+summary of everything above with the highlights, the takeaways and a prioritised list of standard
+published analyses worth running next. Every figure on that page is read from the output tables at
+render time rather than typed into the template, so the page cannot drift from the artifacts.

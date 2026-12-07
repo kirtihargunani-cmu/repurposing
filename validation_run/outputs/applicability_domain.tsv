@@ -1,0 +1,15 @@
+production_column	tdc_endpoint	n_test	n_ours	n_ours_in_test	n_ours_in_train_val	median_nn_tanimoto	frac_in_domain	verdict
+hERG	herg	126	278	6	13	0.195	0.058	measured directly on 6 of our compounds
+DILI	dili	96	278	17	25	0.253	0.227	measured directly on 17 of our compounds
+AMES	ames	1451	278	3	24	0.257	0.201	measured directly on 3 of our compounds
+BBB_Martins	bbb_martins	394	278	12	57	0.287	0.277	measured directly on 12 of our compounds
+Bioavailability_Ma	bioavailability_ma	128	278	15	58	0.267	0.295	measured directly on 15 of our compounds
+CYP3A4_Veith	cyp3a4_veith	2467	278	4	8	0.311	0.313	measured directly on 4 of our compounds
+Pgp_Broccatelli	pgp_broccatelli	245	278	8	14	0.222	0.097	measured directly on 8 of our compounds
+ClinTox	NONE	NA	278	NA	NA	NA	NA	NOT VALIDATED: no counterpart in the TDC ADMET Benchmark Group, so this column has no measured accuracy from this run
+Half_Life_Obach	half_life_obach	134	278	11	50	0.240	0.209	measured directly on 11 of our compounds
+Clearance_Hepatocyte_AZ	clearance_hepatocyte_az	203	278	6	29	0.238	0.126	measured directly on 6 of our compounds
+Solubility_AqSolDB	solubility_aqsoldb	1995	278	12	45	0.293	0.324	measured directly on 12 of our compounds
+Lipophilicity_AstraZeneca	lipophilicity_astrazeneca	840	278	17	63	0.286	0.219	measured directly on 17 of our compounds
+PPBR_AZ	ppbr_az	343	278	5	49	0.217	0.047	measured directly on 5 of our compounds
+VDss_Lombardo	vdss_lombardo	221	278	5	22	0.239	0.277	measured directly on 5 of our compounds

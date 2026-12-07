@@ -1,0 +1,17 @@
+{
+ "n_production_columns": 14,
+ "n_production_columns_validated": 13,
+ "n_production_columns_never_validated": 1,
+ "never_validated": [
+  "ClinTox"
+ ],
+ "n_production_compounds": 278,
+ "in_domain_cutoff": 0.4,
+ "in_domain_cutoff_note": "conventional ECFP4 Tanimoto cutoff, not derived from these data",
+ "median_frac_in_domain": 0.219,
+ "endpoints_with_zero_direct_measurement": [],
+ "max_direct_measurement": [
+  17,
+  "Lipophilicity_AstraZeneca"
+ ]
+}
