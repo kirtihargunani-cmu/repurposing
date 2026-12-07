@@ -1,0 +1,36 @@
+{
+ "source": "/home/kirti/projects/repurposing/results/lincs/gene_ranking_v2_tf.tsv",
+ "n_scored_rows": 2450,
+ "n_permutations": 10000,
+ "seed": 20261207,
+ "top_k": 5,
+ "null1_filter": {
+  "n_powered": 29,
+  "n_total": 54,
+  "n_significant": 9,
+  "median_difference": 0.0297
+ },
+ "null4_axis_agreement": {
+  "n_powered": 29,
+  "n_significant": 5,
+  "median_spearman": 0.081
+ },
+ "null2_specificity": {
+  "n_top_pairs": 200,
+  "n_judgeable": 158,
+  "n_disease_specific": 67,
+  "n_weakly_specific": 48,
+  "n_promiscuous": 43,
+  "median_specificity_percentile": 84.6
+ },
+ "null3_toplist": {
+  "n_powered": 29,
+  "n_total": 53,
+  "n_above_pooled_distribution": 6,
+  "note": "This arm compares a unit's top-5 to the POOLED cross-unit score distribution, so it is confounded by per-unit offsets: between-unit spread of medians is 0.076 against a within-unit sd of 0.200. Read the pairing arm below instead.",
+  "n_pairing_judgeable": 29,
+  "n_beats_random_pairing": 25,
+  "median_top5_specificity_percentile": 85.1
+ },
+ "limitation": "These nulls test the SELECTION, not the construction of rev_gene. They re-use scores computed once rather than recomputing them for counterfactual pairings from the gene-level matrices, so a score mis-specified equally for every pair would pass all four."
+}

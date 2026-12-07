@@ -1,0 +1,201 @@
+unit	window	gene_rank	pert_id	cmap_name	rev_gene	n_other_units_scored	specificity_percentile	verdict
+BLCA-basal-squamous-like	late	1	BRD-K42805893	AZD-9291	0.6745	26	65.4	PROMISCUOUS: reverses most other diseases at least as well
+BRCA-Basal	early	1	BRD-K19687926	lapatinib	0.4902	5	100.0	disease-specific
+BRCA-Basal	early	2	BRD-K51544265	cabozantinib	0.3693	5	100.0	disease-specific
+BRCA-Basal	early	3	BRD-A35588707	teniposide	0.2749	15	80.0	weakly specific
+BRCA-Basal	early	4	BRD-K56343971	vemurafenib	0.2204	17	70.6	weakly specific
+BRCA-Basal	early	5	BRD-A02579693	etoposide	0.2100	3	NA	too few other units to judge
+BRCA-Basal	late	1	BRD-K19687926	lapatinib	0.4887	11	63.6	PROMISCUOUS: reverses most other diseases at least as well
+BRCA-Basal	late	2	BRD-A57382968	piroxicam	0.4261	3	NA	too few other units to judge
+BRCA-Basal	late	3	BRD-A66559694	naltrexone	0.4244	0	NA	too few other units to judge
+BRCA-Basal	late	4	BRD-A35588707	teniposide	0.3911	7	100.0	disease-specific
+BRCA-Basal	late	5	BRD-K12994359	valdecoxib	0.3859	10	100.0	disease-specific
+BRCA-Her2	early	1	BRD-K54997624	alpelisib	0.4532	4	NA	too few other units to judge
+BRCA-Her2	early	2	BRD-K19687926	lapatinib	0.3705	5	80.0	weakly specific
+BRCA-Her2	early	3	BRD-K99023089	AZD-5363	0.3128	5	80.0	weakly specific
+BRCA-Her2	early	4	BRD-K29950728	clomifene	0.2956	5	40.0	PROMISCUOUS: reverses most other diseases at least as well
+BRCA-Her2	early	5	BRD-A23359898	sibutramine	0.2290	3	NA	too few other units to judge
+BRCA-Her2	late	1	BRD-K70464547	sertraline	0.3373	5	80.0	weakly specific
+BRCA-Her2	late	2	BRD-K86307448	allopurinol	0.2831	3	NA	too few other units to judge
+BRCA-Her2	late	3	BRD-K99023089	AZD-5363	0.2631	5	100.0	disease-specific
+BRCA-Her2	late	4	BRD-K42828737	sunitinib	0.2423	13	84.6	weakly specific
+BRCA-Her2	late	5	BRD-K19687926	lapatinib	0.2353	11	54.5	PROMISCUOUS: reverses most other diseases at least as well
+BRCA-LumA	early	1	BRD-K54997624	alpelisib	0.4055	4	NA	too few other units to judge
+BRCA-LumA	early	2	BRD-K29950728	clomifene	0.3422	5	80.0	weakly specific
+BRCA-LumA	early	3	BRD-A23359898	sibutramine	0.2747	3	NA	too few other units to judge
+BRCA-LumA	early	4	BRD-K99964838	bosutinib	0.2330	10	60.0	PROMISCUOUS: reverses most other diseases at least as well
+BRCA-LumA	early	5	BRD-K19687926	lapatinib	0.2194	5	40.0	PROMISCUOUS: reverses most other diseases at least as well
+BRCA-LumA	late	1	BRD-A62525898	prednisone	0.2523	7	100.0	disease-specific
+BRCA-LumA	late	2	BRD-A53176877	methylprednisolone	0.2149	5	100.0	disease-specific
+BRCA-LumA	late	3	BRD-K42828737	sunitinib	0.2029	13	76.9	weakly specific
+BRCA-LumA	late	4	BRD-K70464547	sertraline	0.1683	5	60.0	PROMISCUOUS: reverses most other diseases at least as well
+BRCA-LumA	late	5	BRD-K86307448	allopurinol	0.1654	3	NA	too few other units to judge
+BRCA-LumB	early	1	BRD-K54997624	alpelisib	0.5610	4	NA	too few other units to judge
+BRCA-LumB	early	2	BRD-K29950728	clomifene	0.3863	5	100.0	disease-specific
+BRCA-LumB	early	3	BRD-K88560311	rucaparib	0.3002	10	100.0	disease-specific
+BRCA-LumB	early	4	BRD-K02113016	olaparib	0.2667	6	100.0	disease-specific
+BRCA-LumB	early	5	BRD-K19687926	lapatinib	0.2570	5	60.0	PROMISCUOUS: reverses most other diseases at least as well
+BRCA-LumB	late	1	BRD-K42828737	sunitinib	0.4545	13	100.0	disease-specific
+BRCA-LumB	late	2	BRD-K70464547	sertraline	0.4395	5	100.0	disease-specific
+BRCA-LumB	late	3	BRD-K20285085	fostamatinib	0.2671	11	63.6	PROMISCUOUS: reverses most other diseases at least as well
+BRCA-LumB	late	4	BRD-K19687926	lapatinib	0.2195	11	45.5	PROMISCUOUS: reverses most other diseases at least as well
+BRCA-LumB	late	5	BRD-K12994359	valdecoxib	0.2192	10	60.0	PROMISCUOUS: reverses most other diseases at least as well
+CESC-AD	early	1	BRD-K36280065	tofacitinib	0.3453	1	NA	too few other units to judge
+CESC-AD	early	2	BRD-K19352500	prochlorperazine	-0.1415	2	NA	too few other units to judge
+CESC-AD	early	3	BRD-K31627533	rimexolone	-0.2386	3	NA	too few other units to judge
+CESC-AD	early	4	BRD-K35245662	ciclesonide	-0.3495	1	NA	too few other units to judge
+CESC-AD	early	5	BRD-K28984613	dutasteride	-0.4886	1	NA	too few other units to judge
+CESC-AD	late	1	BRD-K78431006	crizotinib	0.4905	14	92.9	disease-specific
+CESC-AD	late	2	BRD-K81418486	vorinostat	0.3666	13	92.3	disease-specific
+CESC-AD	late	3	BRD-K51544265	cabozantinib	0.3571	14	92.9	disease-specific
+CESC-AD	late	4	BRD-K42805893	AZD-9291	0.2764	26	38.5	PROMISCUOUS: reverses most other diseases at least as well
+CESC-AD	late	5	BRD-K36280065	tofacitinib	0.2434	3	NA	too few other units to judge
+CESC-SCC	early	1	BRD-K36280065	tofacitinib	0.2204	1	NA	too few other units to judge
+CESC-SCC	early	2	BRD-K31627533	rimexolone	-0.1840	3	NA	too few other units to judge
+CESC-SCC	early	3	BRD-K35245662	ciclesonide	-0.2544	1	NA	too few other units to judge
+CESC-SCC	early	4	BRD-K28984613	dutasteride	-0.3080	1	NA	too few other units to judge
+CESC-SCC	early	5	BRD-A20126139	medrysone	-0.5011	1	NA	too few other units to judge
+CESC-SCC	late	1	BRD-A53576514	orphenadrine	0.5083	1	NA	too few other units to judge
+CESC-SCC	late	2	BRD-K78431006	crizotinib	0.4972	14	100.0	disease-specific
+CESC-SCC	late	3	BRD-K51544265	cabozantinib	0.4450	14	100.0	disease-specific
+CESC-SCC	late	4	BRD-K10852020	tolcapone	0.3114	1	NA	too few other units to judge
+CESC-SCC	late	5	BRD-K36280065	tofacitinib	0.2563	3	NA	too few other units to judge
+COAD-CIN-like	early	1	BRD-K49810818	sorafenib	0.5652	7	57.1	PROMISCUOUS: reverses most other diseases at least as well
+COAD-CIN-like	early	2	BRD-K49865102	PD-0325901	0.4787	12	75.0	weakly specific
+COAD-CIN-like	early	3	BRD-K56343971	vemurafenib	0.4504	17	82.4	weakly specific
+COAD-CIN-like	early	4	BRD-K51313569	palbociclib	0.4232	11	72.7	weakly specific
+COAD-CIN-like	early	5	BRD-K99964838	bosutinib	0.4230	10	90.0	disease-specific
+COAD-CIN-like	late	1	BRD-K42805893	AZD-9291	0.9518	26	88.5	weakly specific
+COAD-CIN-like	late	2	BRD-K19687926	lapatinib	0.7560	11	72.7	weakly specific
+COAD-CIN-like	late	3	BRD-K70401845	erlotinib	0.7329	15	93.3	disease-specific
+COAD-CIN-like	late	4	BRD-K85606544	neratinib	0.6372	13	100.0	disease-specific
+COAD-CIN-like	late	5	BRD-K66175015	afatinib	0.4726	18	83.3	weakly specific
+COAD-MSI-like	early	1	BRD-K56343971	vemurafenib	0.7373	17	100.0	disease-specific
+COAD-MSI-like	early	2	BRD-K49810818	sorafenib	0.7252	7	100.0	disease-specific
+COAD-MSI-like	early	3	BRD-K51313569	palbociclib	0.6310	11	100.0	disease-specific
+COAD-MSI-like	early	4	BRD-K49865102	PD-0325901	0.5795	12	100.0	disease-specific
+COAD-MSI-like	early	5	BRD-K32318651	acyclovir	0.4718	6	100.0	disease-specific
+COAD-MSI-like	late	1	BRD-K42805893	AZD-9291	1.2100	26	100.0	disease-specific
+COAD-MSI-like	late	2	BRD-K19687926	lapatinib	1.0279	11	100.0	disease-specific
+COAD-MSI-like	late	3	BRD-K12343256	trametinib	0.6038	11	100.0	disease-specific
+COAD-MSI-like	late	4	BRD-K49865102	PD-0325901	0.5672	15	93.3	disease-specific
+COAD-MSI-like	late	5	BRD-K82244583	MEK-162	0.4415	11	100.0	disease-specific
+ESCA-AD	early	1	BRD-A35588707	teniposide	0.4083	15	86.7	weakly specific
+ESCA-AD	early	2	BRD-K53414658	tivozanib	0.3600	14	100.0	disease-specific
+ESCA-AD	early	3	BRD-K85606544	neratinib	-0.2225	15	13.3	PROMISCUOUS: reverses most other diseases at least as well
+ESCA-AD	early	4	BRD-K16406336	methylene-blue	-0.3466	12	0.0	PROMISCUOUS: reverses most other diseases at least as well
+ESCA-SCC	early	1	BRD-A35588707	teniposide	0.4557	15	93.3	disease-specific
+ESCA-SCC	early	2	BRD-K06980535	promazine	0.0719	3	NA	too few other units to judge
+ESCA-SCC	early	3	BRD-K16406336	methylene-blue	-0.2108	12	16.7	PROMISCUOUS: reverses most other diseases at least as well
+ESCA-SCC	early	4	BRD-K85606544	neratinib	-0.2767	15	0.0	PROMISCUOUS: reverses most other diseases at least as well
+LGG-IDHmut-codel	late	1	BRD-K42805893	AZD-9291	0.1051	26	19.2	PROMISCUOUS: reverses most other diseases at least as well
+LGG-IDHmut-noncodel	late	1	BRD-K42805893	AZD-9291	0.2256	26	26.9	PROMISCUOUS: reverses most other diseases at least as well
+LGG-IDHwt	late	1	BRD-K42805893	AZD-9291	0.7206	26	69.2	PROMISCUOUS: reverses most other diseases at least as well
+LGG-noncodel-LGr2	late	1	BRD-K42805893	AZD-9291	0.2422	26	30.8	PROMISCUOUS: reverses most other diseases at least as well
+LGG-noncodel-LGr3	late	1	BRD-K42805893	AZD-9291	0.2125	26	23.1	PROMISCUOUS: reverses most other diseases at least as well
+PCPG-PGL	late	1	BRD-K17743125	belinostat	0.2832	15	80.0	weakly specific
+PCPG-PGL	late	2	BRD-K81418486	vorinostat	0.0551	13	84.6	weakly specific
+PCPG-PHEO	late	1	BRD-K17743125	belinostat	0.1757	15	60.0	PROMISCUOUS: reverses most other diseases at least as well
+PCPG-PHEO	late	2	BRD-K81418486	vorinostat	-0.0769	13	23.1	PROMISCUOUS: reverses most other diseases at least as well
+PHEO-kinase-signaling	late	1	BRD-K17743125	belinostat	0.1124	15	53.3	PROMISCUOUS: reverses most other diseases at least as well
+PHEO-kinase-signaling	late	2	BRD-K81418486	vorinostat	-0.0660	13	46.2	PROMISCUOUS: reverses most other diseases at least as well
+PHEO-pseudohypoxia-Wnt	late	1	BRD-K17743125	belinostat	0.2415	15	66.7	PROMISCUOUS: reverses most other diseases at least as well
+PHEO-pseudohypoxia-Wnt	late	2	BRD-K81418486	vorinostat	-0.0686	13	38.5	PROMISCUOUS: reverses most other diseases at least as well
+TARGET-NBL	late	1	BRD-K81418486	vorinostat	0.4623	13	100.0	disease-specific
+TARGET-NBL	late	2	BRD-K32744045	disulfiram	0.1777	5	100.0	disease-specific
+TARGET-NBL	late	3	BRD-K03406345	azacitidine	-0.2128	4	NA	too few other units to judge
+TCGA-BLCA	late	1	BRD-K42805893	AZD-9291	0.6229	26	61.5	PROMISCUOUS: reverses most other diseases at least as well
+TCGA-COAD	early	1	BRD-K49810818	sorafenib	0.6364	7	85.7	weakly specific
+TCGA-COAD	early	2	BRD-K56343971	vemurafenib	0.5664	17	94.1	disease-specific
+TCGA-COAD	early	3	BRD-K49865102	PD-0325901	0.5255	12	91.7	disease-specific
+TCGA-COAD	early	4	BRD-K51313569	palbociclib	0.5139	11	90.9	disease-specific
+TCGA-COAD	early	5	BRD-K99964838	bosutinib	0.4350	10	100.0	disease-specific
+TCGA-COAD	late	1	BRD-K42805893	AZD-9291	1.0876	26	96.2	disease-specific
+TCGA-COAD	late	2	BRD-K19687926	lapatinib	0.9022	11	90.9	disease-specific
+TCGA-COAD	late	3	BRD-K70401845	erlotinib	0.7370	15	100.0	disease-specific
+TCGA-COAD	late	4	BRD-K85606544	neratinib	0.6063	13	84.6	weakly specific
+TCGA-COAD	late	5	BRD-K66175015	afatinib	0.4533	18	77.8	weakly specific
+TCGA-GBM	late	1	BRD-K42805893	AZD-9291	0.7303	26	76.9	weakly specific
+TCGA-LIHC	early	1	BRD-A94756469	digoxin	0.4473	2	NA	too few other units to judge
+TCGA-LIHC	early	2	BRD-M64432851	sunitinib	0.3418	10	60.0	PROMISCUOUS: reverses most other diseases at least as well
+TCGA-LIHC	early	3	BRD-A93236127	digitoxin	0.3034	12	100.0	disease-specific
+TCGA-LIHC	early	4	BRD-K85606544	neratinib	0.1178	15	73.3	weakly specific
+TCGA-LIHC	early	5	BRD-K78431006	crizotinib	0.1129	12	100.0	disease-specific
+TCGA-LIHC	late	1	BRD-K85606544	neratinib	0.3650	13	76.9	weakly specific
+TCGA-LIHC	late	2	BRD-K09951645	dabrafenib	0.2712	7	71.4	weakly specific
+TCGA-LIHC	late	3	BRD-K56343971	vemurafenib	0.2366	14	78.6	weakly specific
+TCGA-LIHC	late	4	BRD-K74514084	pazopanib	0.1509	8	62.5	PROMISCUOUS: reverses most other diseases at least as well
+TCGA-LIHC	late	5	BRD-K66175015	afatinib	0.1389	18	55.6	PROMISCUOUS: reverses most other diseases at least as well
+TCGA-LUAD	early	1	BRD-K22149900	ceritinib	0.3215	5	100.0	disease-specific
+TCGA-LUAD	early	2	BRD-K29950728	clomifene	0.2967	5	60.0	PROMISCUOUS: reverses most other diseases at least as well
+TCGA-LUAD	early	3	BRD-A65767837	hydrocortisone-acetate	0.2638	6	100.0	disease-specific
+TCGA-LUAD	early	4	BRD-K60640630	mometasone	0.2484	1	NA	too few other units to judge
+TCGA-LUAD	early	5	BRD-A93236127	digitoxin	0.2412	12	91.7	disease-specific
+TCGA-LUAD	late	1	BRD-K42805893	AZD-9291	0.4473	26	57.7	PROMISCUOUS: reverses most other diseases at least as well
+TCGA-LUAD	late	2	BRD-K24844714	fluorouracil	0.3452	7	85.7	weakly specific
+TCGA-LUAD	late	3	BRD-K92428153	mycophenolate-mofetil	0.3215	10	90.0	disease-specific
+TCGA-LUAD	late	4	BRD-K73088654	floxuridine	0.2913	10	100.0	disease-specific
+TCGA-LUAD	late	5	BRD-K57886322	fluocinonide	0.2594	1	NA	too few other units to judge
+TCGA-LUSC	early	1	BRD-K22149900	ceritinib	0.3167	5	80.0	weakly specific
+TCGA-LUSC	early	2	BRD-K77625799	vandetanib	0.2987	5	100.0	disease-specific
+TCGA-LUSC	early	3	BRD-K51544265	cabozantinib	0.2906	5	80.0	weakly specific
+TCGA-LUSC	early	4	BRD-A02180903	betamethasone	0.2787	1	NA	too few other units to judge
+TCGA-LUSC	early	5	BRD-K60762818	desipramine	0.2600	1	NA	too few other units to judge
+TCGA-LUSC	late	1	BRD-K24844714	fluorouracil	0.4253	7	100.0	disease-specific
+TCGA-LUSC	late	2	BRD-K51313569	palbociclib	0.3634	12	91.7	disease-specific
+TCGA-LUSC	late	3	BRD-K92428153	mycophenolate-mofetil	0.3576	10	100.0	disease-specific
+TCGA-LUSC	late	4	BRD-K29905972	axitinib	0.3513	6	100.0	disease-specific
+TCGA-LUSC	late	5	BRD-K42828737	sunitinib	0.3409	13	92.3	disease-specific
+TCGA-OV	early	1	BRD-K12994359	valdecoxib	0.0999	9	100.0	disease-specific
+TCGA-OV	early	2	BRD-K81418486	vorinostat	-0.0586	9	77.8	weakly specific
+TCGA-OV	early	3	BRD-A26711594	nicardipine	-0.2334	7	57.1	PROMISCUOUS: reverses most other diseases at least as well
+TCGA-OV	late	1	BRD-K66175015	afatinib	0.2686	18	66.7	PROMISCUOUS: reverses most other diseases at least as well
+TCGA-OV	late	2	BRD-K19687926	lapatinib	-0.0161	11	18.2	PROMISCUOUS: reverses most other diseases at least as well
+TCGA-PAAD	early	1	BRD-K51313569	palbociclib	0.1987	11	45.5	PROMISCUOUS: reverses most other diseases at least as well
+TCGA-PAAD	early	2	BRD-K57080016	selumetinib	0.1583	11	63.6	PROMISCUOUS: reverses most other diseases at least as well
+TCGA-PAAD	early	3	BRD-K74514084	pazopanib	0.0517	7	100.0	disease-specific
+TCGA-PAAD	early	4	BRD-K49865102	PD-0325901	0.0388	12	58.3	PROMISCUOUS: reverses most other diseases at least as well
+TCGA-PAAD	late	1	BRD-K42805893	AZD-9291	0.3932	26	50.0	PROMISCUOUS: reverses most other diseases at least as well
+TCGA-PAAD	late	2	BRD-K74514084	pazopanib	0.1832	8	87.5	weakly specific
+TCGA-PAAD	late	3	BRD-K53414658	tivozanib	0.1586	11	54.5	PROMISCUOUS: reverses most other diseases at least as well
+TCGA-PAAD	late	4	BRD-K13646352	midostaurin	0.1550	14	78.6	weakly specific
+TCGA-PAAD	late	5	BRD-A15297126	fluocinolone-acetonide	0.1545	8	100.0	disease-specific
+TCGA-PRAD	early	1	BRD-K49328571	dasatinib	0.6555	12	100.0	disease-specific
+TCGA-PRAD	early	2	BRD-K03406345	azacitidine	0.5100	3	NA	too few other units to judge
+TCGA-PRAD	early	3	BRD-A69512159	carbidopa	0.3642	0	NA	too few other units to judge
+TCGA-PRAD	early	4	BRD-K71289571	zafirlukast	0.3310	4	NA	too few other units to judge
+TCGA-PRAD	early	5	BRD-K06980535	promazine	0.2785	3	NA	too few other units to judge
+TCGA-PRAD	late	1	BRD-K51143828	lurasidone	0.3225	4	NA	too few other units to judge
+TCGA-PRAD	late	2	BRD-K12502280	TG-101348	0.2776	12	100.0	disease-specific
+TCGA-PRAD	late	3	BRD-K13646352	midostaurin	0.2501	14	85.7	weakly specific
+TCGA-PRAD	late	4	BRD-K53972329	ruxolitinib	0.2488	6	100.0	disease-specific
+TCGA-PRAD	late	5	BRD-K28731095	calcitriol	0.1743	0	NA	too few other units to judge
+TCGA-READ	early	1	BRD-K49810818	sorafenib	0.5855	7	71.4	weakly specific
+TCGA-READ	early	2	BRD-K49865102	PD-0325901	0.4896	12	83.3	weakly specific
+TCGA-READ	early	3	BRD-K56343971	vemurafenib	0.4844	17	88.2	weakly specific
+TCGA-READ	early	4	BRD-K51313569	palbociclib	0.4639	11	81.8	weakly specific
+TCGA-READ	early	5	BRD-K99964838	bosutinib	0.4211	10	80.0	weakly specific
+TCGA-READ	late	1	BRD-K42805893	AZD-9291	0.9665	26	92.3	disease-specific
+TCGA-READ	late	2	BRD-K19687926	lapatinib	0.7775	11	81.8	weakly specific
+TCGA-READ	late	3	BRD-K70401845	erlotinib	0.7079	15	86.7	weakly specific
+TCGA-READ	late	4	BRD-K85606544	neratinib	0.6174	13	92.3	disease-specific
+TCGA-READ	late	5	BRD-K66175015	afatinib	0.4252	18	72.2	weakly specific
+TCGA-SKCM	early	1	BRD-K03406345	azacitidine	0.3345	3	NA	too few other units to judge
+TCGA-SKCM	early	2	BRD-A75144621	digoxin	0.3086	5	80.0	weakly specific
+TCGA-SKCM	early	3	BRD-A35588707	teniposide	0.2506	15	73.3	weakly specific
+TCGA-SKCM	early	4	BRD-A93236127	digitoxin	0.1971	12	83.3	weakly specific
+TCGA-SKCM	early	5	BRD-A47598013	citalopram	0.1913	2	NA	too few other units to judge
+TCGA-SKCM	late	1	BRD-A97437073	rosiglitazone	0.2064	5	40.0	PROMISCUOUS: reverses most other diseases at least as well
+TCGA-SKCM	late	2	BRD-A48430263	pioglitazone	0.1841	7	100.0	disease-specific
+TCGA-SKCM	late	3	BRD-A35588707	teniposide	0.1797	7	85.7	weakly specific
+TCGA-SKCM	late	4	BRD-A65767837	hydrocortisone-acetate	0.1691	0	NA	too few other units to judge
+TCGA-SKCM	late	5	BRD-A08545410	doxycycline	0.1416	0	NA	too few other units to judge
+TCGA-STAD	early	1	BRD-A35588707	teniposide	0.4756	15	100.0	disease-specific
+TCGA-STAD	early	2	BRD-K53414658	tivozanib	0.2512	14	78.6	weakly specific
+TCGA-STAD	early	3	BRD-K06980535	promazine	0.1753	3	NA	too few other units to judge
+TCGA-STAD	early	4	BRD-K81418486	vorinostat	0.1656	9	100.0	disease-specific
+TCGA-STAD	early	5	BRD-A26711594	nicardipine	-0.0481	7	85.7	weakly specific
+TCGA-UCS	late	1	BRD-K66175015	afatinib	0.8367	18	100.0	disease-specific
+UCEC-EEC	late	1	BRD-K66175015	afatinib	0.5819	18	94.4	disease-specific
+UCEC-SER	late	1	BRD-K42805893	AZD-9291	0.7214	26	73.1	weakly specific
+UCEC-SER	late	2	BRD-K66175015	afatinib	0.5182	18	88.9	weakly specific

@@ -1,0 +1,55 @@
+unit	window	n_drugs	n_eligible	n_ineligible	mean_rev_gene_eligible	mean_rev_gene_ineligible	difference	p_permutation	verdict
+BLCA-basal-squamous-like	late	1	1	0	NA	NA	NA	NA	underpowered
+BLCA-luminal-like	late	1	0	1	NA	NA	NA	NA	underpowered
+BRCA-Basal	early	77	42	35	-0.0087	0.0473	-0.0560	0.8839	no detectable agreement between the two axes
+BRCA-Basal	late	119	62	57	0.0573	0.0441	+0.0132	0.3863	no detectable agreement between the two axes
+BRCA-Her2	early	77	56	21	0.0224	-0.0413	+0.0636	0.0643	no detectable agreement between the two axes
+BRCA-Her2	late	121	77	44	0.0371	-0.0303	+0.0674	0.0078	eligible drugs reverse better than chance
+BRCA-LumA	early	80	47	33	-0.0036	-0.0225	+0.0189	0.2953	no detectable agreement between the two axes
+BRCA-LumA	late	122	67	55	-0.0201	-0.0023	-0.0178	0.7719	no detectable agreement between the two axes
+BRCA-LumB	early	78	55	23	0.0015	-0.0149	+0.0164	0.3793	no detectable agreement between the two axes
+BRCA-LumB	late	119	69	50	0.0153	0.0078	+0.0076	0.4011	no detectable agreement between the two axes
+CESC-AD	early	10	6	4	NA	NA	NA	NA	underpowered
+CESC-AD	late	69	36	33	-0.1202	-0.1106	-0.0095	0.5588	no detectable agreement between the two axes
+CESC-SCC	early	9	5	4	NA	NA	NA	NA	underpowered
+CESC-SCC	late	63	36	27	-0.0535	-0.0832	+0.0297	0.3411	no detectable agreement between the two axes
+COAD-CIN-like	early	56	35	21	0.1133	-0.0536	+0.1669	0.0204	eligible drugs reverse better than chance
+COAD-CIN-like	late	77	53	24	0.0959	-0.0116	+0.1074	0.0241	eligible drugs reverse better than chance
+COAD-MSI-like	early	58	33	25	0.0947	-0.0095	+0.1043	0.1414	no detectable agreement between the two axes
+COAD-MSI-like	late	75	45	30	0.1308	0.0206	+0.1102	0.0462	eligible drugs reverse better than chance
+ESCA-AD	early	8	4	4	NA	NA	NA	NA	underpowered
+ESCA-SCC	early	8	4	4	NA	NA	NA	NA	underpowered
+LGG-IDHmut-codel	late	1	1	0	NA	NA	NA	NA	underpowered
+LGG-IDHmut-noncodel	late	1	1	0	NA	NA	NA	NA	underpowered
+LGG-IDHwt	late	1	1	0	NA	NA	NA	NA	underpowered
+LGG-noncodel-LGr2	late	1	1	0	NA	NA	NA	NA	underpowered
+LGG-noncodel-LGr3	late	1	1	0	NA	NA	NA	NA	underpowered
+PCPG-PGL	late	4	2	2	NA	NA	NA	NA	underpowered
+PCPG-PHEO	late	4	2	2	NA	NA	NA	NA	underpowered
+PHEO-kinase-signaling	late	4	2	2	NA	NA	NA	NA	underpowered
+PHEO-pseudohypoxia-Wnt	late	4	2	2	NA	NA	NA	NA	underpowered
+TARGET-NBL	late	4	3	1	NA	NA	NA	NA	underpowered
+TCGA-BLCA	late	1	1	0	NA	NA	NA	NA	underpowered
+TCGA-COAD	early	56	34	22	0.1228	-0.0446	+0.1674	0.0316	eligible drugs reverse better than chance
+TCGA-COAD	late	77	51	26	0.1089	-0.0040	+0.1128	0.0303	eligible drugs reverse better than chance
+TCGA-GBM	late	1	1	0	NA	NA	NA	NA	underpowered
+TCGA-LIHC	early	30	18	12	-0.0240	-0.0004	-0.0235	0.6307	no detectable agreement between the two axes
+TCGA-LIHC	late	26	15	11	0.0093	0.0621	-0.0528	0.6982	no detectable agreement between the two axes
+TCGA-LUAD	early	118	72	46	0.0310	0.0135	+0.0175	0.2600	no detectable agreement between the two axes
+TCGA-LUAD	late	109	66	43	0.0354	-0.0055	+0.0409	0.0576	no detectable agreement between the two axes
+TCGA-LUSC	early	112	73	39	0.0517	0.0178	+0.0339	0.0972	no detectable agreement between the two axes
+TCGA-LUSC	late	107	73	34	0.0818	0.0510	+0.0309	0.1965	no detectable agreement between the two axes
+TCGA-OV	early	6	3	3	NA	NA	NA	NA	underpowered
+TCGA-OV	late	3	2	1	NA	NA	NA	NA	underpowered
+TCGA-PAAD	early	11	4	7	NA	NA	NA	NA	underpowered
+TCGA-PAAD	late	53	33	20	-0.0363	-0.0293	-0.0070	0.5532	no detectable agreement between the two axes
+TCGA-PRAD	early	74	49	25	-0.0242	-0.0126	-0.0116	0.5812	no detectable agreement between the two axes
+TCGA-PRAD	late	116	67	49	-0.0520	0.0009	-0.0529	0.9170	no detectable agreement between the two axes
+TCGA-READ	early	55	32	23	0.1292	-0.0360	+0.1652	0.0207	eligible drugs reverse better than chance
+TCGA-READ	late	79	50	29	0.1037	-0.0128	+0.1165	0.0128	eligible drugs reverse better than chance
+TCGA-SKCM	early	59	36	23	0.0288	-0.0503	+0.0790	0.0358	eligible drugs reverse better than chance
+TCGA-SKCM	late	89	57	32	-0.0697	-0.0916	+0.0219	0.2386	no detectable agreement between the two axes
+TCGA-STAD	early	9	7	2	NA	NA	NA	NA	underpowered
+TCGA-UCS	late	2	1	1	NA	NA	NA	NA	underpowered
+UCEC-EEC	late	2	1	1	NA	NA	NA	NA	underpowered
+UCEC-SER	late	2	2	0	NA	NA	NA	NA	underpowered
