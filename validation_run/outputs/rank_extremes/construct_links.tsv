@@ -1,0 +1,159 @@
+target_unit_id	input_key	source_job_id	chains	caveat
+02281e7bd7c717d3	e8c89dc914682e172c3b241859b050b17393961f77bfc56025f902b5089ad522	51b9b569f9cb9d33	ATP1A1+ATP1B1	membrane protein; the physiological site depends on the E2P state with Mg2+ and K+ occlusion, which a default prediction does not reproduce
+02281e7bd7c717d3	a979589145f3cf33d5c66b9a1d3f12060ac4e5524ccad3f6c89c63ada4e52c49	967ccbd0c3496375	ATP1A2+ATP1B1	membrane protein; the physiological site depends on the E2P state with Mg2+ and K+ occlusion, which a default prediction does not reproduce
+02281e7bd7c717d3	4f743fead7ee13fff6100cc4e8f4150978814f9a37141c0737c9f6e63d9bfda5	fb92d720d836bedb	ATP1A3+ATP1B1	membrane protein; the physiological site depends on the E2P state with Mg2+ and K+ occlusion, which a default prediction does not reproduce
+03cf570d62c35c5c	c0abab0ee5e407ef0eb05360e9cc5e861bece2d2272c3552b14fca671fe15643	609a936cf7dcb9e4	AKT1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+03cf570d62c35c5c	852757e782a0fc1dec3a45afffc7675752fab004cc6f9e394fb2616f5a3c63a0	93c8a9762bbe4704	AKT2	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+03cf570d62c35c5c	4086dcd88b681604248da8238648da893ac1799ed9d68ad21b32498bcd2749d6	c42e946028f761a2	AKT3	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+0410dd0936f54294	3d973d92efb93c2f2acc84e6121cf4a0ef22efba40ca1c81abe2ee706e7c86ee	ae3c7140c3c6367e	XDH	Mo-pterin, FAD and 2Fe-2S cofactors
+07ef10d2b1dfeb81	a397dedf2ada135e0fa64c457444a08bd20cb12ef92981e5778bbd7f968d70b5	840ba10421fbde92	ERBB2	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+0831483c869f5e28	f599cb799f8741b35259f96d4903c928f071c5a302ccdf272d2808dd19eb1a98	84fbb80396018958	ERBB2	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+0c8516946b7eaa57	5e6c6e749c8ebd759fb00235d02d611f9cc957b67beec4ab509ece21b2e2c85c	00e938c292bde6fd	SLC6A2	multi-pass membrane transporter; conformational state determines the site
+0cdf6c02d3883836	367fdc12554b6967bec22ae343e3e7d3415cec342ecba6d52763030b578e1928	cb001cd152ff99ce	ALDH2	NAD+-dependent tetramer
+0ec2fb131629d89b	44bcdd38c6bd576372de04af0951f5038f3990b7b376f6115aaf7dbe63960640	7b7c89b9c3f8ffc9	NR3C1	nuclear receptor: the ligand-binding domain is the right construct, not the full-length protein
+100751211d02b6ed	06a53eb163934bddd8c57ffe9cf11b18fec33a778a88f89ad0deb8a3506ec178	50695460c3fafe65	SLC6A4	multi-pass membrane transporter; conformational state determines the site
+114a01ac4e57eced	a85c2d8d68508957c8a1d39c3b0e5a634d9007ed8811cd26b1f5625725e8e08f	4a30b0cd55f6b1d6	FLT3	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+1408afe043455823	ead7a8a638994316a6f596d3e136af800c427849c3418b58ed8f9386cfa555a1	455b90206f3b9afb	SLC6A4	multi-pass membrane transporter; conformational state determines the site
+155c74c471173092	879bcd13e3c7f92c3b1943b21e2f5f87d606b4d1434dc9e18ad1cefa3545b35b	23754a4538c68b3a	EGFR	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+168a3b71527df9d1	35c819cc5323f6bbeb4a35be6e17cd2e301b948e14d5d1571b6559fb89d1c270	835be48b60a44af9	MET	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+18bde0891546d36c	3e37bf918cab167ae3f47f3c490a6bae8bd9a516477604f1abfb8eb64ae64b87	b941a75feb692d0f	MET	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+18e22c3e26fac49d	d53d592d3ffd6b9b01e9b7cbc0d2d8c5802dea838395a8bd74da3ea4e39a6cec	ce459afad4ad94e8	EGFR	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+1d594ed69d287bc8	4049da21fc5a7c7e343f31bf06c2b52ebc0c3d58988c592569ed0a59b2dd93f2	0e55597ab7306207	MMP13	catalytic Zn2+ required; inhibitors coordinate it
+1f25ebcecc8b8d1d	cdf6bcb95aab0df6f608727f0cfb4040dd39ad8b93aa8cadf2852c649d7254ad	7c68a2059d66a98e	PPARG	nuclear receptor: the ligand-binding domain is the right construct, not the full-length protein
+218eaaa490c8d9e9	7eeaea6774015f833dd241589a363ad7e0bd53be0f18858af798d4a6f080668e	d572e53bfbf690ed	NR3C1	nuclear receptor: the ligand-binding domain is the right construct, not the full-length protein
+22b18052f1afa963	76cb784135244a9744b7239074ea885e6a066a90ebc79016d1d7073bc4bb2c46	6b41ee8b4f546a4d	NR3C1	nuclear receptor: the ligand-binding domain is the right construct, not the full-length protein
+23704f12a075512a	0ac5f50dd5870e7bdb5c32514cb11725d8ef582f723f2a9b69dc572e3e8477d2	8ddc477e850ac47f	ITK	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+25d931355e09ca6f	05564d4f921c1358a3ebfa41b5b67abd80f8ae7bddfada151d0edeee419ada88	ee5a4f37c10eee8a	PTGS1	heme-dependent homodimer, membrane-anchored
+25d931355e09ca6f	24ea935fda124bcc5157ef453d509380a1c347b2bc7c5964949d63cfb71014ff	4eb41f6c7fc37273	PTGS2	heme-dependent homodimer, membrane-anchored
+26e1097691260b26	1ebef552f71acd64cd3d14a432b0a4b3125eeec2b08e4001ff7623c36ee7f480	6c1404b581ea4f23	FLT3	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+2a3a0fd8252968a8	fd71c06b762485cbea5ec91fc2801b223c562d10dee0379e634efea43b9d677b	7d488f7822cd8ea6	BRAF	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+30a493695ba3d0f7	d02e14cf437fc87556f15ddada8af07d27046a12800384f08bf391f48fa8ff4f	b5fe2e0fa7a6ab6c	ERBB4	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+3234f83710e1d8e6	df7ca600ec9216753cbfb595aeb07ff553229cb983fa025294a6772d38006969	83bb802af60b99ec	NR3C1	nuclear receptor: the ligand-binding domain is the right construct, not the full-length protein
+3a0e46dbe1bcbc1e	a2d4911f1745e90c30fc930685d8eb8f263e2031f96d1e26a301e331a20532ca	5464206f1ac84232	BRAF	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+41e24822e8ebe749	9623c714d84016138a41534c73429f5616ac8a774167cf172345976d8d1c2aab	f5fcbb096be79a04	HDAC1	Zn2+ in the catalytic site; HDAC inhibitors chelate it, and a default run has no zinc
+46e5e2de18b39ec1	3c62ddec56e24cc857e1cd7b2d28326cbc9d2559cefa50c81ccb5c76f8141d2e	4b61f0df3b9af43c	SLC6A2	multi-pass membrane transporter; conformational state determines the site
+4bc60a162afc1675	2a861abfc6c626b28f72714ceb91eb2adad2455d72576711a26006076c7ab4b7	5a891a0ce428d410	NR3C1	nuclear receptor: the ligand-binding domain is the right construct, not the full-length protein
+4c14ca0057657186	6f3137fb7cf00528c77efef61d9172743c5c1d613708045e0da3b94272636823	9f795ade442fc879	MAP2K1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+51fe584d33e024f1	fe223630d2d04daac47b53cf27a9d026e6b08822b133f48a5b5cf7ae64a02e6f	8e9434218383d51a	DRD2	class A GPCR: membrane protein, and the active state depends on G-protein coupling
+61d8cb11387159f6	ee5ddc93a896c85c404e853af5dcc243b3ffb22aac992141e16b4d329a939fdb	123d155d732745bb	HDAC1	Zn2+ in the catalytic site; HDAC inhibitors chelate it, and a default run has no zinc
+61d8cb11387159f6	fea9269c25a0c874d25b9f30605b44ac82e82cdb69851f1c8032ee797a0ec3a5	178f65bb62463d62	HDAC10	Zn2+ in the catalytic site; HDAC inhibitors chelate it, and a default run has no zinc
+61d8cb11387159f6	bf6c7abd34b2dafc24e7ac862f2b7f499b8c37a54fd33f779617894d44bc9b15	b79fae5ac0e3cab6	HDAC11	Zn2+ in the catalytic site; HDAC inhibitors chelate it, and a default run has no zinc
+61d8cb11387159f6	9ce5b677569045a13bd2f81b976029850ba414bd4bd47e3386ba836847c6db7d	006df69632c593b1	HDAC2	Zn2+ in the catalytic site; HDAC inhibitors chelate it, and a default run has no zinc
+61d8cb11387159f6	53f997a3045ccbd0f6b3ea4859a7b6afd4133f4679952f4b1b43bd44a0b6b4e9	359a910b899b5c70	HDAC3	Zn2+ in the catalytic site; HDAC inhibitors chelate it, and a default run has no zinc
+61d8cb11387159f6	fd1522a97e18f24a3b0e90240123164876135fced4d2a5b43f5439d0781307f2	64f592e94bc9e09e	HDAC4	Zn2+ in the catalytic site; HDAC inhibitors chelate it, and a default run has no zinc
+61d8cb11387159f6	222927c615064805486ae46a5363de7f48f93d5bc242982f7a440ce9714890c4	c96c6ce455513bb1	HDAC5	Zn2+ in the catalytic site; HDAC inhibitors chelate it, and a default run has no zinc
+61d8cb11387159f6	f58ec782140d81a4b68e73b70e05b41d3467852e0080adf6f4e732ac02cdb3ff	025aea053e9e509c	HDAC6	Zn2+ in the catalytic site; HDAC inhibitors chelate it, and a default run has no zinc
+61d8cb11387159f6	9a80272766a7cc9368e3d1f341c8e6741a1fcebe2b1101943404c7d78b89ae0b	6567d6e14a04c527	HDAC7	Zn2+ in the catalytic site; HDAC inhibitors chelate it, and a default run has no zinc
+61d8cb11387159f6	12971dc9f19f7389c1e48ca73d3451bebfa1b1435a545f17bb1eb9252f5d83fc	e75e17a18457ef66	HDAC8	Zn2+ in the catalytic site; HDAC inhibitors chelate it, and a default run has no zinc
+61d8cb11387159f6	0bfb2d67d88b136e7c77eaa8ba81f44d1d8b14729fb8671ec485200b4ce60cf7	3e636d44cd58d88f	HDAC9	Zn2+ in the catalytic site; HDAC inhibitors chelate it, and a default run has no zinc
+657fb698d8512fad	cc4893ca81e7c00ceae97eae3ef9c5857f05ae5b27c52244f8559dcc1906e67d	f4f49749b84e4142	DDC	
+6adabe4276515055	50ea03b0a9f4d9367be8a6971efaaa306dbb59c956d968425dc62f1ae35bd7a8	5649a28848f27424	FLT1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+6adabe4276515055	4ded43a7a9531ed3b378d2d048e1a477d9a892c2e6a05a5fa5f968bff211c06a	a105f1192f0926d5	FLT4	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+6adabe4276515055	5e26785e6af842a65793bbb773a2d70dc0579bdf02ed2a89af9d5ea697ca6e5d	61064d7bd576e3d0	KDR	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+6b6b4c3644cf3cb0	c018b159eb911a5d4fc42894ef742a0f9ec1895cae0d043327b7cb93412961fe	ea6f53e49aa88ddb	SLC6A4	multi-pass membrane transporter; conformational state determines the site
+6f7c1a3bb0ebd129	46ba0f277b009c8da9afec08a49f24f3d813d5e9da423384ba1d1be32904bbb5	06e2ec97da22d204	CDK6+CCND1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+; ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+71a889ab5f75259c	673e5291a4b00445798082ab1d2c0fac4f0dfde6196be1e079edc5afcac3f9c5	dde35eb001116276	MAP2K1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+74a1bcb2ca48935d	4781a1bfad9c064c9db15e641b29d0ec9d55765cae4ce3b7bb2d1ab7a460d89c	b4fef685fe7b4b4c	ERBB2	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+74cc9f06735bad96	c953dafdcb115a34c8506cac2e5b4c150b9a98fecb94a68e8b3dc8c6449a1559	78164b65402bd32b	OPRD1	class A GPCR: membrane protein, and the active state depends on G-protein coupling
+74cc9f06735bad96	de28bdc26e7d93f028f6da81466075dfa9edb00cbc5b8a380f6fe27f95ea074e	c11eb201e5a52cdc	OPRK1	class A GPCR: membrane protein, and the active state depends on G-protein coupling
+74cc9f06735bad96	2942d96e9987911ebaa9b2e5a2d1ff0d3bdb363d07c88ff05f54d7ba8e242a17	2fd2428e82900bf5	OPRM1	class A GPCR: membrane protein, and the active state depends on G-protein coupling
+756ad14c113e4662	4796a9e300d2d3f566da44d8d509d11a441de156d3013ae29a6ce7cf16f35753	90fef59f4c911957	BRAF	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+759ef3b1c7b84594	32b7ec8db61a730cb270d52b36ffbcedb4d8f0565d427f38e8c40d29db9d5818	46453483272cb74f	PARP1	NAD+ co-substrate site
+759ef3b1c7b84594	9769689833c64ba16d2d2ebd103f61b8185427dc76f8ebbb7c43f5cce1ef4cfd	1c01c46aa01c26ac	PARP2	NAD+ co-substrate site
+759ef3b1c7b84594	8bb6d0ba0b531763c6cb93ea84b8c8118faa526f0148b31dd5997b34f0c23166	220c81960b533fb6	PARP3	NAD+ co-substrate site
+783ba7f371f746be	cc8ef5974c8b8e8fd439ef0fba125763126ab141b4e3b514013d89a4b42a4b23	39a359d3eb4c2e38	NR3C1	nuclear receptor: the ligand-binding domain is the right construct, not the full-length protein
+7fa8ec45e199c075	5b424e4f03128530991d36c7dd75d4c06c3875e27a778808d465e905b3a9caf5	9337d81175efd84b	FLT3	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+8165f08075dc733b	1da92148f91282fcb3fb46f70097e7215661f3d0a2c3a4f4bf493734c94efe71	cf32d4df39971b3a	EGFR	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+848ca9a0940bcc9e	98a87d7e1d491b0327c9fbce7f2aaa7d76d7449b56ed3a8f1a8223f8651bbf63	1caca01c17c07f98	FLT1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+848ca9a0940bcc9e	93932eb7b271d4cd6d6a349b596f132849e1d296ee2f81ded97d1b345a3a354a	4552d92627e76c49	FLT4	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+848ca9a0940bcc9e	8ee7f3bc8dacae452e38b56839cb19ed7ee94401502b2cc770114f3f33536f91	35cf157eb7b33c0d	KDR	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+88bfe9de7e186d5c	94309c3fa8e7fb3a56698a1a2f00873f2650663a4e21414c2d0b9c78c81ab246	83b9df39b2ea35e9	FLT3	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+8bc20a5a447fdd50	a614366861434dd5d6c33f402b318971aba6e5513b49d728d686ccfd925b84f3	7683d2342a9d0146	ROS1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+8e5de8c5bb0cb0b5	b48aa4b0b43b07a932e9167724940f9fa55257d322115fe84cbcbcf299ef5250	5320cec54cb1c0ae	ESR1	nuclear receptor: the ligand-binding domain is the right construct, not the full-length protein
+8eede4122d70c2dd	aa8f54033c68eeac89692f1d3420ac7ac81ca3d2673accc786fa61e61747af20	a5b7b5a2f9eb5164	PPARG	nuclear receptor: the ligand-binding domain is the right construct, not the full-length protein
+8fe07820c45793bd	1c1f42ba06094c669e0313dc0ba8ee3ef45d59adca4fcdc6beb277a975e2ba67	69de2e7f0df661b5	FLT1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+8fe07820c45793bd	1455ea15a142364213d9ad6e74d8e4f0770bf25c17a842d9206b1ebf7c701176	012158407434f8b5	FLT4	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+8fe07820c45793bd	825b47050d69a69c201250c13dc38cada8e3f02ab8f2d926e79291bdaa3499d2	9b4f6b6c00daea76	KDR	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+937a7e3387e29b9c	8a3b0a94ed9773904dd19cc75ed800e077ad6d7521e6633c61b27779d5411155	99f1241be16a3eac	HTR2A	class A GPCR: membrane protein, and the active state depends on G-protein coupling
+94d89c6ee98faeda	f2547d19be5fd14a02a9af4c51b27c963ad89b67287d8676f4bf69c515bb88a4	8487dc34624d4982	PNP	trimer; purine site at the subunit interface
+9982d36b49e1417a	4c6561877063cce3c252d17a1da2c8596c2a1d15b60149555696c00c790152d9	659807780d20ebce	JAK1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+9982d36b49e1417a	8b9a5f1a37b14c91631b71a73ee42aa3197db7009a90ae380decfe6f947e9f1f	855f8df200229767	JAK2	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+9982d36b49e1417a	e5c9a7ae4657c53a7d1199c6fdf0454eeffd21f6643ba9a98150c1b5cd4b893c	afb5e56e48aa421f	JAK3	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+9982d36b49e1417a	e67318179b5cde1961c6e47a96a2cdb892339672602bca8dbac18ce5a9dc9a82	d5f873be6946434f	TYK2	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+a00c8c10e6ef07e2	c925d26dbe29af1ebc4931b62a8e2decf33e43b627823d99ef12d230dafe2b81	d6b6e9ff85bbf001	LYN	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+a05eceabf063c1ec	8758dad2bb847d8ac7a7ae2843b3065dcc29d6a727f5d05db01884ace4577e32	98b6dfe0beedbb37	PIK3CA	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+a08d33595f3a2a7d	7669e74e9ec03af4e41c8456f8e49829bc49f5d3723edfa98b685b8ff960e0c9	e1aa84ee3a882ab0	RET	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+a55fc7e1797a395e	0f1eb43530c6f1bb34d4caef2fd5265649d5b9aaa07a46fe6438bacd0242384a	237dcb0035265cd7	CDK4+CCND1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+; ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+aa0c3c33133e63ae	94309c3fa8e7fb3a56698a1a2f00873f2650663a4e21414c2d0b9c78c81ab246	83b9df39b2ea35e9	FLT3	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+ac9b3b5d2c3b4d37	7d1f511c08bd8592cbaaf0e439ad76e00a86c18b90f29b43521da8bb6f47fbf6	5f86426a283fd2e3	PARP1	NAD+ co-substrate site
+ac9b3b5d2c3b4d37	0ac2748d618f644eceb33efe29c3462bece0fb02324860f2b8f13554baeccab7	db6decec79652a90	PARP2	NAD+ co-substrate site
+ac9b3b5d2c3b4d37	7f4dbfd4e2b32407805c159dd0bde30c06304aab1163734806902ba2f98c048f	876ea96771fff495	PARP3	NAD+ co-substrate site
+ae0408f83e788471	5e5810cebed5f8254be47a27d9acb4fdb4df732e824fa021e0ad8c4bf5b8d4ce	067aa63b9890c12a	VDR	nuclear receptor: the ligand-binding domain is the right construct, not the full-length protein
+af3d0d9e5e15ed5b	91b6398c9bd082f5c1bdb77a7035a7321855f7ac1bb7286537232cce715f97bb	1a65d5ef2c8c8fa5	CYSLTR1	class A GPCR: membrane protein, and the active state depends on G-protein coupling
+afd8e8a229983680	98a87d7e1d491b0327c9fbce7f2aaa7d76d7449b56ed3a8f1a8223f8651bbf63	9f27c29cdc8b8d87	FLT1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+b5a401fc7c228ca8	29ef87f3def68327ae24a0452460dab022eed704f7fcbdab0f3f2b985cf87c0c	2d49a70092c5d442	KDR	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+bf57d29c810023af	7055c85573622c93387eb76f953c2a3bd436a3085dfd4b87ac5a2e9a64bfcd3b	a665c51f68fcfc6b	HCK	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+bfc93a2ccb2b53fa	24fbb09690b181ca5c7c9625cac6e5fb27e97a1fa362f19c5bf891a5eedd07ce	d74d56819fb03f3c	EGFR	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+c12640d60ae5a8b3	b5b0549a1caa27e41f786dd4e1353dbe8fc5f92251069884a96d43a357d918b1	e7d7cab84a1bee05	GUCY1A1+GUCY1B1	requires the beta1 H-NOX heme. Methylene blue acts by oxidising that heme, not by occupying an orthosteric pocket, so an apo pose does not test the mechanism
+c12640d60ae5a8b3	1fa395e7b4b778727be2689cb7a6d7daf0621fb7137e6676a5ad5bdcd38e535e	b23d65317490044b	GUCY1A2+GUCY1B1	requires the beta1 H-NOX heme. Methylene blue acts by oxidising that heme, not by occupying an orthosteric pocket, so an apo pose does not test the mechanism
+c205aee6f291bd9c	ea823d9243e2a0e454c5de4c6e8ccf64891537800ff75e300518abcbfbe18725	db55037d12429f31	PTGS2	heme-dependent homodimer, membrane-anchored
+c3a8fd4818cb0c22	d86d005432604f166a701219e364b6dd6e978463be6eecf82030cf9e2e311049	e7a3b62f3b39849e	SYK	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+c6b59415eec36c66	98a87d7e1d491b0327c9fbce7f2aaa7d76d7449b56ed3a8f1a8223f8651bbf63	9f27c29cdc8b8d87	FLT1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+c81def15dfb34739	afbf48ec5dac2b0ffbf51c10fbea5e87bf7dca7446d7d38547abcbd256d159d6	e25ae7afed738e83	IMPDH1	IMP/NAD+ cofactor site; mycophenolic acid binds at the NAD site of the apo enzyme
+c81def15dfb34739	843da6c39daaa6bc3d1e01c06548526fd668213f64427eafc8caf1c03ef26d72	81b215869466df0b	IMPDH2	IMP/NAD+ cofactor site; mycophenolic acid binds at the NAD site of the apo enzyme
+c9cc493f50c2a343	6f4addd6309afbb9ebff0479636456c147d1f27f62dec1ea3c0a9b8c0aa88a4f	66e68e7473619dad	COMT	requires S-adenosylmethionine and Mg2+
+d1f52b6674feff68	6d308b887235b84686044ee4897b9215fa497513b3aefda24b94ff2872e2b451	9b3049877d0eed4b	PRKCA	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+d1f52b6674feff68	4abed449a4bfc677d1c74a59e73313bc49bc92b4c8757de8a72c55194117e13b	0092872effca87cb	PRKCB	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+d1f52b6674feff68	b311e7a70b0b37b75490bbc080eb90eb31903c47510ff1b668391e133bdb99f9	a4dcac0e0da5a377	PRKCD	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+d1f52b6674feff68	d07050784dd51d0ee57bd061dfdc4cc5308aabbbb9b3fae7ec1a2ae83c6ef323	0bebd9aba80e3408	PRKCE	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+d1f52b6674feff68	d6ea7cb94ac477df0565f24877c19213ea7820c43ac0e03b932899355a492dcb	a81dd0c7f9e001ab	PRKCG	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+d1f52b6674feff68	8914a85ec6625cb7fe3efe418471dbe4ae85292b7318290bd5cf9519ee4f7445	b2a7da6859dc617e	PRKCH	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+d1f52b6674feff68	b758341f2dae9c40772fc1d8df558a9cdcdef9df1aec84e07fd274a2fe7f356f	ae8fe78c05f52dc4	PRKCI	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+d1f52b6674feff68	ab06b331e2cd7656d6af0d3421a5f5bbb4972ab546fefa3067e6151419d7de48	04a504c18d84b6b0	PRKCQ	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+d1f52b6674feff68	1d4be9fc4e5bc8b5e2e903d0207aeeecfb1d1078cbf34b2f1ed6f28168781259	7ad32c14b4f07cfb	PRKCZ	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+d1f52b6674feff68	43b6adeca89d986d010725b9efb0dbc9b1061a00c28462cdce90d77e0727d842	70e068c101f33907	PRKD1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+d1f52b6674feff68	00316996c6d5497f4be8922b9ff708d2a1fafa9f7bb7aae01fbd0b640daa5302	49fd0e33d99dd1fb	PRKD3	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+d37ef1f6b805432c	76f08faf8fb75384e9a88ca8341d66c80d807b7347acf7e1b5b5ba06357a25fc	2a43f04f31103e3c	MAP2K1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+d3fe44c59459a51a	458b2eb7760f816cb32bb1bb5245c10a296f101aa73ffd67af5902cb01fa6a3d	d8f71ff5f238b031	NR3C1	nuclear receptor: the ligand-binding domain is the right construct, not the full-length protein
+d9adf93bef15993b	2de1c10ccdaf46492b948b1983bda24e6995d8b2828726e341612a3169d61ee5	cd98d02d26262491	HDAC6	Zn2+ in the catalytic site; HDAC inhibitors chelate it, and a default run has no zinc
+dcfd930e753ca5b2	0f2b08448a1d8db548f9c494a8cb14c434b158c964c3879f59b17cce22a3a685	9817f610763181f8	BLK	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+dcfd930e753ca5b2	2254f4bda7bbc5e098eb812fe93283843b3bec07439509eb0ab8a37c88035a95	9e0db653fbb22c47	FGR	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+dcfd930e753ca5b2	9e686878c9f2d18c0d6a6f381fab46c976b8e1519a8b0832550448e4241a6041	f547c996028374ad	FRK	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+dcfd930e753ca5b2	36b109f1b7fab6347dffdc8a9fc310587ac1edffc77697a5105c21064151a247	2cee818b425cfcb3	FYN	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+dcfd930e753ca5b2	f38eaedfe23e447b5d4e35cdd3feb494faef5bde5303c89c4cb0fce22e88d2ce	2009b8df05193f8b	HCK	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+dcfd930e753ca5b2	7563410c6277d23a9bb9013fb982c1b9a18357e5fcbf827be5faa6cec71181b6	6ff53a63587225df	LCK	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+dcfd930e753ca5b2	9d12b86d625a078729ce242ea72b05ac45c8c6cc2bff2b435aa66b6303cb2e82	960818101ee93dfb	LYN	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+dcfd930e753ca5b2	693fe017d1829c21b6c6ec9759c7cbdee0e3703a4b6ef152b4da88f235f77799	9b35f7f5fef5fc43	SRC	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+dcfd930e753ca5b2	b5d17910bb57f6a0028242ba87cf01823e4c03565011770dcb17db9a6ea4808c	c220edc2e8fe2000	SRMS	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+dcfd930e753ca5b2	c2b4ac5cd78a408623969846e61e796f604c69ba3850d62bd4f64aa33bf241d3	48538dca335dc899	YES1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+dd92b1a707236c9c	23a3c401fe05ebdc768967e2c0b9381e990c43823fd35a2b8d51eaa092c6373d	0122ddfa3cc1b68a	CACNA1C	very large multi-pass channel (~2000 aa); the dihydropyridine site sits at a domain III/IV membrane interface
+dd92b1a707236c9c	4fcaaf6d45965eba1716330752341945fbebc431ce670ee82ee2d55429b3118d	97af72096bb3c5b3	CACNA1D	very large multi-pass channel (~2000 aa); the dihydropyridine site sits at a domain III/IV membrane interface
+dd92b1a707236c9c	60dcfafcc4acea70763aabe440c97ded15fd059a7fd5f39c2b5620c5cead53e1	4cf0a7523c28fce3	CACNA1F	very large multi-pass channel (~2000 aa); the dihydropyridine site sits at a domain III/IV membrane interface
+dd92b1a707236c9c	91ca6496ae10281ca77e2b6b677f70386a741230e09f5febb9a7552ec15c155f	d72f4f3a1bf6df16	CACNA1S	very large multi-pass channel (~2000 aa); the dihydropyridine site sits at a domain III/IV membrane interface
+de0c72ad97cffbbb	197f077b9f863abf0ba5f29dfe3d94358d4d39c0b86c4c090a7580035bd56094	a0c80efcda2b409b	NR3C1	nuclear receptor: the ligand-binding domain is the right construct, not the full-length protein
+e536810ed11f85fb	98a87d7e1d491b0327c9fbce7f2aaa7d76d7449b56ed3a8f1a8223f8651bbf63	1caca01c17c07f98	FLT1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+e536810ed11f85fb	93932eb7b271d4cd6d6a349b596f132849e1d296ee2f81ded97d1b345a3a354a	4552d92627e76c49	FLT4	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+e536810ed11f85fb	8ee7f3bc8dacae452e38b56839cb19ed7ee94401502b2cc770114f3f33536f91	35cf157eb7b33c0d	KDR	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+e5707eeaaf7e1ce1	10bad210409124ff5051095c01f5d0bfbe529ac4a156c109425d7d4b3cd57687	0bf1e717e7cac0d9	HDAC2	Zn2+ in the catalytic site; HDAC inhibitors chelate it, and a default run has no zinc
+ede751af3ab5e001	3e92f76a52007801cf3d2440d1316b9f323ed571d4bf461c216e8c26accb0354	b33f3d658f20815a	FLT1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+ede751af3ab5e001	48fbfa82852eb92caa240ae83df241eca0ed11eb7c2e1e51a7f514d0b8d787ce	46f734b7b3262acb	FLT4	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+ede751af3ab5e001	e5c4f171df50b35c0fab36b7bbd0dace596c53e6e80e75a7fa97e4a7876a2a7c	a76bb239c6573a33	KDR	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+f15b089b02bbca0a	677ed42fd68d36b716521900e979839382b557453d8cb10c8d7a5b4aaf9feae6	41ee172696f0db19	JAK1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+f1e60ad60fbf5f66	2b6af2a139a2c6afed4a9c1f79d58916ac980040d6fead8da5745ad31c271fa4	a48a92cf659a75db	SRD5A1	NADPH-dependent membrane enzyme
+f1e60ad60fbf5f66	ee3f37fcc5830e7e141704e37c9c6640a7cea4be0f38510697cf53f5ee6ffb79	221ef720e0c36723	SRD5A2	NADPH-dependent membrane enzyme
+f1e60ad60fbf5f66	75118e4dbad99c688d9e119b55128869256c0430312d7e1bd36982e475495e1b	d5ef52505782ba6f	SRD5A3	NADPH-dependent membrane enzyme
+f5560952e50e66de	814e0651e86e9a0910a21250112a6832d3c12f254386d208cdf7f7063ab95bc6	5c134c340dc33616	NR3C1	nuclear receptor: the ligand-binding domain is the right construct, not the full-length protein
+f7796aee67e35d6c	34d07165f5156cb65986066cf241535adc88afdb1dc3de5329877c5436da9d4b	00bf2904db6c46d6	ALK	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+f7fdfd18344dc86f	0858c59b07bde609400763ea55781eff00676cc44045c50b7a2cfe19c2c39e08	a3be42d274e51241	ATP1A1+ATP1B1	membrane protein; the physiological site depends on the E2P state with Mg2+ and K+ occlusion, which a default prediction does not reproduce
+f7fdfd18344dc86f	82c0b156279875286f12ac3267c30b784d8f260c9878957f70de20fbf850dbb4	688dffd007e89430	ATP1A2+ATP1B1	membrane protein; the physiological site depends on the E2P state with Mg2+ and K+ occlusion, which a default prediction does not reproduce
+f7fdfd18344dc86f	a20246d627e527ab8f3792408858612df932e70d1c42896a89453962b1d72a3b	40df5a18f75e34a4	ATP1A3+ATP1B1	membrane protein; the physiological site depends on the E2P state with Mg2+ and K+ occlusion, which a default prediction does not reproduce
+f8db13b93918ac52	714c38863deb0458a0e8259e3612e89aa19e2c409c7c843e477ace858f7825ff	34f90215647c9c49	ATP1A1+ATP1B1	membrane protein; the physiological site depends on the E2P state with Mg2+ and K+ occlusion, which a default prediction does not reproduce
+f8db13b93918ac52	93dfbb2400418796f507048de0aae4c334fe2fd2903b9b7b9c1c4773660f2f06	fb6ff6cdd51c6d72	ATP1A2+ATP1B1	membrane protein; the physiological site depends on the E2P state with Mg2+ and K+ occlusion, which a default prediction does not reproduce
+f8db13b93918ac52	2b399a19e7b98e174f7036873d5ad0f313f1a3615acaeed6fd822ad0a7bf90a8	5be0bae772c5c50a	ATP1A3+ATP1B1	membrane protein; the physiological site depends on the E2P state with Mg2+ and K+ occlusion, which a default prediction does not reproduce
+fa1beb546a33eae8	1e57baf4c240c2447f6641484e4b1994a2ae9481abb4ae492ddafeb72de07989	aaf7c2f67f2bd8bb	NR3C1	nuclear receptor: the ligand-binding domain is the right construct, not the full-length protein
+fa9cfbcfd1592710	789cefe0443126d6491b2e37fa70679700c21b0bcbf3ed1ec22280baa8530e0b	53797ee174c9c211	FLT1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+fa9cfbcfd1592710	36b4a0e0a580912ddf676eb478e7b78dc76c71872f42799148a7e1b543c56069	b8e81dc570c700a7	FLT4	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+fa9cfbcfd1592710	8f57bc2413b5bce4231942bb6ff91d124739561d76af5aca85ab3907148672ae	4d6a04ed33af1888	KDR	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+faeeccf91d71494a	0321fe0e5deb3749f3815777e45f7b4c5b20552b400552da9807a4dd95d7d985	de03ae967a50beed	EGFR	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+
+fb137196de6d3b03	7032c28034c971b258b8158e90367c6c590eeda935703e8c4edb750abb97c8e7	4ef2bc64faa263d5	HTR2A	class A GPCR: membrane protein, and the active state depends on G-protein coupling
+febe4d3e6f3b7305	ac5ea4ee3881325af3575f00ce908ae90d94a4e3dc1e9b5d448719d50364a0e2	5440b7fe153356b6	MAP2K1	ATP-site ligand: the pocket is normally occupied by ATP/Mg2+

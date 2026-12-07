@@ -1,0 +1,619 @@
+unit	window	n_ranked	tail_size	gene_rank	bottom_rank	arm	pert_id	cmap_name	fda_ingredient	chemical_entity_id	layered_genes	rev_gene	target_unit_id	review_status	n_constructs	n_scored	median_log10_IC50_uM	median_binder_probability	median_ligand_iptm	review_note
+BLCA-basal-squamous-like	late	1	5	1	1	both	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	0.674528	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+BRCA-Basal	early	42	10	1	42	top	BRD-K19687926	lapatinib	LAPATINIB DITOSYLATE	BCFGMOOMADDAQU-UHFFFAOYSA-N	EGFR	0.490202	bfc93a2ccb2b53fa	jobs_built	1	0				single annotated protein
+BRCA-Basal	early	42	10	2	41	top	BRD-K51544265	cabozantinib	CABOZANTINIB	ONIQOQHATWINJY-UHFFFAOYSA-N	KDR	0.369259	b5a401fc7c228ca8	jobs_built	1	0				single annotated protein
+BRCA-Basal	early	42	10	3	40	top	BRD-A35588707	teniposide	TENIPOSIDE	NRUKOCRGYNPUPR-OQMCATNJSA-N	TOP2A|TOP2B	0.27486	ffde3f59ec346d23	blocked_mechanism_not_representable	0	0				Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.
+BRCA-Basal	early	42	10	4	39	top	BRD-K56343971	vemurafenib	VEMURAFENIB	GPXBXXGIAQBQNI-UHFFFAOYSA-N	BRAF	0.220355	756ad14c113e4662	jobs_built	1	0				single annotated protein
+BRCA-Basal	early	42	10	5	38	top	BRD-A02579693	etoposide	ETOPOSIDE	DOXHGVQIEQIIIV-UHFFFAOYSA-N	TOP2A|TOP2B	0.210024	943a37cc94784813	blocked_mechanism_not_representable	0	0				Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.
+BRCA-Basal	early	42	10	6	37	top	BRD-K28143534	cyproheptadine	CYPROHEPTADINE HYDROCHLORIDE	JJCFRYNCJDLXIK-UHFFFAOYSA-N	HRH1	0.16277	0e39dbdfcb6be7aa	needs_target_review	0	0				
+BRCA-Basal	early	42	10	7	36	top	BRD-K30240666	clemastine	CLEMASTINE FUMARATE	YNNUSGIPVFPVBX-NHCUHLMSSA-N	HRH1	0.146725	cb28dd675a17bf21	needs_target_review	0	0				
+BRCA-Basal	early	42	10	8	35	top	BRD-K19034817	pacritinib	PACRITINIB CITRATE	HWXVIOGONBBTBY-ONEGZZNKSA-N	IRAK1	0.140515	7aa4b54aae32abfa	needs_target_review	0	0				
+BRCA-Basal	early	42	10	9	34	top	BRD-M64432851	sunitinib	SUNITINIB MALATE	WINHZLLDWRZWRT-ATVHPVEESA-N	RET	0.114912	478f421ed8db1ea0	needs_target_review	0	0				
+BRCA-Basal	early	42	10	10	33	top	BRD-K76723084	isotretinoin	ISOTRETINOIN	SHGAZHPCJJPHSC-XFYACQKRSA-N	RARA|RARB|RARG	0.105017	53a4c0a8d9544c99	needs_target_review	0	0				
+BRCA-Basal	early	42	10	33	10	bottom	BRD-K93754473	tamoxifen	TAMOXIFEN CITRATE	NKANXQFJJICGDU-QPLCGJKRSA-N	ESRRG	-0.180005	de6af4b9b889763b	needs_target_review	0	0				
+BRCA-Basal	early	42	10	34	9	bottom	BRD-K77625799	vandetanib	VANDETANIB	UHTHHESEBZOYNR-UHFFFAOYSA-N	RET	-0.188138	a08d33595f3a2a7d	jobs_built	1	0				single annotated protein
+BRCA-Basal	early	42	10	35	8	bottom	BRD-K13646352	midostaurin	MIDOSTAURIN	BMGQWWVMWDBQGC-IIFHNQTCSA-N	KDR	-0.198293	20d8af7223bfd007	needs_target_review	0	0				
+BRCA-Basal	early	42	10	36	7	bottom	BRD-K49810818	sorafenib	SORAFENIB TOSYLATE	CGFGJVMEGKQFPL-UHFFFAOYSA-N	RET	-0.199005	ace5b7463a32961b	needs_target_review	0	0				
+BRCA-Basal	early	42	10	37	6	bottom	BRD-K18910433	estradiol	ESTRADIOL	VOXZDWNPVJITMN-ZBRFXRBCSA-N	ESR1	-0.219568	4fc94b1cfdd2bd97	needs_target_review	0	0				
+BRCA-Basal	early	42	10	38	5	bottom	BRD-K20285085	fostamatinib	FOSTAMATINIB DISODIUM	NHHQJBCNYHBUSI-UHFFFAOYSA-N	SYK	-0.234938	c3a8fd4818cb0c22	jobs_built	1	0				single annotated protein
+BRCA-Basal	early	42	10	39	4	bottom	BRD-K81418486	vorinostat	VORINOSTAT	WAEXFXRVDQXREF-UHFFFAOYSA-N	HDAC1	-0.250587	41e24822e8ebe749	jobs_built	1	0				single annotated protein
+BRCA-Basal	early	42	10	40	3	bottom	BRD-K53972329	ruxolitinib	RUXOLITINIB PHOSPHATE	HFNKQEVNSGCOJV-OAHLLOKOSA-N	TYK2	-0.268835	5b56d49f01c96486	needs_target_review	0	0				
+BRCA-Basal	early	42	10	41	2	bottom	BRD-K74514084	pazopanib	PAZOPANIB HYDROCHLORIDE	CUIHSIWYWATEQL-UHFFFAOYSA-N	FGFR1	-0.28633	0ec77112eacc8cf0	needs_target_review	0	0				
+BRCA-Basal	early	42	10	42	1	bottom	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	EGFR	-0.321661	155c74c471173092	jobs_built	1	0				single annotated protein
+BRCA-Basal	late	62	10	1	62	top	BRD-K19687926	lapatinib	LAPATINIB DITOSYLATE	BCFGMOOMADDAQU-UHFFFAOYSA-N	EGFR	0.488715	bfc93a2ccb2b53fa	jobs_built	1	0				single annotated protein
+BRCA-Basal	late	62	10	2	61	top	BRD-A57382968	piroxicam	PIROXICAM	MNSCVRXKDINXEY-UHFFFAOYSA-N	PTGS1|PTGS2	0.426113	25d931355e09ca6f	jobs_built	2	0				target-family annotation: each paralog is a separate candidate job
+BRCA-Basal	late	62	10	3	60	top	BRD-A66559694	naltrexone	NALTREXONE HYDROCHLORIDE	DQCKKXVULJGBQN-PODIIYFMSA-N	OPRD1|OPRK1|OPRM1	0.424377	74cc9f06735bad96	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+BRCA-Basal	late	62	10	4	59	top	BRD-A35588707	teniposide	TENIPOSIDE	NRUKOCRGYNPUPR-OQMCATNJSA-N	TOP2A|TOP2B	0.391137	ffde3f59ec346d23	blocked_mechanism_not_representable	0	0				Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.
+BRCA-Basal	late	62	10	5	58	top	BRD-K12994359	valdecoxib	VALDECOXIB	LNPDTQAFDNKSHK-UHFFFAOYSA-N	PTGS2	0.385931	c205aee6f291bd9c	jobs_built	1	0				single annotated protein
+BRCA-Basal	late	62	10	6	57	top	BRD-K70301465	ibrutinib	IBRUTINIB	XYFPWWZEPKGCCK-GOSISDBHSA-N	BTK	0.368459	61a26b9f7fa39a92	needs_target_review	0	0				
+BRCA-Basal	late	62	10	7	56	top	BRD-K70401845	erlotinib	ERLOTINIB HYDROCHLORIDE	AAKJLRGGTJKAMG-UHFFFAOYSA-N	EGFR	0.361401	18e22c3e26fac49d	jobs_built	1	0				single annotated protein
+BRCA-Basal	late	62	10	8	55	top	BRD-K49328571	dasatinib	DASATINIB	ZBNZXTGUTAYRHI-UHFFFAOYSA-N	BLK|FGR|FRK|FYN|HCK|LCK|LYN|SRC|SRMS|YES1	0.357508	dcfd930e753ca5b2	jobs_built	10	0				target-family annotation: each paralog is a separate candidate job
+BRCA-Basal	late	62	10	9	54	top	BRD-K77625799	vandetanib	VANDETANIB	UHTHHESEBZOYNR-UHFFFAOYSA-N	RET	0.357449	a08d33595f3a2a7d	jobs_built	1	0				single annotated protein
+BRCA-Basal	late	62	10	10	53	top	BRD-K78431006	crizotinib	CRIZOTINIB	KTEIFNKAUNYNJU-GFCCVEGCSA-N	MST1R	0.351424	6b4b5348863f0834	needs_target_review	0	0				
+BRCA-Basal	late	62	10	53	10	bottom	BRD-A70858459	estramustine	ESTRAMUSTINE PHOSPHATE SODIUM	FRPJXPJMRWBBIH-ZZSVNSIZSA-N	MAP2	-0.190126	9c22152e86ec72fe	needs_target_review	0	0				
+BRCA-Basal	late	62	10	54	9	bottom	BRD-A36010170	amcinonide	AMCINONIDE	ILKJAFIWWBXGDU-ZYDCGBIBSA-N	NR3C1	-0.193978	cc43a3cddc997532	needs_target_review	0	0				
+BRCA-Basal	late	62	10	55	8	bottom	BRD-K89732114	trifluoperazine	TRIFLUOPERAZINE HYDROCHLORIDE	ZEWQUBUPAILYHI-UHFFFAOYSA-N	HTR2C	-0.207718	0379d8ac8e00b362	needs_target_review	0	0				
+BRCA-Basal	late	62	10	56	7	bottom	BRD-K81272440	dantrolene	DANTROLENE SODIUM	OZOMQRBLCMDCEG-VIZOYTHASA-N	RYR1	-0.219472	5d03042d43834490	needs_target_review	0	0				
+BRCA-Basal	late	62	10	57	6	bottom	BRD-K29968218	KX-2391	TIRBANIBULIN	HUNGUWOZPQBXGX-UHFFFAOYSA-N	SRC	-0.225162	5415986d39a6d6a6	needs_target_review	0	0				
+BRCA-Basal	late	62	10	58	5	bottom	BRD-K93918653	quizartinib	QUIZARTINIB DIHYDROCHLORIDE	CVWXJKQAOSCOAB-UHFFFAOYSA-N	RET	-0.236121	c4cb8775983a5547	needs_target_review	0	0				
+BRCA-Basal	late	62	10	59	4	bottom	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	-0.247271	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+BRCA-Basal	late	62	10	60	3	bottom	BRD-A84174393	meloxicam	MELOXICAM	ZAHQBPYQBHTECE-UHFFFAOYSA-N	PTGS2	-0.258228	1da3fbe26834dd72	needs_target_review	0	0				
+BRCA-Basal	late	62	10	61	2	bottom	BRD-K64052750	gefitinib	GEFITINIB	XGALLCVXEZPNRQ-UHFFFAOYSA-N	EGFR	-0.402507	c8d52242ef744b80	needs_target_review	0	0				
+BRCA-Basal	late	62	10	62	1	bottom	BRD-A48430263	pioglitazone	PIOGLITAZONE HYDROCHLORIDE	HYAFETHFCAUJAY-UHFFFAOYSA-N	PPARG	-0.486044	8eede4122d70c2dd	jobs_built	1	0				single annotated protein
+BRCA-Her2	early	56	10	1	56	top	BRD-K54997624	alpelisib	ALPELISIB	STUWGJZDJHPWGZ-LBPRGKRZSA-N	PIK3CA	0.453204	a05eceabf063c1ec	jobs_built	1	0				single annotated protein
+BRCA-Her2	early	56	10	2	55	top	BRD-K19687926	lapatinib	LAPATINIB DITOSYLATE	BCFGMOOMADDAQU-UHFFFAOYSA-N	ERBB2	0.37053	0831483c869f5e28	jobs_built	1	0				single annotated protein
+BRCA-Her2	early	56	10	3	54	top	BRD-K99023089	AZD-5363	CAPIVASERTIB	JDUBGYFRJFOXQC-KRWDZBQOSA-N	AKT1|AKT2|AKT3	0.312819	03cf570d62c35c5c	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+BRCA-Her2	early	56	10	4	53	top	BRD-K29950728	clomifene	CLOMIPHENE CITRATE	GKIRPKYJQBWNGO-QPLCGJKRSA-N	ESR1	0.29563	8e5de8c5bb0cb0b5	jobs_built	1	0				single annotated protein
+BRCA-Her2	early	56	10	5	52	top	BRD-A23359898	sibutramine	SIBUTRAMINE HYDROCHLORIDE	UNAANXDKBXWMLN-UHFFFAOYSA-N	SLC6A4	0.228964	1408afe043455823	jobs_built	1	0				single annotated protein
+BRCA-Her2	early	56	10	6	51	top	BRD-K99964838	bosutinib	BOSUTINIB MONOHYDRATE	UBPYILGKFZZVDX-UHFFFAOYSA-N	ABL1	0.200913	048f133459dc7e82	needs_target_review	0	0				
+BRCA-Her2	early	56	10	7	50	top	BRD-K16406336	methylene-blue	METHYLENE BLUE	RBTBFTRPCNLSDE-UHFFFAOYSA-N	GUCY1A1|GUCY1A2|GUCY1B1|GUCY1B2	0.197633	c12640d60ae5a8b3	jobs_built	2	0				Soluble guanylate cyclase is an obligate alpha/beta heterodimer; neither subunit is a functional target alone.
+BRCA-Her2	early	56	10	8	49	top	BRD-M64432851	sunitinib	SUNITINIB MALATE	WINHZLLDWRZWRT-ATVHPVEESA-N	FLT3	0.170298	aa0c3c33133e63ae	jobs_built	1	0				Same verified ligand and target set as 88bfe9de7e186d5c. single annotated protein
+BRCA-Her2	early	56	10	9	48	top	BRD-A35588707	teniposide	TENIPOSIDE	NRUKOCRGYNPUPR-OQMCATNJSA-N	TOP2A|TOP2B	0.156474	ffde3f59ec346d23	blocked_mechanism_not_representable	0	0				Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.
+BRCA-Her2	early	56	10	10	47	top	BRD-K76723084	isotretinoin	ISOTRETINOIN	SHGAZHPCJJPHSC-XFYACQKRSA-N	RARA|RARB|RARG	0.150805	53a4c0a8d9544c99	needs_target_review	0	0				
+BRCA-Her2	early	56	10	47	10	bottom	BRD-K74514084	pazopanib	PAZOPANIB HYDROCHLORIDE	CUIHSIWYWATEQL-UHFFFAOYSA-N	CSF1R	-0.117212	848d0ba4a164c080	needs_target_review	0	0				
+BRCA-Her2	early	56	10	48	9	bottom	BRD-K93918653	quizartinib	QUIZARTINIB DIHYDROCHLORIDE	CVWXJKQAOSCOAB-UHFFFAOYSA-N	RET	-0.139748	c4cb8775983a5547	needs_target_review	0	0				
+BRCA-Her2	early	56	10	49	8	bottom	BRD-K12502280	TG-101348	FEDRATINIB HYDROCHLORIDE	JOOXLOJCABQBSG-UHFFFAOYSA-N	FLT3	-0.148854	26e1097691260b26	jobs_built	1	0				single annotated protein
+BRCA-Her2	early	56	10	50	7	bottom	BRD-K77625799	vandetanib	VANDETANIB	UHTHHESEBZOYNR-UHFFFAOYSA-N	EGFR|ERBB2|ERBB3|ERBB4	-0.156134	2fbdfefd4405973b	needs_target_review	0	0				
+BRCA-Her2	early	56	10	51	6	bottom	BRD-K18910433	estradiol	ESTRADIOL	VOXZDWNPVJITMN-ZBRFXRBCSA-N	ESR1	-0.16693	4fc94b1cfdd2bd97	needs_target_review	0	0				
+BRCA-Her2	early	56	10	52	5	bottom	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	ERBB2	-0.173055	07ef10d2b1dfeb81	jobs_built	1	0				single annotated protein
+BRCA-Her2	early	56	10	53	4	bottom	BRD-K93754473	tamoxifen	TAMOXIFEN CITRATE	NKANXQFJJICGDU-QPLCGJKRSA-N	ESR1	-0.235561	a9fc804b66f91312	needs_target_review	0	0				
+BRCA-Her2	early	56	10	54	3	bottom	BRD-K81418486	vorinostat	VORINOSTAT	WAEXFXRVDQXREF-UHFFFAOYSA-N	HDAC2	-0.252679	e5707eeaaf7e1ce1	jobs_built	1	0				single annotated protein
+BRCA-Her2	early	56	10	55	2	bottom	BRD-K20285085	fostamatinib	FOSTAMATINIB DISODIUM	NHHQJBCNYHBUSI-UHFFFAOYSA-N	SYK	-0.297606	c3a8fd4818cb0c22	jobs_built	1	0				single annotated protein
+BRCA-Her2	early	56	10	56	1	bottom	BRD-K71289571	zafirlukast	ZAFIRLUKAST	YEEZWCHGZNKEEK-UHFFFAOYSA-N	CYSLTR1	-0.368956	af3d0d9e5e15ed5b	jobs_built	1	0				single annotated protein
+BRCA-Her2	late	77	10	1	77	top	BRD-K70464547	sertraline	SERTRALINE HYDROCHLORIDE	VGKDLMBJGBXTGI-YVEFUNNKSA-N	SLC6A4	0.337291	6b6b4c3644cf3cb0	jobs_built	1	0				single annotated protein
+BRCA-Her2	late	77	10	2	76	top	BRD-K86307448	allopurinol	ALLOPURINOL	OFCNXPDARWKPPY-UHFFFAOYSA-N	XDH	0.283087	0410dd0936f54294	jobs_built	1	0				single annotated protein
+BRCA-Her2	late	77	10	3	75	top	BRD-K99023089	AZD-5363	CAPIVASERTIB	JDUBGYFRJFOXQC-KRWDZBQOSA-N	AKT1|AKT2|AKT3	0.263124	03cf570d62c35c5c	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+BRCA-Her2	late	77	10	4	74	top	BRD-K42828737	sunitinib	SUNITINIB MALATE	WINHZLLDWRZWRT-ATVHPVEESA-N	FLT3	0.242296	88bfe9de7e186d5c	jobs_built	1	0				single annotated protein
+BRCA-Her2	late	77	10	5	73	top	BRD-K19687926	lapatinib	LAPATINIB DITOSYLATE	BCFGMOOMADDAQU-UHFFFAOYSA-N	ERBB2	0.235299	0831483c869f5e28	jobs_built	1	0				single annotated protein
+BRCA-Her2	late	77	10	6	72	top	BRD-A79768653	sirolimus	SIROLIMUS	QFJCIRLUMZQUOT-XWBLMERNSA-N	FKBP1A	0.213851	98b0ea5a70798505	needs_target_review	0	0				
+BRCA-Her2	late	77	10	7	71	top	BRD-K13154216	everolimus	EVEROLIMUS	HKVAMNSJSFKALM-MUKRYTAKSA-N	FKBP1A	0.202252	0330d077a4a7ad6a	needs_target_review	0	0				
+BRCA-Her2	late	77	10	8	70	top	BRD-K76841105	tazarotene	TAZAROTENE	OGQICQVSFDPSEI-UHFFFAOYSA-N	RARA|RARB|RARG	0.197085	09b32d42b161a8cb	needs_target_review	0	0				
+BRCA-Her2	late	77	10	9	69	top	BRD-K44227013	ponatinib	PONATINIB HYDROCHLORIDE	PHXJVRSECIGDHY-UHFFFAOYSA-N	ABL1	0.190207	805e66fcfa0f3908	needs_target_review	0	0				
+BRCA-Her2	late	77	10	10	68	top	BRD-K16730910	regorafenib	REGORAFENIB	FNHKPVJBJVTLMP-UHFFFAOYSA-N	FRK	0.18314	6f579c45c24ee2e8	needs_target_review	0	0				
+BRCA-Her2	late	77	10	68	10	bottom	BRD-K81709173	halcinonide	HALCINONIDE	MUQNGPZZQDCDFT-JNQJZLCISA-N	NR3C1	-0.1255	deea33e999e8f65b	needs_target_review	0	0				
+BRCA-Her2	late	77	10	69	9	bottom	BRD-K88560311	rucaparib	RUCAPARIB CAMSYLATE	HMABYWSNWIZPAG-UHFFFAOYSA-N	PARP1|PARP2|PARP3	-0.131124	759ef3b1c7b84594	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+BRCA-Her2	late	77	10	70	8	bottom	BRD-K28143534	cyproheptadine	CYPROHEPTADINE HYDROCHLORIDE	JJCFRYNCJDLXIK-UHFFFAOYSA-N	HRH1	-0.13512	0e39dbdfcb6be7aa	needs_target_review	0	0				
+BRCA-Her2	late	77	10	71	7	bottom	BRD-K47832606	floxuridine	FLOXURIDINE	ODKNJVUHOIMIIZ-RRKCRQDMSA-N	TYMS	-0.142389	41226f0b55c1abf6	needs_target_review	0	0				
+BRCA-Her2	late	77	10	72	6	bottom	BRD-K79254416	decitabine	DECITABINE	XAUDJQYHKZQPEU-KVQBGUIXSA-N	DNMT3A	-0.171633	875dd3b48e4c4ed5	needs_target_review	0	0				
+BRCA-Her2	late	77	10	73	5	bottom	BRD-K20285085	fostamatinib	FOSTAMATINIB DISODIUM	NHHQJBCNYHBUSI-UHFFFAOYSA-N	SYK	-0.183287	c3a8fd4818cb0c22	jobs_built	1	0				single annotated protein
+BRCA-Her2	late	77	10	74	4	bottom	BRD-K93918653	quizartinib	QUIZARTINIB DIHYDROCHLORIDE	CVWXJKQAOSCOAB-UHFFFAOYSA-N	RET	-0.186618	c4cb8775983a5547	needs_target_review	0	0				
+BRCA-Her2	late	77	10	75	3	bottom	BRD-K89732114	trifluoperazine	TRIFLUOPERAZINE HYDROCHLORIDE	ZEWQUBUPAILYHI-UHFFFAOYSA-N	HTR2C	-0.199702	0379d8ac8e00b362	needs_target_review	0	0				
+BRCA-Her2	late	77	10	76	2	bottom	BRD-K81528515	nilotinib	NILOTINIB HYDROCHLORIDE	HHZIURLSWUIHRB-UHFFFAOYSA-N	ABL1	-0.229008	09068bef0dd6f497	needs_target_review	0	0				
+BRCA-Her2	late	77	10	77	1	bottom	BRD-A48430263	pioglitazone	PIOGLITAZONE HYDROCHLORIDE	HYAFETHFCAUJAY-UHFFFAOYSA-N	PPARG	-0.29312	8eede4122d70c2dd	jobs_built	1	0				single annotated protein
+BRCA-LumA	early	47	10	1	47	top	BRD-K54997624	alpelisib	ALPELISIB	STUWGJZDJHPWGZ-LBPRGKRZSA-N	PIK3CA	0.405474	a05eceabf063c1ec	jobs_built	1	0				single annotated protein
+BRCA-LumA	early	47	10	2	46	top	BRD-K29950728	clomifene	CLOMIPHENE CITRATE	GKIRPKYJQBWNGO-QPLCGJKRSA-N	ESR1	0.34216	8e5de8c5bb0cb0b5	jobs_built	1	0				single annotated protein
+BRCA-LumA	early	47	10	3	45	top	BRD-A23359898	sibutramine	SIBUTRAMINE HYDROCHLORIDE	UNAANXDKBXWMLN-UHFFFAOYSA-N	SLC6A4	0.274747	1408afe043455823	jobs_built	1	0				single annotated protein
+BRCA-LumA	early	47	10	4	44	top	BRD-K99964838	bosutinib	BOSUTINIB MONOHYDRATE	UBPYILGKFZZVDX-UHFFFAOYSA-N	LYN	0.232959	a00c8c10e6ef07e2	jobs_built	1	0				single annotated protein
+BRCA-LumA	early	47	10	5	43	top	BRD-K19687926	lapatinib	LAPATINIB DITOSYLATE	BCFGMOOMADDAQU-UHFFFAOYSA-N	ERBB2	0.219438	0831483c869f5e28	jobs_built	1	0				single annotated protein
+BRCA-LumA	early	47	10	6	42	top	BRD-A90490067	fulvestrant	FULVESTRANT	VWUXBMIQPBEWFH-UHFFFAOYSA-N	ESR1	0.194198	1b0c5de3eec839b2	needs_target_review	0	0				
+BRCA-LumA	early	47	10	7	41	top	BRD-K99023089	AZD-5363	CAPIVASERTIB	JDUBGYFRJFOXQC-KRWDZBQOSA-N	AKT1|AKT2|AKT3	0.166995	03cf570d62c35c5c	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+BRCA-LumA	early	47	10	8	40	top	BRD-K23478508	digoxin	DIGOXIN	LTMHDMANZUZIPE-PUGKRICDSA-N	ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2	0.141826	74f68eafd17ac22c	needs_target_review	0	0				
+BRCA-LumA	early	47	10	9	39	top	BRD-K28143534	cyproheptadine	CYPROHEPTADINE HYDROCHLORIDE	JJCFRYNCJDLXIK-UHFFFAOYSA-N	HRH1	0.117775	0e39dbdfcb6be7aa	needs_target_review	0	0				
+BRCA-LumA	early	47	10	10	38	top	BRD-A02579693	etoposide	ETOPOSIDE	DOXHGVQIEQIIIV-UHFFFAOYSA-N	TOP2A|TOP2B	0.116967	943a37cc94784813	blocked_mechanism_not_representable	0	0				Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.
+BRCA-LumA	early	47	10	38	10	bottom	BRD-K12994359	valdecoxib	VALDECOXIB	LNPDTQAFDNKSHK-UHFFFAOYSA-N	PTGS2	-0.135723	c205aee6f291bd9c	jobs_built	1	0				single annotated protein
+BRCA-LumA	early	47	10	39	9	bottom	BRD-K27062708	chlorotrianisene	CHLOROTRIANISENE	BFPSDSIWYFKGBC-UHFFFAOYSA-N	ESR1	-0.139707	afb39648189c0507	needs_target_review	0	0				
+BRCA-LumA	early	47	10	40	8	bottom	BRD-K12502280	TG-101348	FEDRATINIB HYDROCHLORIDE	JOOXLOJCABQBSG-UHFFFAOYSA-N	FLT3	-0.142024	26e1097691260b26	jobs_built	1	0				single annotated protein
+BRCA-LumA	early	47	10	41	7	bottom	BRD-K81418486	vorinostat	VORINOSTAT	WAEXFXRVDQXREF-UHFFFAOYSA-N	HDAC1	-0.156141	41e24822e8ebe749	jobs_built	1	0				single annotated protein
+BRCA-LumA	early	47	10	42	6	bottom	BRD-K20285085	fostamatinib	FOSTAMATINIB DISODIUM	NHHQJBCNYHBUSI-UHFFFAOYSA-N	SYK	-0.166307	c3a8fd4818cb0c22	jobs_built	1	0				single annotated protein
+BRCA-LumA	early	47	10	43	5	bottom	BRD-K63828191	raloxifene	RALOXIFENE HYDROCHLORIDE	GZUITABIAKMVPG-UHFFFAOYSA-N	ESR1	-0.169439	ebd2f2a741116a56	needs_target_review	0	0				
+BRCA-LumA	early	47	10	44	4	bottom	BRD-K77625799	vandetanib	VANDETANIB	UHTHHESEBZOYNR-UHFFFAOYSA-N	EGFR|ERBB2|ERBB3|ERBB4	-0.189239	2fbdfefd4405973b	needs_target_review	0	0				
+BRCA-LumA	early	47	10	45	3	bottom	BRD-K93754473	tamoxifen	TAMOXIFEN CITRATE	NKANXQFJJICGDU-QPLCGJKRSA-N	ESR1	-0.226024	a9fc804b66f91312	needs_target_review	0	0				
+BRCA-LumA	early	47	10	46	2	bottom	BRD-K78431006	crizotinib	CRIZOTINIB	KTEIFNKAUNYNJU-GFCCVEGCSA-N	ROS1	-0.247528	8bc20a5a447fdd50	jobs_built	1	0				single annotated protein
+BRCA-LumA	early	47	10	47	1	bottom	BRD-K71289571	zafirlukast	ZAFIRLUKAST	YEEZWCHGZNKEEK-UHFFFAOYSA-N	CYSLTR1	-0.380289	af3d0d9e5e15ed5b	jobs_built	1	0				single annotated protein
+BRCA-LumA	late	67	10	1	67	top	BRD-A62525898	prednisone	PREDNISONE	XOFYZVNMUHMLCC-BDQMTFAOSA-N	NR3C1	0.252315	4bc60a162afc1675	jobs_built	1	0				single annotated protein
+BRCA-LumA	late	67	10	2	66	top	BRD-A53176877	methylprednisolone	METHYLPREDNISOLONE SODIUM SUCCINATE	VHRSUDSXCMQTMA-IETLARDKSA-N	NR3C1	0.214863	f5560952e50e66de	jobs_built	1	0				single annotated protein
+BRCA-LumA	late	67	10	3	65	top	BRD-K42828737	sunitinib	SUNITINIB MALATE	WINHZLLDWRZWRT-ATVHPVEESA-N	FLT3	0.202935	88bfe9de7e186d5c	jobs_built	1	0				single annotated protein
+BRCA-LumA	late	67	10	4	64	top	BRD-K70464547	sertraline	SERTRALINE HYDROCHLORIDE	VGKDLMBJGBXTGI-YVEFUNNKSA-N	SLC6A4	0.168305	6b6b4c3644cf3cb0	jobs_built	1	0				single annotated protein
+BRCA-LumA	late	67	10	5	63	top	BRD-K86307448	allopurinol	ALLOPURINOL	OFCNXPDARWKPPY-UHFFFAOYSA-N	XDH	0.165363	0410dd0936f54294	jobs_built	1	0				single annotated protein
+BRCA-LumA	late	67	10	6	62	top	BRD-A69951442	dexamethasone	DEXAMETHASONE	UREBDLICKHMUKA-HIERVMNKSA-N	NR3C1	0.160609	972f564de4a5db1a	needs_target_review	0	0				
+BRCA-LumA	late	67	10	7	61	top	BRD-K99023089	AZD-5363	CAPIVASERTIB	JDUBGYFRJFOXQC-KRWDZBQOSA-N	AKT1|AKT2|AKT3	0.160446	03cf570d62c35c5c	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+BRCA-LumA	late	67	10	8	60	top	BRD-A62025033	temsirolimus	TEMSIROLIMUS	CBPNZQVSJQDFBE-WEDGMEQVSA-N	FKBP1A	0.134832	9bdba44c0d54fb1e	needs_target_review	0	0				
+BRCA-LumA	late	67	10	9	59	top	BRD-A37780065	triamcinolone	TRIAMCINOLONE	GFNANZIMVAIWHM-MGVPRKGPSA-N	NR3C1	0.120168	345ef331c6ad883a	needs_target_review	0	0				
+BRCA-LumA	late	67	10	10	58	top	BRD-K62310379	fluticasone-propionate	FLUTICASONE PROPIONATE	WMWTYOKRWGGJOA-CENSZEJFSA-N	NR3C1	0.0975863	17befdad0768d651	needs_target_review	0	0				
+BRCA-LumA	late	67	10	58	10	bottom	BRD-K77625799	vandetanib	VANDETANIB	UHTHHESEBZOYNR-UHFFFAOYSA-N	EGFR|ERBB2|ERBB3|ERBB4	-0.152039	2fbdfefd4405973b	needs_target_review	0	0				
+BRCA-LumA	late	67	10	59	9	bottom	BRD-A22032524	amlodipine	AMLODIPINE BESYLATE	HTIQEAQVCYTUBX-UHFFFAOYSA-N	CACNA1C|CACNA1D|CACNA1F|CACNA1S	-0.153802	0b73c6915ca0145d	needs_target_review	0	0				
+BRCA-LumA	late	67	10	60	8	bottom	BRD-K24844714	fluorouracil	FLUOROURACIL	GHASVSINZRGABV-UHFFFAOYSA-N	TYMS	-0.159148	6edc069b08f77c4f	blocked_mechanism_not_representable	0	0				Fluorouracil does not bind TYMS. Its active species is the metabolite FdUMP, which forms a covalent ternary complex with TYMS and the cofactor CH2-tetrahydrofolate. A parent 5-FU pose against apo TYMS tests nothing; the metabolite would have to be added as an explicitly labelled supplemental entity.
+BRCA-LumA	late	67	10	61	7	bottom	BRD-K95921201	reserpine	RESERPINE	QEVHRUUCFGRFIF-MDEJGZGSSA-N	SLC18A2	-0.166635	04d0cee03a79e0bb	needs_target_review	0	0				
+BRCA-LumA	late	67	10	62	6	bottom	BRD-A48430263	pioglitazone	PIOGLITAZONE HYDROCHLORIDE	HYAFETHFCAUJAY-UHFFFAOYSA-N	PPARG	-0.172798	8eede4122d70c2dd	jobs_built	1	0				single annotated protein
+BRCA-LumA	late	67	10	63	5	bottom	BRD-K88560311	rucaparib	RUCAPARIB CAMSYLATE	HMABYWSNWIZPAG-UHFFFAOYSA-N	PARP1|PARP2|PARP3	-0.180192	759ef3b1c7b84594	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+BRCA-LumA	late	67	10	64	4	bottom	BRD-K51350053	toremifene	TOREMIFENE CITRATE	XFCLJVABOIYOMF-QPLCGJKRSA-N	ESR1|ESR2	-0.183016	d775f3100e22cb34	needs_target_review	0	0				
+BRCA-LumA	late	67	10	65	3	bottom	BRD-K02113016	olaparib	OLAPARIB	FDLYAMZZIXQODN-UHFFFAOYSA-N	PARP1|PARP2|PARP3	-0.190278	ac9b3b5d2c3b4d37	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+BRCA-LumA	late	67	10	66	2	bottom	BRD-K81709173	halcinonide	HALCINONIDE	MUQNGPZZQDCDFT-JNQJZLCISA-N	NR3C1	-0.191106	deea33e999e8f65b	needs_target_review	0	0				
+BRCA-LumA	late	67	10	67	1	bottom	BRD-K49350383	thioguanine	THIOGUANINE	WYWHKKSPHMUBEB-UHFFFAOYSA-N	IMPDH1|IMPDH2	-0.236779	7cd4e17bdf154c82	needs_target_review	0	0				
+BRCA-LumB	early	55	10	1	55	top	BRD-K54997624	alpelisib	ALPELISIB	STUWGJZDJHPWGZ-LBPRGKRZSA-N	PIK3CA	0.560987	a05eceabf063c1ec	jobs_built	1	0				single annotated protein
+BRCA-LumB	early	55	10	2	54	top	BRD-K29950728	clomifene	CLOMIPHENE CITRATE	GKIRPKYJQBWNGO-QPLCGJKRSA-N	ESR1	0.38629	8e5de8c5bb0cb0b5	jobs_built	1	0				single annotated protein
+BRCA-LumB	early	55	10	3	53	top	BRD-K88560311	rucaparib	RUCAPARIB CAMSYLATE	HMABYWSNWIZPAG-UHFFFAOYSA-N	PARP1|PARP2|PARP3	0.300174	759ef3b1c7b84594	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+BRCA-LumB	early	55	10	4	52	top	BRD-K02113016	olaparib	OLAPARIB	FDLYAMZZIXQODN-UHFFFAOYSA-N	PARP1|PARP2|PARP3	0.266662	ac9b3b5d2c3b4d37	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+BRCA-LumB	early	55	10	5	51	top	BRD-K19687926	lapatinib	LAPATINIB DITOSYLATE	BCFGMOOMADDAQU-UHFFFAOYSA-N	ERBB2	0.256981	0831483c869f5e28	jobs_built	1	0				single annotated protein
+BRCA-LumB	early	55	10	6	50	top	BRD-K99023089	AZD-5363	CAPIVASERTIB	JDUBGYFRJFOXQC-KRWDZBQOSA-N	AKT1|AKT2|AKT3	0.253977	03cf570d62c35c5c	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+BRCA-LumB	early	55	10	7	49	top	BRD-A35588707	teniposide	TENIPOSIDE	NRUKOCRGYNPUPR-OQMCATNJSA-N	TOP2A|TOP2B	0.248744	ffde3f59ec346d23	blocked_mechanism_not_representable	0	0				Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.
+BRCA-LumB	early	55	10	8	48	top	BRD-K51313569	palbociclib	PALBOCICLIB	AHJRHEGDXFFMBM-UHFFFAOYSA-N	CCND1|CDK4	0.242282	a55fc7e1797a395e	jobs_built	1	1	-0.2118146535105215	0.626946	0.985299	CDK4 is catalytically meaningful only in complex with cyclin D1; the inhibitor binds the CDK4 ATP site, and cyclin D1 sets the active conformation.
+BRCA-LumB	early	55	10	9	47	top	BRD-K35189033	levonorgestrel	LEVONORGESTREL	WWYNJERNGUHSAO-XUDSTZEESA-N	PGR	0.237644	4cadfc5ee461a5ba	needs_target_review	0	0				
+BRCA-LumB	early	55	10	10	46	top	BRD-A23359898	sibutramine	SIBUTRAMINE HYDROCHLORIDE	UNAANXDKBXWMLN-UHFFFAOYSA-N	SLC6A4	0.225164	1408afe043455823	jobs_built	1	0				single annotated protein
+BRCA-LumB	early	55	10	46	10	bottom	BRD-K12502280	TG-101348	FEDRATINIB HYDROCHLORIDE	JOOXLOJCABQBSG-UHFFFAOYSA-N	FLT3	-0.219656	26e1097691260b26	jobs_built	1	0				single annotated protein
+BRCA-LumB	early	55	10	47	9	bottom	BRD-K78431006	crizotinib	CRIZOTINIB	KTEIFNKAUNYNJU-GFCCVEGCSA-N	ROS1	-0.231431	8bc20a5a447fdd50	jobs_built	1	0				single annotated protein
+BRCA-LumB	early	55	10	48	8	bottom	BRD-K57080016	selumetinib	SELUMETINIB SULFATE	CYOHGALHFOKKQC-UHFFFAOYSA-N	MAP2K1	-0.235835	4c14ca0057657186	jobs_built	1	0				single annotated protein
+BRCA-LumB	early	55	10	49	7	bottom	BRD-A35869383	ibrutinib	IBRUTINIB	XYFPWWZEPKGCCK-UHFFFAOYSA-N	BTK	-0.239224	2d50fa5204203031	needs_target_review	0	0				
+BRCA-LumB	early	55	10	50	6	bottom	BRD-K63828191	raloxifene	RALOXIFENE HYDROCHLORIDE	GZUITABIAKMVPG-UHFFFAOYSA-N	ESR1	-0.248812	ebd2f2a741116a56	needs_target_review	0	0				
+BRCA-LumB	early	55	10	51	5	bottom	BRD-K81418486	vorinostat	VORINOSTAT	WAEXFXRVDQXREF-UHFFFAOYSA-N	HDAC1	-0.275693	41e24822e8ebe749	jobs_built	1	0				single annotated protein
+BRCA-LumB	early	55	10	52	4	bottom	BRD-K93754473	tamoxifen	TAMOXIFEN CITRATE	NKANXQFJJICGDU-QPLCGJKRSA-N	ESR1	-0.286515	a9fc804b66f91312	needs_target_review	0	0				
+BRCA-LumB	early	55	10	53	3	bottom	BRD-K77625799	vandetanib	VANDETANIB	UHTHHESEBZOYNR-UHFFFAOYSA-N	EGFR|ERBB2|ERBB3|ERBB4	-0.308969	2fbdfefd4405973b	needs_target_review	0	0				
+BRCA-LumB	early	55	10	54	2	bottom	BRD-K53972329	ruxolitinib	RUXOLITINIB PHOSPHATE	HFNKQEVNSGCOJV-OAHLLOKOSA-N	TYK2	-0.385638	5b56d49f01c96486	needs_target_review	0	0				
+BRCA-LumB	early	55	10	55	1	bottom	BRD-K71289571	zafirlukast	ZAFIRLUKAST	YEEZWCHGZNKEEK-UHFFFAOYSA-N	CYSLTR1	-0.460008	af3d0d9e5e15ed5b	jobs_built	1	0				single annotated protein
+BRCA-LumB	late	69	10	1	69	top	BRD-K42828737	sunitinib	SUNITINIB MALATE	WINHZLLDWRZWRT-ATVHPVEESA-N	FLT3	0.454519	88bfe9de7e186d5c	jobs_built	1	0				single annotated protein
+BRCA-LumB	late	69	10	2	68	top	BRD-K70464547	sertraline	SERTRALINE HYDROCHLORIDE	VGKDLMBJGBXTGI-YVEFUNNKSA-N	SLC6A4	0.439475	6b6b4c3644cf3cb0	jobs_built	1	0				single annotated protein
+BRCA-LumB	late	69	10	3	67	top	BRD-K20285085	fostamatinib	FOSTAMATINIB DISODIUM	NHHQJBCNYHBUSI-UHFFFAOYSA-N	SYK	0.267142	c3a8fd4818cb0c22	jobs_built	1	0				single annotated protein
+BRCA-LumB	late	69	10	4	66	top	BRD-K19687926	lapatinib	LAPATINIB DITOSYLATE	BCFGMOOMADDAQU-UHFFFAOYSA-N	ERBB2	0.21951	0831483c869f5e28	jobs_built	1	0				single annotated protein
+BRCA-LumB	late	69	10	5	65	top	BRD-K12994359	valdecoxib	VALDECOXIB	LNPDTQAFDNKSHK-UHFFFAOYSA-N	PTGS2	0.219249	c205aee6f291bd9c	jobs_built	1	0				single annotated protein
+BRCA-LumB	late	69	10	6	64	top	BRD-K99023089	AZD-5363	CAPIVASERTIB	JDUBGYFRJFOXQC-KRWDZBQOSA-N	AKT1|AKT2|AKT3	0.198404	03cf570d62c35c5c	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+BRCA-LumB	late	69	10	7	63	top	BRD-A53176877	methylprednisolone	METHYLPREDNISOLONE SODIUM SUCCINATE	VHRSUDSXCMQTMA-IETLARDKSA-N	NR3C1	0.193317	f5560952e50e66de	jobs_built	1	0				single annotated protein
+BRCA-LumB	late	69	10	8	62	top	BRD-A62525898	prednisone	PREDNISONE	XOFYZVNMUHMLCC-BDQMTFAOSA-N	NR3C1	0.190075	4bc60a162afc1675	jobs_built	1	0				single annotated protein
+BRCA-LumB	late	69	10	9	61	top	BRD-K16730910	regorafenib	REGORAFENIB	FNHKPVJBJVTLMP-UHFFFAOYSA-N	FGFR2	0.17191	6a0c3ffe13630be1	needs_target_review	0	0				
+BRCA-LumB	late	69	10	10	60	top	BRD-K49865102	PD-0325901	MIRDAMETINIB	SUDAHWBOROXANE-SECBINFHSA-N	MAP2K1	0.164029	febe4d3e6f3b7305	jobs_built	1	0				single annotated protein
+BRCA-LumB	late	69	10	60	10	bottom	BRD-K43578482	defactinib	DEFACTINIB HYDROCHLORIDE	FWLMVFUGMHIOAA-UHFFFAOYSA-N	PTK2	-0.12242	7024e4a501d36dff	needs_target_review	0	0				
+BRCA-LumB	late	69	10	61	9	bottom	BRD-A93236127	digitoxin	DIGITOXIN	WDJUZGPOPHTGOT-KSVSUYAUSA-N	ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2	-0.126201	02281e7bd7c717d3	jobs_built	3	0				Na+/K+-ATPase is an obligate alpha/beta heterodimer. The cardiac-glycoside site lies on the alpha subunit's extracellular face, so each alpha isoform is paired with beta1 as a separate candidate rather than concatenating eight genes.
+BRCA-LumB	late	69	10	62	8	bottom	BRD-A84481105	thioridazine	THIORIDAZINE HYDROCHLORIDE	KLBQZWRITKRQQV-UHFFFAOYSA-N	HTR2C	-0.164153	737c86445ddd975c	needs_target_review	0	0				
+BRCA-LumB	late	69	10	63	7	bottom	BRD-K88560311	rucaparib	RUCAPARIB CAMSYLATE	HMABYWSNWIZPAG-UHFFFAOYSA-N	PARP1|PARP2|PARP3	-0.171213	759ef3b1c7b84594	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+BRCA-LumB	late	69	10	64	6	bottom	BRD-K57169635	dacomitinib	DACOMITINIB	LVXJQMNHJWSHET-AATRIKPKSA-N	ERBB2	-0.201893	bea097bc285cb740	needs_target_review	0	0				
+BRCA-LumB	late	69	10	65	5	bottom	BRD-K55026842	azacitidine	AZACITIDINE	NMUSYJAQQFHJEW-ARQDHWQXSA-N	DNMT3A	-0.207095	a3e669d3c532f4fe	needs_target_review	0	0				
+BRCA-LumB	late	69	10	66	4	bottom	BRD-A84174393	meloxicam	MELOXICAM	ZAHQBPYQBHTECE-UHFFFAOYSA-N	PTGS2	-0.255511	1da3fbe26834dd72	needs_target_review	0	0				
+BRCA-LumB	late	69	10	67	3	bottom	BRD-K81709173	halcinonide	HALCINONIDE	MUQNGPZZQDCDFT-JNQJZLCISA-N	NR3C1	-0.259482	deea33e999e8f65b	needs_target_review	0	0				
+BRCA-LumB	late	69	10	68	2	bottom	BRD-K89732114	trifluoperazine	TRIFLUOPERAZINE HYDROCHLORIDE	ZEWQUBUPAILYHI-UHFFFAOYSA-N	HTR2C	-0.280251	0379d8ac8e00b362	needs_target_review	0	0				
+BRCA-LumB	late	69	10	69	1	bottom	BRD-A48430263	pioglitazone	PIOGLITAZONE HYDROCHLORIDE	HYAFETHFCAUJAY-UHFFFAOYSA-N	PPARG	-0.349395	8eede4122d70c2dd	jobs_built	1	0				single annotated protein
+CESC-AD	early	6	5	1	6	top	BRD-K36280065	tofacitinib	TOFACITINIB CITRATE	UJLAWZDWDVHWOW-AAEUAGOBSA-N	JAK1|JAK2|JAK3|TYK2	0.345256	9982d36b49e1417a	jobs_built	4	0				target-family annotation: each paralog is a separate candidate job
+CESC-AD	early	6	5	2	5	both	BRD-K19352500	prochlorperazine	PROCHLORPERAZINE MALEATE	WIKYUJGCLQQFNW-UHFFFAOYSA-N	DRD2	-0.141451	51fe584d33e024f1	jobs_built	1	0				single annotated protein
+CESC-AD	early	6	5	3	4	both	BRD-K31627533	rimexolone	RIMEXOLONE	QTTRZHGPGKRAFB-OOKHYKNYSA-N	NR3C1	-0.238649	22b18052f1afa963	jobs_built	1	0				single annotated protein
+CESC-AD	early	6	5	4	3	both	BRD-K35245662	ciclesonide	CICLESONIDE	LUKZNWIVRBCLON-GXOBDPJESA-N	NR3C1	-0.349464	de0c72ad97cffbbb	jobs_built	1	0				single annotated protein
+CESC-AD	early	6	5	5	2	both	BRD-K28984613	dutasteride	DUTASTERIDE	JWJOTENAMICLJG-UUJLXMGASA-N	SRD5A1|SRD5A2|SRD5A3	-0.4886	f1e60ad60fbf5f66	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+CESC-AD	early	6	5	6	1	bottom	BRD-A20126139	medrysone	MEDRYSONE	GZENKSODFLBBHQ-IENIWFQZSA-N	NR3C1	-0.630295	fa1beb546a33eae8	jobs_built	1	0				single annotated protein
+CESC-AD	late	36	10	1	36	top	BRD-K78431006	crizotinib	CRIZOTINIB	KTEIFNKAUNYNJU-GFCCVEGCSA-N	ROS1	0.490518	8bc20a5a447fdd50	jobs_built	1	0				single annotated protein
+CESC-AD	late	36	10	2	35	top	BRD-K81418486	vorinostat	VORINOSTAT	WAEXFXRVDQXREF-UHFFFAOYSA-N	HDAC1	0.366646	41e24822e8ebe749	jobs_built	1	0				single annotated protein
+CESC-AD	late	36	10	3	34	top	BRD-K51544265	cabozantinib	CABOZANTINIB	ONIQOQHATWINJY-UHFFFAOYSA-N	MET	0.357072	168a3b71527df9d1	jobs_built	1	0				single annotated protein
+CESC-AD	late	36	10	4	33	top	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	0.276385	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+CESC-AD	late	36	10	5	32	top	BRD-K36280065	tofacitinib	TOFACITINIB CITRATE	UJLAWZDWDVHWOW-AAEUAGOBSA-N	JAK1|JAK2|JAK3|TYK2	0.243356	9982d36b49e1417a	jobs_built	4	0				target-family annotation: each paralog is a separate candidate job
+CESC-AD	late	36	10	6	31	top	BRD-K49328571	dasatinib	DASATINIB	ZBNZXTGUTAYRHI-UHFFFAOYSA-N	EPHA2	0.189209	93f1febb01a96f90	needs_target_review	0	0				
+CESC-AD	late	36	10	7	30	top	BRD-K64052750	gefitinib	GEFITINIB	XGALLCVXEZPNRQ-UHFFFAOYSA-N	EGFR	0.170254	c8d52242ef744b80	needs_target_review	0	0				
+CESC-AD	late	36	10	8	29	top	BRD-K70401845	erlotinib	ERLOTINIB HYDROCHLORIDE	AAKJLRGGTJKAMG-UHFFFAOYSA-N	EGFR	0.154296	18e22c3e26fac49d	jobs_built	1	0				single annotated protein
+CESC-AD	late	36	10	9	28	top	BRD-K13646352	midostaurin	MIDOSTAURIN	BMGQWWVMWDBQGC-IIFHNQTCSA-N	FLT3	0.0954775	114a01ac4e57eced	jobs_built	1	0				single annotated protein
+CESC-AD	late	36	10	10	27	top	BRD-A04352665	maraviroc	MARAVIROC	GSNHKUDZZFZSJB-ILVMPNSOSA-N	CCR5	0.0720599	fdfc605f20f70e08	needs_target_review	0	0				
+CESC-AD	late	36	10	27	10	bottom	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	ERBB4	-0.346952	30a493695ba3d0f7	jobs_built	1	0				single annotated protein
+CESC-AD	late	36	10	28	9	bottom	BRD-K99964838	bosutinib	BOSUTINIB MONOHYDRATE	UBPYILGKFZZVDX-UHFFFAOYSA-N	HCK	-0.35183	bf57d29c810023af	jobs_built	1	0				single annotated protein
+CESC-AD	late	36	10	29	8	bottom	BRD-A14886633	norgestrel	NORGESTREL	WWYNJERNGUHSAO-NJTPJZBZSA-N	PGR	-0.367152	9fc6b7ec40f06e3f	needs_target_review	0	0				
+CESC-AD	late	36	10	30	7	bottom	BRD-A69951442	dexamethasone	DEXAMETHASONE	UREBDLICKHMUKA-HIERVMNKSA-N	NR3C1	-0.381117	972f564de4a5db1a	needs_target_review	0	0				
+CESC-AD	late	36	10	31	6	bottom	BRD-K35245662	ciclesonide	CICLESONIDE	LUKZNWIVRBCLON-GXOBDPJESA-N	NR3C1	-0.424275	de0c72ad97cffbbb	jobs_built	1	0				single annotated protein
+CESC-AD	late	36	10	32	5	bottom	BRD-A00938334	drospirenone	DROSPIRENONE	METQSPRSQINEEU-GGORKCOASA-N	PGR	-0.424733	4c95708021b45434	needs_target_review	0	0				
+CESC-AD	late	36	10	33	4	bottom	BRD-A53176877	methylprednisolone	METHYLPREDNISOLONE SODIUM SUCCINATE	VHRSUDSXCMQTMA-IETLARDKSA-N	NR3C1	-0.425419	f5560952e50e66de	jobs_built	1	0				single annotated protein
+CESC-AD	late	36	10	34	3	bottom	BRD-K35189033	levonorgestrel	LEVONORGESTREL	WWYNJERNGUHSAO-XUDSTZEESA-N	PGR	-0.433334	4cadfc5ee461a5ba	needs_target_review	0	0				
+CESC-AD	late	36	10	35	2	bottom	BRD-A20126139	medrysone	MEDRYSONE	GZENKSODFLBBHQ-IENIWFQZSA-N	NR3C1	-0.444433	fa1beb546a33eae8	jobs_built	1	0				single annotated protein
+CESC-AD	late	36	10	36	1	bottom	BRD-A67479912	progesterone	PROGESTERONE	RJKFOVLPORLFTN-OYEBDCLDSA-N	PGR	-0.60006	23e53747e2836438	needs_target_review	0	0				
+CESC-SCC	early	5	5	1	5	both	BRD-K36280065	tofacitinib	TOFACITINIB CITRATE	UJLAWZDWDVHWOW-AAEUAGOBSA-N	JAK1|JAK2|JAK3|TYK2	0.220416	9982d36b49e1417a	jobs_built	4	0				target-family annotation: each paralog is a separate candidate job
+CESC-SCC	early	5	5	2	4	both	BRD-K31627533	rimexolone	RIMEXOLONE	QTTRZHGPGKRAFB-OOKHYKNYSA-N	NR3C1	-0.18401	22b18052f1afa963	jobs_built	1	0				single annotated protein
+CESC-SCC	early	5	5	3	3	both	BRD-K35245662	ciclesonide	CICLESONIDE	LUKZNWIVRBCLON-GXOBDPJESA-N	NR3C1	-0.254428	de0c72ad97cffbbb	jobs_built	1	0				single annotated protein
+CESC-SCC	early	5	5	4	2	both	BRD-K28984613	dutasteride	DUTASTERIDE	JWJOTENAMICLJG-UUJLXMGASA-N	SRD5A1|SRD5A2|SRD5A3	-0.308019	f1e60ad60fbf5f66	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+CESC-SCC	early	5	5	5	1	both	BRD-A20126139	medrysone	MEDRYSONE	GZENKSODFLBBHQ-IENIWFQZSA-N	NR3C1	-0.501058	fa1beb546a33eae8	jobs_built	1	0				single annotated protein
+CESC-SCC	late	36	10	1	36	top	BRD-A53576514	orphenadrine	ORPHENADRINE CITRATE	QVYRGXJJSLMXQH-UHFFFAOYSA-N	SLC6A2	0.508259	46e5e2de18b39ec1	jobs_built	1	0				single annotated protein
+CESC-SCC	late	36	10	2	35	top	BRD-K78431006	crizotinib	CRIZOTINIB	KTEIFNKAUNYNJU-GFCCVEGCSA-N	ROS1	0.497154	8bc20a5a447fdd50	jobs_built	1	0				single annotated protein
+CESC-SCC	late	36	10	3	34	top	BRD-K51544265	cabozantinib	CABOZANTINIB	ONIQOQHATWINJY-UHFFFAOYSA-N	MET	0.444978	168a3b71527df9d1	jobs_built	1	0				single annotated protein
+CESC-SCC	late	36	10	4	33	top	BRD-K10852020	tolcapone	TOLCAPONE	MIQPIUSUKVNLNT-UHFFFAOYSA-N	COMT	0.311398	c9cc493f50c2a343	jobs_built	1	0				single annotated protein
+CESC-SCC	late	36	10	5	32	top	BRD-K36280065	tofacitinib	TOFACITINIB CITRATE	UJLAWZDWDVHWOW-AAEUAGOBSA-N	JAK1|JAK2|JAK3|TYK2	0.256337	9982d36b49e1417a	jobs_built	4	0				target-family annotation: each paralog is a separate candidate job
+CESC-SCC	late	36	10	6	31	top	BRD-K49328571	dasatinib	DASATINIB	ZBNZXTGUTAYRHI-UHFFFAOYSA-N	EPHA2	0.249499	93f1febb01a96f90	needs_target_review	0	0				
+CESC-SCC	late	36	10	7	30	top	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	0.247419	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+CESC-SCC	late	36	10	8	29	top	BRD-K70401845	erlotinib	ERLOTINIB HYDROCHLORIDE	AAKJLRGGTJKAMG-UHFFFAOYSA-N	EGFR	0.231583	18e22c3e26fac49d	jobs_built	1	0				single annotated protein
+CESC-SCC	late	36	10	9	28	top	BRD-A04352665	maraviroc	MARAVIROC	GSNHKUDZZFZSJB-ILVMPNSOSA-N	CCR5	0.140611	fdfc605f20f70e08	needs_target_review	0	0				
+CESC-SCC	late	36	10	10	27	top	BRD-A37780065	triamcinolone	TRIAMCINOLONE	GFNANZIMVAIWHM-MGVPRKGPSA-N	NR3C1	0.135244	345ef331c6ad883a	needs_target_review	0	0				
+CESC-SCC	late	36	10	27	10	bottom	BRD-K35245662	ciclesonide	CICLESONIDE	LUKZNWIVRBCLON-GXOBDPJESA-N	NR3C1	-0.276368	de0c72ad97cffbbb	jobs_built	1	0				single annotated protein
+CESC-SCC	late	36	10	28	9	bottom	BRD-A20126139	medrysone	MEDRYSONE	GZENKSODFLBBHQ-IENIWFQZSA-N	NR3C1	-0.359886	fa1beb546a33eae8	jobs_built	1	0				single annotated protein
+CESC-SCC	late	36	10	29	8	bottom	BRD-A94756469	digoxin	DIGOXIN	LTMHDMANZUZIPE-QVYPYPLASA-N	ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2	-0.365081	f8db13b93918ac52	jobs_built	3	0				Na+/K+-ATPase is an obligate alpha/beta heterodimer. The cardiac-glycoside site lies on the alpha subunit's extracellular face, so each alpha isoform is paired with beta1 as a separate candidate rather than concatenating eight genes.
+CESC-SCC	late	36	10	30	7	bottom	BRD-A26095496	clobetasol	CLOBETASOL PROPIONATE	CBGUOGMQLZIXBE-BHPVMOEKSA-N	NR3C1	-0.367845	cb6f0c43c9703d4a	needs_target_review	0	0				
+CESC-SCC	late	36	10	31	6	bottom	BRD-A53176877	methylprednisolone	METHYLPREDNISOLONE SODIUM SUCCINATE	VHRSUDSXCMQTMA-IETLARDKSA-N	NR3C1	-0.370716	f5560952e50e66de	jobs_built	1	0				single annotated protein
+CESC-SCC	late	36	10	32	5	bottom	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	EGFR	-0.405055	155c74c471173092	jobs_built	1	0				single annotated protein
+CESC-SCC	late	36	10	33	4	bottom	BRD-A92537424	danazol	DANAZOL	POZRVZJJTULAOH-GSQPBCFPSA-N	AR	-0.427541	4cb4a74b58341f29	needs_target_review	0	0				
+CESC-SCC	late	36	10	34	3	bottom	BRD-A55393291	testosterone	TESTOSTERONE	MUMGGOZAMZWBJJ-PPORCNLBSA-N	AR	-0.432571	f2e4e15b450297dc	needs_target_review	0	0				
+CESC-SCC	late	36	10	35	2	bottom	BRD-A18917088	estradiol	ESTRADIOL	VOXZDWNPVJITMN-PAOLREHBSA-N	ESR1	-0.601487	888f90af4fd15b81	needs_target_review	0	0				
+CESC-SCC	late	36	10	36	1	bottom	BRD-K52080565	nandrolone	NANDROLONE DECANOATE	NPAGDVCDWIYMMC-IZPLOLCNSA-N	MAOA	-0.649774	7bcdfba73cfd0fb9	needs_target_review	0	0				
+COAD-CIN-like	early	35	10	1	35	top	BRD-K49810818	sorafenib	SORAFENIB TOSYLATE	CGFGJVMEGKQFPL-UHFFFAOYSA-N	FLT3	0.565239	7fa8ec45e199c075	jobs_built	1	0				single annotated protein
+COAD-CIN-like	early	35	10	2	34	top	BRD-K49865102	PD-0325901	MIRDAMETINIB	SUDAHWBOROXANE-SECBINFHSA-N	MAP2K1	0.478743	febe4d3e6f3b7305	jobs_built	1	0				single annotated protein
+COAD-CIN-like	early	35	10	3	33	top	BRD-K56343971	vemurafenib	VEMURAFENIB	GPXBXXGIAQBQNI-UHFFFAOYSA-N	BRAF	0.450409	756ad14c113e4662	jobs_built	1	0				single annotated protein
+COAD-CIN-like	early	35	10	4	32	top	BRD-K51313569	palbociclib	PALBOCICLIB	AHJRHEGDXFFMBM-UHFFFAOYSA-N	CCND1|CDK4	0.423246	a55fc7e1797a395e	jobs_built	1	1	-0.2118146535105215	0.626946	0.985299	CDK4 is catalytically meaningful only in complex with cyclin D1; the inhibitor binds the CDK4 ATP site, and cyclin D1 sets the active conformation.
+COAD-CIN-like	early	35	10	5	31	top	BRD-K99964838	bosutinib	BOSUTINIB MONOHYDRATE	UBPYILGKFZZVDX-UHFFFAOYSA-N	HCK	0.423002	bf57d29c810023af	jobs_built	1	0				single annotated protein
+COAD-CIN-like	early	35	10	6	30	top	BRD-K91263825	nortriptyline	NORTRIPTYLINE HYDROCHLORIDE	PHVGLTMQBUFIQQ-UHFFFAOYSA-N	SLC6A4	0.384451	799ea430f78a3817	needs_target_review	0	0				
+COAD-CIN-like	early	35	10	7	29	top	BRD-K19796430	sonidegib	SONIDEGIB PHOSPHATE	VZZJRYRQSPEMTK-CALCHBBNSA-N	SMO	0.364713	db7793b3d1cb50ce	needs_target_review	0	0				
+COAD-CIN-like	early	35	10	8	28	top	BRD-M64432851	sunitinib	SUNITINIB MALATE	WINHZLLDWRZWRT-ATVHPVEESA-N	FLT1	0.343273	c6b59415eec36c66	jobs_built	1	0				single annotated protein
+COAD-CIN-like	early	35	10	9	27	top	BRD-K57080016	selumetinib	SELUMETINIB SULFATE	CYOHGALHFOKKQC-UHFFFAOYSA-N	MAP2K1	0.33866	4c14ca0057657186	jobs_built	1	0				single annotated protein
+COAD-CIN-like	early	35	10	10	26	top	BRD-K46137903	prednicarbate	PREDNICARBATE	FNPXMHRZILFCKX-YKGOFRARSA-N	NR3C1	0.314118	e5ae37076712f128	needs_target_review	0	0				
+COAD-CIN-like	early	35	10	26	10	bottom	BRD-K16406336	methylene-blue	METHYLENE BLUE	RBTBFTRPCNLSDE-UHFFFAOYSA-N	GUCY1A1|GUCY1A2|GUCY1B1|GUCY1B2	-0.0692921	c12640d60ae5a8b3	jobs_built	2	0				Soluble guanylate cyclase is an obligate alpha/beta heterodimer; neither subunit is a functional target alone.
+COAD-CIN-like	early	35	10	27	9	bottom	BRD-K28143534	cyproheptadine	CYPROHEPTADINE HYDROCHLORIDE	JJCFRYNCJDLXIK-UHFFFAOYSA-N	HRH1	-0.0715189	0e39dbdfcb6be7aa	needs_target_review	0	0				
+COAD-CIN-like	early	35	10	28	8	bottom	BRD-A35588707	teniposide	TENIPOSIDE	NRUKOCRGYNPUPR-OQMCATNJSA-N	TOP2A|TOP2B	-0.0926768	ffde3f59ec346d23	blocked_mechanism_not_representable	0	0				Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.
+COAD-CIN-like	early	35	10	29	7	bottom	BRD-K78431006	crizotinib	CRIZOTINIB	KTEIFNKAUNYNJU-GFCCVEGCSA-N	MET	-0.143122	18bde0891546d36c	jobs_built	1	0				single annotated protein
+COAD-CIN-like	early	35	10	30	6	bottom	BRD-K89997465	BRD-K89997465	CHLORPROMAZINE HYDROCHLORIDE	ZPEIMTDSQAKGNT-UHFFFAOYSA-N	HTR2A	-0.16687	591b3c87bb335bdf	needs_target_review	0	0				
+COAD-CIN-like	early	35	10	31	5	bottom	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	EGFR	-0.218101	155c74c471173092	jobs_built	1	0				single annotated protein
+COAD-CIN-like	early	35	10	32	4	bottom	BRD-A97437073	rosiglitazone	ROSIGLITAZONE MALEATE	YASAKCUCGLMORW-UHFFFAOYSA-N	PPARG	-0.263879	1f25ebcecc8b8d1d	jobs_built	1	0				single annotated protein
+COAD-CIN-like	early	35	10	33	3	bottom	BRD-K10995081	perphenazine	PERPHENAZINE	RGCVKNLCSQQDEP-UHFFFAOYSA-N	DRD2	-0.375503	6e3ea5b327dd457f	needs_target_review	0	0				
+COAD-CIN-like	early	35	10	34	2	bottom	BRD-K89732114	trifluoperazine	TRIFLUOPERAZINE HYDROCHLORIDE	ZEWQUBUPAILYHI-UHFFFAOYSA-N	HTR2A	-0.439501	5038522885a5f9a1	needs_target_review	0	0				
+COAD-CIN-like	early	35	10	35	1	bottom	BRD-K36927236	glibenclamide	GLYBURIDE	ZNNLBTZKUZBEKO-UHFFFAOYSA-N	KCNJ11	-0.471554	688be0b6a390fe5e	needs_target_review	0	0				
+COAD-CIN-like	late	53	10	1	53	top	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	0.951778	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+COAD-CIN-like	late	53	10	2	52	top	BRD-K19687926	lapatinib	LAPATINIB DITOSYLATE	BCFGMOOMADDAQU-UHFFFAOYSA-N	EGFR	0.755972	bfc93a2ccb2b53fa	jobs_built	1	0				single annotated protein
+COAD-CIN-like	late	53	10	3	51	top	BRD-K70401845	erlotinib	ERLOTINIB HYDROCHLORIDE	AAKJLRGGTJKAMG-UHFFFAOYSA-N	EGFR	0.732874	18e22c3e26fac49d	jobs_built	1	0				single annotated protein
+COAD-CIN-like	late	53	10	4	50	top	BRD-K85606544	neratinib	NERATINIB MALEATE	JWNPDZNEKVCWMY-VQHVLOKHSA-N	EGFR	0.637214	8165f08075dc733b	jobs_built	1	0				single annotated protein
+COAD-CIN-like	late	53	10	5	49	top	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	EGFR	0.472584	155c74c471173092	jobs_built	1	0				single annotated protein
+COAD-CIN-like	late	53	10	6	48	top	BRD-K12343256	trametinib	TRAMETINIB	LIRYPHYGHXZJBZ-UHFFFAOYSA-N	MAP2K1	0.35377	d37ef1f6b805432c	jobs_built	1	0				single annotated protein
+COAD-CIN-like	late	53	10	7	47	top	BRD-K49865102	PD-0325901	MIRDAMETINIB	SUDAHWBOROXANE-SECBINFHSA-N	MAP2K1	0.31606	febe4d3e6f3b7305	jobs_built	1	0				single annotated protein
+COAD-CIN-like	late	53	10	8	46	top	BRD-K27316855	calcitriol	CALCITRIOL	GMRQFYUYWCNGIN-NKMMMXOESA-N	VDR	0.310382	e0ded1532bb1159d	needs_target_review	0	0				
+COAD-CIN-like	late	53	10	9	45	top	BRD-K09951645	dabrafenib	DABRAFENIB MESYLATE	BFSMGDJOXZAERB-UHFFFAOYSA-N	BRAF	0.262609	3a0e46dbe1bcbc1e	jobs_built	1	1	-2.322310940538573	0.915635	0.981379	single annotated protein
+COAD-CIN-like	late	53	10	10	44	top	BRD-A97437073	rosiglitazone	ROSIGLITAZONE MALEATE	YASAKCUCGLMORW-UHFFFAOYSA-N	PPARG	0.237928	1f25ebcecc8b8d1d	jobs_built	1	0				single annotated protein
+COAD-CIN-like	late	53	10	44	10	bottom	BRD-K97963946	EMD-1214063	TEPOTINIB HYDROCHLORIDE	AHYMHWXQRWRBKT-UHFFFAOYSA-N	MET	-0.112568	8137f0b814ff7220	needs_target_review	0	0				
+COAD-CIN-like	late	53	10	45	9	bottom	BRD-A75172220	hydrocortisone	HYDROCORTISONE	JYGXADMDTFJGBT-YDAVOWJHSA-N	NR3C1	-0.118429	41265ad4189d51c1	needs_target_review	0	0				
+COAD-CIN-like	late	53	10	46	8	bottom	BRD-K49075727	nintedanib	NINTEDANIB ESYLATE	XZXHXSATPCNXJR-ZIADKAODSA-N	FLT1|FLT4|KDR	-0.132863	97738e0fd74e8af0	needs_target_review	0	0				
+COAD-CIN-like	late	53	10	47	7	bottom	BRD-K93442924	voapaxar	VORAPAXAR SULFATE	ZBGXUVOIWDMMJE-QHNZEKIYSA-N	F2R	-0.142893	4ef4bf687e022cc9	needs_target_review	0	0				
+COAD-CIN-like	late	53	10	48	6	bottom	BRD-K13646352	midostaurin	MIDOSTAURIN	BMGQWWVMWDBQGC-IIFHNQTCSA-N	FLT3	-0.15574	114a01ac4e57eced	jobs_built	1	0				single annotated protein
+COAD-CIN-like	late	53	10	49	5	bottom	BRD-K29968218	KX-2391	TIRBANIBULIN	HUNGUWOZPQBXGX-UHFFFAOYSA-N	SRC	-0.163307	5415986d39a6d6a6	needs_target_review	0	0				
+COAD-CIN-like	late	53	10	50	4	bottom	BRD-K91263825	nortriptyline	NORTRIPTYLINE HYDROCHLORIDE	PHVGLTMQBUFIQQ-UHFFFAOYSA-N	SLC6A4	-0.167797	799ea430f78a3817	needs_target_review	0	0				
+COAD-CIN-like	late	53	10	51	3	bottom	BRD-K70464547	sertraline	SERTRALINE HYDROCHLORIDE	VGKDLMBJGBXTGI-YVEFUNNKSA-N	SLC6A4	-0.200094	6b6b4c3644cf3cb0	jobs_built	1	0				single annotated protein
+COAD-CIN-like	late	53	10	52	2	bottom	BRD-K16406336	methylene-blue	METHYLENE BLUE	RBTBFTRPCNLSDE-UHFFFAOYSA-N	GUCY1A1|GUCY1A2|GUCY1B1|GUCY1B2	-0.229946	c12640d60ae5a8b3	jobs_built	2	0				Soluble guanylate cyclase is an obligate alpha/beta heterodimer; neither subunit is a functional target alone.
+COAD-CIN-like	late	53	10	53	1	bottom	BRD-K88506063	KD-025	BELUMOSUDIL MESYLATE	GKHIVNAUVKXIIY-UHFFFAOYSA-N	ROCK1|ROCK2	-0.235512	feaaa3f623ade850	needs_target_review	0	0				
+COAD-MSI-like	early	33	10	1	33	top	BRD-K56343971	vemurafenib	VEMURAFENIB	GPXBXXGIAQBQNI-UHFFFAOYSA-N	BRAF	0.737261	756ad14c113e4662	jobs_built	1	0				single annotated protein
+COAD-MSI-like	early	33	10	2	32	top	BRD-K49810818	sorafenib	SORAFENIB TOSYLATE	CGFGJVMEGKQFPL-UHFFFAOYSA-N	BRAF	0.725189	2a3a0fd8252968a8	jobs_built	1	0				single annotated protein
+COAD-MSI-like	early	33	10	3	31	top	BRD-K51313569	palbociclib	PALBOCICLIB	AHJRHEGDXFFMBM-UHFFFAOYSA-N	CCND1|CDK4	0.630965	a55fc7e1797a395e	jobs_built	1	1	-0.2118146535105215	0.626946	0.985299	CDK4 is catalytically meaningful only in complex with cyclin D1; the inhibitor binds the CDK4 ATP site, and cyclin D1 sets the active conformation.
+COAD-MSI-like	early	33	10	4	30	top	BRD-K49865102	PD-0325901	MIRDAMETINIB	SUDAHWBOROXANE-SECBINFHSA-N	MAP2K1	0.579549	febe4d3e6f3b7305	jobs_built	1	0				single annotated protein
+COAD-MSI-like	early	33	10	5	29	top	BRD-K32318651	acyclovir	ACYCLOVIR	MKUXAQIIEYXACX-UHFFFAOYSA-N	PNP	0.471772	94d89c6ee98faeda	jobs_built	1	1	1.3883179393237446	0.761961	0.988092	single annotated protein
+COAD-MSI-like	early	33	10	6	28	top	BRD-K57080016	selumetinib	SELUMETINIB SULFATE	CYOHGALHFOKKQC-UHFFFAOYSA-N	MAP2K1	0.460665	4c14ca0057657186	jobs_built	1	0				single annotated protein
+COAD-MSI-like	early	33	10	7	27	top	BRD-M64432851	sunitinib	SUNITINIB MALATE	WINHZLLDWRZWRT-ATVHPVEESA-N	FLT1|FLT4|KDR	0.440946	e536810ed11f85fb	jobs_built	3	0				Same verified ligand and target set as 848ca9a0940bcc9e. target-family annotation: each paralog is a separate candidate job
+COAD-MSI-like	early	33	10	8	26	top	BRD-K46137903	prednicarbate	PREDNICARBATE	FNPXMHRZILFCKX-YKGOFRARSA-N	NR3C1	0.44053	e5ae37076712f128	needs_target_review	0	0				
+COAD-MSI-like	early	33	10	9	25	top	BRD-K49328571	dasatinib	DASATINIB	ZBNZXTGUTAYRHI-UHFFFAOYSA-N	EPHA2	0.437313	93f1febb01a96f90	needs_target_review	0	0				
+COAD-MSI-like	early	33	10	10	24	top	BRD-K99964838	bosutinib	BOSUTINIB MONOHYDRATE	UBPYILGKFZZVDX-UHFFFAOYSA-N	LYN	0.398938	a00c8c10e6ef07e2	jobs_built	1	0				single annotated protein
+COAD-MSI-like	early	33	10	24	10	bottom	BRD-K16406336	methylene-blue	METHYLENE BLUE	RBTBFTRPCNLSDE-UHFFFAOYSA-N	GUCY1A1|GUCY1A2|GUCY1B1|GUCY1B2	-0.0946571	c12640d60ae5a8b3	jobs_built	2	0				Soluble guanylate cyclase is an obligate alpha/beta heterodimer; neither subunit is a functional target alone.
+COAD-MSI-like	early	33	10	25	9	bottom	BRD-K78431006	crizotinib	CRIZOTINIB	KTEIFNKAUNYNJU-GFCCVEGCSA-N	MET	-0.144869	18bde0891546d36c	jobs_built	1	0				single annotated protein
+COAD-MSI-like	early	33	10	26	8	bottom	BRD-K89997465	BRD-K89997465	CHLORPROMAZINE HYDROCHLORIDE	ZPEIMTDSQAKGNT-UHFFFAOYSA-N	HTR2A	-0.219457	591b3c87bb335bdf	needs_target_review	0	0				
+COAD-MSI-like	early	33	10	27	7	bottom	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	EGFR	-0.239733	155c74c471173092	jobs_built	1	0				single annotated protein
+COAD-MSI-like	early	33	10	28	6	bottom	BRD-K28143534	cyproheptadine	CYPROHEPTADINE HYDROCHLORIDE	JJCFRYNCJDLXIK-UHFFFAOYSA-N	HRH1	-0.247323	0e39dbdfcb6be7aa	needs_target_review	0	0				
+COAD-MSI-like	early	33	10	29	5	bottom	BRD-K89732114	trifluoperazine	TRIFLUOPERAZINE HYDROCHLORIDE	ZEWQUBUPAILYHI-UHFFFAOYSA-N	HTR2C	-0.342467	0379d8ac8e00b362	needs_target_review	0	0				
+COAD-MSI-like	early	33	10	30	4	bottom	BRD-A97437073	rosiglitazone	ROSIGLITAZONE MALEATE	YASAKCUCGLMORW-UHFFFAOYSA-N	PPARG	-0.356783	1f25ebcecc8b8d1d	jobs_built	1	0				single annotated protein
+COAD-MSI-like	early	33	10	31	3	bottom	BRD-K53972329	ruxolitinib	RUXOLITINIB PHOSPHATE	HFNKQEVNSGCOJV-OAHLLOKOSA-N	JAK2	-0.404824	5885b08ce09b6214	needs_target_review	0	0				
+COAD-MSI-like	early	33	10	32	2	bottom	BRD-K26657438	imiquimod	IMIQUIMOD	DOUYETYNHWVLEO-UHFFFAOYSA-N	TLR8	-0.610601	5970a4a15e33bc00	needs_target_review	0	0				
+COAD-MSI-like	early	33	10	33	1	bottom	BRD-K36927236	glibenclamide	GLYBURIDE	ZNNLBTZKUZBEKO-UHFFFAOYSA-N	KCNJ11	-0.70293	688be0b6a390fe5e	needs_target_review	0	0				
+COAD-MSI-like	late	45	10	1	45	top	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	1.20999	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+COAD-MSI-like	late	45	10	2	44	top	BRD-K19687926	lapatinib	LAPATINIB DITOSYLATE	BCFGMOOMADDAQU-UHFFFAOYSA-N	EGFR	1.02793	bfc93a2ccb2b53fa	jobs_built	1	0				single annotated protein
+COAD-MSI-like	late	45	10	3	43	top	BRD-K12343256	trametinib	TRAMETINIB	LIRYPHYGHXZJBZ-UHFFFAOYSA-N	MAP2K1	0.603822	d37ef1f6b805432c	jobs_built	1	0				single annotated protein
+COAD-MSI-like	late	45	10	4	42	top	BRD-K49865102	PD-0325901	MIRDAMETINIB	SUDAHWBOROXANE-SECBINFHSA-N	MAP2K1	0.567201	febe4d3e6f3b7305	jobs_built	1	0				single annotated protein
+COAD-MSI-like	late	45	10	5	41	top	BRD-K82244583	MEK-162	BINIMETINIB	ACWZRVQXLIRSDF-UHFFFAOYSA-N	MAP2K1	0.441545	71a889ab5f75259c	jobs_built	1	0				single annotated protein
+COAD-MSI-like	late	45	10	6	40	top	BRD-K09951645	dabrafenib	DABRAFENIB MESYLATE	BFSMGDJOXZAERB-UHFFFAOYSA-N	BRAF	0.421478	3a0e46dbe1bcbc1e	jobs_built	1	1	-2.322310940538573	0.915635	0.981379	single annotated protein
+COAD-MSI-like	late	45	10	7	39	top	BRD-K70401845	erlotinib	ERLOTINIB HYDROCHLORIDE	AAKJLRGGTJKAMG-UHFFFAOYSA-N	EGFR	0.390626	18e22c3e26fac49d	jobs_built	1	0				single annotated protein
+COAD-MSI-like	late	45	10	8	38	top	BRD-K57080016	selumetinib	SELUMETINIB SULFATE	CYOHGALHFOKKQC-UHFFFAOYSA-N	MAP2K1	0.370176	4c14ca0057657186	jobs_built	1	0				single annotated protein
+COAD-MSI-like	late	45	10	9	37	top	BRD-K56343971	vemurafenib	VEMURAFENIB	GPXBXXGIAQBQNI-UHFFFAOYSA-N	BRAF	0.319939	756ad14c113e4662	jobs_built	1	0				single annotated protein
+COAD-MSI-like	late	45	10	10	36	top	BRD-K27316855	calcitriol	CALCITRIOL	GMRQFYUYWCNGIN-NKMMMXOESA-N	VDR	0.281418	e0ded1532bb1159d	needs_target_review	0	0				
+COAD-MSI-like	late	45	10	36	10	bottom	BRD-A75172220	hydrocortisone	HYDROCORTISONE	JYGXADMDTFJGBT-YDAVOWJHSA-N	NR3C1	-0.158217	41265ad4189d51c1	needs_target_review	0	0				
+COAD-MSI-like	late	45	10	37	9	bottom	BRD-K73088654	floxuridine	FLOXURIDINE	ODKNJVUHOIMIIZ-XVMARJQXSA-N	TYMS	-0.169253	b543666f052fddf4	blocked_mechanism_not_representable	0	0				Fluorouracil does not bind TYMS. Its active species is the metabolite FdUMP, which forms a covalent ternary complex with TYMS and the cofactor CH2-tetrahydrofolate. A parent 5-FU pose against apo TYMS tests nothing; the metabolite would have to be added as an explicitly labelled supplemental entity.
+COAD-MSI-like	late	45	10	38	8	bottom	BRD-K57169635	dacomitinib	DACOMITINIB	LVXJQMNHJWSHET-AATRIKPKSA-N	EGFR	-0.203274	d4327cea021a03c9	needs_target_review	0	0				
+COAD-MSI-like	late	45	10	39	7	bottom	BRD-K93442924	voapaxar	VORAPAXAR SULFATE	ZBGXUVOIWDMMJE-QHNZEKIYSA-N	F2R	-0.204433	4ef4bf687e022cc9	needs_target_review	0	0				
+COAD-MSI-like	late	45	10	40	6	bottom	BRD-K97963946	EMD-1214063	TEPOTINIB HYDROCHLORIDE	AHYMHWXQRWRBKT-UHFFFAOYSA-N	MET	-0.205144	8137f0b814ff7220	needs_target_review	0	0				
+COAD-MSI-like	late	45	10	41	5	bottom	BRD-K49075727	nintedanib	NINTEDANIB ESYLATE	XZXHXSATPCNXJR-ZIADKAODSA-N	FLT1|FLT4|KDR	-0.207878	97738e0fd74e8af0	needs_target_review	0	0				
+COAD-MSI-like	late	45	10	42	4	bottom	BRD-K87737963	CYT-387	MOMELOTINIB DIHYDROCHLORIDE	ZVHNDZWQTBEVRY-UHFFFAOYSA-N	ACVR1	-0.213544	ef25eb634efc85a3	needs_target_review	0	0				
+COAD-MSI-like	late	45	10	43	3	bottom	BRD-K13646352	midostaurin	MIDOSTAURIN	BMGQWWVMWDBQGC-IIFHNQTCSA-N	KDR	-0.307481	20d8af7223bfd007	needs_target_review	0	0				
+COAD-MSI-like	late	45	10	44	2	bottom	BRD-K16406336	methylene-blue	METHYLENE BLUE	RBTBFTRPCNLSDE-UHFFFAOYSA-N	GUCY1A1|GUCY1A2|GUCY1B1|GUCY1B2	-0.316707	c12640d60ae5a8b3	jobs_built	2	0				Soluble guanylate cyclase is an obligate alpha/beta heterodimer; neither subunit is a functional target alone.
+COAD-MSI-like	late	45	10	45	1	bottom	BRD-K88506063	KD-025	BELUMOSUDIL MESYLATE	GKHIVNAUVKXIIY-UHFFFAOYSA-N	ROCK1|ROCK2	-0.402522	feaaa3f623ade850	needs_target_review	0	0				
+ESCA-AD	early	4	5	1	4	both	BRD-A35588707	teniposide	TENIPOSIDE	NRUKOCRGYNPUPR-OQMCATNJSA-N	TOP2A|TOP2B	0.408285	ffde3f59ec346d23	blocked_mechanism_not_representable	0	0				Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.
+ESCA-AD	early	4	5	2	3	both	BRD-K53414658	tivozanib	TIVOZANIB HYDROCHLORIDE	SPMVMDHWKHCIDT-UHFFFAOYSA-N	FLT1|FLT4|KDR	0.360037	8fe07820c45793bd	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+ESCA-AD	early	4	5	3	2	both	BRD-K85606544	neratinib	NERATINIB MALEATE	JWNPDZNEKVCWMY-VQHVLOKHSA-N	EGFR	-0.22249	8165f08075dc733b	jobs_built	1	0				single annotated protein
+ESCA-AD	early	4	5	4	1	both	BRD-K16406336	methylene-blue	METHYLENE BLUE	RBTBFTRPCNLSDE-UHFFFAOYSA-N	GUCY1A1|GUCY1A2|GUCY1B1|GUCY1B2	-0.346627	c12640d60ae5a8b3	jobs_built	2	0				Soluble guanylate cyclase is an obligate alpha/beta heterodimer; neither subunit is a functional target alone.
+ESCA-SCC	early	4	5	1	4	both	BRD-A35588707	teniposide	TENIPOSIDE	NRUKOCRGYNPUPR-OQMCATNJSA-N	TOP2A|TOP2B	0.455682	ffde3f59ec346d23	blocked_mechanism_not_representable	0	0				Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.
+ESCA-SCC	early	4	5	2	3	both	BRD-K06980535	promazine	PROMAZINE HYDROCHLORIDE	ZGUGWUXLJSTTMA-UHFFFAOYSA-N	HTR2A	0.0719357	937a7e3387e29b9c	jobs_built	1	0				single annotated protein
+ESCA-SCC	early	4	5	3	2	both	BRD-K16406336	methylene-blue	METHYLENE BLUE	RBTBFTRPCNLSDE-UHFFFAOYSA-N	GUCY1A1|GUCY1A2|GUCY1B1|GUCY1B2	-0.210782	c12640d60ae5a8b3	jobs_built	2	0				Soluble guanylate cyclase is an obligate alpha/beta heterodimer; neither subunit is a functional target alone.
+ESCA-SCC	early	4	5	4	1	both	BRD-K85606544	neratinib	NERATINIB MALEATE	JWNPDZNEKVCWMY-VQHVLOKHSA-N	EGFR	-0.276734	8165f08075dc733b	jobs_built	1	0				single annotated protein
+LGG-IDHmut-codel	late	1	5	1	1	both	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	0.105119	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+LGG-IDHmut-noncodel	late	1	5	1	1	both	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	0.225637	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+LGG-IDHwt	late	1	5	1	1	both	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	0.720627	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+LGG-noncodel-LGr2	late	1	5	1	1	both	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	0.242162	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+LGG-noncodel-LGr3	late	1	5	1	1	both	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	0.21249	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+PCPG-PGL	late	2	5	1	2	both	BRD-K17743125	belinostat	BELINOSTAT	NCNRHFGMJRPRSK-MDZDMXLPSA-N	HDAC1|HDAC10|HDAC11|HDAC2|HDAC3|HDAC4|HDAC5|HDAC6|HDAC7|HDAC8|HDAC9	0.283196	61d8cb11387159f6	jobs_built	11	0				target-family annotation: each paralog is a separate candidate job
+PCPG-PGL	late	2	5	2	1	both	BRD-K81418486	vorinostat	VORINOSTAT	WAEXFXRVDQXREF-UHFFFAOYSA-N	HDAC2	0.0551477	e5707eeaaf7e1ce1	jobs_built	1	0				single annotated protein
+PCPG-PHEO	late	2	5	1	2	both	BRD-K17743125	belinostat	BELINOSTAT	NCNRHFGMJRPRSK-MDZDMXLPSA-N	HDAC1|HDAC10|HDAC11|HDAC2|HDAC3|HDAC4|HDAC5|HDAC6|HDAC7|HDAC8|HDAC9	0.175672	61d8cb11387159f6	jobs_built	11	0				target-family annotation: each paralog is a separate candidate job
+PCPG-PHEO	late	2	5	2	1	both	BRD-K81418486	vorinostat	VORINOSTAT	WAEXFXRVDQXREF-UHFFFAOYSA-N	HDAC2	-0.0769144	e5707eeaaf7e1ce1	jobs_built	1	0				single annotated protein
+PHEO-kinase-signaling	late	2	5	1	2	both	BRD-K17743125	belinostat	BELINOSTAT	NCNRHFGMJRPRSK-MDZDMXLPSA-N	HDAC1|HDAC10|HDAC11|HDAC2|HDAC3|HDAC4|HDAC5|HDAC6|HDAC7|HDAC8|HDAC9	0.112423	61d8cb11387159f6	jobs_built	11	0				target-family annotation: each paralog is a separate candidate job
+PHEO-kinase-signaling	late	2	5	2	1	both	BRD-K81418486	vorinostat	VORINOSTAT	WAEXFXRVDQXREF-UHFFFAOYSA-N	HDAC2	-0.066006	e5707eeaaf7e1ce1	jobs_built	1	0				single annotated protein
+PHEO-pseudohypoxia-Wnt	late	2	5	1	2	both	BRD-K17743125	belinostat	BELINOSTAT	NCNRHFGMJRPRSK-MDZDMXLPSA-N	HDAC1|HDAC10|HDAC11|HDAC2|HDAC3|HDAC4|HDAC5|HDAC6|HDAC7|HDAC8|HDAC9	0.241476	61d8cb11387159f6	jobs_built	11	0				target-family annotation: each paralog is a separate candidate job
+PHEO-pseudohypoxia-Wnt	late	2	5	2	1	both	BRD-K81418486	vorinostat	VORINOSTAT	WAEXFXRVDQXREF-UHFFFAOYSA-N	HDAC2	-0.0686252	e5707eeaaf7e1ce1	jobs_built	1	0				single annotated protein
+TARGET-NBL	late	3	5	1	3	both	BRD-K81418486	vorinostat	VORINOSTAT	WAEXFXRVDQXREF-UHFFFAOYSA-N	HDAC2	0.462267	e5707eeaaf7e1ce1	jobs_built	1	0				single annotated protein
+TARGET-NBL	late	3	5	2	2	both	BRD-K32744045	disulfiram	DISULFIRAM	AUZONCFQVSMFAP-UHFFFAOYSA-N	ALDH2	0.177732	0cdf6c02d3883836	jobs_built	1	0				single annotated protein
+TARGET-NBL	late	3	5	3	1	both	BRD-K03406345	azacitidine	AZACITIDINE	NMUSYJAQQFHJEW-KVTDHHQDSA-N	DNMT3A	-0.212768	928ba45a924fe3ee	blocked_mechanism_not_representable	0	0				Azanucleoside DNMT inhibitors act after incorporation into DNA, trapping the enzyme covalently. There is no parent-drug orthosteric pose to predict.
+TCGA-BLCA	late	1	5	1	1	both	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	0.622934	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+TCGA-COAD	early	34	10	1	34	top	BRD-K49810818	sorafenib	SORAFENIB TOSYLATE	CGFGJVMEGKQFPL-UHFFFAOYSA-N	BRAF	0.636372	2a3a0fd8252968a8	jobs_built	1	0				single annotated protein
+TCGA-COAD	early	34	10	2	33	top	BRD-K56343971	vemurafenib	VEMURAFENIB	GPXBXXGIAQBQNI-UHFFFAOYSA-N	BRAF	0.566381	756ad14c113e4662	jobs_built	1	0				single annotated protein
+TCGA-COAD	early	34	10	3	32	top	BRD-K49865102	PD-0325901	MIRDAMETINIB	SUDAHWBOROXANE-SECBINFHSA-N	MAP2K1	0.525482	febe4d3e6f3b7305	jobs_built	1	0				single annotated protein
+TCGA-COAD	early	34	10	4	31	top	BRD-K51313569	palbociclib	PALBOCICLIB	AHJRHEGDXFFMBM-UHFFFAOYSA-N	CCND1|CDK4	0.513908	a55fc7e1797a395e	jobs_built	1	1	-0.2118146535105215	0.626946	0.985299	CDK4 is catalytically meaningful only in complex with cyclin D1; the inhibitor binds the CDK4 ATP site, and cyclin D1 sets the active conformation.
+TCGA-COAD	early	34	10	5	30	top	BRD-K99964838	bosutinib	BOSUTINIB MONOHYDRATE	UBPYILGKFZZVDX-UHFFFAOYSA-N	HCK	0.434956	bf57d29c810023af	jobs_built	1	0				single annotated protein
+TCGA-COAD	early	34	10	6	29	top	BRD-K91263825	nortriptyline	NORTRIPTYLINE HYDROCHLORIDE	PHVGLTMQBUFIQQ-UHFFFAOYSA-N	SLC6A4	0.396408	799ea430f78a3817	needs_target_review	0	0				
+TCGA-COAD	early	34	10	7	28	top	BRD-K57080016	selumetinib	SELUMETINIB SULFATE	CYOHGALHFOKKQC-UHFFFAOYSA-N	MAP2K1	0.390216	4c14ca0057657186	jobs_built	1	0				single annotated protein
+TCGA-COAD	early	34	10	8	27	top	BRD-K19796430	sonidegib	SONIDEGIB PHOSPHATE	VZZJRYRQSPEMTK-CALCHBBNSA-N	SMO	0.384864	db7793b3d1cb50ce	needs_target_review	0	0				
+TCGA-COAD	early	34	10	9	26	top	BRD-M64432851	sunitinib	SUNITINIB MALATE	WINHZLLDWRZWRT-ATVHPVEESA-N	FLT1	0.383705	c6b59415eec36c66	jobs_built	1	0				single annotated protein
+TCGA-COAD	early	34	10	10	25	top	BRD-K46137903	prednicarbate	PREDNICARBATE	FNPXMHRZILFCKX-YKGOFRARSA-N	NR3C1	0.372349	e5ae37076712f128	needs_target_review	0	0				
+TCGA-COAD	early	34	10	25	10	bottom	BRD-K16406336	methylene-blue	METHYLENE BLUE	RBTBFTRPCNLSDE-UHFFFAOYSA-N	GUCY1A1|GUCY1A2|GUCY1B1|GUCY1B2	-0.0664367	c12640d60ae5a8b3	jobs_built	2	0				Soluble guanylate cyclase is an obligate alpha/beta heterodimer; neither subunit is a functional target alone.
+TCGA-COAD	early	34	10	26	9	bottom	BRD-A35588707	teniposide	TENIPOSIDE	NRUKOCRGYNPUPR-OQMCATNJSA-N	TOP2A|TOP2B	-0.0862364	ffde3f59ec346d23	blocked_mechanism_not_representable	0	0				Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.
+TCGA-COAD	early	34	10	27	8	bottom	BRD-K28143534	cyproheptadine	CYPROHEPTADINE HYDROCHLORIDE	JJCFRYNCJDLXIK-UHFFFAOYSA-N	HRH1	-0.13935	0e39dbdfcb6be7aa	needs_target_review	0	0				
+TCGA-COAD	early	34	10	28	7	bottom	BRD-K78431006	crizotinib	CRIZOTINIB	KTEIFNKAUNYNJU-GFCCVEGCSA-N	MET	-0.142301	18bde0891546d36c	jobs_built	1	0				single annotated protein
+TCGA-COAD	early	34	10	29	6	bottom	BRD-K89997465	BRD-K89997465	CHLORPROMAZINE HYDROCHLORIDE	ZPEIMTDSQAKGNT-UHFFFAOYSA-N	HTR2A	-0.202342	591b3c87bb335bdf	needs_target_review	0	0				
+TCGA-COAD	early	34	10	30	5	bottom	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	EGFR	-0.231796	155c74c471173092	jobs_built	1	0				single annotated protein
+TCGA-COAD	early	34	10	31	4	bottom	BRD-A97437073	rosiglitazone	ROSIGLITAZONE MALEATE	YASAKCUCGLMORW-UHFFFAOYSA-N	PPARG	-0.296775	1f25ebcecc8b8d1d	jobs_built	1	0				single annotated protein
+TCGA-COAD	early	34	10	32	3	bottom	BRD-K10995081	perphenazine	PERPHENAZINE	RGCVKNLCSQQDEP-UHFFFAOYSA-N	DRD2	-0.432848	6e3ea5b327dd457f	needs_target_review	0	0				
+TCGA-COAD	early	34	10	33	2	bottom	BRD-K89732114	trifluoperazine	TRIFLUOPERAZINE HYDROCHLORIDE	ZEWQUBUPAILYHI-UHFFFAOYSA-N	HTR2C	-0.469249	0379d8ac8e00b362	needs_target_review	0	0				
+TCGA-COAD	early	34	10	34	1	bottom	BRD-K36927236	glibenclamide	GLYBURIDE	ZNNLBTZKUZBEKO-UHFFFAOYSA-N	KCNJ11	-0.585476	688be0b6a390fe5e	needs_target_review	0	0				
+TCGA-COAD	late	51	10	1	51	top	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	1.08758	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+TCGA-COAD	late	51	10	2	50	top	BRD-K19687926	lapatinib	LAPATINIB DITOSYLATE	BCFGMOOMADDAQU-UHFFFAOYSA-N	EGFR	0.902232	bfc93a2ccb2b53fa	jobs_built	1	0				single annotated protein
+TCGA-COAD	late	51	10	3	49	top	BRD-K70401845	erlotinib	ERLOTINIB HYDROCHLORIDE	AAKJLRGGTJKAMG-UHFFFAOYSA-N	EGFR	0.736964	18e22c3e26fac49d	jobs_built	1	0				single annotated protein
+TCGA-COAD	late	51	10	4	48	top	BRD-K85606544	neratinib	NERATINIB MALEATE	JWNPDZNEKVCWMY-VQHVLOKHSA-N	EGFR	0.606263	8165f08075dc733b	jobs_built	1	0				single annotated protein
+TCGA-COAD	late	51	10	5	47	top	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	EGFR	0.453311	155c74c471173092	jobs_built	1	0				single annotated protein
+TCGA-COAD	late	51	10	6	46	top	BRD-K12343256	trametinib	TRAMETINIB	LIRYPHYGHXZJBZ-UHFFFAOYSA-N	MAP2K1	0.448954	d37ef1f6b805432c	jobs_built	1	0				single annotated protein
+TCGA-COAD	late	51	10	7	45	top	BRD-K49865102	PD-0325901	MIRDAMETINIB	SUDAHWBOROXANE-SECBINFHSA-N	MAP2K1	0.408677	febe4d3e6f3b7305	jobs_built	1	0				single annotated protein
+TCGA-COAD	late	51	10	8	44	top	BRD-K09951645	dabrafenib	DABRAFENIB MESYLATE	BFSMGDJOXZAERB-UHFFFAOYSA-N	BRAF	0.330342	3a0e46dbe1bcbc1e	jobs_built	1	1	-2.322310940538573	0.915635	0.981379	single annotated protein
+TCGA-COAD	late	51	10	9	43	top	BRD-K27316855	calcitriol	CALCITRIOL	GMRQFYUYWCNGIN-NKMMMXOESA-N	VDR	0.30863	e0ded1532bb1159d	needs_target_review	0	0				
+TCGA-COAD	late	51	10	10	42	top	BRD-K82244583	MEK-162	BINIMETINIB	ACWZRVQXLIRSDF-UHFFFAOYSA-N	MAP2K1	0.295352	71a889ab5f75259c	jobs_built	1	0				single annotated protein
+TCGA-COAD	late	51	10	42	10	bottom	BRD-K49075727	nintedanib	NINTEDANIB ESYLATE	XZXHXSATPCNXJR-ZIADKAODSA-N	FLT1|FLT4|KDR	-0.152377	97738e0fd74e8af0	needs_target_review	0	0				
+TCGA-COAD	late	51	10	43	9	bottom	BRD-K87737963	CYT-387	MOMELOTINIB DIHYDROCHLORIDE	ZVHNDZWQTBEVRY-UHFFFAOYSA-N	ACVR1	-0.15304	ef25eb634efc85a3	needs_target_review	0	0				
+TCGA-COAD	late	51	10	44	8	bottom	BRD-K97963946	EMD-1214063	TEPOTINIB HYDROCHLORIDE	AHYMHWXQRWRBKT-UHFFFAOYSA-N	MET	-0.156836	8137f0b814ff7220	needs_target_review	0	0				
+TCGA-COAD	late	51	10	45	7	bottom	BRD-K91263825	nortriptyline	NORTRIPTYLINE HYDROCHLORIDE	PHVGLTMQBUFIQQ-UHFFFAOYSA-N	SLC6A4	-0.16043	799ea430f78a3817	needs_target_review	0	0				
+TCGA-COAD	late	51	10	46	6	bottom	BRD-K93442924	voapaxar	VORAPAXAR SULFATE	ZBGXUVOIWDMMJE-QHNZEKIYSA-N	F2R	-0.165759	4ef4bf687e022cc9	needs_target_review	0	0				
+TCGA-COAD	late	51	10	47	5	bottom	BRD-K29968218	KX-2391	TIRBANIBULIN	HUNGUWOZPQBXGX-UHFFFAOYSA-N	SRC	-0.19082	5415986d39a6d6a6	needs_target_review	0	0				
+TCGA-COAD	late	51	10	48	4	bottom	BRD-K13646352	midostaurin	MIDOSTAURIN	BMGQWWVMWDBQGC-IIFHNQTCSA-N	FLT3	-0.205474	114a01ac4e57eced	jobs_built	1	0				single annotated protein
+TCGA-COAD	late	51	10	49	3	bottom	BRD-K70464547	sertraline	SERTRALINE HYDROCHLORIDE	VGKDLMBJGBXTGI-YVEFUNNKSA-N	SLC6A4	-0.223548	6b6b4c3644cf3cb0	jobs_built	1	0				single annotated protein
+TCGA-COAD	late	51	10	50	2	bottom	BRD-K16406336	methylene-blue	METHYLENE BLUE	RBTBFTRPCNLSDE-UHFFFAOYSA-N	GUCY1A1|GUCY1A2|GUCY1B1|GUCY1B2	-0.270144	c12640d60ae5a8b3	jobs_built	2	0				Soluble guanylate cyclase is an obligate alpha/beta heterodimer; neither subunit is a functional target alone.
+TCGA-COAD	late	51	10	51	1	bottom	BRD-K88506063	KD-025	BELUMOSUDIL MESYLATE	GKHIVNAUVKXIIY-UHFFFAOYSA-N	ROCK1|ROCK2	-0.307096	feaaa3f623ade850	needs_target_review	0	0				
+TCGA-GBM	late	1	5	1	1	both	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	0.730274	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+TCGA-LIHC	early	18	5	1	18	top	BRD-A94756469	digoxin	DIGOXIN	LTMHDMANZUZIPE-QVYPYPLASA-N	ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2	0.447324	f8db13b93918ac52	jobs_built	3	0				Na+/K+-ATPase is an obligate alpha/beta heterodimer. The cardiac-glycoside site lies on the alpha subunit's extracellular face, so each alpha isoform is paired with beta1 as a separate candidate rather than concatenating eight genes.
+TCGA-LIHC	early	18	5	2	17	top	BRD-M64432851	sunitinib	SUNITINIB MALATE	WINHZLLDWRZWRT-ATVHPVEESA-N	FLT1	0.341792	c6b59415eec36c66	jobs_built	1	0				single annotated protein
+TCGA-LIHC	early	18	5	3	16	top	BRD-A93236127	digitoxin	DIGITOXIN	WDJUZGPOPHTGOT-KSVSUYAUSA-N	ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2	0.30345	02281e7bd7c717d3	jobs_built	3	0				Na+/K+-ATPase is an obligate alpha/beta heterodimer. The cardiac-glycoside site lies on the alpha subunit's extracellular face, so each alpha isoform is paired with beta1 as a separate candidate rather than concatenating eight genes.
+TCGA-LIHC	early	18	5	4	15	top	BRD-K85606544	neratinib	NERATINIB MALEATE	JWNPDZNEKVCWMY-VQHVLOKHSA-N	ERBB2	0.11777	74a1bcb2ca48935d	jobs_built	1	0				single annotated protein
+TCGA-LIHC	early	18	5	5	14	top	BRD-K78431006	crizotinib	CRIZOTINIB	KTEIFNKAUNYNJU-GFCCVEGCSA-N	MET	0.112858	18bde0891546d36c	jobs_built	1	0				single annotated protein
+TCGA-LIHC	early	18	5	14	5	bottom	BRD-K99621550	tubocurarine	TUBOCURARINE CHLORIDE	JFJZZMVDLULRGK-URLMMPGGSA-O	KCNN3	-0.23251	0da3807798322005	needs_target_review	0	0				
+TCGA-LIHC	early	18	5	15	4	bottom	BRD-K89997465	BRD-K89997465	CHLORPROMAZINE HYDROCHLORIDE	ZPEIMTDSQAKGNT-UHFFFAOYSA-N	DRD2|DRD3|DRD4	-0.239276	b1465c6e1ffd753f	needs_target_review	0	0				
+TCGA-LIHC	early	18	5	16	3	bottom	BRD-K08252256	diclofenac	DICLOFENAC SODIUM	DCOPUUMXTXDBNB-UHFFFAOYSA-N	KCNQ3	-0.247139	c5ce8bd0b5308a9c	needs_target_review	0	0				
+TCGA-LIHC	early	18	5	17	2	bottom	BRD-K53414658	tivozanib	TIVOZANIB HYDROCHLORIDE	SPMVMDHWKHCIDT-UHFFFAOYSA-N	KIT	-0.249371	8963b5e1ac46273b	needs_target_review	0	0				
+TCGA-LIHC	early	18	5	18	1	bottom	BRD-A55393291	testosterone	TESTOSTERONE	MUMGGOZAMZWBJJ-PPORCNLBSA-N	AR	-0.320215	f2e4e15b450297dc	needs_target_review	0	0				
+TCGA-LIHC	late	15	5	1	15	top	BRD-K85606544	neratinib	NERATINIB MALEATE	JWNPDZNEKVCWMY-VQHVLOKHSA-N	ERBB2	0.364998	74a1bcb2ca48935d	jobs_built	1	0				single annotated protein
+TCGA-LIHC	late	15	5	2	14	top	BRD-K09951645	dabrafenib	DABRAFENIB MESYLATE	BFSMGDJOXZAERB-UHFFFAOYSA-N	BRAF	0.271248	3a0e46dbe1bcbc1e	jobs_built	1	1	-2.322310940538573	0.915635	0.981379	single annotated protein
+TCGA-LIHC	late	15	5	3	13	top	BRD-K56343971	vemurafenib	VEMURAFENIB	GPXBXXGIAQBQNI-UHFFFAOYSA-N	BRAF	0.236648	756ad14c113e4662	jobs_built	1	0				single annotated protein
+TCGA-LIHC	late	15	5	4	12	top	BRD-K74514084	pazopanib	PAZOPANIB HYDROCHLORIDE	CUIHSIWYWATEQL-UHFFFAOYSA-N	ITK	0.15088	23704f12a075512a	jobs_built	1	0				single annotated protein
+TCGA-LIHC	late	15	5	5	11	top	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	ERBB2	0.138917	07ef10d2b1dfeb81	jobs_built	1	0				single annotated protein
+TCGA-LIHC	late	15	5	11	5	bottom	BRD-K49865102	PD-0325901	MIRDAMETINIB	SUDAHWBOROXANE-SECBINFHSA-N	MAP2K2	-0.0692734	7b9b9cd0610b513f	needs_target_review	0	0				
+TCGA-LIHC	late	15	5	12	4	bottom	BRD-K02113016	olaparib	OLAPARIB	FDLYAMZZIXQODN-UHFFFAOYSA-N	PARP1|PARP2|PARP3	-0.0833928	ac9b3b5d2c3b4d37	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+TCGA-LIHC	late	15	5	13	3	bottom	BRD-K37798499	etoposide	ETOPOSIDE	VJJPUSNTGOMMGY-MRVIYFEKSA-N	TOP2A|TOP2B	-0.221353	44b7bb43883009e4	needs_target_review	0	0				
+TCGA-LIHC	late	15	5	14	2	bottom	BRD-K45330754	BRD-K45330754	DIETHYLSTILBESTROL	RGLYKWWBQGJZGM-ISLYRVAYSA-N	ESR1	-0.318026	2e9cdabd8dce0833	needs_target_review	0	0				
+TCGA-LIHC	late	15	5	15	1	bottom	BRD-K12343256	trametinib	TRAMETINIB	LIRYPHYGHXZJBZ-UHFFFAOYSA-N	MAP2K2	-0.340446	95d28809134ae3ef	needs_target_review	0	0				
+TCGA-LUAD	early	72	10	1	72	top	BRD-K22149900	ceritinib	CERITINIB	VERWOWGGCGHDQE-UHFFFAOYSA-N	ALK	0.321504	f7796aee67e35d6c	jobs_built	1	0				single annotated protein
+TCGA-LUAD	early	72	10	2	71	top	BRD-K29950728	clomifene	CLOMIPHENE CITRATE	GKIRPKYJQBWNGO-QPLCGJKRSA-N	ESR1	0.296679	8e5de8c5bb0cb0b5	jobs_built	1	0				single annotated protein
+TCGA-LUAD	early	72	10	3	70	top	BRD-A65767837	hydrocortisone-acetate	HYDROCORTISONE	ALEXXDVDDISNDU-KPYZGQEZSA-N	NR3C1	0.263791	218eaaa490c8d9e9	jobs_built	1	0				single annotated protein
+TCGA-LUAD	early	72	10	4	69	top	BRD-K60640630	mometasone	MOMETASONE FUROATE	WOFMFGQZHJDGCX-ZULDAHANSA-N	NR3C1	0.248435	d3fe44c59459a51a	jobs_built	1	0				single annotated protein
+TCGA-LUAD	early	72	10	5	68	top	BRD-A93236127	digitoxin	DIGITOXIN	WDJUZGPOPHTGOT-KSVSUYAUSA-N	ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2	0.241196	02281e7bd7c717d3	jobs_built	3	0				Na+/K+-ATPase is an obligate alpha/beta heterodimer. The cardiac-glycoside site lies on the alpha subunit's extracellular face, so each alpha isoform is paired with beta1 as a separate candidate rather than concatenating eight genes.
+TCGA-LUAD	early	72	10	6	67	top	BRD-K99964838	bosutinib	BOSUTINIB MONOHYDRATE	UBPYILGKFZZVDX-UHFFFAOYSA-N	HCK	0.232561	bf57d29c810023af	jobs_built	1	0				single annotated protein
+TCGA-LUAD	early	72	10	7	66	top	BRD-A34299591	budesonide	BUDESONIDE	VOVIALXJUBGFJZ-KWVAZRHASA-N	NR3C1	0.229033	9a762ca8a30d9ebb	needs_target_review	0	0				
+TCGA-LUAD	early	72	10	8	65	top	BRD-A02180903	betamethasone	BETAMETHASONE DIPROPIONATE	UREBDLICKHMUKA-REKGUKDCSA-N	NR3C1	0.215553	3234f83710e1d8e6	jobs_built	1	0				single annotated protein
+TCGA-LUAD	early	72	10	9	64	top	BRD-K93918653	quizartinib	QUIZARTINIB DIHYDROCHLORIDE	CVWXJKQAOSCOAB-UHFFFAOYSA-N	CSF1R	0.186409	77e62d538d7ce6ab	needs_target_review	0	0				
+TCGA-LUAD	early	72	10	10	63	top	BRD-K38003476	clocortolone-pivalate	CLOCORTOLONE PIVALATE	SXYZQZLHAIHKKY-GSTUPEFVSA-N	NR3C1	0.183145	852143d7b8d7d416	needs_target_review	0	0				
+TCGA-LUAD	early	72	10	63	10	bottom	BRD-K53857191	risperidone	RISPERIDONE	RAPZEAPATHNIPO-UHFFFAOYSA-N	DRD3	-0.119095	8fefacd4e89f527a	needs_target_review	0	0				
+TCGA-LUAD	early	72	10	64	9	bottom	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	EGFR	-0.130212	155c74c471173092	jobs_built	1	0				single annotated protein
+TCGA-LUAD	early	72	10	65	8	bottom	BRD-K74514084	pazopanib	PAZOPANIB HYDROCHLORIDE	CUIHSIWYWATEQL-UHFFFAOYSA-N	ITK	-0.149502	23704f12a075512a	jobs_built	1	0				single annotated protein
+TCGA-LUAD	early	72	10	66	7	bottom	BRD-K23984367	sorafenib	SORAFENIB TOSYLATE	MLDQJTXFUGDVEO-UHFFFAOYSA-N	RET	-0.152286	940787a19f2f44b7	needs_target_review	0	0				
+TCGA-LUAD	early	72	10	67	6	bottom	BRD-K88560311	rucaparib	RUCAPARIB CAMSYLATE	HMABYWSNWIZPAG-UHFFFAOYSA-N	PARP1|PARP2|PARP3	-0.154203	759ef3b1c7b84594	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+TCGA-LUAD	early	72	10	68	5	bottom	BRD-K19416115	sitagliptin	SITAGLIPTIN PHOSPHATE	MFFMDFFZMYYVKS-SECBINFHSA-N	DPP4	-0.183766	a21a018760091747	needs_target_review	0	0				
+TCGA-LUAD	early	72	10	69	4	bottom	BRD-K12994359	valdecoxib	VALDECOXIB	LNPDTQAFDNKSHK-UHFFFAOYSA-N	PTGS2	-0.204876	c205aee6f291bd9c	jobs_built	1	0				single annotated protein
+TCGA-LUAD	early	72	10	70	3	bottom	BRD-K04210847	tamoxifen	TAMOXIFEN CITRATE	TXUZVZSFRXZGTL-QPLCGJKRSA-N	ESRRG	-0.254011	0ee69d11be550834	needs_target_review	0	0				
+TCGA-LUAD	early	72	10	71	2	bottom	BRD-K72238567	fludarabine	FLUDARABINE PHOSPHATE	HBUBKKRHXORPQB-UUOKFMHZSA-N	DCK	-0.260741	b6265a11e489c170	needs_target_review	0	0				
+TCGA-LUAD	early	72	10	72	1	bottom	BRD-K53972329	ruxolitinib	RUXOLITINIB PHOSPHATE	HFNKQEVNSGCOJV-OAHLLOKOSA-N	JAK1	-0.451595	f15b089b02bbca0a	jobs_built	1	0				single annotated protein
+TCGA-LUAD	late	66	10	1	66	top	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	0.447285	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+TCGA-LUAD	late	66	10	2	65	top	BRD-K24844714	fluorouracil	FLUOROURACIL	GHASVSINZRGABV-UHFFFAOYSA-N	TYMS	0.345155	6edc069b08f77c4f	blocked_mechanism_not_representable	0	0				Fluorouracil does not bind TYMS. Its active species is the metabolite FdUMP, which forms a covalent ternary complex with TYMS and the cofactor CH2-tetrahydrofolate. A parent 5-FU pose against apo TYMS tests nothing; the metabolite would have to be added as an explicitly labelled supplemental entity.
+TCGA-LUAD	late	66	10	3	64	top	BRD-K92428153	mycophenolate-mofetil	MYCOPHENOLATE MOFETIL	RTGDFNSFWBGLEC-SYZQJQIISA-N	IMPDH1|IMPDH2	0.321481	c81def15dfb34739	jobs_built	2	0				target-family annotation: each paralog is a separate candidate job
+TCGA-LUAD	late	66	10	4	63	top	BRD-K73088654	floxuridine	FLOXURIDINE	ODKNJVUHOIMIIZ-XVMARJQXSA-N	TYMS	0.291316	b543666f052fddf4	blocked_mechanism_not_representable	0	0				Fluorouracil does not bind TYMS. Its active species is the metabolite FdUMP, which forms a covalent ternary complex with TYMS and the cofactor CH2-tetrahydrofolate. A parent 5-FU pose against apo TYMS tests nothing; the metabolite would have to be added as an explicitly labelled supplemental entity.
+TCGA-LUAD	late	66	10	5	62	top	BRD-K57886322	fluocinonide	FLUOCINONIDE	WJOHZNCJWYWUJD-IUGZLZTKSA-N	NR3C1	0.259448	783ba7f371f746be	jobs_built	1	0				single annotated protein
+TCGA-LUAD	late	66	10	6	61	top	BRD-A93236127	digitoxin	DIGITOXIN	WDJUZGPOPHTGOT-KSVSUYAUSA-N	ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2	0.200794	02281e7bd7c717d3	jobs_built	3	0				Na+/K+-ATPase is an obligate alpha/beta heterodimer. The cardiac-glycoside site lies on the alpha subunit's extracellular face, so each alpha isoform is paired with beta1 as a separate candidate rather than concatenating eight genes.
+TCGA-LUAD	late	66	10	7	60	top	BRD-K23478508	digoxin	DIGOXIN	LTMHDMANZUZIPE-PUGKRICDSA-N	ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2	0.195253	74f68eafd17ac22c	needs_target_review	0	0				
+TCGA-LUAD	late	66	10	8	59	top	BRD-K74514084	pazopanib	PAZOPANIB HYDROCHLORIDE	CUIHSIWYWATEQL-UHFFFAOYSA-N	ITK	0.179024	23704f12a075512a	jobs_built	1	0				single annotated protein
+TCGA-LUAD	late	66	10	9	58	top	BRD-K71879491	tretinoin	TRETINOIN	SHGAZHPCJJPHSC-YCNIQYBTSA-N	RARA|RARB|RARG	0.169145	95540a27a2e9275e	needs_target_review	0	0				
+TCGA-LUAD	late	66	10	10	57	top	BRD-A02180903	betamethasone	BETAMETHASONE DIPROPIONATE	UREBDLICKHMUKA-REKGUKDCSA-N	NR3C1	0.153546	3234f83710e1d8e6	jobs_built	1	0				single annotated protein
+TCGA-LUAD	late	66	10	57	10	bottom	BRD-A65449987	flunisolide	FLUNISOLIDE	XSFJVAJPIHIPKU-CCRGDLLISA-N	NR3C1	-0.0954875	4e48570bb9fdb50c	needs_target_review	0	0				
+TCGA-LUAD	late	66	10	58	9	bottom	BRD-K19687926	lapatinib	LAPATINIB DITOSYLATE	BCFGMOOMADDAQU-UHFFFAOYSA-N	EGFR	-0.0993412	bfc93a2ccb2b53fa	jobs_built	1	0				single annotated protein
+TCGA-LUAD	late	66	10	59	8	bottom	BRD-K60640630	mometasone	MOMETASONE FUROATE	WOFMFGQZHJDGCX-ZULDAHANSA-N	NR3C1	-0.106457	d3fe44c59459a51a	jobs_built	1	0				single annotated protein
+TCGA-LUAD	late	66	10	60	7	bottom	BRD-A15131297	benazepril	BENAZEPRIL HYDROCHLORIDE	XPCFTKFZXHTYIP-UHFFFAOYSA-N	ACE	-0.128725	42abf3c453e04368	needs_target_review	0	0				
+TCGA-LUAD	late	66	10	61	6	bottom	BRD-A25143711	hydrocortisone-valerate	HYDROCORTISONE	FZCHYNWYXKICIO-BXLKFAEVSA-N	NR3C1	-0.151085	30dc9188280e5c03	needs_target_review	0	0				
+TCGA-LUAD	late	66	10	62	5	bottom	BRD-A27887842	prednisolone	PREDNISOLONE	OIGNJSKKLXVSLS-YDAVOWJHSA-N	NR3C1	-0.154057	bdc3c6a940a163a9	needs_target_review	0	0				
+TCGA-LUAD	late	66	10	63	4	bottom	BRD-K57169635	dacomitinib	DACOMITINIB	LVXJQMNHJWSHET-AATRIKPKSA-N	EGFR	-0.187779	d4327cea021a03c9	needs_target_review	0	0				
+TCGA-LUAD	late	66	10	64	3	bottom	BRD-A19195498	trimipramine	TRIMIPRAMINE MALEATE	ZSCDBOWYZJWBIY-UHFFFAOYSA-N	SLC6A2	-0.196682	672b572d58654720	needs_target_review	0	0				
+TCGA-LUAD	late	66	10	65	2	bottom	BRD-K77554836	triamcinolone	TRIAMCINOLONE	GFNANZIMVAIWHM-OBYCQNJPSA-N	NR3C1	-0.198112	9a9772d8fc302ac5	needs_target_review	0	0				
+TCGA-LUAD	late	66	10	66	1	bottom	BRD-K19034817	pacritinib	PACRITINIB CITRATE	HWXVIOGONBBTBY-ONEGZZNKSA-N	ACVR1	-0.259065	8c97b4eca71f2220	needs_target_review	0	0				
+TCGA-LUSC	early	73	10	1	73	top	BRD-K22149900	ceritinib	CERITINIB	VERWOWGGCGHDQE-UHFFFAOYSA-N	ALK	0.316716	f7796aee67e35d6c	jobs_built	1	0				single annotated protein
+TCGA-LUSC	early	73	10	2	72	top	BRD-K77625799	vandetanib	VANDETANIB	UHTHHESEBZOYNR-UHFFFAOYSA-N	RET	0.298673	a08d33595f3a2a7d	jobs_built	1	0				single annotated protein
+TCGA-LUSC	early	73	10	3	71	top	BRD-K51544265	cabozantinib	CABOZANTINIB	ONIQOQHATWINJY-UHFFFAOYSA-N	KDR	0.290644	b5a401fc7c228ca8	jobs_built	1	0				single annotated protein
+TCGA-LUSC	early	73	10	4	70	top	BRD-A02180903	betamethasone	BETAMETHASONE DIPROPIONATE	UREBDLICKHMUKA-REKGUKDCSA-N	NR3C1	0.278667	3234f83710e1d8e6	jobs_built	1	0				single annotated protein
+TCGA-LUSC	early	73	10	5	69	top	BRD-K60762818	desipramine	DESIPRAMINE HYDROCHLORIDE	HCYAFALTSJYZDH-UHFFFAOYSA-N	SLC6A2	0.25995	0c8516946b7eaa57	jobs_built	1	0				single annotated protein
+TCGA-LUSC	early	73	10	6	68	top	BRD-A27887842	prednisolone	PREDNISOLONE	OIGNJSKKLXVSLS-YDAVOWJHSA-N	NR3C1	0.205441	bdc3c6a940a163a9	needs_target_review	0	0				
+TCGA-LUSC	early	73	10	7	67	top	BRD-K38003476	clocortolone-pivalate	CLOCORTOLONE PIVALATE	SXYZQZLHAIHKKY-GSTUPEFVSA-N	NR3C1	0.203502	852143d7b8d7d416	needs_target_review	0	0				
+TCGA-LUSC	early	73	10	8	66	top	BRD-K60640630	mometasone	MOMETASONE FUROATE	WOFMFGQZHJDGCX-ZULDAHANSA-N	NR3C1	0.187386	d3fe44c59459a51a	jobs_built	1	0				single annotated protein
+TCGA-LUSC	early	73	10	9	65	top	BRD-K51313569	palbociclib	PALBOCICLIB	AHJRHEGDXFFMBM-UHFFFAOYSA-N	CCND1|CDK6	0.184939	6f7c1a3bb0ebd129	jobs_built	1	0				As CDK4/cyclin D1.
+TCGA-LUSC	early	73	10	10	64	top	BRD-K27316855	calcitriol	CALCITRIOL	GMRQFYUYWCNGIN-NKMMMXOESA-N	VDR	0.181365	e0ded1532bb1159d	needs_target_review	0	0				
+TCGA-LUSC	early	73	10	64	10	bottom	BRD-K74514084	pazopanib	PAZOPANIB HYDROCHLORIDE	CUIHSIWYWATEQL-UHFFFAOYSA-N	CSF1R	-0.0875375	848d0ba4a164c080	needs_target_review	0	0				
+TCGA-LUSC	early	73	10	65	9	bottom	BRD-K32318651	acyclovir	ACYCLOVIR	MKUXAQIIEYXACX-UHFFFAOYSA-N	PNP	-0.0902994	94d89c6ee98faeda	jobs_built	1	1	1.3883179393237446	0.761961	0.988092	single annotated protein
+TCGA-LUSC	early	73	10	66	8	bottom	BRD-K19034817	pacritinib	PACRITINIB CITRATE	HWXVIOGONBBTBY-ONEGZZNKSA-N	ACVR1	-0.0964789	8c97b4eca71f2220	needs_target_review	0	0				
+TCGA-LUSC	early	73	10	67	7	bottom	BRD-K83896451	glutamine	L-GLUTAMINE	ZDXPYRJPNDTMRX-VKHMYHEASA-N	CTPS1	-0.12583	7710a7d95d4f77f7	needs_target_review	0	0				
+TCGA-LUSC	early	73	10	68	6	bottom	BRD-K53857191	risperidone	RISPERIDONE	RAPZEAPATHNIPO-UHFFFAOYSA-N	HTR7	-0.181025	32fac2acea408ec0	needs_target_review	0	0				
+TCGA-LUSC	early	73	10	69	5	bottom	BRD-K85606544	neratinib	NERATINIB MALEATE	JWNPDZNEKVCWMY-VQHVLOKHSA-N	EGFR	-0.185392	8165f08075dc733b	jobs_built	1	0				single annotated protein
+TCGA-LUSC	early	73	10	70	4	bottom	BRD-K13646352	midostaurin	MIDOSTAURIN	BMGQWWVMWDBQGC-IIFHNQTCSA-N	KIT	-0.196255	93fd459d12c35cb4	needs_target_review	0	0				
+TCGA-LUSC	early	73	10	71	3	bottom	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	EGFR	-0.196693	155c74c471173092	jobs_built	1	0				single annotated protein
+TCGA-LUSC	early	73	10	72	2	bottom	BRD-K88560311	rucaparib	RUCAPARIB CAMSYLATE	HMABYWSNWIZPAG-UHFFFAOYSA-N	PARP1|PARP2|PARP3	-0.237274	759ef3b1c7b84594	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+TCGA-LUSC	early	73	10	73	1	bottom	BRD-K53972329	ruxolitinib	RUXOLITINIB PHOSPHATE	HFNKQEVNSGCOJV-OAHLLOKOSA-N	JAK3	-0.438615	98c4aa8a05640e22	needs_target_review	0	0				
+TCGA-LUSC	late	73	10	1	73	top	BRD-K24844714	fluorouracil	FLUOROURACIL	GHASVSINZRGABV-UHFFFAOYSA-N	TYMS	0.425289	6edc069b08f77c4f	blocked_mechanism_not_representable	0	0				Fluorouracil does not bind TYMS. Its active species is the metabolite FdUMP, which forms a covalent ternary complex with TYMS and the cofactor CH2-tetrahydrofolate. A parent 5-FU pose against apo TYMS tests nothing; the metabolite would have to be added as an explicitly labelled supplemental entity.
+TCGA-LUSC	late	73	10	2	72	top	BRD-K51313569	palbociclib	PALBOCICLIB	AHJRHEGDXFFMBM-UHFFFAOYSA-N	CCND1|CDK6	0.363437	6f7c1a3bb0ebd129	jobs_built	1	0				As CDK4/cyclin D1.
+TCGA-LUSC	late	73	10	3	71	top	BRD-K92428153	mycophenolate-mofetil	MYCOPHENOLATE MOFETIL	RTGDFNSFWBGLEC-SYZQJQIISA-N	IMPDH1|IMPDH2	0.357615	c81def15dfb34739	jobs_built	2	0				target-family annotation: each paralog is a separate candidate job
+TCGA-LUSC	late	73	10	4	70	top	BRD-K29905972	axitinib	AXITINIB	RITAVMQDGBJQJZ-FMIVXFBMSA-N	FLT1|FLT4|KDR	0.351295	ede751af3ab5e001	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+TCGA-LUSC	late	73	10	5	69	top	BRD-K42828737	sunitinib	SUNITINIB MALATE	WINHZLLDWRZWRT-ATVHPVEESA-N	FLT1|FLT4|KDR	0.340909	848ca9a0940bcc9e	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+TCGA-LUSC	late	73	10	6	68	top	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	0.32319	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+TCGA-LUSC	late	73	10	7	67	top	BRD-K32842773	pemetrexed	PEMETREXED DISODIUM	WBXPDJSOTKVWSJ-ZDUSSCGKSA-N	GART	0.285271	cd72ac93a94ebded	needs_target_review	0	0				
+TCGA-LUSC	late	73	10	8	66	top	BRD-K13646352	midostaurin	MIDOSTAURIN	BMGQWWVMWDBQGC-IIFHNQTCSA-N	KIT	0.270267	93fd459d12c35cb4	needs_target_review	0	0				
+TCGA-LUSC	late	73	10	9	65	top	BRD-A02180903	betamethasone	BETAMETHASONE DIPROPIONATE	UREBDLICKHMUKA-REKGUKDCSA-N	NR3C1	0.258989	3234f83710e1d8e6	jobs_built	1	0				single annotated protein
+TCGA-LUSC	late	73	10	10	64	top	BRD-K51544265	cabozantinib	CABOZANTINIB	ONIQOQHATWINJY-UHFFFAOYSA-N	KDR	0.258377	b5a401fc7c228ca8	jobs_built	1	0				single annotated protein
+TCGA-LUSC	late	73	10	64	10	bottom	BRD-K29968218	KX-2391	TIRBANIBULIN	HUNGUWOZPQBXGX-UHFFFAOYSA-N	SRC	-0.0734665	5415986d39a6d6a6	needs_target_review	0	0				
+TCGA-LUSC	late	73	10	65	9	bottom	BRD-K71879491	tretinoin	TRETINOIN	SHGAZHPCJJPHSC-YCNIQYBTSA-N	RARA|RARB|RARG	-0.0924133	95540a27a2e9275e	needs_target_review	0	0				
+TCGA-LUSC	late	73	10	66	8	bottom	BRD-K22149900	ceritinib	CERITINIB	VERWOWGGCGHDQE-UHFFFAOYSA-N	ALK	-0.131676	f7796aee67e35d6c	jobs_built	1	0				single annotated protein
+TCGA-LUSC	late	73	10	67	7	bottom	BRD-A27887842	prednisolone	PREDNISOLONE	OIGNJSKKLXVSLS-YDAVOWJHSA-N	NR3C1	-0.170025	bdc3c6a940a163a9	needs_target_review	0	0				
+TCGA-LUSC	late	73	10	68	6	bottom	BRD-K35559145	levomepromazine	LEVOMEPROMAZINE	VRQVVMDWGGWHTJ-CQSZACIVSA-N	DRD2|DRD3|DRD4	-0.185508	3d0e83559fb247fa	needs_target_review	0	0				
+TCGA-LUSC	late	73	10	69	5	bottom	BRD-K49075727	nintedanib	NINTEDANIB ESYLATE	XZXHXSATPCNXJR-ZIADKAODSA-N	PDGFRA|PDGFRB	-0.232224	b1baff30bb5a744b	needs_target_review	0	0				
+TCGA-LUSC	late	73	10	70	4	bottom	BRD-A84174393	meloxicam	MELOXICAM	ZAHQBPYQBHTECE-UHFFFAOYSA-N	PTGS2	-0.232353	1da3fbe26834dd72	needs_target_review	0	0				
+TCGA-LUSC	late	73	10	71	3	bottom	BRD-A15131297	benazepril	BENAZEPRIL HYDROCHLORIDE	XPCFTKFZXHTYIP-UHFFFAOYSA-N	ACE	-0.253012	42abf3c453e04368	needs_target_review	0	0				
+TCGA-LUSC	late	73	10	72	2	bottom	BRD-A19195498	trimipramine	TRIMIPRAMINE MALEATE	ZSCDBOWYZJWBIY-UHFFFAOYSA-N	SLC6A2	-0.32679	672b572d58654720	needs_target_review	0	0				
+TCGA-LUSC	late	73	10	73	1	bottom	BRD-K19034817	pacritinib	PACRITINIB CITRATE	HWXVIOGONBBTBY-ONEGZZNKSA-N	ACVR1	-0.331588	8c97b4eca71f2220	needs_target_review	0	0				
+TCGA-OV	early	3	5	1	3	both	BRD-K12994359	valdecoxib	VALDECOXIB	LNPDTQAFDNKSHK-UHFFFAOYSA-N	PTGS2	0.0998837	c205aee6f291bd9c	jobs_built	1	0				single annotated protein
+TCGA-OV	early	3	5	2	2	both	BRD-K81418486	vorinostat	VORINOSTAT	WAEXFXRVDQXREF-UHFFFAOYSA-N	HDAC6	-0.0586426	d9adf93bef15993b	jobs_built	1	0				single annotated protein
+TCGA-OV	early	3	5	3	1	both	BRD-A26711594	nicardipine	NICARDIPINE HYDROCHLORIDE	ZBBHBTPTTSWHBA-UHFFFAOYSA-N	CACNA1C|CACNA1D|CACNA1F|CACNA1S	-0.233386	dd92b1a707236c9c	jobs_built	4	0				target-family annotation: each paralog is a separate candidate job
+TCGA-OV	late	2	5	1	2	both	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	ERBB4	0.268574	30a493695ba3d0f7	jobs_built	1	0				single annotated protein
+TCGA-OV	late	2	5	2	1	both	BRD-K19687926	lapatinib	LAPATINIB DITOSYLATE	BCFGMOOMADDAQU-UHFFFAOYSA-N	ERBB2	-0.0160702	0831483c869f5e28	jobs_built	1	0				single annotated protein
+TCGA-PAAD	early	4	5	1	4	both	BRD-K51313569	palbociclib	PALBOCICLIB	AHJRHEGDXFFMBM-UHFFFAOYSA-N	CCND1|CDK6	0.198731	6f7c1a3bb0ebd129	jobs_built	1	0				As CDK4/cyclin D1.
+TCGA-PAAD	early	4	5	2	3	both	BRD-K57080016	selumetinib	SELUMETINIB SULFATE	CYOHGALHFOKKQC-UHFFFAOYSA-N	MAP2K1	0.158326	4c14ca0057657186	jobs_built	1	0				single annotated protein
+TCGA-PAAD	early	4	5	3	2	both	BRD-K74514084	pazopanib	PAZOPANIB HYDROCHLORIDE	CUIHSIWYWATEQL-UHFFFAOYSA-N	FLT1|FLT4|KDR	0.0516729	6adabe4276515055	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+TCGA-PAAD	early	4	5	4	1	both	BRD-K49865102	PD-0325901	MIRDAMETINIB	SUDAHWBOROXANE-SECBINFHSA-N	MAP2K1	0.038821	febe4d3e6f3b7305	jobs_built	1	0				single annotated protein
+TCGA-PAAD	late	33	10	1	33	top	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	0.393157	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+TCGA-PAAD	late	33	10	2	32	top	BRD-K74514084	pazopanib	PAZOPANIB HYDROCHLORIDE	CUIHSIWYWATEQL-UHFFFAOYSA-N	FLT1|FLT4|KDR	0.183242	6adabe4276515055	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+TCGA-PAAD	late	33	10	3	31	top	BRD-K53414658	tivozanib	TIVOZANIB HYDROCHLORIDE	SPMVMDHWKHCIDT-UHFFFAOYSA-N	FLT1|FLT4|KDR	0.158623	8fe07820c45793bd	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+TCGA-PAAD	late	33	10	4	30	top	BRD-K13646352	midostaurin	MIDOSTAURIN	BMGQWWVMWDBQGC-IIFHNQTCSA-N	PRKCA|PRKCB|PRKCD|PRKCE|PRKCG|PRKCH|PRKCI|PRKCQ|PRKCZ|PRKD1|PRKD3	0.155006	d1f52b6674feff68	jobs_built	11	0				target-family annotation: each paralog is a separate candidate job
+TCGA-PAAD	late	33	10	5	29	top	BRD-A15297126	fluocinolone-acetonide	FLUOCINOLONE ACETONIDE	WJOHZNCJWYWUJD-UUTDCOIBSA-N	NR3C1	0.154494	0ec2fb131629d89b	jobs_built	1	0				single annotated protein
+TCGA-PAAD	late	33	10	6	28	top	BRD-K42828737	sunitinib	SUNITINIB MALATE	WINHZLLDWRZWRT-ATVHPVEESA-N	FLT1	0.119339	afd8e8a229983680	jobs_built	1	0				Same verified ligand and target set as c6b59415eec36c66. single annotated protein
+TCGA-PAAD	late	33	10	7	27	top	BRD-K51544265	cabozantinib	CABOZANTINIB	ONIQOQHATWINJY-UHFFFAOYSA-N	MET	0.118194	168a3b71527df9d1	jobs_built	1	0				single annotated protein
+TCGA-PAAD	late	33	10	8	26	top	BRD-K49328571	dasatinib	DASATINIB	ZBNZXTGUTAYRHI-UHFFFAOYSA-N	BLK|FGR|FRK|FYN|HCK|LCK|LYN|SRC|SRMS|YES1	0.0940191	dcfd930e753ca5b2	jobs_built	10	0				target-family annotation: each paralog is a separate candidate job
+TCGA-PAAD	late	33	10	9	25	top	BRD-K88506063	KD-025	BELUMOSUDIL MESYLATE	GKHIVNAUVKXIIY-UHFFFAOYSA-N	ROCK1|ROCK2	0.0813998	feaaa3f623ade850	needs_target_review	0	0				
+TCGA-PAAD	late	33	10	10	24	top	BRD-K19416115	sitagliptin	SITAGLIPTIN PHOSPHATE	MFFMDFFZMYYVKS-SECBINFHSA-N	DPP4	0.069586	a21a018760091747	needs_target_review	0	0				
+TCGA-PAAD	late	33	10	24	10	bottom	BRD-A84174393	meloxicam	MELOXICAM	ZAHQBPYQBHTECE-UHFFFAOYSA-N	PTGS2	-0.115589	1da3fbe26834dd72	needs_target_review	0	0				
+TCGA-PAAD	late	33	10	25	9	bottom	BRD-A87130939	masoprocol	MASOPROCOL	HCZKYJDFEPMADG-UHFFFAOYSA-N	ERBB2	-0.118718	6566dfe2eb2bf4d7	needs_target_review	0	0				
+TCGA-PAAD	late	33	10	26	8	bottom	BRD-K48812570	macitentan	MACITENTAN	JGCMEBMXRHSZKX-UHFFFAOYSA-N	EDNRA|EDNRB	-0.135863	3712e896b4429137	needs_target_review	0	0				
+TCGA-PAAD	late	33	10	27	7	bottom	BRD-K70401845	erlotinib	ERLOTINIB HYDROCHLORIDE	AAKJLRGGTJKAMG-UHFFFAOYSA-N	EGFR	-0.136057	18e22c3e26fac49d	jobs_built	1	0				single annotated protein
+TCGA-PAAD	late	33	10	28	6	bottom	BRD-K73088654	floxuridine	FLOXURIDINE	ODKNJVUHOIMIIZ-XVMARJQXSA-N	TYMS	-0.161885	b543666f052fddf4	blocked_mechanism_not_representable	0	0				Fluorouracil does not bind TYMS. Its active species is the metabolite FdUMP, which forms a covalent ternary complex with TYMS and the cofactor CH2-tetrahydrofolate. A parent 5-FU pose against apo TYMS tests nothing; the metabolite would have to be added as an explicitly labelled supplemental entity.
+TCGA-PAAD	late	33	10	29	5	bottom	BRD-K49865102	PD-0325901	MIRDAMETINIB	SUDAHWBOROXANE-SECBINFHSA-N	MAP2K1	-0.181839	febe4d3e6f3b7305	jobs_built	1	0				single annotated protein
+TCGA-PAAD	late	33	10	30	4	bottom	BRD-K49075727	nintedanib	NINTEDANIB ESYLATE	XZXHXSATPCNXJR-ZIADKAODSA-N	FLT1|FLT4|KDR	-0.270855	97738e0fd74e8af0	needs_target_review	0	0				
+TCGA-PAAD	late	33	10	31	3	bottom	BRD-K12994359	valdecoxib	VALDECOXIB	LNPDTQAFDNKSHK-UHFFFAOYSA-N	PTGS2	-0.294989	c205aee6f291bd9c	jobs_built	1	0				single annotated protein
+TCGA-PAAD	late	33	10	32	2	bottom	BRD-K29968218	KX-2391	TIRBANIBULIN	HUNGUWOZPQBXGX-UHFFFAOYSA-N	SRC	-0.297187	5415986d39a6d6a6	needs_target_review	0	0				
+TCGA-PAAD	late	33	10	33	1	bottom	BRD-K82244583	MEK-162	BINIMETINIB	ACWZRVQXLIRSDF-UHFFFAOYSA-N	MAP2K1	-0.445236	71a889ab5f75259c	jobs_built	1	0				single annotated protein
+TCGA-PRAD	early	49	10	1	49	top	BRD-K49328571	dasatinib	DASATINIB	ZBNZXTGUTAYRHI-UHFFFAOYSA-N	BLK|FGR|FRK|FYN|HCK|LCK|LYN|SRC|SRMS|YES1	0.65547	dcfd930e753ca5b2	jobs_built	10	0				target-family annotation: each paralog is a separate candidate job
+TCGA-PRAD	early	49	10	2	48	top	BRD-K03406345	azacitidine	AZACITIDINE	NMUSYJAQQFHJEW-KVTDHHQDSA-N	DNMT3A	0.509998	928ba45a924fe3ee	blocked_mechanism_not_representable	0	0				Azanucleoside DNMT inhibitors act after incorporation into DNA, trapping the enzyme covalently. There is no parent-drug orthosteric pose to predict.
+TCGA-PRAD	early	49	10	3	47	top	BRD-A69512159	carbidopa	CARBIDOPA	TZFNLOMSOLWIDK-UHFFFAOYSA-N	DDC	0.364238	657fb698d8512fad	jobs_built	1	0				single annotated protein
+TCGA-PRAD	early	49	10	4	46	top	BRD-K71289571	zafirlukast	ZAFIRLUKAST	YEEZWCHGZNKEEK-UHFFFAOYSA-N	CYSLTR1	0.331046	af3d0d9e5e15ed5b	jobs_built	1	0				single annotated protein
+TCGA-PRAD	early	49	10	5	45	top	BRD-K06980535	promazine	PROMAZINE HYDROCHLORIDE	ZGUGWUXLJSTTMA-UHFFFAOYSA-N	HTR2A	0.278465	937a7e3387e29b9c	jobs_built	1	0				single annotated protein
+TCGA-PRAD	early	49	10	6	44	top	BRD-K66788707	fludarabine	FLUDARABINE PHOSPHATE	HBUBKKRHXORPQB-FJFJXFQQSA-N	DCK	0.249717	d37060fdb3a5e285	needs_target_review	0	0				
+TCGA-PRAD	early	49	10	7	43	top	BRD-A13084692	troglitazone	TROGLITAZONE	GXPHKUHSUJUWKP-UHFFFAOYSA-N	PPARG	0.245166	500d09fa5c8c3214	needs_target_review	0	0				
+TCGA-PRAD	early	49	10	8	42	top	BRD-K64634304	tretinoin	TRETINOIN	FPIPGXGPPPQFEQ-UHFFFAOYSA-N	RARA|RARB|RARG	0.223439	4fbc69f6beca7cb8	needs_target_review	0	0				
+TCGA-PRAD	early	49	10	9	41	top	BRD-K89997465	BRD-K89997465	CHLORPROMAZINE HYDROCHLORIDE	ZPEIMTDSQAKGNT-UHFFFAOYSA-N	HTR2A	0.190765	591b3c87bb335bdf	needs_target_review	0	0				
+TCGA-PRAD	early	49	10	10	40	top	BRD-A96107863	nisoldipine	NISOLDIPINE	CMRUBVBRILWITQ-UHFFFAOYSA-N	CACNA1D	0.176639	8446f0a894afa67c	needs_target_review	0	0				
+TCGA-PRAD	early	49	10	40	10	bottom	BRD-K30649484	mafenide	MAFENIDE ACETATE	TYMRLRRVMHJFTF-UHFFFAOYSA-N	CA2	-0.230223	67d1ab6e83c7d754	needs_target_review	0	0				
+TCGA-PRAD	early	49	10	41	9	bottom	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	ERBB4	-0.232314	30a493695ba3d0f7	jobs_built	1	0				single annotated protein
+TCGA-PRAD	early	49	10	42	8	bottom	BRD-K63630713	etacrynic-acid	ETHACRYNIC ACID	AVOLMBLBETYQHX-UHFFFAOYSA-N	SLC12A1	-0.252466	dfb79f5a9ba10797	needs_target_review	0	0				
+TCGA-PRAD	early	49	10	43	7	bottom	BRD-K39915878	loxapine	LOXAPINE SUCCINATE	XJGVXQDUIWGIRW-UHFFFAOYSA-N	ADRB1	-0.25653	eb525c88b6d97ee1	needs_target_review	0	0				
+TCGA-PRAD	early	49	10	44	6	bottom	BRD-K90027355	spironolactone	SPIRONOLACTONE	LXMSZDCAJNLERA-ZHYRCANASA-N	NR3C2	-0.264903	a624151d70bcd528	needs_target_review	0	0				
+TCGA-PRAD	early	49	10	45	5	bottom	BRD-A92537424	danazol	DANAZOL	POZRVZJJTULAOH-GSQPBCFPSA-N	PGR	-0.298356	5ec6a7848eb0c718	needs_target_review	0	0				
+TCGA-PRAD	early	49	10	46	4	bottom	BRD-A64977602	mirtazapine	MIRTAZAPINE	RONZAEMNMFQXRA-UHFFFAOYSA-N	HTR2A	-0.31858	9601dbe0a83d55b7	needs_target_review	0	0				
+TCGA-PRAD	early	49	10	47	3	bottom	BRD-K26521938	dinoprostone	DINOPROSTONE	XEYBRNLFEZDVAW-ARSRFYASSA-N	PTGER4	-0.415549	5431b90e24be4af9	needs_target_review	0	0				
+TCGA-PRAD	early	49	10	48	2	bottom	BRD-K37270826	mifepristone	MIFEPRISTONE	VKHAHZOOUSRJNA-GCNJZUOMSA-N	PGR	-0.44429	ea7785089346cf04	needs_target_review	0	0				
+TCGA-PRAD	early	49	10	49	1	bottom	BRD-K64994968	progesterone	PROGESTERONE	RJKFOVLPORLFTN-LEKSSAKUSA-N	PGR	-0.533006	a8fd29b0614a8621	needs_target_review	0	0				
+TCGA-PRAD	late	67	10	1	67	top	BRD-K51143828	lurasidone	LURASIDONE HYDROCHLORIDE	PQXKDMSYBGKCJA-CVTJIBDQSA-N	HTR2A	0.322484	fb137196de6d3b03	jobs_built	1	0				single annotated protein
+TCGA-PRAD	late	67	10	2	66	top	BRD-K12502280	TG-101348	FEDRATINIB HYDROCHLORIDE	JOOXLOJCABQBSG-UHFFFAOYSA-N	FLT3	0.277559	26e1097691260b26	jobs_built	1	0				single annotated protein
+TCGA-PRAD	late	67	10	3	65	top	BRD-K13646352	midostaurin	MIDOSTAURIN	BMGQWWVMWDBQGC-IIFHNQTCSA-N	FLT3	0.250067	114a01ac4e57eced	jobs_built	1	0				single annotated protein
+TCGA-PRAD	late	67	10	4	64	top	BRD-K53972329	ruxolitinib	RUXOLITINIB PHOSPHATE	HFNKQEVNSGCOJV-OAHLLOKOSA-N	JAK1	0.248832	f15b089b02bbca0a	jobs_built	1	0				single annotated protein
+TCGA-PRAD	late	67	10	5	63	top	BRD-K28731095	calcitriol	CALCITRIOL	GMRQFYUYWCNGIN-WEARQXOYSA-N	VDR	0.174278	ae0408f83e788471	jobs_built	1	0				single annotated protein
+TCGA-PRAD	late	67	10	6	62	top	BRD-K78692225	leflunomide	LEFLUNOMIDE	VHOGYURTWQBHIL-UHFFFAOYSA-N	DHODH	0.152458	dba5f6906631ba65	needs_target_review	0	0				
+TCGA-PRAD	late	67	10	7	61	top	BRD-K37798499	etoposide	ETOPOSIDE	VJJPUSNTGOMMGY-MRVIYFEKSA-N	TOP2A|TOP2B	0.149223	44b7bb43883009e4	needs_target_review	0	0				
+TCGA-PRAD	late	67	10	8	60	top	BRD-K20285085	fostamatinib	FOSTAMATINIB DISODIUM	NHHQJBCNYHBUSI-UHFFFAOYSA-N	SYK	0.138344	c3a8fd4818cb0c22	jobs_built	1	0				single annotated protein
+TCGA-PRAD	late	67	10	9	59	top	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	ERBB4	0.120171	30a493695ba3d0f7	jobs_built	1	0				single annotated protein
+TCGA-PRAD	late	67	10	10	58	top	BRD-A84481105	thioridazine	THIORIDAZINE HYDROCHLORIDE	KLBQZWRITKRQQV-UHFFFAOYSA-N	HTR2A	0.117848	18a4ded7df2f9585	needs_target_review	0	0				
+TCGA-PRAD	late	67	10	58	10	bottom	BRD-A23723433	paclitaxel	PACLITAXEL	RCINICONZNJXQF-UHFFFAOYSA-N	TUBA1A|TUBA1B|TUBA1C|TUBA3C|TUBA3E|TUBA4A|TUBB|TUBB1|TUBB2A|TUBB2B|TUBB3|TUBB4A|TUBB4B|TUBB6|TUBB8	-0.281332	447a83023e3d4067	needs_target_review	0	0				
+TCGA-PRAD	late	67	10	59	9	bottom	BRD-A76528577	vincristine	VINCRISTINE SULFATE	KUSGVVPSWLLOSB-UHFFFAOYSA-N	TUBA1A|TUBA1B|TUBA1C|TUBA3C|TUBA3E|TUBA4A|TUBB|TUBB1|TUBB2A|TUBB2B|TUBB3|TUBB4A|TUBB4B|TUBB6|TUBB8	-0.286999	d50194c02c124e92	needs_target_review	0	0				
+TCGA-PRAD	late	67	10	60	8	bottom	BRD-K83153774	mirtazapine	MIRTAZAPINE	RONZAEMNMFQXRA-INIZCTEOSA-N	HTR2A	-0.294675	91b6fc4f646c5c2d	needs_target_review	0	0				
+TCGA-PRAD	late	67	10	61	7	bottom	BRD-A56359832	zileuton	ZILEUTON	MWLSOWXNZPKENC-UHFFFAOYSA-N	ALOX5	-0.29689	28ee20aedcd25f8b	needs_target_review	0	0				
+TCGA-PRAD	late	67	10	62	6	bottom	BRD-A00758722	noretynodrel	NORETHYNODREL	ICTXHFFSOAJUMG-OQPPHWFISA-N	PGR	-0.331042	36c435ae3e1845d6	needs_target_review	0	0				
+TCGA-PRAD	late	67	10	63	5	bottom	BRD-K18910433	estradiol	ESTRADIOL	VOXZDWNPVJITMN-ZBRFXRBCSA-N	ESR1	-0.376851	4fc94b1cfdd2bd97	needs_target_review	0	0				
+TCGA-PRAD	late	67	10	64	4	bottom	BRD-K52080565	nandrolone	NANDROLONE DECANOATE	NPAGDVCDWIYMMC-IZPLOLCNSA-N	AR	-0.395594	80dfa94a736388e9	needs_target_review	0	0				
+TCGA-PRAD	late	67	10	65	3	bottom	BRD-K92073408	BRD-K92073408	NORETHINDRONE ACETATE	VIKNJXKGJWUCNN-XGXHKTLJSA-N	PGR	-0.509332	60b79c4c2f1d5939	needs_target_review	0	0				
+TCGA-PRAD	late	67	10	66	2	bottom	BRD-A20243730	danazol	DANAZOL	POZRVZJJTULAOH-UHFFFAOYSA-N	PGR	-0.527662	0d6afcaf57a258e9	needs_target_review	0	0				
+TCGA-PRAD	late	67	10	67	1	bottom	BRD-K35189033	levonorgestrel	LEVONORGESTREL	WWYNJERNGUHSAO-XUDSTZEESA-N	PGR	-0.557643	4cadfc5ee461a5ba	needs_target_review	0	0				
+TCGA-READ	early	32	10	1	32	top	BRD-K49810818	sorafenib	SORAFENIB TOSYLATE	CGFGJVMEGKQFPL-UHFFFAOYSA-N	FLT1|FLT4|KDR	0.58551	fa9cfbcfd1592710	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+TCGA-READ	early	32	10	2	31	top	BRD-K49865102	PD-0325901	MIRDAMETINIB	SUDAHWBOROXANE-SECBINFHSA-N	MAP2K1	0.489632	febe4d3e6f3b7305	jobs_built	1	0				single annotated protein
+TCGA-READ	early	32	10	3	30	top	BRD-K56343971	vemurafenib	VEMURAFENIB	GPXBXXGIAQBQNI-UHFFFAOYSA-N	BRAF	0.484448	756ad14c113e4662	jobs_built	1	0				single annotated protein
+TCGA-READ	early	32	10	4	29	top	BRD-K51313569	palbociclib	PALBOCICLIB	AHJRHEGDXFFMBM-UHFFFAOYSA-N	CCND1|CDK4	0.46394	a55fc7e1797a395e	jobs_built	1	1	-0.2118146535105215	0.626946	0.985299	CDK4 is catalytically meaningful only in complex with cyclin D1; the inhibitor binds the CDK4 ATP site, and cyclin D1 sets the active conformation.
+TCGA-READ	early	32	10	5	28	top	BRD-K99964838	bosutinib	BOSUTINIB MONOHYDRATE	UBPYILGKFZZVDX-UHFFFAOYSA-N	HCK	0.421126	bf57d29c810023af	jobs_built	1	0				single annotated protein
+TCGA-READ	early	32	10	6	27	top	BRD-K91263825	nortriptyline	NORTRIPTYLINE HYDROCHLORIDE	PHVGLTMQBUFIQQ-UHFFFAOYSA-N	SLC6A4	0.396113	799ea430f78a3817	needs_target_review	0	0				
+TCGA-READ	early	32	10	7	26	top	BRD-K19796430	sonidegib	SONIDEGIB PHOSPHATE	VZZJRYRQSPEMTK-CALCHBBNSA-N	SMO	0.379064	db7793b3d1cb50ce	needs_target_review	0	0				
+TCGA-READ	early	32	10	8	25	top	BRD-K57080016	selumetinib	SELUMETINIB SULFATE	CYOHGALHFOKKQC-UHFFFAOYSA-N	MAP2K1	0.366126	4c14ca0057657186	jobs_built	1	0				single annotated protein
+TCGA-READ	early	32	10	9	24	top	BRD-M64432851	sunitinib	SUNITINIB MALATE	WINHZLLDWRZWRT-ATVHPVEESA-N	FLT1	0.34202	c6b59415eec36c66	jobs_built	1	0				single annotated protein
+TCGA-READ	early	32	10	10	23	top	BRD-K46137903	prednicarbate	PREDNICARBATE	FNPXMHRZILFCKX-YKGOFRARSA-N	NR3C1	0.309438	e5ae37076712f128	needs_target_review	0	0				
+TCGA-READ	early	32	10	23	10	bottom	BRD-A84481105	thioridazine	THIORIDAZINE HYDROCHLORIDE	KLBQZWRITKRQQV-UHFFFAOYSA-N	HTR2C	-0.0528962	737c86445ddd975c	needs_target_review	0	0				
+TCGA-READ	early	32	10	24	9	bottom	BRD-K16406336	methylene-blue	METHYLENE BLUE	RBTBFTRPCNLSDE-UHFFFAOYSA-N	GUCY1A1|GUCY1A2|GUCY1B1|GUCY1B2	-0.0533022	c12640d60ae5a8b3	jobs_built	2	0				Soluble guanylate cyclase is an obligate alpha/beta heterodimer; neither subunit is a functional target alone.
+TCGA-READ	early	32	10	25	8	bottom	BRD-A35588707	teniposide	TENIPOSIDE	NRUKOCRGYNPUPR-OQMCATNJSA-N	TOP2A|TOP2B	-0.0853011	ffde3f59ec346d23	blocked_mechanism_not_representable	0	0				Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.
+TCGA-READ	early	32	10	26	7	bottom	BRD-K28143534	cyproheptadine	CYPROHEPTADINE HYDROCHLORIDE	JJCFRYNCJDLXIK-UHFFFAOYSA-N	HRH1	-0.116152	0e39dbdfcb6be7aa	needs_target_review	0	0				
+TCGA-READ	early	32	10	27	6	bottom	BRD-K78431006	crizotinib	CRIZOTINIB	KTEIFNKAUNYNJU-GFCCVEGCSA-N	MET	-0.17416	18bde0891546d36c	jobs_built	1	0				single annotated protein
+TCGA-READ	early	32	10	28	5	bottom	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	EGFR	-0.227467	155c74c471173092	jobs_built	1	0				single annotated protein
+TCGA-READ	early	32	10	29	4	bottom	BRD-A97437073	rosiglitazone	ROSIGLITAZONE MALEATE	YASAKCUCGLMORW-UHFFFAOYSA-N	PPARG	-0.257955	1f25ebcecc8b8d1d	jobs_built	1	0				single annotated protein
+TCGA-READ	early	32	10	30	3	bottom	BRD-K10995081	perphenazine	PERPHENAZINE	RGCVKNLCSQQDEP-UHFFFAOYSA-N	DRD2	-0.394095	6e3ea5b327dd457f	needs_target_review	0	0				
+TCGA-READ	early	32	10	31	2	bottom	BRD-K89732114	trifluoperazine	TRIFLUOPERAZINE HYDROCHLORIDE	ZEWQUBUPAILYHI-UHFFFAOYSA-N	HTR2C	-0.441416	0379d8ac8e00b362	needs_target_review	0	0				
+TCGA-READ	early	32	10	32	1	bottom	BRD-K36927236	glibenclamide	GLYBURIDE	ZNNLBTZKUZBEKO-UHFFFAOYSA-N	KCNJ11	-0.488686	688be0b6a390fe5e	needs_target_review	0	0				
+TCGA-READ	late	50	10	1	50	top	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	0.966546	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+TCGA-READ	late	50	10	2	49	top	BRD-K19687926	lapatinib	LAPATINIB DITOSYLATE	BCFGMOOMADDAQU-UHFFFAOYSA-N	EGFR	0.777483	bfc93a2ccb2b53fa	jobs_built	1	0				single annotated protein
+TCGA-READ	late	50	10	3	48	top	BRD-K70401845	erlotinib	ERLOTINIB HYDROCHLORIDE	AAKJLRGGTJKAMG-UHFFFAOYSA-N	EGFR	0.707907	18e22c3e26fac49d	jobs_built	1	0				single annotated protein
+TCGA-READ	late	50	10	4	47	top	BRD-K85606544	neratinib	NERATINIB MALEATE	JWNPDZNEKVCWMY-VQHVLOKHSA-N	EGFR	0.617369	8165f08075dc733b	jobs_built	1	0				single annotated protein
+TCGA-READ	late	50	10	5	46	top	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	EGFR	0.425174	155c74c471173092	jobs_built	1	0				single annotated protein
+TCGA-READ	late	50	10	6	45	top	BRD-K27316855	calcitriol	CALCITRIOL	GMRQFYUYWCNGIN-NKMMMXOESA-N	VDR	0.370912	e0ded1532bb1159d	needs_target_review	0	0				
+TCGA-READ	late	50	10	7	44	top	BRD-K12343256	trametinib	TRAMETINIB	LIRYPHYGHXZJBZ-UHFFFAOYSA-N	MAP2K1	0.346408	d37ef1f6b805432c	jobs_built	1	0				single annotated protein
+TCGA-READ	late	50	10	8	43	top	BRD-K49865102	PD-0325901	MIRDAMETINIB	SUDAHWBOROXANE-SECBINFHSA-N	MAP2K1	0.320782	febe4d3e6f3b7305	jobs_built	1	0				single annotated protein
+TCGA-READ	late	50	10	9	42	top	BRD-K09951645	dabrafenib	DABRAFENIB MESYLATE	BFSMGDJOXZAERB-UHFFFAOYSA-N	BRAF	0.269041	3a0e46dbe1bcbc1e	jobs_built	1	1	-2.322310940538573	0.915635	0.981379	single annotated protein
+TCGA-READ	late	50	10	10	41	top	BRD-K12994359	valdecoxib	VALDECOXIB	LNPDTQAFDNKSHK-UHFFFAOYSA-N	PTGS2	0.24589	c205aee6f291bd9c	jobs_built	1	0				single annotated protein
+TCGA-READ	late	50	10	41	10	bottom	BRD-K57169635	dacomitinib	DACOMITINIB	LVXJQMNHJWSHET-AATRIKPKSA-N	EGFR	-0.124001	d4327cea021a03c9	needs_target_review	0	0				
+TCGA-READ	late	50	10	42	9	bottom	BRD-K97963946	EMD-1214063	TEPOTINIB HYDROCHLORIDE	AHYMHWXQRWRBKT-UHFFFAOYSA-N	MET	-0.131788	8137f0b814ff7220	needs_target_review	0	0				
+TCGA-READ	late	50	10	43	8	bottom	BRD-K49075727	nintedanib	NINTEDANIB ESYLATE	XZXHXSATPCNXJR-ZIADKAODSA-N	FLT1|FLT4|KDR	-0.135052	97738e0fd74e8af0	needs_target_review	0	0				
+TCGA-READ	late	50	10	44	7	bottom	BRD-K93442924	voapaxar	VORAPAXAR SULFATE	ZBGXUVOIWDMMJE-QHNZEKIYSA-N	F2R	-0.137423	4ef4bf687e022cc9	needs_target_review	0	0				
+TCGA-READ	late	50	10	45	6	bottom	BRD-K91263825	nortriptyline	NORTRIPTYLINE HYDROCHLORIDE	PHVGLTMQBUFIQQ-UHFFFAOYSA-N	SLC6A4	-0.146613	799ea430f78a3817	needs_target_review	0	0				
+TCGA-READ	late	50	10	46	5	bottom	BRD-K29968218	KX-2391	TIRBANIBULIN	HUNGUWOZPQBXGX-UHFFFAOYSA-N	SRC	-0.152687	5415986d39a6d6a6	needs_target_review	0	0				
+TCGA-READ	late	50	10	47	4	bottom	BRD-K13646352	midostaurin	MIDOSTAURIN	BMGQWWVMWDBQGC-IIFHNQTCSA-N	FLT3	-0.165205	114a01ac4e57eced	jobs_built	1	0				single annotated protein
+TCGA-READ	late	50	10	48	3	bottom	BRD-K70464547	sertraline	SERTRALINE HYDROCHLORIDE	VGKDLMBJGBXTGI-YVEFUNNKSA-N	SLC6A4	-0.192269	6b6b4c3644cf3cb0	jobs_built	1	0				single annotated protein
+TCGA-READ	late	50	10	49	2	bottom	BRD-K16406336	methylene-blue	METHYLENE BLUE	RBTBFTRPCNLSDE-UHFFFAOYSA-N	GUCY1A1|GUCY1A2|GUCY1B1|GUCY1B2	-0.241691	c12640d60ae5a8b3	jobs_built	2	0				Soluble guanylate cyclase is an obligate alpha/beta heterodimer; neither subunit is a functional target alone.
+TCGA-READ	late	50	10	50	1	bottom	BRD-K88506063	KD-025	BELUMOSUDIL MESYLATE	GKHIVNAUVKXIIY-UHFFFAOYSA-N	ROCK1|ROCK2	-0.29031	feaaa3f623ade850	needs_target_review	0	0				
+TCGA-SKCM	early	36	10	1	36	top	BRD-K03406345	azacitidine	AZACITIDINE	NMUSYJAQQFHJEW-KVTDHHQDSA-N	DNMT3A	0.334495	928ba45a924fe3ee	blocked_mechanism_not_representable	0	0				Azanucleoside DNMT inhibitors act after incorporation into DNA, trapping the enzyme covalently. There is no parent-drug orthosteric pose to predict.
+TCGA-SKCM	early	36	10	2	35	top	BRD-A75144621	digoxin	DIGOXIN	LTMHDMANZUZIPE-YUICGFAKSA-N	ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2	0.308633	f7fdfd18344dc86f	jobs_built	3	1				Na+/K+-ATPase is an obligate alpha/beta heterodimer. The cardiac-glycoside site lies on the alpha subunit's extracellular face, so each alpha isoform is paired with beta1 as a separate candidate rather than concatenating eight genes.
+TCGA-SKCM	early	36	10	3	34	top	BRD-A35588707	teniposide	TENIPOSIDE	NRUKOCRGYNPUPR-OQMCATNJSA-N	TOP2A|TOP2B	0.250583	ffde3f59ec346d23	blocked_mechanism_not_representable	0	0				Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.
+TCGA-SKCM	early	36	10	4	33	top	BRD-A93236127	digitoxin	DIGITOXIN	WDJUZGPOPHTGOT-KSVSUYAUSA-N	ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2	0.197147	02281e7bd7c717d3	jobs_built	3	0				Na+/K+-ATPase is an obligate alpha/beta heterodimer. The cardiac-glycoside site lies on the alpha subunit's extracellular face, so each alpha isoform is paired with beta1 as a separate candidate rather than concatenating eight genes.
+TCGA-SKCM	early	36	10	5	32	top	BRD-A47598013	citalopram	CITALOPRAM HYDROBROMIDE	WSEQXVZVJXJVFP-UHFFFAOYSA-N	SLC6A4	0.191278	100751211d02b6ed	jobs_built	1	0				single annotated protein
+TCGA-SKCM	early	36	10	6	31	top	BRD-K13514097	everolimus	EVEROLIMUS	HKVAMNSJSFKALM-GKUWKFKPSA-N	FKBP1A	0.176413	e62c3681f5550c71	needs_target_review	0	0				
+TCGA-SKCM	early	36	10	7	30	top	BRD-K89732114	trifluoperazine	TRIFLUOPERAZINE HYDROCHLORIDE	ZEWQUBUPAILYHI-UHFFFAOYSA-N	HTR2A	0.171376	5038522885a5f9a1	needs_target_review	0	0				
+TCGA-SKCM	early	36	10	8	29	top	BRD-A37780065	triamcinolone	TRIAMCINOLONE	GFNANZIMVAIWHM-MGVPRKGPSA-N	NR3C1	0.164112	345ef331c6ad883a	needs_target_review	0	0				
+TCGA-SKCM	early	36	10	9	28	top	BRD-K64634304	tretinoin	TRETINOIN	FPIPGXGPPPQFEQ-UHFFFAOYSA-N	RARA|RARB|RARG	0.147961	4fbc69f6beca7cb8	needs_target_review	0	0				
+TCGA-SKCM	early	36	10	10	27	top	BRD-K37798499	etoposide	ETOPOSIDE	VJJPUSNTGOMMGY-MRVIYFEKSA-N	TOP2A|TOP2B	0.147716	44b7bb43883009e4	needs_target_review	0	0				
+TCGA-SKCM	early	36	10	27	10	bottom	BRD-A23770159	sirolimus	SIROLIMUS	QFJCIRLUMZQUOT-GWUMUYGYSA-N	FKBP1A	-0.0451869	22e47cba57abb565	needs_target_review	0	0				
+TCGA-SKCM	early	36	10	28	9	bottom	BRD-K57080016	selumetinib	SELUMETINIB SULFATE	CYOHGALHFOKKQC-UHFFFAOYSA-N	MAP2K1	-0.0512682	4c14ca0057657186	jobs_built	1	0				single annotated protein
+TCGA-SKCM	early	36	10	29	8	bottom	BRD-K56343971	vemurafenib	VEMURAFENIB	GPXBXXGIAQBQNI-UHFFFAOYSA-N	BRAF	-0.0576598	756ad14c113e4662	jobs_built	1	0				single annotated protein
+TCGA-SKCM	early	36	10	30	7	bottom	BRD-K02113016	olaparib	OLAPARIB	FDLYAMZZIXQODN-UHFFFAOYSA-N	PARP1|PARP2|PARP3	-0.07453	ac9b3b5d2c3b4d37	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+TCGA-SKCM	early	36	10	31	6	bottom	BRD-K09951645	dabrafenib	DABRAFENIB MESYLATE	BFSMGDJOXZAERB-UHFFFAOYSA-N	BRAF	-0.0866603	3a0e46dbe1bcbc1e	jobs_built	1	1	-2.322310940538573	0.915635	0.981379	single annotated protein
+TCGA-SKCM	early	36	10	32	5	bottom	BRD-K93918653	quizartinib	QUIZARTINIB DIHYDROCHLORIDE	CVWXJKQAOSCOAB-UHFFFAOYSA-N	KIT	-0.205593	eb766c37135abfc2	needs_target_review	0	0				
+TCGA-SKCM	early	36	10	33	4	bottom	BRD-K74514084	pazopanib	PAZOPANIB HYDROCHLORIDE	CUIHSIWYWATEQL-UHFFFAOYSA-N	KIT	-0.214151	0f222d293ae3ca36	needs_target_review	0	0				
+TCGA-SKCM	early	36	10	34	3	bottom	BRD-K72238567	fludarabine	FLUDARABINE PHOSPHATE	HBUBKKRHXORPQB-UUOKFMHZSA-N	DCK	-0.302108	b6265a11e489c170	needs_target_review	0	0				
+TCGA-SKCM	early	36	10	35	2	bottom	BRD-K53414658	tivozanib	TIVOZANIB HYDROCHLORIDE	SPMVMDHWKHCIDT-UHFFFAOYSA-N	KIT	-0.322356	8963b5e1ac46273b	needs_target_review	0	0				
+TCGA-SKCM	early	36	10	36	1	bottom	BRD-K23984367	sorafenib	SORAFENIB TOSYLATE	MLDQJTXFUGDVEO-UHFFFAOYSA-N	BRAF	-0.397132	251caee9ec38069f	needs_target_review	0	0				
+TCGA-SKCM	late	57	10	1	57	top	BRD-A97437073	rosiglitazone	ROSIGLITAZONE MALEATE	YASAKCUCGLMORW-UHFFFAOYSA-N	PPARG	0.206442	1f25ebcecc8b8d1d	jobs_built	1	0				single annotated protein
+TCGA-SKCM	late	57	10	2	56	top	BRD-A48430263	pioglitazone	PIOGLITAZONE HYDROCHLORIDE	HYAFETHFCAUJAY-UHFFFAOYSA-N	PPARG	0.184097	8eede4122d70c2dd	jobs_built	1	0				single annotated protein
+TCGA-SKCM	late	57	10	3	55	top	BRD-A35588707	teniposide	TENIPOSIDE	NRUKOCRGYNPUPR-OQMCATNJSA-N	TOP2A|TOP2B	0.179722	ffde3f59ec346d23	blocked_mechanism_not_representable	0	0				Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.
+TCGA-SKCM	late	57	10	4	54	top	BRD-A65767837	hydrocortisone-acetate	HYDROCORTISONE	ALEXXDVDDISNDU-KPYZGQEZSA-N	NR3C1	0.169097	218eaaa490c8d9e9	jobs_built	1	0				single annotated protein
+TCGA-SKCM	late	57	10	5	53	top	BRD-A08545410	doxycycline	DOXYCYCLINE HYCLATE	VXVNYCRICCVPTD-MULYGRJNSA-N	MMP13	0.141597	1d594ed69d287bc8	jobs_built	1	0				single annotated protein
+TCGA-SKCM	late	57	10	6	52	top	BRD-K13514097	everolimus	EVEROLIMUS	HKVAMNSJSFKALM-GKUWKFKPSA-N	FKBP1A	0.128814	e62c3681f5550c71	needs_target_review	0	0				
+TCGA-SKCM	late	57	10	7	51	top	BRD-K01188359	vinblastine	VINBLASTINE SULFATE	JXLYSJRDGCGARV-CFWMRBGOSA-N	TUBA1A|TUBA1B|TUBA1C|TUBA3C|TUBA3E|TUBA4A|TUBB|TUBB1|TUBB2A|TUBB2B|TUBB3|TUBB4A|TUBB4B|TUBB6|TUBB8	0.0881197	fee06fe05e439236	needs_target_review	0	0				
+TCGA-SKCM	late	57	10	8	50	top	BRD-K49865102	PD-0325901	MIRDAMETINIB	SUDAHWBOROXANE-SECBINFHSA-N	MAP2K1	0.085732	febe4d3e6f3b7305	jobs_built	1	0				single annotated protein
+TCGA-SKCM	late	57	10	9	49	top	BRD-A13084692	troglitazone	TROGLITAZONE	GXPHKUHSUJUWKP-UHFFFAOYSA-N	PPARG	0.0810694	500d09fa5c8c3214	needs_target_review	0	0				
+TCGA-SKCM	late	57	10	10	48	top	BRD-A94756469	digoxin	DIGOXIN	LTMHDMANZUZIPE-QVYPYPLASA-N	ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2	0.0796012	f8db13b93918ac52	jobs_built	3	0				Na+/K+-ATPase is an obligate alpha/beta heterodimer. The cardiac-glycoside site lies on the alpha subunit's extracellular face, so each alpha isoform is paired with beta1 as a separate candidate rather than concatenating eight genes.
+TCGA-SKCM	late	57	10	48	10	bottom	BRD-K51313569	palbociclib	PALBOCICLIB	AHJRHEGDXFFMBM-UHFFFAOYSA-N	CCND1|CDK4	-0.196201	a55fc7e1797a395e	jobs_built	1	1	-0.2118146535105215	0.626946	0.985299	CDK4 is catalytically meaningful only in complex with cyclin D1; the inhibitor binds the CDK4 ATP site, and cyclin D1 sets the active conformation.
+TCGA-SKCM	late	57	10	49	9	bottom	BRD-K99964838	bosutinib	BOSUTINIB MONOHYDRATE	UBPYILGKFZZVDX-UHFFFAOYSA-N	LYN	-0.217205	a00c8c10e6ef07e2	jobs_built	1	0				single annotated protein
+TCGA-SKCM	late	57	10	50	8	bottom	BRD-K16730910	regorafenib	REGORAFENIB	FNHKPVJBJVTLMP-UHFFFAOYSA-N	FRK	-0.224755	6f579c45c24ee2e8	needs_target_review	0	0				
+TCGA-SKCM	late	57	10	51	7	bottom	BRD-K37798499	etoposide	ETOPOSIDE	VJJPUSNTGOMMGY-MRVIYFEKSA-N	TOP2A|TOP2B	-0.244303	44b7bb43883009e4	needs_target_review	0	0				
+TCGA-SKCM	late	57	10	52	6	bottom	BRD-K74514084	pazopanib	PAZOPANIB HYDROCHLORIDE	CUIHSIWYWATEQL-UHFFFAOYSA-N	KIT	-0.249446	0f222d293ae3ca36	needs_target_review	0	0				
+TCGA-SKCM	late	57	10	53	5	bottom	BRD-A70858459	estramustine	ESTRAMUSTINE PHOSPHATE SODIUM	FRPJXPJMRWBBIH-ZZSVNSIZSA-N	MAP2	-0.257365	9c22152e86ec72fe	needs_target_review	0	0				
+TCGA-SKCM	late	57	10	54	4	bottom	BRD-K77625799	vandetanib	VANDETANIB	UHTHHESEBZOYNR-UHFFFAOYSA-N	SRC	-0.257617	8eee58317dd7e6b9	needs_target_review	0	0				
+TCGA-SKCM	late	57	10	55	3	bottom	BRD-K87737963	CYT-387	MOMELOTINIB DIHYDROCHLORIDE	ZVHNDZWQTBEVRY-UHFFFAOYSA-N	ACVR1	-0.288554	ef25eb634efc85a3	needs_target_review	0	0				
+TCGA-SKCM	late	57	10	56	2	bottom	BRD-K23984367	sorafenib	SORAFENIB TOSYLATE	MLDQJTXFUGDVEO-UHFFFAOYSA-N	BRAF	-0.327712	251caee9ec38069f	needs_target_review	0	0				
+TCGA-SKCM	late	57	10	57	1	bottom	BRD-K33622447	LY-2835219	ABEMACICLIB	UZWDCWONPYILKI-UHFFFAOYSA-N	CDK6	-0.44987	8cd825b1b235ae78	needs_target_review	0	0				
+TCGA-STAD	early	7	5	1	7	top	BRD-A35588707	teniposide	TENIPOSIDE	NRUKOCRGYNPUPR-OQMCATNJSA-N	TOP2A|TOP2B	0.475615	ffde3f59ec346d23	blocked_mechanism_not_representable	0	0				Etoposide and teniposide are topoisomerase II POISONS: they intercalate at the enzyme-DNA interface of the covalent cleavage complex and block religation. The binding site does not exist without DNA, so an isolated TOP2A or TOP2B protein plus ligand is not a test of this mechanism.
+TCGA-STAD	early	7	5	2	6	top	BRD-K53414658	tivozanib	TIVOZANIB HYDROCHLORIDE	SPMVMDHWKHCIDT-UHFFFAOYSA-N	FLT1|FLT4|KDR	0.251164	8fe07820c45793bd	jobs_built	3	0				target-family annotation: each paralog is a separate candidate job
+TCGA-STAD	early	7	5	3	5	both	BRD-K06980535	promazine	PROMAZINE HYDROCHLORIDE	ZGUGWUXLJSTTMA-UHFFFAOYSA-N	HTR2A	0.175329	937a7e3387e29b9c	jobs_built	1	0				single annotated protein
+TCGA-STAD	early	7	5	4	4	both	BRD-K81418486	vorinostat	VORINOSTAT	WAEXFXRVDQXREF-UHFFFAOYSA-N	HDAC1	0.1656	41e24822e8ebe749	jobs_built	1	0				single annotated protein
+TCGA-STAD	early	7	5	5	3	both	BRD-A26711594	nicardipine	NICARDIPINE HYDROCHLORIDE	ZBBHBTPTTSWHBA-UHFFFAOYSA-N	CACNA1C|CACNA1D|CACNA1F|CACNA1S	-0.0480721	dd92b1a707236c9c	jobs_built	4	0				target-family annotation: each paralog is a separate candidate job
+TCGA-STAD	early	7	5	6	2	bottom	BRD-K16406336	methylene-blue	METHYLENE BLUE	RBTBFTRPCNLSDE-UHFFFAOYSA-N	GUCY1A1|GUCY1A2|GUCY1B1|GUCY1B2	-0.219954	c12640d60ae5a8b3	jobs_built	2	0				Soluble guanylate cyclase is an obligate alpha/beta heterodimer; neither subunit is a functional target alone.
+TCGA-STAD	early	7	5	7	1	bottom	BRD-K85606544	neratinib	NERATINIB MALEATE	JWNPDZNEKVCWMY-VQHVLOKHSA-N	EGFR	-0.249495	8165f08075dc733b	jobs_built	1	0				single annotated protein
+TCGA-UCS	late	1	5	1	1	both	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	ERBB4	0.836712	30a493695ba3d0f7	jobs_built	1	0				single annotated protein
+UCEC-EEC	late	1	5	1	1	both	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	ERBB2	0.581857	07ef10d2b1dfeb81	jobs_built	1	0				single annotated protein
+UCEC-SER	late	2	5	1	2	both	BRD-K42805893	AZD-9291	OSIMERTINIB MESYLATE	DUYJMQONPNNFPI-UHFFFAOYSA-N	EGFR	0.721396	faeeccf91d71494a	jobs_built	1	0				single annotated protein
+UCEC-SER	late	2	5	2	1	both	BRD-K66175015	afatinib	AFATINIB	ULXXDDBFHOBEHA-CWDCEQMOSA-N	EGFR	0.518207	155c74c471173092	jobs_built	1	0				single annotated protein

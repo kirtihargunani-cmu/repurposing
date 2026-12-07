@@ -1,0 +1,145 @@
+target_unit_id	pert_id	cmap_name	layered_genes	template_type	suggested_chain_sets	decision	chain_sets	rationale	source
+0330d077a4a7ad6a	BRD-K13154216	everolimus	FKBP1A	single_annotated_gene	FKBP1A				
+0379d8ac8e00b362	BRD-K89732114	trifluoperazine	HTR2C	single_annotated_gene	HTR2C				
+048f133459dc7e82	BRD-K99964838	bosutinib	ABL1	single_annotated_gene	ABL1				
+04d0cee03a79e0bb	BRD-K95921201	reserpine	SLC18A2	single_annotated_gene	SLC18A2				
+09068bef0dd6f497	BRD-K81528515	nilotinib	ABL1	single_annotated_gene	ABL1				
+09b32d42b161a8cb	BRD-K76841105	tazarotene	RARA|RARB|RARG	review_assembly					
+0b73c6915ca0145d	BRD-A22032524	amlodipine	CACNA1C|CACNA1D|CACNA1F|CACNA1S	prior_target_set	CACNA1C;CACNA1D;CACNA1F;CACNA1S				
+0d6afcaf57a258e9	BRD-A20243730	danazol	PGR	single_annotated_gene	PGR				
+0da3807798322005	BRD-K99621550	tubocurarine	KCNN3	single_annotated_gene	KCNN3				
+0e39dbdfcb6be7aa	BRD-K28143534	cyproheptadine	HRH1	single_annotated_gene	HRH1				
+0ec77112eacc8cf0	BRD-K74514084	pazopanib	FGFR1	single_annotated_gene	FGFR1				
+0ee69d11be550834	BRD-K04210847	tamoxifen	ESRRG	single_annotated_gene	ESRRG				
+0f222d293ae3ca36	BRD-K74514084	pazopanib	KIT	single_annotated_gene	KIT				
+17befdad0768d651	BRD-K62310379	fluticasone-propionate	NR3C1	prior_target_set	NR3C1				
+18a4ded7df2f9585	BRD-A84481105	thioridazine	HTR2A	prior_target_set	HTR2A				
+1b0c5de3eec839b2	BRD-A90490067	fulvestrant	ESR1	prior_target_set	ESR1				
+1da3fbe26834dd72	BRD-A84174393	meloxicam	PTGS2	prior_target_set	PTGS2				
+20d8af7223bfd007	BRD-K13646352	midostaurin	KDR	prior_target_set	KDR				
+22e47cba57abb565	BRD-A23770159	sirolimus	FKBP1A	single_annotated_gene	FKBP1A				
+23e53747e2836438	BRD-A67479912	progesterone	PGR	single_annotated_gene	PGR				
+251caee9ec38069f	BRD-K23984367	sorafenib	BRAF	prior_target_set	BRAF				
+28ee20aedcd25f8b	BRD-A56359832	zileuton	ALOX5	single_annotated_gene	ALOX5				
+2d50fa5204203031	BRD-A35869383	ibrutinib	BTK	single_annotated_gene	BTK				
+2e9cdabd8dce0833	BRD-K45330754	BRD-K45330754	ESR1	prior_target_set	ESR1				
+2fbdfefd4405973b	BRD-K77625799	vandetanib	EGFR|ERBB2|ERBB3|ERBB4	review_assembly					
+30dc9188280e5c03	BRD-A25143711	hydrocortisone-valerate	NR3C1	prior_target_set	NR3C1				
+32fac2acea408ec0	BRD-K53857191	risperidone	HTR7	single_annotated_gene	HTR7				
+345ef331c6ad883a	BRD-A37780065	triamcinolone	NR3C1	prior_target_set	NR3C1				
+36c435ae3e1845d6	BRD-A00758722	noretynodrel	PGR	single_annotated_gene	PGR				
+3712e896b4429137	BRD-K48812570	macitentan	EDNRA|EDNRB	review_assembly					
+3d0e83559fb247fa	BRD-K35559145	levomepromazine	DRD2|DRD3|DRD4	review_assembly					
+41226f0b55c1abf6	BRD-K47832606	floxuridine	TYMS	prior_target_set					
+41265ad4189d51c1	BRD-A75172220	hydrocortisone	NR3C1	prior_target_set	NR3C1				
+42abf3c453e04368	BRD-A15131297	benazepril	ACE	single_annotated_gene	ACE				
+447a83023e3d4067	BRD-A23723433	paclitaxel	TUBA1A|TUBA1B|TUBA1C|TUBA3C|TUBA3E|TUBA4A|TUBB|TUBB1|TUBB2A|TUBB2B|TUBB3|TUBB4A|TUBB4B|TUBB6|TUBB8	review_assembly					
+44b7bb43883009e4	BRD-K37798499	etoposide	TOP2A|TOP2B	prior_target_set					
+478f421ed8db1ea0	BRD-M64432851	sunitinib	RET	prior_target_set	RET				
+4c95708021b45434	BRD-A00938334	drospirenone	PGR	single_annotated_gene	PGR				
+4cadfc5ee461a5ba	BRD-K35189033	levonorgestrel	PGR	single_annotated_gene	PGR				
+4cb4a74b58341f29	BRD-A92537424	danazol	AR	single_annotated_gene	AR				
+4e48570bb9fdb50c	BRD-A65449987	flunisolide	NR3C1	prior_target_set	NR3C1				
+4ef4bf687e022cc9	BRD-K93442924	voapaxar	F2R	single_annotated_gene	F2R				
+4fbc69f6beca7cb8	BRD-K64634304	tretinoin	RARA|RARB|RARG	review_assembly					
+4fc94b1cfdd2bd97	BRD-K18910433	estradiol	ESR1	prior_target_set	ESR1				
+500d09fa5c8c3214	BRD-A13084692	troglitazone	PPARG	prior_target_set	PPARG				
+5038522885a5f9a1	BRD-K89732114	trifluoperazine	HTR2A	prior_target_set	HTR2A				
+53a4c0a8d9544c99	BRD-K76723084	isotretinoin	RARA|RARB|RARG	review_assembly					
+5415986d39a6d6a6	BRD-K29968218	KX-2391	SRC	single_annotated_gene	SRC				
+5431b90e24be4af9	BRD-K26521938	dinoprostone	PTGER4	single_annotated_gene	PTGER4				
+5885b08ce09b6214	BRD-K53972329	ruxolitinib	JAK2	single_annotated_gene	JAK2				
+591b3c87bb335bdf	BRD-K89997465	BRD-K89997465	HTR2A	prior_target_set	HTR2A				
+5970a4a15e33bc00	BRD-K26657438	imiquimod	TLR8	single_annotated_gene	TLR8				
+5b56d49f01c96486	BRD-K53972329	ruxolitinib	TYK2	single_annotated_gene	TYK2				
+5d03042d43834490	BRD-K81272440	dantrolene	RYR1	single_annotated_gene	RYR1				
+5ec6a7848eb0c718	BRD-A92537424	danazol	PGR	single_annotated_gene	PGR				
+60b79c4c2f1d5939	BRD-K92073408	BRD-K92073408	PGR	single_annotated_gene	PGR				
+61a26b9f7fa39a92	BRD-K70301465	ibrutinib	BTK	single_annotated_gene	BTK				
+6566dfe2eb2bf4d7	BRD-A87130939	masoprocol	ERBB2	prior_target_set	ERBB2				
+672b572d58654720	BRD-A19195498	trimipramine	SLC6A2	prior_target_set	SLC6A2				
+67d1ab6e83c7d754	BRD-K30649484	mafenide	CA2	single_annotated_gene	CA2				
+688be0b6a390fe5e	BRD-K36927236	glibenclamide	KCNJ11	single_annotated_gene	KCNJ11				
+6a0c3ffe13630be1	BRD-K16730910	regorafenib	FGFR2	single_annotated_gene	FGFR2				
+6b4b5348863f0834	BRD-K78431006	crizotinib	MST1R	single_annotated_gene	MST1R				
+6e3ea5b327dd457f	BRD-K10995081	perphenazine	DRD2	prior_target_set	DRD2				
+6f579c45c24ee2e8	BRD-K16730910	regorafenib	FRK	single_annotated_gene	FRK				
+7024e4a501d36dff	BRD-K43578482	defactinib	PTK2	single_annotated_gene	PTK2				
+737c86445ddd975c	BRD-A84481105	thioridazine	HTR2C	single_annotated_gene	HTR2C				
+74f68eafd17ac22c	BRD-K23478508	digoxin	ATP1A1|ATP1A2|ATP1A3|ATP1A4|ATP1B1|ATP1B2|ATP1B3|FXYD2	prior_target_set	ATP1A1+ATP1B1;ATP1A2+ATP1B1;ATP1A3+ATP1B1				
+7710a7d95d4f77f7	BRD-K83896451	glutamine	CTPS1	single_annotated_gene	CTPS1				
+77e62d538d7ce6ab	BRD-K93918653	quizartinib	CSF1R	single_annotated_gene	CSF1R				
+799ea430f78a3817	BRD-K91263825	nortriptyline	SLC6A4	prior_target_set	SLC6A4				
+7aa4b54aae32abfa	BRD-K19034817	pacritinib	IRAK1	single_annotated_gene	IRAK1				
+7b9b9cd0610b513f	BRD-K49865102	PD-0325901	MAP2K2	single_annotated_gene	MAP2K2				
+7bcdfba73cfd0fb9	BRD-K52080565	nandrolone	MAOA	single_annotated_gene	MAOA				
+7cd4e17bdf154c82	BRD-K49350383	thioguanine	IMPDH1|IMPDH2	prior_target_set	IMPDH1;IMPDH2				
+805e66fcfa0f3908	BRD-K44227013	ponatinib	ABL1	single_annotated_gene	ABL1				
+80dfa94a736388e9	BRD-K52080565	nandrolone	AR	single_annotated_gene	AR				
+8137f0b814ff7220	BRD-K97963946	EMD-1214063	MET	prior_target_set	MET				
+8446f0a894afa67c	BRD-A96107863	nisoldipine	CACNA1D	single_annotated_gene	CACNA1D				
+848d0ba4a164c080	BRD-K74514084	pazopanib	CSF1R	single_annotated_gene	CSF1R				
+852143d7b8d7d416	BRD-K38003476	clocortolone-pivalate	NR3C1	prior_target_set	NR3C1				
+875dd3b48e4c4ed5	BRD-K79254416	decitabine	DNMT3A	prior_target_set					
+888f90af4fd15b81	BRD-A18917088	estradiol	ESR1	prior_target_set	ESR1				
+8963b5e1ac46273b	BRD-K53414658	tivozanib	KIT	single_annotated_gene	KIT				
+8c97b4eca71f2220	BRD-K19034817	pacritinib	ACVR1	single_annotated_gene	ACVR1				
+8cd825b1b235ae78	BRD-K33622447	LY-2835219	CDK6	single_annotated_gene	CDK6				
+8eee58317dd7e6b9	BRD-K77625799	vandetanib	SRC	single_annotated_gene	SRC				
+8fefacd4e89f527a	BRD-K53857191	risperidone	DRD3	single_annotated_gene	DRD3				
+91b6fc4f646c5c2d	BRD-K83153774	mirtazapine	HTR2A	prior_target_set	HTR2A				
+93f1febb01a96f90	BRD-K49328571	dasatinib	EPHA2	single_annotated_gene	EPHA2				
+93fd459d12c35cb4	BRD-K13646352	midostaurin	KIT	single_annotated_gene	KIT				
+940787a19f2f44b7	BRD-K23984367	sorafenib	RET	prior_target_set	RET				
+95540a27a2e9275e	BRD-K71879491	tretinoin	RARA|RARB|RARG	review_assembly					
+95d28809134ae3ef	BRD-K12343256	trametinib	MAP2K2	single_annotated_gene	MAP2K2				
+9601dbe0a83d55b7	BRD-A64977602	mirtazapine	HTR2A	prior_target_set	HTR2A				
+972f564de4a5db1a	BRD-A69951442	dexamethasone	NR3C1	prior_target_set	NR3C1				
+97738e0fd74e8af0	BRD-K49075727	nintedanib	FLT1|FLT4|KDR	prior_target_set	FLT1;FLT4;KDR				
+98b0ea5a70798505	BRD-A79768653	sirolimus	FKBP1A	single_annotated_gene	FKBP1A				
+98c4aa8a05640e22	BRD-K53972329	ruxolitinib	JAK3	single_annotated_gene	JAK3				
+9a762ca8a30d9ebb	BRD-A34299591	budesonide	NR3C1	prior_target_set	NR3C1				
+9a9772d8fc302ac5	BRD-K77554836	triamcinolone	NR3C1	prior_target_set	NR3C1				
+9bdba44c0d54fb1e	BRD-A62025033	temsirolimus	FKBP1A	single_annotated_gene	FKBP1A				
+9c22152e86ec72fe	BRD-A70858459	estramustine	MAP2	single_annotated_gene	MAP2				
+9fc6b7ec40f06e3f	BRD-A14886633	norgestrel	PGR	single_annotated_gene	PGR				
+a21a018760091747	BRD-K19416115	sitagliptin	DPP4	single_annotated_gene	DPP4				
+a3e669d3c532f4fe	BRD-K55026842	azacitidine	DNMT3A	prior_target_set					
+a624151d70bcd528	BRD-K90027355	spironolactone	NR3C2	single_annotated_gene	NR3C2				
+a8fd29b0614a8621	BRD-K64994968	progesterone	PGR	single_annotated_gene	PGR				
+a9fc804b66f91312	BRD-K93754473	tamoxifen	ESR1	prior_target_set	ESR1				
+ace5b7463a32961b	BRD-K49810818	sorafenib	RET	prior_target_set	RET				
+afb39648189c0507	BRD-K27062708	chlorotrianisene	ESR1	prior_target_set	ESR1				
+b1465c6e1ffd753f	BRD-K89997465	BRD-K89997465	DRD2|DRD3|DRD4	review_assembly					
+b1baff30bb5a744b	BRD-K49075727	nintedanib	PDGFRA|PDGFRB	review_assembly					
+b6265a11e489c170	BRD-K72238567	fludarabine	DCK	single_annotated_gene	DCK				
+bdc3c6a940a163a9	BRD-A27887842	prednisolone	NR3C1	prior_target_set	NR3C1				
+bea097bc285cb740	BRD-K57169635	dacomitinib	ERBB2	prior_target_set	ERBB2				
+c4cb8775983a5547	BRD-K93918653	quizartinib	RET	prior_target_set	RET				
+c5ce8bd0b5308a9c	BRD-K08252256	diclofenac	KCNQ3	single_annotated_gene	KCNQ3				
+c8d52242ef744b80	BRD-K64052750	gefitinib	EGFR	prior_target_set	EGFR				
+cb28dd675a17bf21	BRD-K30240666	clemastine	HRH1	single_annotated_gene	HRH1				
+cb6f0c43c9703d4a	BRD-A26095496	clobetasol	NR3C1	prior_target_set	NR3C1				
+cc43a3cddc997532	BRD-A36010170	amcinonide	NR3C1	prior_target_set	NR3C1				
+cd72ac93a94ebded	BRD-K32842773	pemetrexed	GART	single_annotated_gene	GART				
+d37060fdb3a5e285	BRD-K66788707	fludarabine	DCK	single_annotated_gene	DCK				
+d4327cea021a03c9	BRD-K57169635	dacomitinib	EGFR	prior_target_set	EGFR				
+d50194c02c124e92	BRD-A76528577	vincristine	TUBA1A|TUBA1B|TUBA1C|TUBA3C|TUBA3E|TUBA4A|TUBB|TUBB1|TUBB2A|TUBB2B|TUBB3|TUBB4A|TUBB4B|TUBB6|TUBB8	review_assembly					
+d775f3100e22cb34	BRD-K51350053	toremifene	ESR1|ESR2	review_assembly					
+db7793b3d1cb50ce	BRD-K19796430	sonidegib	SMO	single_annotated_gene	SMO				
+dba5f6906631ba65	BRD-K78692225	leflunomide	DHODH	single_annotated_gene	DHODH				
+de6af4b9b889763b	BRD-K93754473	tamoxifen	ESRRG	single_annotated_gene	ESRRG				
+deea33e999e8f65b	BRD-K81709173	halcinonide	NR3C1	prior_target_set	NR3C1				
+dfb79f5a9ba10797	BRD-K63630713	etacrynic-acid	SLC12A1	single_annotated_gene	SLC12A1				
+e0ded1532bb1159d	BRD-K27316855	calcitriol	VDR	prior_target_set	VDR				
+e5ae37076712f128	BRD-K46137903	prednicarbate	NR3C1	prior_target_set	NR3C1				
+e62c3681f5550c71	BRD-K13514097	everolimus	FKBP1A	single_annotated_gene	FKBP1A				
+ea7785089346cf04	BRD-K37270826	mifepristone	PGR	single_annotated_gene	PGR				
+eb525c88b6d97ee1	BRD-K39915878	loxapine	ADRB1	single_annotated_gene	ADRB1				
+eb766c37135abfc2	BRD-K93918653	quizartinib	KIT	single_annotated_gene	KIT				
+ebd2f2a741116a56	BRD-K63828191	raloxifene	ESR1	prior_target_set	ESR1				
+ef25eb634efc85a3	BRD-K87737963	CYT-387	ACVR1	single_annotated_gene	ACVR1				
+f2e4e15b450297dc	BRD-A55393291	testosterone	AR	single_annotated_gene	AR				
+fdfc605f20f70e08	BRD-A04352665	maraviroc	CCR5	single_annotated_gene	CCR5				
+feaaa3f623ade850	BRD-K88506063	KD-025	ROCK1|ROCK2	review_assembly					
+fee06fe05e439236	BRD-K01188359	vinblastine	TUBA1A|TUBA1B|TUBA1C|TUBA3C|TUBA3E|TUBA4A|TUBB|TUBB1|TUBB2A|TUBB2B|TUBB3|TUBB4A|TUBB4B|TUBB6|TUBB8	review_assembly					
