@@ -1,0 +1,13 @@
+{
+  "n": 1,
+  "dir": "inputs/boltz/pilot_retry1",
+  "jobs": [
+    {
+      "job_id": "0122ddfa3cc1b68a",
+      "file": "inputs/boltz/pilot_retry1/0122ddfa3cc1b68a.yaml",
+      "chains": "CACNA1C",
+      "cmap_name": "nicardipine",
+      "total_residues": 2221
+    }
+  ]
+}

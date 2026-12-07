@@ -1,0 +1,36 @@
+{
+  "units": "boltz 2.2.1: affinity_pred_value = log10(IC50), IC50 in uM",
+  "expected_samples_per_job": 3,
+  "jobs": 5,
+  "pose_rows": 12,
+  "attempts_seen": {
+    "8487dc34624d4982": [
+      "pilot_a1_gpu0",
+      "pilot_a2_nokernel",
+      "pilot_a3"
+    ],
+    "237dcb0035265cd7": [
+      "pilot_a1_gpu0",
+      "pilot_a2_nokernel",
+      "pilot_a3"
+    ],
+    "5464206f1ac84232": [
+      "pilot_a1_gpu0",
+      "pilot_a2_nokernel",
+      "pilot_a3"
+    ],
+    "a3be42d274e51241": [
+      "pilot_a1_gpu0",
+      "pilot_a3"
+    ],
+    "0122ddfa3cc1b68a": [
+      "pilot_a1_gpu0",
+      "pilot_a3",
+      "pilot_retry1"
+    ]
+  },
+  "gaps": [
+    "0122ddfa3cc1b68a (nicardipine-CACNA1C): affinity JSON missing (/home/kirti/projects/repurposing-validation/validation_run/outputs/boltz/pilot_retry1/0122ddfa3cc1b68a/boltz_results_0122ddfa3cc1b68a/predictions/0122ddfa3cc1b68a/affinity_0122ddfa3cc1b68a.json)",
+    "0122ddfa3cc1b68a (nicardipine-CACNA1C): recovered 0/3 structure samples; predictions directory is empty"
+  ]
+}
