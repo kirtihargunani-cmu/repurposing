@@ -288,23 +288,45 @@ Per-pair, against the most directly comparable stratum:
 
 | pair | stratum | measured | BAPULM pKd | signed error | note |
 |---|---|---|---|---|---|
-| dabrafenib–BRAF | direct binding Kd | 7.658 (22 nM, Klaeger 2017 kinobeads) | 7.655 | **−0.003** | near-exact on this assay; but see ranking below |
+| dabrafenib–BRAF | direct binding Kd | 7.658 (22 nM, Klaeger 2017 kinobeads) | 7.655 | **−0.003** | the *only* Kd that exists for this pair; see ranking below |
 | dabrafenib–BRAF | enzyme IC50 | 8.01–9.40 | 7.655 | −0.36 to −1.74 | under-predicts the enzymatic potency |
 | palbociclib–CDK4 | Ki | 8.52, 9.10 | 7.613 | −0.91, −1.48 | **subunit only**; measured on CDK4/cyclin D1 |
-| palbociclib–CDK4 | direct binding Kd | 6.24–7.40 | 7.613 | +0.22 to +1.37 | **subunit only** |
-| digoxin–ATP1A1 | enzyme IC50 | 6.398 (400 nM, human holoenzyme) | 8.007 | **+1.63** | **subunit only**; measured on the α/β complex |
-| digoxin–ATP1A1 | enzyme IC50 | 6.301 (500 nM, dog kidney) | 8.007 | +1.73 | cross-species check, 0.1 log from human |
-| acyclovir–PNP | Ki | 4.04 (91 µM, Tuttle & Krenitsky 1984) | 6.646 | **+2.61** | large over-prediction |
-| nicardipine–CACNA1C | radioligand Ki | 9.08 (0.84 nM, rat cortex) | 4.916 | **−4.16** | large under-prediction |
+| palbociclib–CDK4 | direct binding Kd | 6.243 (572 nM) | 7.613 | **+1.37** | **subunit only**; only Kd on CDK4, disagrees ~50× with enzyme IC50 |
+| digoxin–ATP1A1/B1 | direct binding Kd | 7.060 (87 nM, human α1β1) | 8.028 | **+0.97** | **subunit only**; 7 further human Kd span 6.96–7.60 |
+| digoxin–ATP1A1/B1 | direct binding Kd | 8.553 (2.8 nM, pig) | 8.028 | −0.53 | species *and* method mismatch; not averaged in |
+| acyclovir–PNP | Ki | 4.041 (91 µM, Tuttle & Krenitsky 1984) | 6.646 | **+2.61** | no Kd and no enzyme IC50 exists for this pair |
+| nicardipine–CACNA1C | radioligand Ki | 9.076 (0.84 nM, rat cortex) | 4.916 | **−4.16** | no direct Kd exists in any species |
 | nicardipine–CACNA1C | functional IC50 | 4.62–5.02 (9.6–24 µM, human Cav1.2) | 4.916 | ≈ −0.30 | matches the functional, not the binding, scale |
 
-**The two subunit-only pairs are assessed against a compatible assay, as required.** For
-palbociclib, BAPULM saw CDK4 alone while every measurement is on the CDK4/cyclin D1 complex — CDK4
-has no measurable kinase activity without cyclin D, so no isolated-subunit functional assay exists
-to compare against. The same holds for digoxin: BAPULM saw ATP1A1 α1 alone, while the 400 nM human
-value is an ATPase-inhibition IC50 on the α/β holoenzyme. In both cases the prediction is against
-less protein than the measurement, and both rows are labelled `subunit_only` in the output table.
-Note also that both digoxin numbers are IC50 under catalytic turnover, not equilibrium Kd.
+Two curation points that materially affect these numbers:
+
+- **A ChEMBL record for acyclovir–PNP of Ki = 100 nM is a ~1000× curation error** and was quarantined
+  before scoring. The same ChEMBL assay holds acyclovir *diphosphate* at 8.7 nM, which is the real
+  source of that value. An earlier pass of this analysis consumed it; the final numbers do not. The
+  accepted 91 µM is independently corroborated at 90 µM by the 1PWY paper (PMID 12914786).
+- **The dabrafenib "Kd 0.9 / 3.6 nM" figures in PLoS One 2013;8:e67583 belong to the TAMRA-labelled
+  tracer, not to dabrafenib**, and are excluded.
+
+Direct Kd simply does not exist for two of the five pairs (acyclovir–PNP, nicardipine–CACNA1C), and
+exists as a single lysate-competition measurement for two more. Only digoxin has a real
+equilibrium-binding series. That is a property of the literature, not a gap in the search.
+
+**The two subunit-only pairs are assessed against a compatible assay, as required — and they are
+not equally defensible.**
+
+*No isolated-subunit assay exists for either.* CDK4 is catalytically inert without a D-type cyclin,
+so every kinase-activity value — including those ChEMBL files under the single-protein target
+CHEMBL331 — must have used the complex; ChEMBL's single-protein label does **not** imply an
+isolated-subunit assay. Every Na,K-ATPase measurement likewise uses α/β, α/β/FXYD or native
+membranes.
+
+*But the structural situation differs.* The cardiotonic-steroid pocket lies entirely within the α
+subunit, so scoring an α-only prediction against α1β1 values is defensible, and the comparison is
+limited to that pocket. For CDK4 it is not: cyclin D binding reorganises the kinase, so a CDK4-only
+sequence is missing something the measurement depends on. **The palbociclib row should therefore be
+read as the weaker of the two subunit-only comparisons**, and its one available Kd (572 nM) itself
+disagrees ~50× with the CDK4/cyclin D1 enzyme IC50 of 11–13 nM. Both rows are labelled
+`subunit_only` in the output table.
 
 **Nicardipine shows why a single "measured affinity" is not well defined here.** Its measured values
 span five log units — 0.84 nM by radioligand displacement on depolarised rat cortical membranes,
@@ -321,18 +343,25 @@ The answerable question is whether BAPULM ranks ligands correctly *within* one t
 ligands measured in the same assay. Full table:
 `validation_run/outputs/bapulm_within_target_ranking.tsv`.
 
-| target | stratum | distinct ligands | measured range (p) | BAPULM range | Spearman | median abs error |
-|---|---|---|---|---|---|---|
-| BRAF | direct binding Kd | 7 | 4.52 – 8.16 | 6.62 – 8.02 | **+0.179** | 1.772 |
-| BRAF | enzyme IC50 | 3 | 7.47 – 9.40 | 7.48 – 7.68 | +0.350 | 0.918 |
-| BRAF | cellular response | 3 | 6.28 – 8.40 | 7.48 – 7.68 | +0.224 | 0.656 |
-| CDK4 | direct binding Kd | 7 | 4.52 – 7.85 | 5.46 – 7.65 | **−0.203** | 0.974 |
-| CDK4 | enzyme IC50 | 6 | 5.42 – 9.34 | 5.90 – 7.59 | +0.616 | 0.506 |
-| CACNA1C | radioligand displacement | 3 | 8.15 – 9.30 | 4.92 – 5.46 | −0.316 | 3.909 |
+| target | stratum | distinct ligands | Spearman | median abs error |
+|---|---|---|---|---|
+| PNP | Ki | **12** | **−0.276** | 2.562 |
+| BRAF | direct binding Kd | 7 | +0.179 | 1.772 |
+| BRAF | enzyme IC50 | 3 | +0.350 | 0.918 |
+| BRAF | cellular response | 3 | +0.224 | 0.656 |
+| CDK4 | direct binding Kd | 7 | **−0.203** | 0.974 |
+| CDK4 | enzyme IC50 | 6 | +0.616 | 0.506 |
+| ATP1A1/B1 | direct binding Kd | 8 | +0.059 | 0.488 |
+| ATP1A1/B1 | Ki | 6 | +0.491 | 0.998 |
+| CACNA1C | radioligand displacement | 11 | **−0.251** | 3.857 |
+| CACNA1C | functional electrophysiology | 7 | +0.120 | 1.544 |
 
-**BAPULM does not reliably rank ligands within a target.** On the single cleanest series — seven
-BRAF ligands with Kd from one assay (Klaeger 2017), spanning 3.6 log units — the rank correlation is
-+0.18, i.e. essentially none. For CDK4 on the equivalent series it is negative.
+**Across 10 target/assay groups covering all five targets and 3–12 control ligands each, the median
+within-target Spearman is +0.149, and 3 of 10 are negative.** On the two largest series — 12 PNP
+ligands and 11 CACNA1C ligands — the correlation is *negative*. On the cleanest series, seven BRAF
+ligands with Kd from a single assay spanning 3.6 log units, it is +0.18.
+
+**BAPULM does not rank ligands within a target.**
 
 The mechanism is visible in the raw numbers: BAPULM's predictions are **compressed toward its
 training mean of 6.51**. Measured BRAF Kd spans 4.52–8.16 while predictions span only 6.62–8.02.
@@ -425,9 +454,22 @@ progress. A residual set of molecules may end with no Deep-PK prediction and is 
 unscored, not dropped.
 
 **BAPULM aggregate accuracy.** Not estimable from five pairs, and deliberately not reported. The
-within-target ranking test *is* answerable and BAPULM fails it, but on 3–7 ligands per target. A
-larger control series per target would sharpen this; it would be unlikely to reverse it, given the
-compression toward the training mean is visible directly in the predicted ranges.
+within-target ranking test *is* answerable, and BAPULM fails it on 10 groups spanning all five
+targets with 3–12 control ligands each. This is now a reasonably firm null result rather than a
+suggestive one.
+
+**Direct Kd does not exist for two of the five pairs.** Acyclovir–PNP has no Kd and no enzyme IC50
+anywhere, only Ki; nicardipine–CACNA1C has no [³H]nicardipine saturation study in any species, which
+is expected since Cav1.2 is never purified for affinity work. No amount of further searching fixes
+this — it needs new experiments.
+
+**BindingDB was unreachable for digoxin** (P05023/P05026 endpoints returned 404 throughout), so all
+digoxin `bindingdb_id` fields are null. That is a retrieval failure, not evidence of absence.
+BindingDB was queried successfully for BRAF, CDK4, CDK6, PNP and CACNA1C.
+
+**Four ChEMBL documents would not serve** (repeated HTTP 500): CHEMBL1154741, CHEMBL4325925,
+CHEMBL4368864, CHEMBL5579849. Two carry citations recovered by exact value-match in BindingDB and
+are labelled `INFERRED ... treat as probable, not confirmed`.
 
 **Nicardipine's "true" affinity is not a single number.** Measured values span five log units
 depending on channel state and assay format. Any error figure for this pair is a statement about

@@ -1,9 +1,12 @@
 pair_id	stratum	n_measurements	n_distinct_ligands	n_censored	measured_p_range	pred_p_range	spearman_within_target	median_abs_log_error	n_for_error
-acyclovir_PNP	Ki	5	1	0	3.75-7.00	6.65-6.65	not_computed_only_1_distinct_ligands	2.605	5
+acyclovir_PNP	Ki	15	12	1	3.52-10.25	4.36-9.84	-0.276	2.562	14
 dabrafenib_BRAF	cellular_response	5	3	0	6.28-8.40	7.48-7.68	+0.224	0.656	5
 dabrafenib_BRAF	direct_binding_Kd	7	7	1	4.52-8.15	6.62-8.02	+0.179	1.772	6
 dabrafenib_BRAF	enzyme_IC50	14	3	1	7.47-9.40	7.48-7.68	+0.350	0.918	13
-nicardipine_CACNA1C	functional_electrophysiology_IC50	5	1	2	4.30-6.60	4.92-4.92	not_computed_only_1_distinct_ligands	0.298	3
-nicardipine_CACNA1C	radioligand_displacement_Ki	4	3	0	8.15-9.30	4.88-4.92	-0.316	3.909	4
+digoxin_ATP1A1_ATP1B1	Ki	8	6	0	6.57-7.24	7.54-8.31	+0.491	0.998	8
+digoxin_ATP1A1_ATP1B1	direct_binding_Kd	20	8	0	5.22-8.96	7.54-8.31	+0.059	0.488	20
+digoxin_ATP1A1_ATP1B1	enzyme_IC50	11	1	0	5.78-6.80	8.03-8.03	not_computed_only_1_distinct_ligands	1.490	11
+nicardipine_CACNA1C	functional_electrophysiology_IC50	12	7	3	4.30-8.66	4.41-5.55	+0.120	1.544	9
+nicardipine_CACNA1C	radioligand_displacement_Ki	13	11	1	5.00-9.69	4.60-5.63	-0.251	3.857	12
 palbociclib_CDK4	direct_binding_Kd	9	7	1	4.52-7.85	5.46-7.65	-0.203	0.974	8
 palbociclib_CDK4	enzyme_IC50	10	6	1	5.42-9.34	5.90-7.61	+0.616	0.506	9

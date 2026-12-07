@@ -34,6 +34,7 @@ RUN = Path(__file__).resolve().parents[1]
 OUT = RUN / "outputs"
 AGENTD = Path("/home/kirti/projects/agentd-pinned")
 AFF = Path("/tmp/claude-1014/s/097404743524/scratchpad/aff")
+CONSOLIDATED = Path("/tmp/claude-1014/s/097404743524/scratchpad/affinity_reference.json")
 PROT_REV = "94a6abc029ae13029317b140b7424e012bf8dfbf"
 MOL_REV = "7b12d946c181a37f6012b9dc3b002275de070314"
 MEAN, SCALE = 6.51286529169358, 1.5614094578916633
@@ -53,28 +54,41 @@ TARGET_OF_PAIR = {
 def load_curation():
     """Read every curated JSON in the scratch area; return normalised measurement dicts."""
     seen, rows = set(), []
-    files = sorted(glob.glob(str(AFF / "*.json")))
+    # The consolidated reference is authoritative when present. The earlier per-pair partials are
+    # deliberately NOT read alongside it: the consolidation deduplicates, marks `duplicate_of`,
+    # and quarantines records the partials still contain, so reading both would reintroduce
+    # exactly the values the consolidation removed.
+    if CONSOLIDATED.exists():
+        files = [CONSOLIDATED]
+    else:
+        files = [Path(p) for p in sorted(glob.glob(str(AFF / "*.json")))
+                 if Path(p).name.startswith(("part_", "tmp_"))]
+
     for f in files:
-        name = Path(f).name
-        if not (name.startswith("part_") or name.startswith("tmp_")
-                or name == "affinity_reference.json"):
-            continue
         try:
             d = json.load(open(f))
         except Exception:
             continue
-        ms = d.get("measurements", []) if isinstance(d, dict) else d
+        if isinstance(d, dict):
+            # main-drug measurements and control ligands live in separate lists
+            ms = list(d.get("measurements") or []) + list(d.get("controls") or [])
+        else:
+            ms = d
         if not isinstance(ms, list):
             continue
         for m in ms:
             if not isinstance(m, dict):
                 continue
+            # Records the curation quarantined (e.g. a ChEMBL Ki that is ~1000x off because the
+            # source assay measured the drug's diphosphate) carry a null p_value precisely so a
+            # scorer cannot consume them. Never back-derive a p for those from value_nM.
+            if str(m.get("stratum", "")).startswith("REJECTED"):
+                continue
             smi = m.get("canonical_smiles")
             p = m.get("p_value")
             if p in (None, ""):
-                # Not every curated record carries a precomputed p; derive it from the
-                # concentration rather than dropping a real measurement.
-                # p = -log10(M) = 9 - log10(nM)
+                # Only derive where the curation simply did not precompute it AND did not
+                # deliberately null it: a quarantined or non-affinity record is skipped above.
                 try:
                     v_nm = float(m.get("value_nM"))
                     p = 9.0 - math.log10(v_nm) if v_nm > 0 else None
@@ -103,7 +117,7 @@ def load_curation():
                 citation=str(m.get("citation", ""))[:300],
                 pubmed_id=str(m.get("pubmed_id") or ""),
                 mismatch_flags="; ".join(m.get("mismatch_flags") or []),
-                source_file=name))
+                source_file=f.name))
     return rows
 
 

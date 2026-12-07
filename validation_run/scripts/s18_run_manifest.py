@@ -29,6 +29,7 @@ TARGETS = [
     ("table", RUN / "outputs" / "bapulm_pilot_affinity.tsv", True),
     ("table", RUN / "outputs" / "bapulm_affinity_comparison.tsv", True),
     ("table", RUN / "outputs" / "bapulm_within_target_ranking.tsv", True),
+    ("assay_map", RUN / "outputs" / "affinity_reference" / "affinity_reference.json", True),
     ("table", RUN / "outputs" / "training_overlap_audit.tsv", True),
     ("table", RUN / "outputs" / "deeppk_output_sanity.tsv", True),
     ("table", RUN / "outputs" / "ames_focus.tsv", True),
