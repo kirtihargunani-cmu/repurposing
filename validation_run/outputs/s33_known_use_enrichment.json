@@ -1,0 +1,32 @@
+{
+ "rank_source": "/home/kirti/projects/repurposing/results/lincs/gene_ranking_v2_tf.tsv",
+ "label_source": "/home/kirti/projects/repurposing/results/lincs/known_use/labels.tsv",
+ "n_permutations": 2000,
+ "seed": 20261207,
+ "bedroc_alpha": 20.0,
+ "n_label_edges_used": 139,
+ "n_scorable_cells_rev_gene": 19,
+ "n_scorable_cells_layered_pct": 19,
+ "n_positives_in_scorable_cells": 185,
+ "observed_rev_gene": {
+  "AUROC": 0.562,
+  "EF1": 2.6284,
+  "EF5": 1.6598,
+  "EF10": 1.3155,
+  "BEDROC": 8.0874
+ },
+ "observed_layered_pct": {
+  "AUROC": 0.5919,
+  "EF1": 0.9781,
+  "EF5": 1.0342,
+  "EF10": 1.1408,
+  "BEDROC": 4.9724
+ },
+ "n_metrics_beating_uniform": 5,
+ "n_metrics_beating_degree_matched": 1,
+ "n_metrics_tested": 10,
+ "n_units_auroc_above_half": 14,
+ "n_units_scored": 19,
+ "median_unit_auroc": 0.5409,
+ "framing": "Known-use recovery is a calibration floor, not the objective: the pipeline is meant to surface drugs NOT already used for the disease, so a high score here would mean it is rediscovering rather than discovering. Read it as a check that the ranking is not random or inverted - and read the degree-matched null, not the uniform one, when asking whether the ranking knows anything disease-specific."
+}

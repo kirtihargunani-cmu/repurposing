@@ -1,0 +1,11 @@
+score	metric	n_cells	observed	uniform_null_mean	uniform_null_p95	p_vs_uniform	degree_matched_null_mean	degree_matched_null_p95	p_vs_degree_matched	popularity_share	verdict
+rev_gene (production, D211)	AUROC	19	0.5620	0.5005	0.5386	0.0070	0.5544	0.5756	0.2979	+0.0539	enrichment not separable from drug popularity
+rev_gene (production, D211)	EF1	19	2.6284	0.9839	1.8743	0.0020	2.4271	3.1223	0.3218	+1.4432	enrichment not separable from drug popularity
+rev_gene (production, D211)	EF5	19	1.6598	0.9991	1.4909	0.0165	1.4700	1.7803	0.1549	+0.4709	enrichment not separable from drug popularity
+rev_gene (production, D211)	EF10	19	1.3155	1.0009	1.3261	0.0605	1.2521	1.4385	0.3018	+0.2512	no enrichment over chance
+rev_gene (production, D211)	BEDROC	19	8.0874	5.4234	7.5075	0.0200	7.8159	9.7608	0.3913	+2.3925	enrichment not separable from drug popularity
+layered_pct (earlier lead score)	AUROC	19	0.5919	0.5003	0.5398	0.0015	0.5334	0.5551	0.0005	+0.0332	enriched beyond drug popularity
+layered_pct (earlier lead score)	EF1	19	0.9781	0.9952	1.8418	0.4923	1.4721	1.8907	0.9735	+0.4770	no enrichment over chance
+layered_pct (earlier lead score)	EF5	19	1.0342	1.0006	1.4935	0.4343	1.2689	1.5144	0.9435	+0.2683	no enrichment over chance
+layered_pct (earlier lead score)	EF10	19	1.1408	0.9984	1.3325	0.2244	1.0398	1.2021	0.1599	+0.0414	no enrichment over chance
+layered_pct (earlier lead score)	BEDROC	19	4.9724	4.9878	6.8868	0.4758	5.5793	6.5461	0.8371	+0.5915	no enrichment over chance

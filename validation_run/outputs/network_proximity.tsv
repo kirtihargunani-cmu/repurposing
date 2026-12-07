@@ -1,0 +1,1498 @@
+unit	window	pert_id	cmap_name	gene_rank	rev_gene	n_module_genes	n_targets_in_network	d_closest	z_proximity	p_one_sided	verdict
+BRCA-Basal	early	BRD-K19687926	lapatinib	1	0.490202	135	2	1.000	-0.390	0.7722	not proximal
+BRCA-Basal	early	BRD-K51544265	cabozantinib	2	0.369259	135	3	1.000	-1.091	0.3227	not proximal
+BRCA-Basal	early	BRD-A35588707	teniposide	3	0.27486	135	1	2.000	+0.357	0.9331	further than chance
+BRCA-Basal	early	BRD-K56343971	vemurafenib	4	0.220355	135	2	2.000	+2.013	0.9990	further than chance
+BRCA-Basal	early	BRD-A02579693	etoposide	5	0.210024	135	2	2.000	+0.350	0.8811	further than chance
+BRCA-Basal	early	BRD-K28143534	cyproheptadine	6	0.16277	135	11	2.364	+3.349	1.0000	further than chance
+BRCA-Basal	early	BRD-K30240666	clemastine	7	0.146725	135	1	2.000	+0.380	0.9630	further than chance
+BRCA-Basal	early	BRD-K19034817	pacritinib	8	0.140515	135	4	1.250	-0.489	0.5005	not proximal
+BRCA-Basal	early	BRD-M64432851	sunitinib	9	0.114912	135	10	1.400	-0.596	0.3736	not proximal
+BRCA-Basal	early	BRD-K76723084	isotretinoin	10	0.105017	135	3	0.667	-3.771	0.0050	PROXIMAL (z < -1.645)
+BRCA-Basal	early	BRD-A35869383	ibrutinib	11	0.0952571	135	1	2.000	+1.179	0.9990	further than chance
+BRCA-Basal	early	BRD-K99964838	bosutinib	12	0.0838086	135	19	1.474	-0.767	0.2937	not proximal
+BRCA-Basal	early	BRD-K23478508	digoxin	13	0.0809261	135	1	2.000	+0.089	0.9071	further than chance
+BRCA-Basal	early	BRD-K88560311	rucaparib	14	0.0733826	135	2	2.000	+0.050	0.7562	further than chance
+BRCA-Basal	early	BRD-K49328571	dasatinib	15	0.0434798	135	16	1.438	-0.330	0.4705	not proximal
+BRCA-Basal	early	BRD-A93236127	digitoxin	16	0.0274406	135	1	2.000	+0.115	0.9131	further than chance
+BRCA-Basal	early	BRD-A84481105	thioridazine	17	0.0218531	135	11	2.455	+3.746	1.0000	further than chance
+BRCA-Basal	early	BRD-K48970916	danazol	18	0.014455	135	5	0.800	-2.741	0.0060	PROXIMAL (z < -1.645)
+BRCA-Basal	early	BRD-K85606544	neratinib	19	0.00580424	135	3	1.000	-0.776	0.4895	not proximal
+BRCA-Basal	early	BRD-K12994359	valdecoxib	20	-0.00298478	135	2	2.000	-0.366	0.5884	not proximal
+BRCA-Basal	early	BRD-K08252256	diclofenac	21	-0.00703073	135	11	2.000	-0.434	0.4306	not proximal
+BRCA-Basal	early	BRD-K56429665	calcipotriol	22	-0.00955712	135	1	1.000	-1.582	0.2228	not proximal
+BRCA-Basal	early	BRD-K07857022	alvimopan	23	-0.011748	135	3	2.000	+0.799	0.9391	further than chance
+BRCA-Basal	early	BRD-K64634304	tretinoin	24	-0.0237966	135	4	1.000	-3.190	0.0050	PROXIMAL (z < -1.645)
+BRCA-Basal	early	BRD-A84465106	nisoldipine	25	-0.0272293	135	3	2.000	+0.236	0.7882	further than chance
+BRCA-Basal	early	BRD-K16730910	regorafenib	26	-0.0357815	135	18	1.500	-0.072	0.5514	not proximal
+BRCA-Basal	early	BRD-K89732114	trifluoperazine	27	-0.0362785	135	9	2.222	+2.221	0.9940	further than chance
+BRCA-Basal	early	BRD-A87130939	masoprocol	28	-0.0374219	135	1	2.000	+0.073	0.9031	further than chance
+BRCA-Basal	early	BRD-K78431006	crizotinib	29	-0.0976506	135	2	1.500	+0.205	0.8452	further than chance
+BRCA-Basal	early	BRD-K02113016	olaparib	30	-0.12257	135	2	2.000	-0.027	0.7063	not proximal
+BRCA-Basal	early	BRD-K19796430	sonidegib	31	-0.138363	135	1	1.000	-0.752	0.5744	not proximal
+BRCA-Basal	early	BRD-K93918653	quizartinib	32	-0.150539	135	6	1.500	-0.132	0.5734	not proximal
+BRCA-Basal	early	BRD-K93754473	tamoxifen	33	-0.180005	135	11	1.273	-0.597	0.3886	not proximal
+BRCA-Basal	early	BRD-K77625799	vandetanib	34	-0.188138	135	26	1.577	-0.643	0.3067	not proximal
+BRCA-Basal	early	BRD-K13646352	midostaurin	35	-0.198293	135	2	1.500	-0.060	0.7043	not proximal
+BRCA-Basal	early	BRD-K49810818	sorafenib	36	-0.199005	135	11	1.545	+0.485	0.7912	further than chance
+BRCA-Basal	early	BRD-K18910433	estradiol	37	-0.219568	135	5	1.200	-2.616	0.0190	PROXIMAL (z < -1.645)
+BRCA-Basal	early	BRD-K20285085	fostamatinib	38	-0.234938	135	2	1.500	+0.566	0.9061	further than chance
+BRCA-Basal	early	BRD-K81418486	vorinostat	39	-0.250587	135	9	1.778	-0.784	0.2967	not proximal
+BRCA-Basal	early	BRD-K53972329	ruxolitinib	40	-0.268835	135	4	1.000	-1.366	0.1748	not proximal
+BRCA-Basal	early	BRD-K74514084	pazopanib	41	-0.28633	135	12	1.500	-0.493	0.4146	not proximal
+BRCA-Basal	early	BRD-K66175015	afatinib	42	-0.321661	135	3	1.000	-0.794	0.4735	not proximal
+BRCA-Basal	late	BRD-K19687926	lapatinib	1	0.488715	135	2	1.000	-0.339	0.7842	not proximal
+BRCA-Basal	late	BRD-A57382968	piroxicam	2	0.426113	135	2	2.000	-0.373	0.5864	not proximal
+BRCA-Basal	late	BRD-A66559694	naltrexone	3	0.424377	135	3	2.000	+0.797	0.9381	further than chance
+BRCA-Basal	late	BRD-A35588707	teniposide	4	0.391137	135	1	2.000	+0.337	0.9111	further than chance
+BRCA-Basal	late	BRD-K12994359	valdecoxib	5	0.385931	135	2	2.000	-0.377	0.5884	not proximal
+BRCA-Basal	late	BRD-K70301465	ibrutinib	6	0.368459	135	3	1.667	-0.024	0.7043	not proximal
+BRCA-Basal	late	BRD-K70401845	erlotinib	7	0.361401	135	2	1.000	-1.719	0.1489	PROXIMAL (z < -1.645)
+BRCA-Basal	late	BRD-K49328571	dasatinib	8	0.357508	135	16	1.438	-0.336	0.4565	not proximal
+BRCA-Basal	late	BRD-K77625799	vandetanib	9	0.357449	135	26	1.577	-0.542	0.3437	not proximal
+BRCA-Basal	late	BRD-K78431006	crizotinib	10	0.351424	135	2	1.500	+0.231	0.8531	further than chance
+BRCA-Basal	late	BRD-K93754473	tamoxifen	11	0.344511	135	11	1.273	-0.629	0.4056	not proximal
+BRCA-Basal	late	BRD-K95142244	talazoparib	12	0.337166	135	1	3.000	+0.512	0.9031	further than chance
+BRCA-Basal	late	BRD-K24844714	fluorouracil	13	0.330768	135	2	2.000	-1.046	0.2657	not proximal
+BRCA-Basal	late	BRD-K13646352	midostaurin	14	0.311583	135	2	1.500	-0.078	0.7083	not proximal
+BRCA-Basal	late	BRD-K51544265	cabozantinib	15	0.305784	135	3	1.000	-1.129	0.2967	not proximal
+BRCA-Basal	late	BRD-K56343971	vemurafenib	16	0.261655	135	2	2.000	+2.018	1.0000	further than chance
+BRCA-Basal	late	BRD-K37798499	etoposide	17	0.256529	135	2	2.000	+0.276	0.8402	further than chance
+BRCA-Basal	late	BRD-K43410529	MLN-2480	18	0.207071	135	0	NA	NA	NA	no annotated target in the interactome
+BRCA-Basal	late	BRD-K16730910	regorafenib	19	0.201446	135	18	1.500	-0.021	0.5684	not proximal
+BRCA-Basal	late	BRD-K32842773	pemetrexed	20	0.199729	135	3	2.333	-0.331	0.5225	not proximal
+BRCA-Basal	late	BRD-K85606544	neratinib	21	0.181635	135	3	1.000	-0.769	0.4985	not proximal
+BRCA-Basal	late	BRD-A62525898	prednisone	22	0.175078	135	1	1.000	-0.781	0.5754	not proximal
+BRCA-Basal	late	BRD-K02113016	olaparib	23	0.164663	135	2	2.000	-0.017	0.7053	not proximal
+BRCA-Basal	late	BRD-K99964838	bosutinib	24	0.162783	135	19	1.474	-0.694	0.3107	not proximal
+BRCA-Basal	late	BRD-K42828737	sunitinib	25	0.145174	135	10	1.400	-0.628	0.3736	not proximal
+BRCA-Basal	late	BRD-K74514084	pazopanib	26	0.129264	135	12	1.500	-0.551	0.3906	not proximal
+BRCA-Basal	late	BRD-K57169635	dacomitinib	27	0.0837551	135	3	1.000	-0.860	0.4535	not proximal
+BRCA-Basal	late	BRD-K20285085	fostamatinib	28	0.0728897	135	2	1.500	+0.570	0.9191	further than chance
+BRCA-Basal	late	BRD-A84481105	thioridazine	29	0.0544863	135	11	2.455	+3.901	1.0000	further than chance
+BRCA-Basal	late	BRD-K76841105	tazarotene	30	0.0456164	135	4	0.750	-3.705	0.0020	PROXIMAL (z < -1.645)
+BRCA-Basal	late	BRD-A24514565	warfarin	31	0.0326236	135	0	NA	NA	NA	no annotated target in the interactome
+BRCA-Basal	late	BRD-K43578482	defactinib	32	0.0206528	135	1	1.000	-0.402	0.7662	not proximal
+BRCA-Basal	late	BRD-K66175015	afatinib	33	0.0184962	135	3	1.000	-0.833	0.4645	not proximal
+BRCA-Basal	late	BRD-A53176877	methylprednisolone	34	0.0168581	135	1	1.000	-0.760	0.5744	not proximal
+BRCA-Basal	late	BRD-K47832606	floxuridine	35	-0.0200661	135	1	2.000	-0.767	0.4915	not proximal
+BRCA-Basal	late	BRD-K19034817	pacritinib	36	-0.0315177	135	4	1.250	-0.499	0.4985	not proximal
+BRCA-Basal	late	BRD-A69951442	dexamethasone	37	-0.0538314	135	1	1.000	-0.760	0.5804	not proximal
+BRCA-Basal	late	BRD-K81709173	halcinonide	38	-0.0614471	135	1	1.000	-0.819	0.5644	not proximal
+BRCA-Basal	late	BRD-K71075609	dorzolamide	39	-0.0667715	135	1	3.000	+0.512	0.8931	further than chance
+BRCA-Basal	late	BRD-K81418486	vorinostat	40	-0.0712639	135	9	1.778	-0.771	0.3007	not proximal
+BRCA-Basal	late	BRD-K30240666	clemastine	41	-0.0728222	135	1	2.000	+0.383	0.9630	further than chance
+BRCA-Basal	late	BRD-K23478508	digoxin	42	-0.0777084	135	1	2.000	+0.085	0.9101	further than chance
+BRCA-Basal	late	BRD-A15297126	fluocinolone-acetonide	43	-0.095814	135	1	1.000	-0.817	0.5544	not proximal
+BRCA-Basal	late	BRD-K23984367	sorafenib	44	-0.100683	135	11	1.545	+0.549	0.7942	further than chance
+BRCA-Basal	late	BRD-A37780065	triamcinolone	45	-0.101593	135	1	1.000	-0.769	0.5734	not proximal
+BRCA-Basal	late	BRD-K88560311	rucaparib	46	-0.105184	135	2	2.000	-0.004	0.7273	not proximal
+BRCA-Basal	late	BRD-K71879491	tretinoin	47	-0.106239	135	14	0.929	-6.916	0.0010	PROXIMAL (z < -1.645)
+BRCA-Basal	late	BRD-K28143534	cyproheptadine	48	-0.116845	135	11	2.364	+3.222	1.0000	further than chance
+BRCA-Basal	late	BRD-K62310379	fluticasone-propionate	49	-0.155241	135	4	1.000	-2.402	0.0230	PROXIMAL (z < -1.645)
+BRCA-Basal	late	BRD-K49075727	nintedanib	50	-0.168863	135	9	1.444	-0.073	0.5974	not proximal
+BRCA-Basal	late	BRD-K19796430	sonidegib	51	-0.169675	135	1	1.000	-0.726	0.5804	not proximal
+BRCA-Basal	late	BRD-A93236127	digitoxin	52	-0.175486	135	1	2.000	+0.104	0.9121	further than chance
+BRCA-Basal	late	BRD-A70858459	estramustine	53	-0.190126	135	4	1.250	-1.811	0.0879	PROXIMAL (z < -1.645)
+BRCA-Basal	late	BRD-A36010170	amcinonide	54	-0.193978	135	1	1.000	-0.726	0.5804	not proximal
+BRCA-Basal	late	BRD-K89732114	trifluoperazine	55	-0.207718	135	9	2.222	+2.166	0.9920	further than chance
+BRCA-Basal	late	BRD-K81272440	dantrolene	56	-0.219472	135	1	2.000	+0.386	0.9580	further than chance
+BRCA-Basal	late	BRD-K29968218	KX-2391	57	-0.225162	135	1	1.000	-0.008	0.9910	not proximal
+BRCA-Basal	late	BRD-K93918653	quizartinib	58	-0.236121	135	6	1.500	-0.146	0.5914	not proximal
+BRCA-Basal	late	BRD-K42805893	AZD-9291	59	-0.247271	135	1	1.000	+0.000	0.9940	further than chance
+BRCA-Basal	late	BRD-A84174393	meloxicam	60	-0.258228	135	2	2.000	-0.312	0.6134	not proximal
+BRCA-Basal	late	BRD-K64052750	gefitinib	61	-0.402507	135	1	1.000	+0.018	0.9950	further than chance
+BRCA-Basal	late	BRD-A48430263	pioglitazone	62	-0.486044	135	1	0.000	-2.641	0.0190	PROXIMAL (z < -1.645)
+BRCA-Her2	early	BRD-K54997624	alpelisib	1	0.453204	129	4	2.000	+1.046	0.9500	further than chance
+BRCA-Her2	early	BRD-K19687926	lapatinib	2	0.37053	129	2	1.000	-0.457	0.7632	not proximal
+BRCA-Her2	early	BRD-K99023089	AZD-5363	3	0.312819	129	3	1.333	+0.499	0.9021	further than chance
+BRCA-Her2	early	BRD-K29950728	clomifene	4	0.29563	129	1	1.000	-0.506	0.7592	not proximal
+BRCA-Her2	early	BRD-A23359898	sibutramine	5	0.228964	129	3	2.000	-0.617	0.4466	not proximal
+BRCA-Her2	early	BRD-K99964838	bosutinib	6	0.200913	129	19	1.579	+0.035	0.6224	further than chance
+BRCA-Her2	early	BRD-K16406336	methylene-blue	7	0.197633	129	0	NA	NA	NA	no annotated target in the interactome
+BRCA-Her2	early	BRD-M64432851	sunitinib	8	0.170298	129	10	1.500	-0.190	0.5475	not proximal
+BRCA-Her2	early	BRD-A35588707	teniposide	9	0.156474	129	1	2.000	+0.291	0.9091	further than chance
+BRCA-Her2	early	BRD-K76723084	isotretinoin	10	0.150805	129	3	0.333	-4.564	0.0010	PROXIMAL (z < -1.645)
+BRCA-Her2	early	BRD-K51313569	palbociclib	11	0.139046	129	2	1.000	-1.363	0.2308	not proximal
+BRCA-Her2	early	BRD-A90490067	fulvestrant	12	0.137564	129	1	1.000	-0.527	0.7522	not proximal
+BRCA-Her2	early	BRD-K88560311	rucaparib	13	0.133259	129	2	2.000	-0.033	0.7123	not proximal
+BRCA-Her2	early	BRD-A02579693	etoposide	14	0.132653	129	2	2.000	+0.184	0.8452	further than chance
+BRCA-Her2	early	BRD-K23478508	digoxin	15	0.119499	129	1	2.000	+0.069	0.9101	further than chance
+BRCA-Her2	early	BRD-K28143534	cyproheptadine	16	0.106319	129	11	2.364	+3.166	1.0000	further than chance
+BRCA-Her2	early	BRD-A62025033	temsirolimus	17	0.0959753	129	1	1.000	-0.489	0.7632	not proximal
+BRCA-Her2	early	BRD-K55026842	azacitidine	18	0.091391	129	1	0.000	-3.120	0.0110	PROXIMAL (z < -1.645)
+BRCA-Her2	early	BRD-K30240666	clemastine	19	0.0894397	129	1	2.000	+0.360	0.9600	further than chance
+BRCA-Her2	early	BRD-K45071273	tetracaine	20	0.0824583	129	9	2.333	+2.312	0.9970	further than chance
+BRCA-Her2	early	BRD-K19034817	pacritinib	21	0.0732047	129	4	1.000	-1.607	0.1149	not proximal
+BRCA-Her2	early	BRD-A84465106	nisoldipine	22	0.0707888	129	3	2.000	+0.147	0.7982	further than chance
+BRCA-Her2	early	BRD-K64634304	tretinoin	23	0.0664919	129	4	1.000	-3.297	0.0030	PROXIMAL (z < -1.645)
+BRCA-Her2	early	BRD-A93236127	digitoxin	24	0.0524599	129	1	2.000	+0.062	0.9061	further than chance
+BRCA-Her2	early	BRD-K81528515	nilotinib	25	0.0502384	129	2	1.500	+0.955	0.9940	further than chance
+BRCA-Her2	early	BRD-K13154216	everolimus	26	0.0428298	129	1	1.000	-0.503	0.7672	not proximal
+BRCA-Her2	early	BRD-K92723993	imatinib	27	0.0285237	129	8	1.625	+0.822	0.8871	further than chance
+BRCA-Her2	early	BRD-A31159102	fluoxetine	28	0.0273168	129	2	2.500	+1.534	0.9940	further than chance
+BRCA-Her2	early	BRD-K16730910	regorafenib	29	0.0157439	129	18	1.611	+0.708	0.8242	further than chance
+BRCA-Her2	early	BRD-A79768653	sirolimus	30	0.0128193	129	2	1.500	-0.657	0.4885	not proximal
+BRCA-Her2	early	BRD-K48970916	danazol	31	0.0117389	129	5	1.400	-0.635	0.3876	not proximal
+BRCA-Her2	early	BRD-K37991163	paroxetine	32	0.0052743	129	8	2.625	+3.487	0.9990	further than chance
+BRCA-Her2	early	BRD-K89732114	trifluoperazine	33	0.00216315	129	9	2.222	+2.041	0.9900	further than chance
+BRCA-Her2	early	BRD-A84481105	thioridazine	34	-0.00644341	129	11	2.455	+3.721	1.0000	further than chance
+BRCA-Her2	early	BRD-A87130939	masoprocol	35	-0.0259039	129	1	2.000	+0.078	0.9081	further than chance
+BRCA-Her2	early	BRD-K08252256	diclofenac	36	-0.0276377	129	11	2.091	-0.027	0.5754	not proximal
+BRCA-Her2	early	BRD-A35869383	ibrutinib	37	-0.0324615	129	1	1.000	-0.774	0.5704	not proximal
+BRCA-Her2	early	BRD-K85606544	neratinib	38	-0.048858	129	3	1.000	-0.971	0.4006	not proximal
+BRCA-Her2	early	BRD-K44227013	ponatinib	39	-0.0537284	129	15	1.400	+0.037	0.6084	further than chance
+BRCA-Her2	early	BRD-K27062708	chlorotrianisene	40	-0.0693996	129	2	1.500	-0.204	0.7423	not proximal
+BRCA-Her2	early	BRD-K78431006	crizotinib	41	-0.0746446	129	2	1.500	+0.173	0.8232	further than chance
+BRCA-Her2	early	BRD-K49328571	dasatinib	42	-0.0807591	129	16	1.375	-1.008	0.2118	not proximal
+BRCA-Her2	early	BRD-K63828191	raloxifene	43	-0.084698	129	2	1.500	-0.160	0.7612	not proximal
+BRCA-Her2	early	BRD-K02113016	olaparib	44	-0.0926831	129	2	2.000	-0.029	0.7223	not proximal
+BRCA-Her2	early	BRD-K49810818	sorafenib	45	-0.107054	129	11	1.636	+0.909	0.8871	further than chance
+BRCA-Her2	early	BRD-K13646352	midostaurin	46	-0.111641	129	2	1.000	-1.405	0.2098	not proximal
+BRCA-Her2	early	BRD-K74514084	pazopanib	47	-0.117212	129	12	1.667	+0.419	0.7502	further than chance
+BRCA-Her2	early	BRD-K93918653	quizartinib	48	-0.139748	129	6	1.667	+0.524	0.8172	further than chance
+BRCA-Her2	early	BRD-K12502280	TG-101348	49	-0.148854	129	5	1.200	-1.269	0.1968	not proximal
+BRCA-Her2	early	BRD-K77625799	vandetanib	50	-0.156134	129	26	1.654	-0.076	0.5225	not proximal
+BRCA-Her2	early	BRD-K18910433	estradiol	51	-0.16693	129	5	1.600	-1.076	0.2138	not proximal
+BRCA-Her2	early	BRD-K66175015	afatinib	52	-0.173055	129	3	1.000	-0.953	0.4226	not proximal
+BRCA-Her2	early	BRD-K93754473	tamoxifen	53	-0.235561	129	11	1.455	+0.440	0.7892	further than chance
+BRCA-Her2	early	BRD-K81418486	vorinostat	54	-0.252679	129	9	1.667	-1.433	0.1159	not proximal
+BRCA-Her2	early	BRD-K20285085	fostamatinib	55	-0.297606	129	2	2.000	+1.894	0.9990	further than chance
+BRCA-Her2	early	BRD-K71289571	zafirlukast	56	-0.368956	129	2	2.500	+1.521	0.9830	further than chance
+BRCA-Her2	late	BRD-K70464547	sertraline	1	0.337291	129	1	2.000	-0.136	0.8432	not proximal
+BRCA-Her2	late	BRD-K86307448	allopurinol	2	0.283087	129	1	2.000	-0.793	0.4845	not proximal
+BRCA-Her2	late	BRD-K99023089	AZD-5363	3	0.263124	129	3	1.333	+0.485	0.8991	further than chance
+BRCA-Her2	late	BRD-K42828737	sunitinib	4	0.242296	129	10	1.500	-0.118	0.5385	not proximal
+BRCA-Her2	late	BRD-K19687926	lapatinib	5	0.235299	129	2	1.000	-0.492	0.7582	not proximal
+BRCA-Her2	late	BRD-A79768653	sirolimus	6	0.213851	129	2	1.500	-0.642	0.4995	not proximal
+BRCA-Her2	late	BRD-K13154216	everolimus	7	0.202252	129	1	1.000	-0.489	0.7712	not proximal
+BRCA-Her2	late	BRD-K76841105	tazarotene	8	0.197085	129	4	0.500	-4.888	0.0010	PROXIMAL (z < -1.645)
+BRCA-Her2	late	BRD-K44227013	ponatinib	9	0.190207	129	15	1.400	-0.002	0.5974	not proximal
+BRCA-Her2	late	BRD-K16730910	regorafenib	10	0.18314	129	18	1.611	+0.663	0.8022	further than chance
+BRCA-Her2	late	BRD-A53176877	methylprednisolone	11	0.172881	129	1	1.000	-0.797	0.5355	not proximal
+BRCA-Her2	late	BRD-K77625799	vandetanib	12	0.172122	129	26	1.654	-0.084	0.5405	not proximal
+BRCA-Her2	late	BRD-K51313569	palbociclib	13	0.172	129	2	1.000	-1.405	0.2178	not proximal
+BRCA-Her2	late	BRD-A62025033	temsirolimus	14	0.166792	129	1	1.000	-0.493	0.7582	not proximal
+BRCA-Her2	late	BRD-A62525898	prednisone	15	0.165022	129	1	1.000	-0.808	0.5504	not proximal
+BRCA-Her2	late	BRD-K03601870	ixabepilone	16	0.152304	129	1	2.000	-0.058	0.8821	not proximal
+BRCA-Her2	late	BRD-K70301465	ibrutinib	17	0.135485	129	3	1.333	-1.022	0.2607	not proximal
+BRCA-Her2	late	BRD-A57382968	piroxicam	18	0.12905	129	2	2.000	-0.423	0.5684	not proximal
+BRCA-Her2	late	BRD-A85667082	fulvestrant	19	0.124936	129	3	1.667	-0.169	0.7073	not proximal
+BRCA-Her2	late	BRD-A69951442	dexamethasone	20	0.124762	129	1	1.000	-0.842	0.5315	not proximal
+BRCA-Her2	late	BRD-K66175015	afatinib	21	0.122179	129	3	1.000	-0.937	0.4246	not proximal
+BRCA-Her2	late	BRD-K78431006	crizotinib	22	0.121135	129	2	1.500	+0.132	0.8122	further than chance
+BRCA-Her2	late	BRD-K85606544	neratinib	23	0.116367	129	3	1.000	-0.959	0.4196	not proximal
+BRCA-Her2	late	BRD-K95142244	talazoparib	24	0.113315	129	1	3.000	+0.553	0.9311	further than chance
+BRCA-Her2	late	BRD-A37780065	triamcinolone	25	0.103616	129	1	1.000	-0.823	0.5395	not proximal
+BRCA-Her2	late	BRD-K37991163	paroxetine	26	0.0924941	129	8	2.625	+3.395	1.0000	further than chance
+BRCA-Her2	late	BRD-K99964838	bosutinib	27	0.089462	129	19	1.579	+0.093	0.6424	further than chance
+BRCA-Her2	late	BRD-K49328571	dasatinib	28	0.0839362	129	16	1.375	-1.023	0.2088	not proximal
+BRCA-Her2	late	BRD-K13646352	midostaurin	29	0.0826172	129	2	1.000	-1.396	0.2098	not proximal
+BRCA-Her2	late	BRD-K54997624	alpelisib	30	0.0718055	129	4	2.000	+1.104	0.9660	further than chance
+BRCA-Her2	late	BRD-A15297126	fluocinolone-acetonide	31	0.0714433	129	1	1.000	-0.895	0.5165	not proximal
+BRCA-Her2	late	BRD-K32842773	pemetrexed	32	0.0662891	129	3	2.333	-0.431	0.4945	not proximal
+BRCA-Her2	late	BRD-K06858286	cabazitaxel	33	0.0625377	129	0	NA	NA	NA	no annotated target in the interactome
+BRCA-Her2	late	BRD-K74514084	pazopanib	34	0.0597946	129	12	1.667	+0.433	0.7473	further than chance
+BRCA-Her2	late	BRD-K51350053	toremifene	35	0.0572281	129	1	1.000	-0.520	0.7662	not proximal
+BRCA-Her2	late	BRD-A35588707	teniposide	36	0.0563008	129	1	2.000	+0.236	0.8941	further than chance
+BRCA-Her2	late	BRD-K24844714	fluorouracil	37	0.0559995	129	2	2.000	-1.090	0.2498	not proximal
+BRCA-Her2	late	BRD-K43578482	defactinib	38	0.0535131	129	1	1.000	-0.477	0.7562	not proximal
+BRCA-Her2	late	BRD-K37798499	etoposide	39	0.0495585	129	2	2.000	+0.250	0.8621	further than chance
+BRCA-Her2	late	BRD-K81418486	vorinostat	40	0.0474856	129	9	1.667	-1.376	0.1259	not proximal
+BRCA-Her2	late	BRD-K93754473	tamoxifen	41	0.042602	129	11	1.455	+0.446	0.7912	further than chance
+BRCA-Her2	late	BRD-K23478508	digoxin	42	0.0385753	129	1	2.000	+0.103	0.9201	further than chance
+BRCA-Her2	late	BRD-K19034817	pacritinib	43	0.0350415	129	4	1.000	-1.539	0.1349	not proximal
+BRCA-Her2	late	BRD-K23984367	sorafenib	44	0.0301483	129	11	1.636	+0.949	0.9001	further than chance
+BRCA-Her2	late	BRD-K62310379	fluticasone-propionate	45	0.0224945	129	4	1.000	-2.535	0.0160	PROXIMAL (z < -1.645)
+BRCA-Her2	late	BRD-K12502280	TG-101348	46	0.0221271	129	5	1.200	-1.223	0.2058	not proximal
+BRCA-Her2	late	BRD-A05821830	docetaxel	47	0.0149778	129	1	2.000	-0.070	0.8881	not proximal
+BRCA-Her2	late	BRD-K63828191	raloxifene	48	0.0116142	129	2	1.500	-0.288	0.6913	not proximal
+BRCA-Her2	late	BRD-A36010170	amcinonide	49	0.00496917	129	1	1.000	-0.811	0.5325	not proximal
+BRCA-Her2	late	BRD-K90195324	bazedoxifene	50	-0.00810659	129	2	1.500	-0.183	0.7652	not proximal
+BRCA-Her2	late	BRD-K30240666	clemastine	51	-0.0125303	129	1	2.000	+0.331	0.9570	further than chance
+BRCA-Her2	late	BRD-A93236127	digitoxin	52	-0.0128591	129	1	2.000	+0.083	0.8971	further than chance
+BRCA-Her2	late	BRD-A60414806	vincristine	53	-0.0153582	129	1	2.000	-0.006	0.8921	not proximal
+BRCA-Her2	late	BRD-A28746609	paclitaxel	54	-0.0284629	129	2	1.500	-1.421	0.1708	not proximal
+BRCA-Her2	late	BRD-K02113016	olaparib	55	-0.0359541	129	2	2.000	-0.045	0.7163	not proximal
+BRCA-Her2	late	BRD-K57169635	dacomitinib	56	-0.0370391	129	3	1.000	-0.948	0.4176	not proximal
+BRCA-Her2	late	BRD-A70858459	estramustine	57	-0.038336	129	4	1.750	+0.122	0.7562	further than chance
+BRCA-Her2	late	BRD-K55026842	azacitidine	58	-0.0399501	129	1	0.000	-3.014	0.0200	PROXIMAL (z < -1.645)
+BRCA-Her2	late	BRD-K04218075	clomifene	59	-0.0460649	129	1	1.000	-0.489	0.7782	not proximal
+BRCA-Her2	late	BRD-A84481105	thioridazine	60	-0.0635958	129	11	2.455	+3.960	1.0000	further than chance
+BRCA-Her2	late	BRD-K71879491	tretinoin	61	-0.0790044	129	14	1.571	-2.865	0.0070	PROXIMAL (z < -1.645)
+BRCA-Her2	late	BRD-K16406336	methylene-blue	62	-0.0864085	129	0	NA	NA	NA	no annotated target in the interactome
+BRCA-Her2	late	BRD-K01188359	vinblastine	63	-0.0878378	129	6	2.667	+2.717	0.9960	further than chance
+BRCA-Her2	late	BRD-K71075609	dorzolamide	64	-0.0967754	129	1	3.000	+0.453	0.8951	further than chance
+BRCA-Her2	late	BRD-K00259736	colchicine	65	-0.103967	129	15	2.600	+2.330	0.9930	further than chance
+BRCA-Her2	late	BRD-K49075727	nintedanib	66	-0.106677	129	9	1.667	+0.998	0.9161	further than chance
+BRCA-Her2	late	BRD-K29968218	KX-2391	67	-0.108007	129	1	1.000	-0.025	0.9910	not proximal
+BRCA-Her2	late	BRD-K81709173	halcinonide	68	-0.1255	129	1	1.000	-0.811	0.5305	not proximal
+BRCA-Her2	late	BRD-K88560311	rucaparib	69	-0.131124	129	2	2.000	+0.008	0.7233	further than chance
+BRCA-Her2	late	BRD-K28143534	cyproheptadine	70	-0.13512	129	11	2.364	+3.137	0.9990	further than chance
+BRCA-Her2	late	BRD-K47832606	floxuridine	71	-0.142389	129	1	2.000	-0.788	0.4745	not proximal
+BRCA-Her2	late	BRD-K79254416	decitabine	72	-0.171633	129	2	1.000	-2.358	0.0509	PROXIMAL (z < -1.645)
+BRCA-Her2	late	BRD-K20285085	fostamatinib	73	-0.183287	129	2	2.000	+1.829	0.9970	further than chance
+BRCA-Her2	late	BRD-K93918653	quizartinib	74	-0.186618	129	6	1.667	+0.497	0.7932	further than chance
+BRCA-Her2	late	BRD-K89732114	trifluoperazine	75	-0.199702	129	9	2.222	+2.033	0.9890	further than chance
+BRCA-Her2	late	BRD-K81528515	nilotinib	76	-0.229008	129	2	1.500	+1.021	0.9940	further than chance
+BRCA-Her2	late	BRD-A48430263	pioglitazone	77	-0.29312	129	1	0.000	-2.742	0.0160	PROXIMAL (z < -1.645)
+BRCA-LumA	early	BRD-K54997624	alpelisib	1	0.405474	124	4	2.000	+1.064	0.9560	further than chance
+BRCA-LumA	early	BRD-K29950728	clomifene	2	0.34216	124	1	0.000	-3.269	0.0170	PROXIMAL (z < -1.645)
+BRCA-LumA	early	BRD-A23359898	sibutramine	3	0.274747	124	3	2.000	-0.564	0.4765	not proximal
+BRCA-LumA	early	BRD-K99964838	bosutinib	4	0.232959	124	19	1.474	-1.369	0.1249	not proximal
+BRCA-LumA	early	BRD-K19687926	lapatinib	5	0.219438	124	2	1.000	-1.189	0.3437	not proximal
+BRCA-LumA	early	BRD-A90490067	fulvestrant	6	0.194198	124	1	0.000	-3.233	0.0190	PROXIMAL (z < -1.645)
+BRCA-LumA	early	BRD-K99023089	AZD-5363	7	0.166995	124	3	1.333	-0.141	0.6733	not proximal
+BRCA-LumA	early	BRD-K23478508	digoxin	8	0.141826	124	1	2.000	+0.067	0.9071	further than chance
+BRCA-LumA	early	BRD-K28143534	cyproheptadine	9	0.117775	124	11	2.455	+3.621	1.0000	further than chance
+BRCA-LumA	early	BRD-A02579693	etoposide	10	0.116967	124	2	2.000	+0.156	0.8422	further than chance
+BRCA-LumA	early	BRD-K55026842	azacitidine	11	0.115946	124	1	2.000	+0.294	0.9151	further than chance
+BRCA-LumA	early	BRD-K88560311	rucaparib	12	0.106198	124	2	2.000	-0.039	0.7313	not proximal
+BRCA-LumA	early	BRD-K02113016	olaparib	13	0.0905766	124	2	2.000	-0.115	0.6693	not proximal
+BRCA-LumA	early	BRD-M64432851	sunitinib	14	0.0651452	124	10	1.600	+0.242	0.6773	further than chance
+BRCA-LumA	early	BRD-K45071273	tetracaine	15	0.0597175	124	9	2.222	+1.628	0.9770	further than chance
+BRCA-LumA	early	BRD-A93236127	digitoxin	16	0.0501844	124	1	2.000	+0.048	0.8951	further than chance
+BRCA-LumA	early	BRD-A84465106	nisoldipine	17	0.0331807	124	3	2.000	+0.175	0.7792	further than chance
+BRCA-LumA	early	BRD-K19034817	pacritinib	18	0.0328094	124	4	1.000	-2.550	0.0230	PROXIMAL (z < -1.645)
+BRCA-LumA	early	BRD-A35588707	teniposide	19	0.0325808	124	1	2.000	+0.320	0.9151	further than chance
+BRCA-LumA	early	BRD-K49810818	sorafenib	20	0.0235679	124	11	1.727	+0.992	0.9111	further than chance
+BRCA-LumA	early	BRD-K30240666	clemastine	21	0.0187546	124	1	2.000	+0.372	0.9540	further than chance
+BRCA-LumA	early	BRD-K51313569	palbociclib	22	0.0176053	124	2	1.000	-1.301	0.2418	not proximal
+BRCA-LumA	early	BRD-K16730910	regorafenib	23	0.00599881	124	18	1.778	+1.604	0.9710	further than chance
+BRCA-LumA	early	BRD-A22032524	amlodipine	24	-0.00271449	124	3	2.000	+0.149	0.7722	further than chance
+BRCA-LumA	early	BRD-K08252256	diclofenac	25	-0.0228926	124	11	2.000	-0.573	0.3636	not proximal
+BRCA-LumA	early	BRD-A62025033	temsirolimus	26	-0.0316942	124	1	1.000	-1.287	0.3207	not proximal
+BRCA-LumA	early	BRD-A79768653	sirolimus	27	-0.0444037	124	2	1.500	-1.160	0.2438	not proximal
+BRCA-LumA	early	BRD-A87130939	masoprocol	28	-0.0686399	124	1	2.000	+0.059	0.9041	further than chance
+BRCA-LumA	early	BRD-K74514084	pazopanib	29	-0.0747543	124	12	1.750	+0.824	0.8581	further than chance
+BRCA-LumA	early	BRD-K93918653	quizartinib	30	-0.0804621	124	6	1.500	-0.211	0.5514	not proximal
+BRCA-LumA	early	BRD-A31159102	fluoxetine	31	-0.0955874	124	2	2.500	+1.507	0.9910	further than chance
+BRCA-LumA	early	BRD-K13154216	everolimus	32	-0.0965058	124	1	1.000	-1.287	0.3277	not proximal
+BRCA-LumA	early	BRD-K13646352	midostaurin	33	-0.102458	124	2	1.000	-1.357	0.2248	not proximal
+BRCA-LumA	early	BRD-K56429665	calcipotriol	34	-0.109587	124	1	2.000	+0.364	0.9550	further than chance
+BRCA-LumA	early	BRD-K66175015	afatinib	35	-0.109672	124	3	1.000	-1.403	0.2028	not proximal
+BRCA-LumA	early	BRD-K37991163	paroxetine	36	-0.110034	124	8	2.625	+3.448	1.0000	further than chance
+BRCA-LumA	early	BRD-K85606544	neratinib	37	-0.133203	124	3	1.333	-0.107	0.6983	not proximal
+BRCA-LumA	early	BRD-K12994359	valdecoxib	38	-0.135723	124	2	2.500	+0.654	0.9081	further than chance
+BRCA-LumA	early	BRD-K27062708	chlorotrianisene	39	-0.139707	124	2	0.500	-3.682	0.0050	PROXIMAL (z < -1.645)
+BRCA-LumA	early	BRD-K12502280	TG-101348	40	-0.142024	124	5	1.200	-1.920	0.0599	PROXIMAL (z < -1.645)
+BRCA-LumA	early	BRD-K81418486	vorinostat	41	-0.156141	124	9	1.778	-0.888	0.2737	not proximal
+BRCA-LumA	early	BRD-K20285085	fostamatinib	42	-0.166307	124	2	2.000	+1.214	1.0000	further than chance
+BRCA-LumA	early	BRD-K63828191	raloxifene	43	-0.169439	124	2	0.500	-3.569	0.0040	PROXIMAL (z < -1.645)
+BRCA-LumA	early	BRD-K77625799	vandetanib	44	-0.189239	124	26	1.885	+1.873	0.9780	further than chance
+BRCA-LumA	early	BRD-K93754473	tamoxifen	45	-0.226024	124	11	1.273	-2.041	0.0490	PROXIMAL (z < -1.645)
+BRCA-LumA	early	BRD-K78431006	crizotinib	46	-0.247528	124	2	2.000	+0.882	0.9820	further than chance
+BRCA-LumA	early	BRD-K71289571	zafirlukast	47	-0.380289	124	2	2.500	+1.530	0.9920	further than chance
+BRCA-LumA	late	BRD-A62525898	prednisone	1	0.252315	124	1	1.000	-0.768	0.5485	not proximal
+BRCA-LumA	late	BRD-A53176877	methylprednisolone	2	0.214863	124	1	1.000	-0.697	0.5684	not proximal
+BRCA-LumA	late	BRD-K42828737	sunitinib	3	0.202935	124	10	1.600	+0.216	0.6773	further than chance
+BRCA-LumA	late	BRD-K70464547	sertraline	4	0.168305	124	1	2.000	-0.081	0.8382	not proximal
+BRCA-LumA	late	BRD-K86307448	allopurinol	5	0.165363	124	1	2.000	-0.838	0.4426	not proximal
+BRCA-LumA	late	BRD-A69951442	dexamethasone	6	0.160609	124	1	1.000	-0.729	0.5764	not proximal
+BRCA-LumA	late	BRD-K99023089	AZD-5363	7	0.160446	124	3	1.333	-0.151	0.6923	not proximal
+BRCA-LumA	late	BRD-A62025033	temsirolimus	8	0.134832	124	1	1.000	-1.253	0.3307	not proximal
+BRCA-LumA	late	BRD-A37780065	triamcinolone	9	0.120168	124	1	1.000	-0.731	0.5714	not proximal
+BRCA-LumA	late	BRD-K62310379	fluticasone-propionate	10	0.0975863	124	4	1.000	-2.476	0.0120	PROXIMAL (z < -1.645)
+BRCA-LumA	late	BRD-K66175015	afatinib	11	0.0887299	124	3	1.000	-1.418	0.2048	not proximal
+BRCA-LumA	late	BRD-K23984367	sorafenib	12	0.07834	124	11	1.727	+1.048	0.9131	further than chance
+BRCA-LumA	late	BRD-K19687926	lapatinib	13	0.0761097	124	2	1.000	-1.334	0.3117	not proximal
+BRCA-LumA	late	BRD-K23478508	digoxin	14	0.0760083	124	1	2.000	+0.062	0.8991	further than chance
+BRCA-LumA	late	BRD-K30240666	clemastine	15	0.075192	124	1	2.000	+0.389	0.9640	further than chance
+BRCA-LumA	late	BRD-A15297126	fluocinolone-acetonide	16	0.0701061	124	1	1.000	-0.733	0.5674	not proximal
+BRCA-LumA	late	BRD-K16730910	regorafenib	17	0.069788	124	18	1.778	+1.610	0.9660	further than chance
+BRCA-LumA	late	BRD-A93236127	digitoxin	18	0.0680704	124	1	2.000	+0.116	0.9161	further than chance
+BRCA-LumA	late	BRD-A36010170	amcinonide	19	0.0651123	124	1	1.000	-0.801	0.5305	not proximal
+BRCA-LumA	late	BRD-A24514565	warfarin	20	0.0538785	124	0	NA	NA	NA	no annotated target in the interactome
+BRCA-LumA	late	BRD-A70858459	estramustine	21	0.0477648	124	4	1.250	-2.300	0.0470	PROXIMAL (z < -1.645)
+BRCA-LumA	late	BRD-K13154216	everolimus	22	0.0399166	124	1	1.000	-1.234	0.3497	not proximal
+BRCA-LumA	late	BRD-K32842773	pemetrexed	23	0.0393996	124	3	2.333	-0.449	0.4875	not proximal
+BRCA-LumA	late	BRD-K20285085	fostamatinib	24	0.0339147	124	2	2.000	+1.289	0.9990	further than chance
+BRCA-LumA	late	BRD-K19034817	pacritinib	25	0.0312285	124	4	1.000	-2.302	0.0440	PROXIMAL (z < -1.645)
+BRCA-LumA	late	BRD-A57382968	piroxicam	26	0.0306415	124	2	2.000	-0.499	0.5305	not proximal
+BRCA-LumA	late	BRD-K54997624	alpelisib	27	0.0290406	124	4	2.000	+1.060	0.9600	further than chance
+BRCA-LumA	late	BRD-K43578482	defactinib	28	0.0236112	124	1	2.000	+0.643	1.0000	further than chance
+BRCA-LumA	late	BRD-K74514084	pazopanib	29	0.0111178	124	12	1.750	+0.772	0.8531	further than chance
+BRCA-LumA	late	BRD-A79768653	sirolimus	30	0.00845839	124	2	1.500	-1.155	0.2438	not proximal
+BRCA-LumA	late	BRD-K85606544	neratinib	31	0.00304069	124	3	1.333	-0.129	0.6923	not proximal
+BRCA-LumA	late	BRD-K71075609	dorzolamide	32	-0.00885709	124	1	3.000	+0.466	0.8971	further than chance
+BRCA-LumA	late	BRD-K49075727	nintedanib	33	-0.0189278	124	9	1.889	+1.985	0.9930	further than chance
+BRCA-LumA	late	BRD-K37991163	paroxetine	34	-0.0408748	124	8	2.625	+3.447	1.0000	further than chance
+BRCA-LumA	late	BRD-K04218075	clomifene	35	-0.0457221	124	1	0.000	-3.278	0.0150	PROXIMAL (z < -1.645)
+BRCA-LumA	late	BRD-K99964838	bosutinib	36	-0.0479611	124	19	1.474	-1.311	0.1429	not proximal
+BRCA-LumA	late	BRD-K78431006	crizotinib	37	-0.0579374	124	2	2.000	+0.861	0.9810	further than chance
+BRCA-LumA	late	BRD-K81418486	vorinostat	38	-0.0594014	124	9	1.778	-0.942	0.2418	not proximal
+BRCA-LumA	late	BRD-A85667082	fulvestrant	39	-0.0701187	124	3	1.000	-3.036	0.0140	PROXIMAL (z < -1.645)
+BRCA-LumA	late	BRD-K93918653	quizartinib	40	-0.0702217	124	6	1.500	-0.199	0.5704	not proximal
+BRCA-LumA	late	BRD-K55026842	azacitidine	41	-0.0807236	124	1	2.000	+0.239	0.8991	further than chance
+BRCA-LumA	late	BRD-K37798499	etoposide	42	-0.0841186	124	2	2.000	+0.152	0.8472	further than chance
+BRCA-LumA	late	BRD-A84174393	meloxicam	43	-0.0860144	124	2	2.000	-0.442	0.5584	not proximal
+BRCA-LumA	late	BRD-K51313569	palbociclib	44	-0.0880281	124	2	1.000	-1.212	0.2527	not proximal
+BRCA-LumA	late	BRD-K95142244	talazoparib	45	-0.0902892	124	1	3.000	+0.445	0.8891	further than chance
+BRCA-LumA	late	BRD-K12994359	valdecoxib	46	-0.0953426	124	2	2.500	+0.606	0.9001	further than chance
+BRCA-LumA	late	BRD-K57169635	dacomitinib	47	-0.103541	124	3	1.000	-1.354	0.2288	not proximal
+BRCA-LumA	late	BRD-K13646352	midostaurin	48	-0.107256	124	2	1.000	-1.326	0.2288	not proximal
+BRCA-LumA	late	BRD-K47832606	floxuridine	49	-0.107999	124	1	2.000	-0.866	0.4446	not proximal
+BRCA-LumA	late	BRD-K12502280	TG-101348	50	-0.108249	124	5	1.200	-1.992	0.0589	PROXIMAL (z < -1.645)
+BRCA-LumA	late	BRD-K63828191	raloxifene	51	-0.115456	124	2	0.500	-3.643	0.0050	PROXIMAL (z < -1.645)
+BRCA-LumA	late	BRD-K92428153	mycophenolate-mofetil	52	-0.11711	124	1	2.000	-0.860	0.4456	not proximal
+BRCA-LumA	late	BRD-A35588707	teniposide	53	-0.120185	124	1	2.000	+0.287	0.9091	further than chance
+BRCA-LumA	late	BRD-K79254416	decitabine	54	-0.122525	124	2	2.000	+0.198	0.8501	further than chance
+BRCA-LumA	late	BRD-K28143534	cyproheptadine	55	-0.124961	124	11	2.455	+3.681	1.0000	further than chance
+BRCA-LumA	late	BRD-K90195324	bazedoxifene	56	-0.141624	124	2	0.500	-3.715	0.0040	PROXIMAL (z < -1.645)
+BRCA-LumA	late	BRD-K93754473	tamoxifen	57	-0.145561	124	11	1.273	-2.130	0.0410	PROXIMAL (z < -1.645)
+BRCA-LumA	late	BRD-K77625799	vandetanib	58	-0.152039	124	26	1.885	+1.997	0.9900	further than chance
+BRCA-LumA	late	BRD-A22032524	amlodipine	59	-0.153802	124	3	2.000	+0.128	0.7722	further than chance
+BRCA-LumA	late	BRD-K24844714	fluorouracil	60	-0.159148	124	2	2.000	-1.141	0.2308	not proximal
+BRCA-LumA	late	BRD-K95921201	reserpine	61	-0.166635	124	1	2.000	+0.333	0.9670	further than chance
+BRCA-LumA	late	BRD-A48430263	pioglitazone	62	-0.172798	124	1	0.000	-2.521	0.0340	PROXIMAL (z < -1.645)
+BRCA-LumA	late	BRD-K88560311	rucaparib	63	-0.180192	124	2	2.000	-0.076	0.6833	not proximal
+BRCA-LumA	late	BRD-K51350053	toremifene	64	-0.183016	124	1	0.000	-3.248	0.0200	PROXIMAL (z < -1.645)
+BRCA-LumA	late	BRD-K02113016	olaparib	65	-0.190278	124	2	2.000	-0.089	0.6813	not proximal
+BRCA-LumA	late	BRD-K81709173	halcinonide	66	-0.191106	124	1	1.000	-0.759	0.5594	not proximal
+BRCA-LumA	late	BRD-K49350383	thioguanine	67	-0.236779	124	1	2.000	-0.833	0.4655	not proximal
+BRCA-LumB	early	BRD-K54997624	alpelisib	1	0.560987	131	4	2.000	+1.163	0.9680	further than chance
+BRCA-LumB	early	BRD-K29950728	clomifene	2	0.38629	131	1	1.000	-0.454	0.7732	not proximal
+BRCA-LumB	early	BRD-K88560311	rucaparib	3	0.300174	131	2	2.000	+0.012	0.7273	further than chance
+BRCA-LumB	early	BRD-K02113016	olaparib	4	0.266662	131	2	2.000	+0.040	0.7263	further than chance
+BRCA-LumB	early	BRD-K19687926	lapatinib	5	0.256981	131	2	1.000	-0.421	0.7832	not proximal
+BRCA-LumB	early	BRD-K99023089	AZD-5363	6	0.253977	131	3	1.333	+0.571	0.9111	further than chance
+BRCA-LumB	early	BRD-A35588707	teniposide	7	0.248744	131	1	2.000	+0.344	0.9161	further than chance
+BRCA-LumB	early	BRD-K51313569	palbociclib	8	0.242282	131	2	1.000	-1.270	0.2627	not proximal
+BRCA-LumB	early	BRD-K35189033	levonorgestrel	9	0.237644	131	1	1.000	-1.260	0.2188	not proximal
+BRCA-LumB	early	BRD-A23359898	sibutramine	10	0.225164	131	3	2.000	-0.537	0.4665	not proximal
+BRCA-LumB	early	BRD-A02579693	etoposide	11	0.200106	131	2	2.000	+0.287	0.8741	further than chance
+BRCA-LumB	early	BRD-K99964838	bosutinib	12	0.199231	131	19	1.474	-0.721	0.3237	not proximal
+BRCA-LumB	early	BRD-K45071273	tetracaine	13	0.185954	131	9	2.333	+2.277	0.9970	further than chance
+BRCA-LumB	early	BRD-K19034817	pacritinib	14	0.184709	131	4	1.000	-1.438	0.1538	not proximal
+BRCA-LumB	early	BRD-A90490067	fulvestrant	15	0.157693	131	1	1.000	-0.430	0.7862	not proximal
+BRCA-LumB	early	BRD-K23478508	digoxin	16	0.131951	131	1	2.000	+0.127	0.9081	further than chance
+BRCA-LumB	early	BRD-K08252256	diclofenac	17	0.0797755	131	11	2.091	+0.098	0.6414	further than chance
+BRCA-LumB	early	BRD-K93918653	quizartinib	18	0.0615444	131	6	1.500	-0.102	0.5934	not proximal
+BRCA-LumB	early	BRD-K16730910	regorafenib	19	0.0504461	131	18	1.556	+0.447	0.7413	further than chance
+BRCA-LumB	early	BRD-K55026842	azacitidine	20	0.0464747	131	1	0.000	-2.848	0.0180	PROXIMAL (z < -1.645)
+BRCA-LumB	early	BRD-K49810818	sorafenib	21	0.0340307	131	11	1.545	+0.542	0.7912	further than chance
+BRCA-LumB	early	BRD-K48970916	danazol	22	0.0321736	131	5	1.400	-0.528	0.4496	not proximal
+BRCA-LumB	early	BRD-K74514084	pazopanib	23	0.0287961	131	12	1.667	+0.620	0.8082	further than chance
+BRCA-LumB	early	BRD-K49328571	dasatinib	24	0.0279396	131	16	1.500	+0.186	0.6803	further than chance
+BRCA-LumB	early	BRD-A93236127	digitoxin	25	0.0276371	131	1	2.000	+0.032	0.8951	further than chance
+BRCA-LumB	early	BRD-K56429665	calcipotriol	26	0.0224437	131	1	1.000	-1.306	0.2128	not proximal
+BRCA-LumB	early	BRD-A87130939	masoprocol	27	0.0176492	131	1	2.000	+0.062	0.8921	further than chance
+BRCA-LumB	early	BRD-M64432851	sunitinib	28	0.0139261	131	10	1.500	-0.011	0.6034	not proximal
+BRCA-LumB	early	BRD-K03390685	cobimetinib	29	0.00912359	131	1	2.000	+1.074	0.9980	further than chance
+BRCA-LumB	early	BRD-A79768653	sirolimus	30	0.00406972	131	2	1.500	-0.629	0.5115	not proximal
+BRCA-LumB	early	BRD-K27062708	chlorotrianisene	31	-0.0181641	131	2	1.000	-1.654	0.1269	PROXIMAL (z < -1.645)
+BRCA-LumB	early	BRD-A62025033	temsirolimus	32	-0.0189822	131	1	1.000	-0.442	0.7762	not proximal
+BRCA-LumB	early	BRD-K13154216	everolimus	33	-0.0324655	131	1	1.000	-0.397	0.7842	not proximal
+BRCA-LumB	early	BRD-A84465106	nisoldipine	34	-0.0489759	131	3	2.000	+0.211	0.7912	further than chance
+BRCA-LumB	early	BRD-K89732114	trifluoperazine	35	-0.0611002	131	9	2.222	+1.936	0.9900	further than chance
+BRCA-LumB	early	BRD-K49865102	PD-0325901	36	-0.073928	131	1	2.000	+1.079	0.9980	further than chance
+BRCA-LumB	early	BRD-K85606544	neratinib	37	-0.077008	131	3	1.333	+0.542	0.8981	further than chance
+BRCA-LumB	early	BRD-A31159102	fluoxetine	38	-0.0810148	131	2	2.500	+1.473	0.9890	further than chance
+BRCA-LumB	early	BRD-K37991163	paroxetine	39	-0.105384	131	8	2.625	+3.569	0.9990	further than chance
+BRCA-LumB	early	BRD-K12994359	valdecoxib	40	-0.118303	131	2	2.500	+0.686	0.9211	further than chance
+BRCA-LumB	early	BRD-K20285085	fostamatinib	41	-0.150195	131	2	1.500	+0.584	0.9201	further than chance
+BRCA-LumB	early	BRD-K13646352	midostaurin	42	-0.155771	131	2	1.000	-1.276	0.2438	not proximal
+BRCA-LumB	early	BRD-K80334323	noretynodrel	43	-0.179452	131	1	1.000	-1.322	0.2248	not proximal
+BRCA-LumB	early	BRD-A84481105	thioridazine	44	-0.188694	131	11	2.455	+3.897	1.0000	further than chance
+BRCA-LumB	early	BRD-K66175015	afatinib	45	-0.209134	131	3	1.000	-0.839	0.4386	not proximal
+BRCA-LumB	early	BRD-K12502280	TG-101348	46	-0.219656	131	5	1.200	-1.101	0.2378	not proximal
+BRCA-LumB	early	BRD-K78431006	crizotinib	47	-0.231431	131	2	1.500	+0.280	0.8561	further than chance
+BRCA-LumB	early	BRD-K57080016	selumetinib	48	-0.235835	131	1	2.000	+1.095	1.0000	further than chance
+BRCA-LumB	early	BRD-A35869383	ibrutinib	49	-0.239224	131	1	1.000	-0.729	0.5784	not proximal
+BRCA-LumB	early	BRD-K63828191	raloxifene	50	-0.248812	131	2	1.000	-1.657	0.1329	PROXIMAL (z < -1.645)
+BRCA-LumB	early	BRD-K81418486	vorinostat	51	-0.275693	131	9	1.667	-1.358	0.1329	not proximal
+BRCA-LumB	early	BRD-K93754473	tamoxifen	52	-0.286515	131	11	1.364	-0.070	0.6144	not proximal
+BRCA-LumB	early	BRD-K77625799	vandetanib	53	-0.308969	131	26	1.731	+0.843	0.8571	further than chance
+BRCA-LumB	early	BRD-K53972329	ruxolitinib	54	-0.385638	131	4	1.000	-1.408	0.1658	not proximal
+BRCA-LumB	early	BRD-K71289571	zafirlukast	55	-0.460008	131	2	2.500	+1.546	0.9850	further than chance
+BRCA-LumB	late	BRD-K42828737	sunitinib	1	0.454519	131	10	1.500	+0.036	0.6134	further than chance
+BRCA-LumB	late	BRD-K70464547	sertraline	2	0.439475	131	1	2.000	-0.037	0.8482	not proximal
+BRCA-LumB	late	BRD-K20285085	fostamatinib	3	0.267142	131	2	1.500	+0.546	0.9041	further than chance
+BRCA-LumB	late	BRD-K19687926	lapatinib	4	0.21951	131	2	1.000	-0.447	0.7652	not proximal
+BRCA-LumB	late	BRD-K12994359	valdecoxib	5	0.219249	131	2	2.500	+0.804	0.9301	further than chance
+BRCA-LumB	late	BRD-K99023089	AZD-5363	6	0.198404	131	3	1.333	+0.576	0.9071	further than chance
+BRCA-LumB	late	BRD-A53176877	methylprednisolone	7	0.193317	131	1	1.000	-0.731	0.5814	not proximal
+BRCA-LumB	late	BRD-A62525898	prednisone	8	0.190075	131	1	1.000	-0.725	0.5704	not proximal
+BRCA-LumB	late	BRD-K16730910	regorafenib	9	0.17191	131	18	1.556	+0.438	0.7562	further than chance
+BRCA-LumB	late	BRD-K49865102	PD-0325901	10	0.164029	131	1	2.000	+1.118	1.0000	further than chance
+BRCA-LumB	late	BRD-K32842773	pemetrexed	11	0.163874	131	3	2.333	-0.375	0.5265	not proximal
+BRCA-LumB	late	BRD-A69951442	dexamethasone	12	0.149414	131	1	1.000	-0.726	0.5804	not proximal
+BRCA-LumB	late	BRD-A79768653	sirolimus	13	0.142061	131	2	1.500	-0.641	0.5295	not proximal
+BRCA-LumB	late	BRD-A62025033	temsirolimus	14	0.136628	131	1	1.000	-0.402	0.7832	not proximal
+BRCA-LumB	late	BRD-K29968218	KX-2391	15	0.123856	131	1	1.000	-0.012	0.9960	not proximal
+BRCA-LumB	late	BRD-K51313569	palbociclib	16	0.110743	131	2	1.000	-1.287	0.2607	not proximal
+BRCA-LumB	late	BRD-A35588707	teniposide	17	0.0904347	131	1	2.000	+0.352	0.9191	further than chance
+BRCA-LumB	late	BRD-K51350053	toremifene	18	0.0817504	131	1	1.000	-0.435	0.7802	not proximal
+BRCA-LumB	late	BRD-A85667082	fulvestrant	19	0.0802904	131	3	1.333	-1.433	0.1748	not proximal
+BRCA-LumB	late	BRD-A37780065	triamcinolone	20	0.0792949	131	1	1.000	-0.661	0.5994	not proximal
+BRCA-LumB	late	BRD-K85606544	neratinib	21	0.0726972	131	3	1.333	+0.544	0.9051	further than chance
+BRCA-LumB	late	BRD-K78431006	crizotinib	22	0.0723547	131	2	1.500	+0.293	0.8581	further than chance
+BRCA-LumB	late	BRD-K74514084	pazopanib	23	0.0710696	131	12	1.667	+0.614	0.8092	further than chance
+BRCA-LumB	late	BRD-K13154216	everolimus	24	0.0663121	131	1	1.000	-0.431	0.7712	not proximal
+BRCA-LumB	late	BRD-K54997624	alpelisib	25	0.0548737	131	4	2.000	+1.171	0.9670	further than chance
+BRCA-LumB	late	BRD-K62310379	fluticasone-propionate	26	0.0443101	131	4	1.000	-2.523	0.0150	PROXIMAL (z < -1.645)
+BRCA-LumB	late	BRD-A15297126	fluocinolone-acetonide	27	0.0371933	131	1	1.000	-0.733	0.5634	not proximal
+BRCA-LumB	late	BRD-A57382968	piroxicam	28	0.0182829	131	2	2.000	-0.301	0.5914	not proximal
+BRCA-LumB	late	BRD-K12343256	trametinib	29	0.0177893	131	2	1.500	-0.081	0.7193	not proximal
+BRCA-LumB	late	BRD-K70301465	ibrutinib	30	0.0145032	131	3	1.667	+0.028	0.6853	further than chance
+BRCA-LumB	late	BRD-K95142244	talazoparib	31	0.0119909	131	1	3.000	+0.541	0.8941	further than chance
+BRCA-LumB	late	BRD-K23984367	sorafenib	32	0.0109736	131	11	1.545	+0.573	0.8242	further than chance
+BRCA-LumB	late	BRD-K66175015	afatinib	33	0.00918803	131	3	1.000	-0.801	0.4815	not proximal
+BRCA-LumB	late	BRD-K37991163	paroxetine	34	0.00356885	131	8	2.625	+3.481	1.0000	further than chance
+BRCA-LumB	late	BRD-A70858459	estramustine	35	-0.00369025	131	4	1.500	-0.791	0.3576	not proximal
+BRCA-LumB	late	BRD-K82244583	MEK-162	36	-0.00605606	131	2	1.500	+0.013	0.7393	further than chance
+BRCA-LumB	late	BRD-K71075609	dorzolamide	37	-0.00732672	131	1	3.000	+0.523	0.9061	further than chance
+BRCA-LumB	late	BRD-K99964838	bosutinib	38	-0.00774828	131	19	1.474	-0.723	0.3177	not proximal
+BRCA-LumB	late	BRD-K13646352	midostaurin	39	-0.0156821	131	2	1.000	-1.220	0.2577	not proximal
+BRCA-LumB	late	BRD-K49328571	dasatinib	40	-0.0163658	131	16	1.500	+0.185	0.6833	further than chance
+BRCA-LumB	late	BRD-K37798499	etoposide	41	-0.0179767	131	2	2.000	+0.216	0.8322	further than chance
+BRCA-LumB	late	BRD-K47832606	floxuridine	42	-0.0256833	131	1	2.000	-0.728	0.4845	not proximal
+BRCA-LumB	late	BRD-K24844714	fluorouracil	43	-0.0325308	131	2	2.000	-1.133	0.2697	not proximal
+BRCA-LumB	late	BRD-K77625799	vandetanib	44	-0.0339051	131	26	1.731	+0.865	0.8442	further than chance
+BRCA-LumB	late	BRD-K12502280	TG-101348	45	-0.0339642	131	5	1.200	-1.175	0.2378	not proximal
+BRCA-LumB	late	BRD-K23478508	digoxin	46	-0.0348657	131	1	2.000	+0.113	0.9151	further than chance
+BRCA-LumB	late	BRD-K81418486	vorinostat	47	-0.0381686	131	9	1.667	-1.277	0.1508	not proximal
+BRCA-LumB	late	BRD-K02113016	olaparib	48	-0.0399218	131	2	2.000	+0.026	0.7363	further than chance
+BRCA-LumB	late	BRD-K04218075	clomifene	49	-0.0428705	131	1	1.000	-0.413	0.7812	not proximal
+BRCA-LumB	late	BRD-K19034817	pacritinib	50	-0.0459271	131	4	1.000	-1.459	0.1499	not proximal
+BRCA-LumB	late	BRD-K63828191	raloxifene	51	-0.045975	131	2	1.000	-1.724	0.1129	PROXIMAL (z < -1.645)
+BRCA-LumB	late	BRD-K03390685	cobimetinib	52	-0.0465767	131	1	2.000	+1.136	1.0000	further than chance
+BRCA-LumB	late	BRD-K93754473	tamoxifen	53	-0.0515829	131	11	1.364	-0.088	0.6314	not proximal
+BRCA-LumB	late	BRD-K49075727	nintedanib	54	-0.0527929	131	9	1.556	+0.524	0.7982	further than chance
+BRCA-LumB	late	BRD-K57080016	selumetinib	55	-0.0608477	131	1	2.000	+1.169	0.9980	further than chance
+BRCA-LumB	late	BRD-A36010170	amcinonide	56	-0.0679298	131	1	1.000	-0.788	0.5574	not proximal
+BRCA-LumB	late	BRD-K90195324	bazedoxifene	57	-0.0707121	131	2	1.000	-1.642	0.1429	not proximal
+BRCA-LumB	late	BRD-K79254416	decitabine	58	-0.0776344	131	2	1.000	-2.376	0.0400	PROXIMAL (z < -1.645)
+BRCA-LumB	late	BRD-K93918653	quizartinib	59	-0.107876	131	6	1.500	-0.060	0.6074	not proximal
+BRCA-LumB	late	BRD-K43578482	defactinib	60	-0.12242	131	1	1.000	-0.464	0.7712	not proximal
+BRCA-LumB	late	BRD-A93236127	digitoxin	61	-0.126201	131	1	2.000	+0.068	0.9091	further than chance
+BRCA-LumB	late	BRD-A84481105	thioridazine	62	-0.164153	131	11	2.455	+3.765	1.0000	further than chance
+BRCA-LumB	late	BRD-K88560311	rucaparib	63	-0.171213	131	2	2.000	+0.042	0.7393	further than chance
+BRCA-LumB	late	BRD-K57169635	dacomitinib	64	-0.201893	131	3	1.000	-0.806	0.4615	not proximal
+BRCA-LumB	late	BRD-K55026842	azacitidine	65	-0.207095	131	1	0.000	-3.026	0.0200	PROXIMAL (z < -1.645)
+BRCA-LumB	late	BRD-A84174393	meloxicam	66	-0.255511	131	2	2.000	-0.331	0.5854	not proximal
+BRCA-LumB	late	BRD-K81709173	halcinonide	67	-0.259482	131	1	1.000	-0.714	0.5794	not proximal
+BRCA-LumB	late	BRD-K89732114	trifluoperazine	68	-0.280251	131	9	2.222	+2.087	0.9950	further than chance
+BRCA-LumB	late	BRD-A48430263	pioglitazone	69	-0.349395	131	1	0.000	-2.587	0.0240	PROXIMAL (z < -1.645)
+CESC-AD	early	BRD-K36280065	tofacitinib	1	0.345256	52	3	2.000	+1.582	0.9820	further than chance
+CESC-AD	early	BRD-K19352500	prochlorperazine	2	-0.141451	52	4	2.500	+1.586	0.9820	further than chance
+CESC-AD	early	BRD-K31627533	rimexolone	3	-0.238649	52	1	1.000	-1.335	0.3257	not proximal
+CESC-AD	early	BRD-K35245662	ciclesonide	4	-0.349464	52	1	1.000	-1.304	0.3347	not proximal
+CESC-AD	early	BRD-K28984613	dutasteride	5	-0.4886	52	0	NA	NA	NA	no annotated target in the interactome
+CESC-AD	early	BRD-A20126139	medrysone	6	-0.630295	52	1	1.000	-1.307	0.3227	not proximal
+CESC-AD	late	BRD-K78431006	crizotinib	1	0.490518	52	2	1.500	-0.412	0.6214	not proximal
+CESC-AD	late	BRD-K81418486	vorinostat	2	0.366646	52	9	1.778	-1.922	0.0390	PROXIMAL (z < -1.645)
+CESC-AD	late	BRD-K51544265	cabozantinib	3	0.357072	52	3	1.667	+0.317	0.8192	further than chance
+CESC-AD	late	BRD-K42805893	AZD-9291	4	0.276385	52	1	1.000	-0.202	0.9451	not proximal
+CESC-AD	late	BRD-K36280065	tofacitinib	5	0.243356	52	3	2.000	+1.547	0.9890	further than chance
+CESC-AD	late	BRD-K49328571	dasatinib	6	0.189209	52	16	1.812	+1.019	0.9011	further than chance
+CESC-AD	late	BRD-K64052750	gefitinib	7	0.170254	52	1	1.000	-0.198	0.9381	not proximal
+CESC-AD	late	BRD-K70401845	erlotinib	8	0.154296	52	2	1.000	-1.979	0.0480	PROXIMAL (z < -1.645)
+CESC-AD	late	BRD-K13646352	midostaurin	9	0.0954775	52	2	2.000	+0.477	0.9171	further than chance
+CESC-AD	late	BRD-A04352665	maraviroc	10	0.0720599	52	1	2.000	+0.335	0.9510	further than chance
+CESC-AD	late	BRD-A70858459	estramustine	11	0.0527342	52	4	1.500	-1.543	0.1229	not proximal
+CESC-AD	late	BRD-A37780065	triamcinolone	12	0.0361155	52	1	1.000	-1.369	0.2947	not proximal
+CESC-AD	late	BRD-K23984367	sorafenib	13	0.0245557	52	11	1.818	+0.757	0.8482	further than chance
+CESC-AD	late	BRD-K73088654	floxuridine	14	0.0161586	52	0	NA	NA	NA	no annotated target in the interactome
+CESC-AD	late	BRD-K16730910	regorafenib	15	0.00868872	52	18	1.778	+0.343	0.7193	further than chance
+CESC-AD	late	BRD-K62310379	fluticasone-propionate	16	-0.0916453	52	4	1.750	-0.847	0.3067	not proximal
+CESC-AD	late	BRD-K57169635	dacomitinib	17	-0.118498	52	3	1.333	-0.140	0.7223	not proximal
+CESC-AD	late	BRD-A36010170	amcinonide	18	-0.152377	52	1	1.000	-1.385	0.3067	not proximal
+CESC-AD	late	BRD-A88138582	halcinonide	19	-0.198357	52	1	1.000	-1.279	0.3397	not proximal
+CESC-AD	late	BRD-A15297126	fluocinolone-acetonide	20	-0.210567	52	1	1.000	-1.336	0.3247	not proximal
+CESC-AD	late	BRD-A48430263	pioglitazone	21	-0.235319	52	1	1.000	-1.269	0.3307	not proximal
+CESC-AD	late	BRD-K31627533	rimexolone	22	-0.31894	52	1	1.000	-1.385	0.3107	not proximal
+CESC-AD	late	BRD-A92537424	danazol	23	-0.33443	52	2	1.500	-0.404	0.6464	not proximal
+CESC-AD	late	BRD-A55393291	testosterone	24	-0.335613	52	0	NA	NA	NA	no annotated target in the interactome
+CESC-AD	late	BRD-A09349126	norethindrone	25	-0.339062	52	1	2.000	-0.081	0.8561	not proximal
+CESC-AD	late	BRD-K29582115	ziprasidone	26	-0.346262	52	25	2.600	+4.843	1.0000	further than chance
+CESC-AD	late	BRD-K66175015	afatinib	27	-0.346952	52	3	1.333	-0.148	0.7253	not proximal
+CESC-AD	late	BRD-K99964838	bosutinib	28	-0.35183	52	19	1.789	+0.404	0.7433	further than chance
+CESC-AD	late	BRD-A14886633	norgestrel	29	-0.367152	52	3	1.000	-1.720	0.0669	PROXIMAL (z < -1.645)
+CESC-AD	late	BRD-A69951442	dexamethasone	30	-0.381117	52	1	1.000	-1.368	0.3137	not proximal
+CESC-AD	late	BRD-K35245662	ciclesonide	31	-0.424275	52	1	1.000	-1.394	0.3107	not proximal
+CESC-AD	late	BRD-A00938334	drospirenone	32	-0.424733	52	2	2.000	-0.245	0.7073	not proximal
+CESC-AD	late	BRD-A53176877	methylprednisolone	33	-0.425419	52	1	1.000	-1.316	0.3297	not proximal
+CESC-AD	late	BRD-K35189033	levonorgestrel	34	-0.433334	52	1	2.000	-0.152	0.8382	not proximal
+CESC-AD	late	BRD-A20126139	medrysone	35	-0.444433	52	1	1.000	-1.366	0.3167	not proximal
+CESC-AD	late	BRD-A67479912	progesterone	36	-0.60006	52	3	2.000	-0.566	0.4955	not proximal
+CESC-SCC	early	BRD-K36280065	tofacitinib	1	0.220416	76	3	1.000	-2.225	0.0599	PROXIMAL (z < -1.645)
+CESC-SCC	early	BRD-K31627533	rimexolone	2	-0.18401	76	1	1.000	-0.988	0.4505	not proximal
+CESC-SCC	early	BRD-K35245662	ciclesonide	3	-0.254428	76	1	1.000	-1.012	0.4446	not proximal
+CESC-SCC	early	BRD-K28984613	dutasteride	4	-0.308019	76	0	NA	NA	NA	no annotated target in the interactome
+CESC-SCC	early	BRD-A20126139	medrysone	5	-0.501058	76	1	1.000	-0.990	0.4306	not proximal
+CESC-SCC	late	BRD-A53576514	orphenadrine	1	0.508259	76	0	NA	NA	NA	no annotated target in the interactome
+CESC-SCC	late	BRD-K78431006	crizotinib	2	0.497154	76	2	1.500	-0.751	0.4176	not proximal
+CESC-SCC	late	BRD-K51544265	cabozantinib	3	0.444978	76	3	1.333	-0.858	0.3437	not proximal
+CESC-SCC	late	BRD-K10852020	tolcapone	4	0.311398	76	0	NA	NA	NA	no annotated target in the interactome
+CESC-SCC	late	BRD-K36280065	tofacitinib	5	0.256337	76	3	1.000	-2.259	0.0509	PROXIMAL (z < -1.645)
+CESC-SCC	late	BRD-K49328571	dasatinib	6	0.249499	76	16	1.625	-0.298	0.4625	not proximal
+CESC-SCC	late	BRD-K42805893	AZD-9291	7	0.247419	76	1	1.000	-0.217	0.9550	not proximal
+CESC-SCC	late	BRD-K70401845	erlotinib	8	0.231583	76	2	1.500	-0.224	0.8062	not proximal
+CESC-SCC	late	BRD-A04352665	maraviroc	9	0.140611	76	1	2.000	+0.499	0.9740	further than chance
+CESC-SCC	late	BRD-A37780065	triamcinolone	10	0.135244	76	1	1.000	-0.943	0.4486	not proximal
+CESC-SCC	late	BRD-K13646352	midostaurin	11	0.13515	76	2	1.500	-0.552	0.5195	not proximal
+CESC-SCC	late	BRD-K64052750	gefitinib	12	0.119287	76	1	1.000	-0.215	0.9560	not proximal
+CESC-SCC	late	BRD-K23984367	sorafenib	13	0.116225	76	11	1.636	-0.209	0.4995	not proximal
+CESC-SCC	late	BRD-A04553218	BRD-A04553218	14	0.0957585	76	0	NA	NA	NA	no annotated target in the interactome
+CESC-SCC	late	BRD-K62310379	fluticasone-propionate	15	0.0634992	76	4	1.000	-3.038	0.0080	PROXIMAL (z < -1.645)
+CESC-SCC	late	BRD-K73088654	floxuridine	16	0.0523145	76	0	NA	NA	NA	no annotated target in the interactome
+CESC-SCC	late	BRD-K25433859	maprotiline	17	0.0488276	76	1	2.000	-0.644	0.6034	not proximal
+CESC-SCC	late	BRD-K16730910	regorafenib	18	0.0325618	76	18	1.667	-0.142	0.5305	not proximal
+CESC-SCC	late	BRD-A36010170	amcinonide	19	-0.0708305	76	1	1.000	-1.046	0.4146	not proximal
+CESC-SCC	late	BRD-A15297126	fluocinolone-acetonide	20	-0.0910619	76	1	1.000	-0.953	0.4525	not proximal
+CESC-SCC	late	BRD-K31627533	rimexolone	21	-0.145769	76	1	1.000	-1.074	0.4086	not proximal
+CESC-SCC	late	BRD-K99964838	bosutinib	22	-0.157676	76	19	1.632	-0.769	0.2917	not proximal
+CESC-SCC	late	BRD-A88138582	halcinonide	23	-0.182525	76	1	1.000	-1.020	0.4336	not proximal
+CESC-SCC	late	BRD-K57169635	dacomitinib	24	-0.199762	76	3	1.000	-1.794	0.1229	PROXIMAL (z < -1.645)
+CESC-SCC	late	BRD-A11319535	beclomethasone-dipropionate	25	-0.233598	76	1	1.000	-1.107	0.4126	not proximal
+CESC-SCC	late	BRD-A69951442	dexamethasone	26	-0.275986	76	1	1.000	-1.008	0.4406	not proximal
+CESC-SCC	late	BRD-K35245662	ciclesonide	27	-0.276368	76	1	1.000	-1.002	0.4346	not proximal
+CESC-SCC	late	BRD-A20126139	medrysone	28	-0.359886	76	1	1.000	-0.985	0.4466	not proximal
+CESC-SCC	late	BRD-A94756469	digoxin	29	-0.365081	76	1	2.000	-0.177	0.8142	not proximal
+CESC-SCC	late	BRD-A26095496	clobetasol	30	-0.367845	76	1	1.000	-1.022	0.4326	not proximal
+CESC-SCC	late	BRD-A53176877	methylprednisolone	31	-0.370716	76	1	1.000	-1.079	0.4086	not proximal
+CESC-SCC	late	BRD-K66175015	afatinib	32	-0.405055	76	3	1.000	-1.708	0.1319	PROXIMAL (z < -1.645)
+CESC-SCC	late	BRD-A92537424	danazol	33	-0.427541	76	2	1.000	-2.112	0.0839	PROXIMAL (z < -1.645)
+CESC-SCC	late	BRD-A55393291	testosterone	34	-0.432571	76	0	NA	NA	NA	no annotated target in the interactome
+CESC-SCC	late	BRD-A18917088	estradiol	35	-0.601487	76	3	1.000	-3.019	0.0130	PROXIMAL (z < -1.645)
+CESC-SCC	late	BRD-K52080565	nandrolone	36	-0.649774	76	3	1.333	-2.469	0.0200	PROXIMAL (z < -1.645)
+ESCA-AD	early	BRD-A35588707	teniposide	1	0.408285	105	1	2.000	+0.105	0.8731	further than chance
+ESCA-AD	early	BRD-K53414658	tivozanib	2	0.360037	105	6	1.667	+0.037	0.6503	further than chance
+ESCA-AD	early	BRD-K85606544	neratinib	3	-0.22249	105	3	1.667	+0.731	0.9491	further than chance
+ESCA-AD	early	BRD-K16406336	methylene-blue	4	-0.346627	105	0	NA	NA	NA	no annotated target in the interactome
+ESCA-SCC	early	BRD-A35588707	teniposide	1	0.455682	75	1	2.000	-0.060	0.8292	not proximal
+ESCA-SCC	early	BRD-K06980535	promazine	2	0.0719357	75	15	2.600	+3.787	1.0000	further than chance
+ESCA-SCC	early	BRD-K16406336	methylene-blue	3	-0.210782	75	0	NA	NA	NA	no annotated target in the interactome
+ESCA-SCC	early	BRD-K85606544	neratinib	4	-0.276734	75	3	1.667	+0.623	0.9491	further than chance
+LGG-IDHmut-codel	late	BRD-K42805893	AZD-9291	1	0.105119	133	1	1.000	-0.023	0.9900	not proximal
+LGG-IDHmut-noncodel	late	BRD-K42805893	AZD-9291	1	0.225637	124	1	1.000	-0.015	0.9900	not proximal
+LGG-IDHwt	late	BRD-K42805893	AZD-9291	1	0.720627	94	1	1.000	-0.041	0.9900	not proximal
+PCPG-PGL	late	BRD-K17743125	belinostat	1	0.283196	99	11	2.000	-0.300	0.4785	not proximal
+PCPG-PGL	late	BRD-K81418486	vorinostat	2	0.0551477	99	9	2.111	+0.050	0.6254	further than chance
+PCPG-PHEO	late	BRD-K17743125	belinostat	1	0.175672	102	11	1.909	-0.678	0.3197	not proximal
+PCPG-PHEO	late	BRD-K81418486	vorinostat	2	-0.0769144	102	9	2.111	+0.183	0.6783	further than chance
+TARGET-NBL	late	BRD-K81418486	vorinostat	1	0.462267	153	9	1.667	-1.320	0.1369	not proximal
+TARGET-NBL	late	BRD-K32744045	disulfiram	2	0.177732	153	1	2.000	-0.017	0.8841	not proximal
+TARGET-NBL	late	BRD-K03406345	azacitidine	3	-0.212768	153	2	1.000	-2.158	0.0629	PROXIMAL (z < -1.645)
+TCGA-BLCA	late	BRD-K42805893	AZD-9291	1	0.622934	67	1	1.000	-0.246	0.9431	not proximal
+TCGA-COAD	early	BRD-K49810818	sorafenib	1	0.636372	57	11	1.818	-0.085	0.5794	not proximal
+TCGA-COAD	early	BRD-K56343971	vemurafenib	2	0.566381	57	2	1.500	-0.843	0.3796	not proximal
+TCGA-COAD	early	BRD-K49865102	PD-0325901	3	0.525482	57	1	2.000	+0.426	0.9690	further than chance
+TCGA-COAD	early	BRD-K51313569	palbociclib	4	0.513908	57	2	1.500	-1.010	0.3586	not proximal
+TCGA-COAD	early	BRD-K99964838	bosutinib	5	0.434956	57	19	1.895	+0.443	0.7443	further than chance
+TCGA-COAD	early	BRD-K91263825	nortriptyline	6	0.396408	57	25	2.600	+3.311	0.9980	further than chance
+TCGA-COAD	early	BRD-K57080016	selumetinib	7	0.390216	57	1	2.000	+0.486	0.9780	further than chance
+TCGA-COAD	early	BRD-K19796430	sonidegib	8	0.384864	57	1	2.000	+0.526	0.9780	further than chance
+TCGA-COAD	early	BRD-M64432851	sunitinib	9	0.383705	57	10	1.800	-0.329	0.4715	not proximal
+TCGA-COAD	early	BRD-K46137903	prednicarbate	10	0.372349	57	1	1.000	-1.609	0.2597	not proximal
+TCGA-COAD	early	BRD-K32318651	acyclovir	11	0.348341	57	0	NA	NA	NA	no annotated target in the interactome
+TCGA-COAD	early	BRD-K37991163	paroxetine	12	0.314158	57	8	2.625	+1.797	0.9750	further than chance
+TCGA-COAD	early	BRD-K49328571	dasatinib	13	0.286444	57	16	1.938	+1.177	0.9191	further than chance
+TCGA-COAD	early	BRD-K85606544	neratinib	14	0.230344	57	3	1.667	+0.448	0.9201	further than chance
+TCGA-COAD	early	BRD-K53414658	tivozanib	15	0.210727	57	6	1.833	-0.019	0.6364	not proximal
+TCGA-COAD	early	BRD-K13646352	midostaurin	16	0.184346	57	2	1.500	-1.055	0.3257	not proximal
+TCGA-COAD	early	BRD-K92428153	mycophenolate-mofetil	17	0.166394	57	1	2.000	-1.020	0.3427	not proximal
+TCGA-COAD	early	BRD-A48430263	pioglitazone	18	0.140869	57	1	1.000	-1.616	0.2597	not proximal
+TCGA-COAD	early	BRD-A46335897	promethazine	19	0.133388	57	1	2.000	-0.159	0.8412	not proximal
+TCGA-COAD	early	BRD-A65767837	hydrocortisone-acetate	20	0.115522	57	1	1.000	-1.558	0.2697	not proximal
+TCGA-COAD	early	BRD-K71879491	tretinoin	21	0.0986953	57	14	2.214	-0.647	0.3327	not proximal
+TCGA-COAD	early	BRD-K12502280	TG-101348	22	0.040638	57	5	1.400	-2.085	0.0579	PROXIMAL (z < -1.645)
+TCGA-COAD	early	BRD-K01292756	pimozide	23	-0.0148483	57	10	2.500	+2.305	0.9950	further than chance
+TCGA-COAD	early	BRD-A84481105	thioridazine	24	-0.0319983	57	11	2.636	+3.318	1.0000	further than chance
+TCGA-COAD	early	BRD-K16406336	methylene-blue	25	-0.0664367	57	0	NA	NA	NA	no annotated target in the interactome
+TCGA-COAD	early	BRD-A35588707	teniposide	26	-0.0862364	57	1	2.000	-0.203	0.7872	not proximal
+TCGA-COAD	early	BRD-K28143534	cyproheptadine	27	-0.13935	57	11	2.636	+2.914	0.9980	further than chance
+TCGA-COAD	early	BRD-K78431006	crizotinib	28	-0.142301	57	2	1.500	-1.053	0.2747	not proximal
+TCGA-COAD	early	BRD-K89997465	BRD-K89997465	29	-0.202342	57	27	2.556	+3.304	0.9990	further than chance
+TCGA-COAD	early	BRD-K66175015	afatinib	30	-0.231796	57	3	1.667	+0.416	0.9131	further than chance
+TCGA-COAD	early	BRD-A97437073	rosiglitazone	31	-0.296775	57	1	1.000	-1.608	0.2617	not proximal
+TCGA-COAD	early	BRD-K10995081	perphenazine	32	-0.432848	57	8	2.375	+1.641	0.9710	further than chance
+TCGA-COAD	early	BRD-K89732114	trifluoperazine	33	-0.469249	57	9	2.333	+0.923	0.8921	further than chance
+TCGA-COAD	early	BRD-K36927236	glibenclamide	34	-0.585476	57	7	2.143	-1.077	0.2028	not proximal
+TCGA-COAD	late	BRD-K42805893	AZD-9291	1	1.08758	57	1	1.000	-0.320	0.9071	not proximal
+TCGA-COAD	late	BRD-K19687926	lapatinib	2	0.902232	57	2	1.500	+0.136	0.9061	further than chance
+TCGA-COAD	late	BRD-K70401845	erlotinib	3	0.736964	57	2	1.500	-0.460	0.6763	not proximal
+TCGA-COAD	late	BRD-K85606544	neratinib	4	0.606263	57	3	1.667	+0.437	0.9111	further than chance
+TCGA-COAD	late	BRD-K66175015	afatinib	5	0.453311	57	3	1.667	+0.448	0.9251	further than chance
+TCGA-COAD	late	BRD-K12343256	trametinib	6	0.448954	57	2	2.000	+0.394	0.8891	further than chance
+TCGA-COAD	late	BRD-K49865102	PD-0325901	7	0.408677	57	1	2.000	+0.527	0.9800	further than chance
+TCGA-COAD	late	BRD-K09951645	dabrafenib	8	0.330342	57	5	1.800	-0.983	0.2657	not proximal
+TCGA-COAD	late	BRD-K27316855	calcitriol	9	0.30863	57	1	2.000	-0.067	0.8392	not proximal
+TCGA-COAD	late	BRD-K82244583	MEK-162	10	0.295352	57	2	2.000	+0.361	0.8871	further than chance
+TCGA-COAD	late	BRD-K57080016	selumetinib	11	0.262091	57	1	2.000	+0.557	0.9860	further than chance
+TCGA-COAD	late	BRD-K56343971	vemurafenib	12	0.235738	57	2	1.500	-0.872	0.3866	not proximal
+TCGA-COAD	late	BRD-A97437073	rosiglitazone	13	0.229814	57	1	1.000	-1.620	0.2488	not proximal
+TCGA-COAD	late	BRD-K12994359	valdecoxib	14	0.212318	57	2	3.000	+1.159	0.9550	further than chance
+TCGA-COAD	late	BRD-K53414658	tivozanib	15	0.205055	57	6	1.833	-0.050	0.6384	not proximal
+TCGA-COAD	late	BRD-K23984367	sorafenib	16	0.192201	57	11	1.818	-0.159	0.5315	not proximal
+TCGA-COAD	late	BRD-K51544265	cabozantinib	17	0.188233	57	3	1.667	-0.429	0.5145	not proximal
+TCGA-COAD	late	BRD-K03390685	cobimetinib	18	0.144611	57	1	2.000	+0.459	0.9710	further than chance
+TCGA-COAD	late	BRD-K49328571	dasatinib	19	0.128938	57	16	1.938	+1.209	0.9261	further than chance
+TCGA-COAD	late	BRD-K53737926	amitriptyline	20	0.116191	57	35	2.457	+2.887	0.9990	further than chance
+TCGA-COAD	late	BRD-K16730910	regorafenib	21	0.109502	57	18	1.833	-0.019	0.5684	not proximal
+TCGA-COAD	late	BRD-K42828737	sunitinib	22	0.0788363	57	10	1.800	-0.318	0.4925	not proximal
+TCGA-COAD	late	BRD-K55127134	fluphenazine	23	0.076293	57	8	2.500	+2.241	0.9860	further than chance
+TCGA-COAD	late	BRD-K51313569	palbociclib	24	0.0736535	57	2	1.500	-1.005	0.3556	not proximal
+TCGA-COAD	late	BRD-K06980535	promazine	25	0.0650357	57	15	2.600	+2.975	0.9960	further than chance
+TCGA-COAD	late	BRD-A84481105	thioridazine	26	0.0602767	57	11	2.636	+3.128	1.0000	further than chance
+TCGA-COAD	late	BRD-K86301799	dipyridamole	27	0.0552567	57	17	2.294	-1.637	0.0729	not proximal
+TCGA-COAD	late	BRD-K01292756	pimozide	28	0.0464758	57	10	2.500	+2.284	0.9940	further than chance
+TCGA-COAD	late	BRD-K42098891	protriptyline	29	0.0407578	57	2	2.000	-0.903	0.3906	not proximal
+TCGA-COAD	late	BRD-K89732114	trifluoperazine	30	0.0333111	57	9	2.333	+0.919	0.8861	further than chance
+TCGA-COAD	late	BRD-A84174393	meloxicam	31	0.0111483	57	2	3.000	+1.210	0.9680	further than chance
+TCGA-COAD	late	BRD-K78431006	crizotinib	32	-0.00420107	57	2	1.500	-0.999	0.3157	not proximal
+TCGA-COAD	late	BRD-K63675182	triflupromazine	33	-0.0164875	57	5	2.400	+1.241	0.9451	further than chance
+TCGA-COAD	late	BRD-A62525898	prednisone	34	-0.0167634	57	1	1.000	-1.595	0.2537	not proximal
+TCGA-COAD	late	BRD-K12502280	TG-101348	35	-0.0205704	57	5	1.400	-2.060	0.0500	PROXIMAL (z < -1.645)
+TCGA-COAD	late	BRD-A74667430	etodolac	36	-0.0399461	57	1	2.000	-0.010	0.8731	not proximal
+TCGA-COAD	late	BRD-K73088654	floxuridine	37	-0.0505818	57	0	NA	NA	NA	no annotated target in the interactome
+TCGA-COAD	late	BRD-K49350383	thioguanine	38	-0.0785567	57	1	2.000	-1.184	0.2857	not proximal
+TCGA-COAD	late	BRD-K16295392	atrasentan	39	-0.0952717	57	1	3.000	+1.703	0.9800	further than chance
+TCGA-COAD	late	BRD-A75172220	hydrocortisone	40	-0.141474	57	1	1.000	-1.551	0.2747	not proximal
+TCGA-COAD	late	BRD-K57169635	dacomitinib	41	-0.14317	57	3	1.667	+0.437	0.9191	further than chance
+TCGA-COAD	late	BRD-K49075727	nintedanib	42	-0.152377	57	9	1.778	-0.251	0.5195	not proximal
+TCGA-COAD	late	BRD-K87737963	CYT-387	43	-0.15304	57	3	1.333	-1.744	0.1229	PROXIMAL (z < -1.645)
+TCGA-COAD	late	BRD-K97963946	EMD-1214063	44	-0.156836	57	1	1.000	-1.596	0.2028	not proximal
+TCGA-COAD	late	BRD-K91263825	nortriptyline	45	-0.16043	57	25	2.600	+3.346	0.9990	further than chance
+TCGA-COAD	late	BRD-K93442924	voapaxar	46	-0.165759	57	1	2.000	+0.229	0.9131	further than chance
+TCGA-COAD	late	BRD-K29968218	KX-2391	47	-0.19082	57	1	2.000	+2.874	1.0000	further than chance
+TCGA-COAD	late	BRD-K13646352	midostaurin	48	-0.205474	57	2	1.500	-1.002	0.3457	not proximal
+TCGA-COAD	late	BRD-K70464547	sertraline	49	-0.223548	57	1	2.000	-0.493	0.6733	not proximal
+TCGA-COAD	late	BRD-K16406336	methylene-blue	50	-0.270144	57	0	NA	NA	NA	no annotated target in the interactome
+TCGA-COAD	late	BRD-K88506063	KD-025	51	-0.307096	57	1	2.000	+0.304	0.9530	further than chance
+TCGA-GBM	late	BRD-K42805893	AZD-9291	1	0.730274	107	1	1.000	+0.044	0.9960	further than chance
+TCGA-LIHC	early	BRD-A94756469	digoxin	1	0.447324	55	1	2.000	-0.249	0.7822	not proximal
+TCGA-LIHC	early	BRD-M64432851	sunitinib	2	0.341792	55	10	1.800	+0.068	0.6384	further than chance
+TCGA-LIHC	early	BRD-A93236127	digitoxin	3	0.30345	55	1	2.000	-0.202	0.7902	not proximal
+TCGA-LIHC	early	BRD-K85606544	neratinib	4	0.11777	55	3	1.333	-0.567	0.4705	not proximal
+TCGA-LIHC	early	BRD-K78431006	crizotinib	5	0.112858	55	2	2.000	+0.377	0.9051	further than chance
+TCGA-LIHC	early	BRD-K99964838	bosutinib	6	0.0661754	55	19	1.632	-1.317	0.1269	not proximal
+TCGA-LIHC	early	BRD-K66175015	afatinib	7	0.0561734	55	3	1.000	-1.843	0.1139	PROXIMAL (z < -1.645)
+TCGA-LIHC	early	BRD-A35588707	teniposide	8	0.0356003	55	1	2.000	-0.257	0.7762	not proximal
+TCGA-LIHC	early	BRD-K56343971	vemurafenib	9	-0.0307311	55	2	2.000	+0.812	0.9830	further than chance
+TCGA-LIHC	early	BRD-K49328571	dasatinib	10	-0.0630921	55	16	1.875	+1.139	0.9061	further than chance
+TCGA-LIHC	early	BRD-K49865102	PD-0325901	11	-0.127929	55	1	1.000	-1.179	0.3397	not proximal
+TCGA-LIHC	early	BRD-K17561142	amiodarone	12	-0.193531	55	3	2.000	-0.471	0.5495	not proximal
+TCGA-LIHC	early	BRD-K23984367	sorafenib	13	-0.20849	55	11	1.818	+0.417	0.7522	further than chance
+TCGA-LIHC	early	BRD-K99621550	tubocurarine	14	-0.23251	55	2	2.000	-1.317	0.1808	not proximal
+TCGA-LIHC	early	BRD-K89997465	BRD-K89997465	15	-0.239276	55	27	2.556	+3.526	1.0000	further than chance
+TCGA-LIHC	early	BRD-K08252256	diclofenac	16	-0.247139	55	11	2.000	-1.470	0.1019	not proximal
+TCGA-LIHC	early	BRD-K53414658	tivozanib	17	-0.249371	55	6	1.833	+0.358	0.7762	further than chance
+TCGA-LIHC	early	BRD-A55393291	testosterone	18	-0.320215	55	0	NA	NA	NA	no annotated target in the interactome
+TCGA-LIHC	late	BRD-K85606544	neratinib	1	0.364998	55	3	1.333	-0.609	0.4625	not proximal
+TCGA-LIHC	late	BRD-K09951645	dabrafenib	2	0.271248	55	5	2.000	+0.083	0.6903	further than chance
+TCGA-LIHC	late	BRD-K56343971	vemurafenib	3	0.236648	55	2	2.000	+0.818	0.9860	further than chance
+TCGA-LIHC	late	BRD-K74514084	pazopanib	4	0.15088	55	12	1.833	-0.098	0.5544	not proximal
+TCGA-LIHC	late	BRD-K66175015	afatinib	5	0.138917	55	3	1.000	-1.808	0.0989	PROXIMAL (z < -1.645)
+TCGA-LIHC	late	BRD-K24844714	fluorouracil	6	0.103087	55	2	2.500	-0.560	0.4605	not proximal
+TCGA-LIHC	late	BRD-K42828737	sunitinib	7	0.0223957	55	10	1.800	+0.090	0.6224	further than chance
+TCGA-LIHC	late	BRD-K16730910	regorafenib	8	-0.0161329	55	18	1.778	+0.110	0.6204	further than chance
+TCGA-LIHC	late	BRD-K57080016	selumetinib	9	-0.0384428	55	1	1.000	-1.132	0.3457	not proximal
+TCGA-LIHC	late	BRD-K02404261	caffeine	10	-0.0610938	55	29	2.172	-0.737	0.2777	not proximal
+TCGA-LIHC	late	BRD-K49865102	PD-0325901	11	-0.0692734	55	1	1.000	-1.110	0.3556	not proximal
+TCGA-LIHC	late	BRD-K02113016	olaparib	12	-0.0833928	55	2	2.500	+0.532	0.8831	further than chance
+TCGA-LIHC	late	BRD-K37798499	etoposide	13	-0.221353	55	2	2.000	-0.419	0.6364	not proximal
+TCGA-LIHC	late	BRD-K45330754	BRD-K45330754	14	-0.318026	55	4	1.250	-2.998	0.0030	PROXIMAL (z < -1.645)
+TCGA-LIHC	late	BRD-K12343256	trametinib	15	-0.340446	55	2	1.000	-2.164	0.0749	PROXIMAL (z < -1.645)
+TCGA-LUAD	early	BRD-K22149900	ceritinib	1	0.321504	106	4	1.750	-0.119	0.6064	not proximal
+TCGA-LUAD	early	BRD-K29950728	clomifene	2	0.296679	106	1	1.000	-1.418	0.2727	not proximal
+TCGA-LUAD	early	BRD-A65767837	hydrocortisone-acetate	3	0.263791	106	1	1.000	-1.127	0.4046	not proximal
+TCGA-LUAD	early	BRD-K60640630	mometasone	4	0.248435	106	1	1.000	-1.130	0.4036	not proximal
+TCGA-LUAD	early	BRD-A93236127	digitoxin	5	0.241196	106	1	2.000	-0.092	0.8601	not proximal
+TCGA-LUAD	early	BRD-K99964838	bosutinib	6	0.232561	106	19	1.474	-2.054	0.0430	PROXIMAL (z < -1.645)
+TCGA-LUAD	early	BRD-A34299591	budesonide	7	0.229033	106	1	1.000	-1.200	0.3806	not proximal
+TCGA-LUAD	early	BRD-A02180903	betamethasone	8	0.215553	106	1	1.000	-1.156	0.3936	not proximal
+TCGA-LUAD	early	BRD-K93918653	quizartinib	9	0.186409	106	6	1.667	-0.138	0.5794	not proximal
+TCGA-LUAD	early	BRD-K38003476	clocortolone-pivalate	10	0.183145	106	2	2.000	-0.041	0.7143	not proximal
+TCGA-LUAD	early	BRD-K77625799	vandetanib	11	0.178405	106	26	1.769	-0.187	0.5175	not proximal
+TCGA-LUAD	early	BRD-A27887842	prednisolone	12	0.17687	106	2	1.500	-0.895	0.3896	not proximal
+TCGA-LUAD	early	BRD-K35240538	methylprednisolone	13	0.172269	106	1	1.000	-1.096	0.4106	not proximal
+TCGA-LUAD	early	BRD-K60762818	desipramine	14	0.171549	106	21	2.143	+1.086	0.9041	further than chance
+TCGA-LUAD	early	BRD-K51544265	cabozantinib	15	0.158957	106	3	1.667	+0.100	0.7453	further than chance
+TCGA-LUAD	early	BRD-K03406345	azacitidine	16	0.152826	106	2	2.000	-0.142	0.7463	not proximal
+TCGA-LUAD	early	BRD-K63828191	raloxifene	17	0.151924	106	2	1.000	-2.285	0.0519	PROXIMAL (z < -1.645)
+TCGA-LUAD	early	BRD-K31627533	rimexolone	18	0.139595	106	1	1.000	-1.063	0.4336	not proximal
+TCGA-LUAD	early	BRD-K44876623	zolpidem	19	0.137929	106	3	3.333	+2.012	0.9880	further than chance
+TCGA-LUAD	early	BRD-K46137903	prednicarbate	20	0.111881	106	1	1.000	-1.131	0.4096	not proximal
+TCGA-LUAD	early	BRD-A94756469	digoxin	21	0.106451	106	1	2.000	-0.128	0.8551	not proximal
+TCGA-LUAD	early	BRD-A84481105	thioridazine	22	0.10468	106	11	2.091	+0.925	0.8991	further than chance
+TCGA-LUAD	early	BRD-A36010170	amcinonide	23	0.101798	106	1	1.000	-1.124	0.4036	not proximal
+TCGA-LUAD	early	BRD-K51313569	palbociclib	24	0.100556	106	2	1.000	-1.802	0.1259	PROXIMAL (z < -1.645)
+TCGA-LUAD	early	BRD-K56515112	medrysone	25	0.0994439	106	1	1.000	-1.141	0.3926	not proximal
+TCGA-LUAD	early	BRD-K89732114	trifluoperazine	26	0.0951351	106	9	2.111	+0.562	0.8072	further than chance
+TCGA-LUAD	early	BRD-K81709173	halcinonide	27	0.0840706	106	1	1.000	-1.065	0.4346	not proximal
+TCGA-LUAD	early	BRD-K48722833	iloperidone	28	0.0772066	106	11	2.091	+0.817	0.8691	further than chance
+TCGA-LUAD	early	BRD-K16730910	regorafenib	29	0.0720816	106	18	1.722	+0.216	0.6613	further than chance
+TCGA-LUAD	early	BRD-A69951442	dexamethasone	30	0.0715272	106	1	1.000	-1.130	0.4096	not proximal
+TCGA-LUAD	early	BRD-K89997465	BRD-K89997465	31	0.0627714	106	27	2.259	+2.056	0.9900	further than chance
+TCGA-LUAD	early	BRD-A26384407	chlortalidone	32	0.0622679	106	3	3.000	+1.038	0.9291	further than chance
+TCGA-LUAD	early	BRD-A35588707	teniposide	33	0.0584777	106	1	2.000	+0.021	0.8551	further than chance
+TCGA-LUAD	early	BRD-K64634304	tretinoin	34	0.0581047	106	4	1.250	-2.943	0.0090	PROXIMAL (z < -1.645)
+TCGA-LUAD	early	BRD-K97181089	amiloride	35	0.0573934	106	10	2.000	-1.235	0.1588	not proximal
+TCGA-LUAD	early	BRD-A40639672	ketorolac	36	0.0531659	106	2	3.000	+1.675	0.9890	further than chance
+TCGA-LUAD	early	BRD-M64432851	sunitinib	37	0.052011	106	10	1.700	-0.018	0.6084	not proximal
+TCGA-LUAD	early	BRD-K78431006	crizotinib	38	0.0471917	106	2	2.000	+0.701	0.9670	further than chance
+TCGA-LUAD	early	BRD-K19796430	sonidegib	39	0.0463908	106	1	2.000	+0.748	0.9890	further than chance
+TCGA-LUAD	early	BRD-A47598013	citalopram	40	0.0442873	106	6	2.167	+0.188	0.7103	further than chance
+TCGA-LUAD	early	BRD-K11267252	alectinib	41	0.0306456	106	2	2.000	+0.685	0.9650	further than chance
+TCGA-LUAD	early	BRD-K28143534	cyproheptadine	42	0.0236272	106	11	2.364	+2.384	0.9960	further than chance
+TCGA-LUAD	early	BRD-A62025033	temsirolimus	43	0.0163306	106	1	1.000	-1.449	0.2577	not proximal
+TCGA-LUAD	early	BRD-K08845546	tacrolimus	44	0.0157358	106	1	2.000	-0.529	0.6084	not proximal
+TCGA-LUAD	early	BRD-A79768653	sirolimus	45	0.00185614	106	2	1.500	-1.329	0.1928	not proximal
+TCGA-LUAD	early	BRD-A15297126	fluocinolone-acetonide	46	-0.00611321	106	1	1.000	-1.146	0.4036	not proximal
+TCGA-LUAD	early	BRD-K13154216	everolimus	47	-0.0133245	106	1	1.000	-1.515	0.2607	not proximal
+TCGA-LUAD	early	BRD-K19687926	lapatinib	48	-0.0150475	106	2	1.500	+0.483	0.9670	further than chance
+TCGA-LUAD	early	BRD-K83896451	glutamine	49	-0.0162557	106	3	2.000	-1.094	0.2218	not proximal
+TCGA-LUAD	early	BRD-K49577446	flunisolide	50	-0.027866	106	1	1.000	-1.143	0.3956	not proximal
+TCGA-LUAD	early	BRD-K64052750	gefitinib	51	-0.044544	106	1	1.000	-0.179	0.9690	not proximal
+TCGA-LUAD	early	BRD-K32318651	acyclovir	52	-0.0608585	106	0	NA	NA	NA	no annotated target in the interactome
+TCGA-LUAD	early	BRD-K75699339	rizatriptan	53	-0.0894695	106	5	2.200	+0.893	0.9051	further than chance
+TCGA-LUAD	early	BRD-K02113016	olaparib	54	-0.0914263	106	2	2.000	-0.330	0.5734	not proximal
+TCGA-LUAD	early	BRD-A93255169	thalidomide	55	-0.0985372	106	1	2.000	+0.521	0.9820	further than chance
+TCGA-LUAD	early	BRD-A18419789	etoposide	56	-0.101013	106	2	2.000	-0.172	0.7203	not proximal
+TCGA-LUAD	early	BRD-K19034817	pacritinib	57	-0.102467	106	4	1.250	-1.788	0.0989	PROXIMAL (z < -1.645)
+TCGA-LUAD	early	BRD-A30717181	triamcinolone	58	-0.103253	106	1	1.000	-1.136	0.4046	not proximal
+TCGA-LUAD	early	BRD-A49160188	donepezil	59	-0.10682	106	0	NA	NA	NA	no annotated target in the interactome
+TCGA-LUAD	early	BRD-K85606544	neratinib	60	-0.11327	106	3	1.667	+0.828	0.9710	further than chance
+TCGA-LUAD	early	BRD-A96107863	nisoldipine	61	-0.114263	106	3	2.000	-0.254	0.6414	not proximal
+TCGA-LUAD	early	BRD-K49328571	dasatinib	62	-0.115676	106	16	1.438	-1.648	0.0699	PROXIMAL (z < -1.645)
+TCGA-LUAD	early	BRD-K53857191	risperidone	63	-0.119095	106	20	2.150	+1.568	0.9570	further than chance
+TCGA-LUAD	early	BRD-K66175015	afatinib	64	-0.130212	106	3	1.667	+0.836	0.9740	further than chance
+TCGA-LUAD	early	BRD-K74514084	pazopanib	65	-0.149502	106	12	1.750	-0.037	0.5784	not proximal
+TCGA-LUAD	early	BRD-K23984367	sorafenib	66	-0.152286	106	11	1.727	+0.246	0.6953	further than chance
+TCGA-LUAD	early	BRD-K88560311	rucaparib	67	-0.154203	106	2	2.000	-0.341	0.5804	not proximal
+TCGA-LUAD	early	BRD-K19416115	sitagliptin	68	-0.183766	106	1	2.000	+0.490	0.9720	further than chance
+TCGA-LUAD	early	BRD-K12994359	valdecoxib	69	-0.204876	106	2	3.000	+1.454	0.9770	further than chance
+TCGA-LUAD	early	BRD-K04210847	tamoxifen	70	-0.254011	106	8	1.500	-1.950	0.0440	PROXIMAL (z < -1.645)
+TCGA-LUAD	early	BRD-K72238567	fludarabine	71	-0.260741	106	1	2.000	-0.247	0.8012	not proximal
+TCGA-LUAD	early	BRD-K53972329	ruxolitinib	72	-0.451595	106	4	1.000	-2.844	0.0160	PROXIMAL (z < -1.645)
+TCGA-LUAD	late	BRD-K42805893	AZD-9291	1	0.447285	106	1	1.000	-0.225	0.9520	not proximal
+TCGA-LUAD	late	BRD-K24844714	fluorouracil	2	0.345155	106	2	2.000	-1.290	0.1648	not proximal
+TCGA-LUAD	late	BRD-K92428153	mycophenolate-mofetil	3	0.321481	106	1	2.000	-0.977	0.3696	not proximal
+TCGA-LUAD	late	BRD-K73088654	floxuridine	4	0.291316	106	0	NA	NA	NA	no annotated target in the interactome
+TCGA-LUAD	late	BRD-K57886322	fluocinonide	5	0.259448	106	2	1.500	-0.238	0.6314	not proximal
+TCGA-LUAD	late	BRD-A93236127	digitoxin	6	0.200794	106	1	2.000	-0.112	0.8701	not proximal
+TCGA-LUAD	late	BRD-K23478508	digoxin	7	0.195253	106	1	2.000	-0.169	0.8521	not proximal
+TCGA-LUAD	late	BRD-K74514084	pazopanib	8	0.179024	106	12	1.750	-0.064	0.5644	not proximal
+TCGA-LUAD	late	BRD-K71879491	tretinoin	9	0.169145	106	14	1.357	-5.074	0.0010	PROXIMAL (z < -1.645)
+TCGA-LUAD	late	BRD-A02180903	betamethasone	10	0.153546	106	1	1.000	-1.134	0.3976	not proximal
+TCGA-LUAD	late	BRD-K93918653	quizartinib	11	0.143447	106	6	1.667	-0.089	0.5964	not proximal
+TCGA-LUAD	late	BRD-K13154216	everolimus	12	0.138529	106	1	1.000	-1.474	0.2697	not proximal
+TCGA-LUAD	late	BRD-K88560311	rucaparib	13	0.13701	106	2	2.000	-0.326	0.6014	not proximal
+TCGA-LUAD	late	BRD-K89732114	trifluoperazine	14	0.13309	106	9	2.111	+0.554	0.8152	further than chance
+TCGA-LUAD	late	BRD-A62025033	temsirolimus	15	0.131496	106	1	1.000	-1.434	0.2797	not proximal
+TCGA-LUAD	late	BRD-A49160188	donepezil	16	0.128159	106	0	NA	NA	NA	no annotated target in the interactome
+TCGA-LUAD	late	BRD-K51313569	palbociclib	17	0.122716	106	2	1.000	-1.812	0.1269	PROXIMAL (z < -1.645)
+TCGA-LUAD	late	BRD-K32842773	pemetrexed	18	0.115191	106	3	2.333	-0.661	0.3906	not proximal
+TCGA-LUAD	late	BRD-K55026842	azacitidine	19	0.113367	106	1	2.000	-0.049	0.8392	not proximal
+TCGA-LUAD	late	BRD-K87737963	CYT-387	20	0.112413	106	3	1.000	-2.478	0.0350	PROXIMAL (z < -1.645)
+TCGA-LUAD	late	BRD-A79768653	sirolimus	21	0.112227	106	2	1.500	-1.297	0.1768	not proximal
+TCGA-LUAD	late	BRD-K38003476	clocortolone-pivalate	22	0.0979937	106	2	2.000	-0.011	0.7183	not proximal
+TCGA-LUAD	late	BRD-A35588707	teniposide	23	0.0827924	106	1	2.000	-0.032	0.8521	not proximal
+TCGA-LUAD	late	BRD-K17674993	diflorasone	24	0.0750809	106	1	1.000	-1.134	0.3996	not proximal
+TCGA-LUAD	late	BRD-K42828737	sunitinib	25	0.0726748	106	10	1.700	-0.012	0.6064	not proximal
+TCGA-LUAD	late	BRD-K29968218	KX-2391	26	0.0689207	106	1	1.000	-0.207	0.9590	not proximal
+TCGA-LUAD	late	BRD-K45192137	dexamethasone	27	0.0647673	106	1	1.000	-1.122	0.4066	not proximal
+TCGA-LUAD	late	BRD-K70401845	erlotinib	28	0.0599681	106	2	1.000	-1.867	0.0759	PROXIMAL (z < -1.645)
+TCGA-LUAD	late	BRD-K35240538	methylprednisolone	29	0.0517281	106	1	1.000	-1.118	0.4136	not proximal
+TCGA-LUAD	late	BRD-K79254416	decitabine	30	0.0452184	106	2	2.000	-0.133	0.7373	not proximal
+TCGA-LUAD	late	BRD-K76841105	tazarotene	31	0.0386465	106	4	0.750	-4.813	0.0010	PROXIMAL (z < -1.645)
+TCGA-LUAD	late	BRD-A36010170	amcinonide	32	0.0323574	106	1	1.000	-1.144	0.3986	not proximal
+TCGA-LUAD	late	BRD-K66175015	afatinib	33	0.0289322	106	3	1.667	+0.844	0.9790	further than chance
+TCGA-LUAD	late	BRD-K81709173	halcinonide	34	0.0239515	106	1	1.000	-1.122	0.4086	not proximal
+TCGA-LUAD	late	BRD-K49328571	dasatinib	35	0.023357	106	16	1.438	-1.752	0.0679	PROXIMAL (z < -1.645)
+TCGA-LUAD	late	BRD-A40639672	ketorolac	36	0.0232569	106	2	3.000	+1.485	0.9770	further than chance
+TCGA-LUAD	late	BRD-K37798499	etoposide	37	0.0225787	106	2	2.000	-0.118	0.7652	not proximal
+TCGA-LUAD	late	BRD-K62310379	fluticasone-propionate	38	0.00856036	106	4	1.500	-1.477	0.1159	not proximal
+TCGA-LUAD	late	BRD-K64052750	gefitinib	39	-0.0116597	106	1	1.000	-0.248	0.9421	not proximal
+TCGA-LUAD	late	BRD-K23984367	sorafenib	40	-0.0197732	106	11	1.727	+0.176	0.6693	further than chance
+TCGA-LUAD	late	BRD-K78431006	crizotinib	41	-0.020933	106	2	2.000	+0.650	0.9600	further than chance
+TCGA-LUAD	late	BRD-K51544265	cabozantinib	42	-0.0225789	106	3	1.667	+0.162	0.7403	further than chance
+TCGA-LUAD	late	BRD-K85606544	neratinib	43	-0.0228479	106	3	1.667	+0.887	0.9760	further than chance
+TCGA-LUAD	late	BRD-K99964838	bosutinib	44	-0.0243616	106	19	1.474	-2.187	0.0300	PROXIMAL (z < -1.645)
+TCGA-LUAD	late	BRD-A84481105	thioridazine	45	-0.0267724	106	11	2.091	+0.900	0.8841	further than chance
+TCGA-LUAD	late	BRD-A34299591	budesonide	46	-0.028348	106	1	1.000	-1.196	0.3876	not proximal
+TCGA-LUAD	late	BRD-K53972329	ruxolitinib	47	-0.0439312	106	4	1.000	-2.719	0.0250	PROXIMAL (z < -1.645)
+TCGA-LUAD	late	BRD-A15297126	fluocinolone-acetonide	48	-0.0468721	106	1	1.000	-1.045	0.4296	not proximal
+TCGA-LUAD	late	BRD-K63828191	raloxifene	49	-0.053294	106	2	1.000	-2.523	0.0440	PROXIMAL (z < -1.645)
+TCGA-LUAD	late	BRD-K77625799	vandetanib	50	-0.062552	106	26	1.769	-0.213	0.4925	not proximal
+TCGA-LUAD	late	BRD-K69608737	tacrolimus	51	-0.0737415	106	1	2.000	-0.602	0.5624	not proximal
+TCGA-LUAD	late	BRD-K16730910	regorafenib	52	-0.0749302	106	18	1.722	+0.232	0.6613	further than chance
+TCGA-LUAD	late	BRD-K22149900	ceritinib	53	-0.0767095	106	4	1.750	-0.149	0.6024	not proximal
+TCGA-LUAD	late	BRD-A84174393	meloxicam	54	-0.080305	106	2	3.000	+1.439	0.9790	further than chance
+TCGA-LUAD	late	BRD-K95142244	talazoparib	55	-0.0819973	106	1	3.000	+0.316	0.8771	further than chance
+TCGA-LUAD	late	BRD-A68723818	brompheniramine	56	-0.084094	106	1	2.000	+0.185	0.9281	further than chance
+TCGA-LUAD	late	BRD-A65449987	flunisolide	57	-0.0954875	106	1	1.000	-1.128	0.3986	not proximal
+TCGA-LUAD	late	BRD-K19687926	lapatinib	58	-0.0993412	106	2	1.500	+0.492	0.9680	further than chance
+TCGA-LUAD	late	BRD-K60640630	mometasone	59	-0.106457	106	1	1.000	-1.125	0.4156	not proximal
+TCGA-LUAD	late	BRD-A15131297	benazepril	60	-0.128725	106	1	2.000	-0.361	0.7333	not proximal
+TCGA-LUAD	late	BRD-A25143711	hydrocortisone-valerate	61	-0.151085	106	1	1.000	-1.129	0.4056	not proximal
+TCGA-LUAD	late	BRD-A27887842	prednisolone	62	-0.154057	106	2	1.500	-0.912	0.3806	not proximal
+TCGA-LUAD	late	BRD-K57169635	dacomitinib	63	-0.187779	106	3	1.667	+0.904	0.9760	further than chance
+TCGA-LUAD	late	BRD-A19195498	trimipramine	64	-0.196682	106	3	2.000	-0.911	0.3237	not proximal
+TCGA-LUAD	late	BRD-K77554836	triamcinolone	65	-0.198112	106	1	1.000	-1.165	0.3886	not proximal
+TCGA-LUAD	late	BRD-K19034817	pacritinib	66	-0.259065	106	4	1.250	-1.873	0.0909	PROXIMAL (z < -1.645)
+TCGA-LUSC	early	BRD-K22149900	ceritinib	1	0.316716	133	4	1.500	+0.191	0.7812	further than chance
+TCGA-LUSC	early	BRD-K77625799	vandetanib	2	0.298673	133	26	1.731	+0.361	0.7053	further than chance
+TCGA-LUSC	early	BRD-K51544265	cabozantinib	3	0.290644	133	3	1.667	+0.920	0.9431	further than chance
+TCGA-LUSC	early	BRD-A02180903	betamethasone	4	0.278667	133	1	1.000	-1.012	0.4665	not proximal
+TCGA-LUSC	early	BRD-K60762818	desipramine	5	0.25995	133	21	2.143	+2.110	0.9950	further than chance
+TCGA-LUSC	early	BRD-A27887842	prednisolone	6	0.205441	133	2	0.500	-3.340	0.0110	PROXIMAL (z < -1.645)
+TCGA-LUSC	early	BRD-K38003476	clocortolone-pivalate	7	0.203502	133	2	2.500	+1.250	0.9730	further than chance
+TCGA-LUSC	early	BRD-K60640630	mometasone	8	0.187386	133	1	1.000	-0.963	0.4915	not proximal
+TCGA-LUSC	early	BRD-K51313569	palbociclib	9	0.184939	133	2	1.000	-1.570	0.1938	not proximal
+TCGA-LUSC	early	BRD-K27316855	calcitriol	10	0.181365	133	1	1.000	-1.614	0.1748	not proximal
+TCGA-LUSC	early	BRD-K20285085	fostamatinib	11	0.177193	133	2	2.000	+1.834	0.9980	further than chance
+TCGA-LUSC	early	BRD-M64432851	sunitinib	12	0.160913	133	10	1.900	+1.898	0.9880	further than chance
+TCGA-LUSC	early	BRD-A65767837	hydrocortisone-acetate	13	0.153338	133	1	1.000	-0.949	0.4935	not proximal
+TCGA-LUSC	early	BRD-K89997465	BRD-K89997465	14	0.14903	133	27	2.333	+3.749	1.0000	further than chance
+TCGA-LUSC	early	BRD-A40639672	ketorolac	15	0.144135	133	2	2.000	-0.430	0.5684	not proximal
+TCGA-LUSC	early	BRD-K46137903	prednicarbate	16	0.137834	133	1	1.000	-0.872	0.5375	not proximal
+TCGA-LUSC	early	BRD-K64052750	gefitinib	17	0.136519	133	1	1.000	-0.037	0.9920	not proximal
+TCGA-LUSC	early	BRD-A84481105	thioridazine	18	0.133003	133	11	2.364	+2.848	0.9980	further than chance
+TCGA-LUSC	early	BRD-A62025033	temsirolimus	19	0.128092	133	1	1.000	-0.415	0.7772	not proximal
+TCGA-LUSC	early	BRD-K35240538	methylprednisolone	20	0.125625	133	1	1.000	-0.964	0.4965	not proximal
+TCGA-LUSC	early	BRD-K81709173	halcinonide	21	0.124808	133	1	1.000	-0.905	0.5065	not proximal
+TCGA-LUSC	early	BRD-A79768653	sirolimus	22	0.123753	133	2	1.500	-0.617	0.5275	not proximal
+TCGA-LUSC	early	BRD-A94756469	digoxin	23	0.115691	133	1	2.000	+0.056	0.9131	further than chance
+TCGA-LUSC	early	BRD-K89732114	trifluoperazine	24	0.115335	133	9	2.222	+1.862	0.9830	further than chance
+TCGA-LUSC	early	BRD-A34299591	budesonide	25	0.114587	133	1	1.000	-0.933	0.5015	not proximal
+TCGA-LUSC	early	BRD-K48722833	iloperidone	26	0.113578	133	11	2.364	+2.926	0.9990	further than chance
+TCGA-LUSC	early	BRD-K97181089	amiloride	27	0.113485	133	10	1.900	-1.264	0.1429	not proximal
+TCGA-LUSC	early	BRD-A93236127	digitoxin	28	0.109588	133	1	2.000	-0.052	0.8791	not proximal
+TCGA-LUSC	early	BRD-K53414658	tivozanib	29	0.103365	133	6	2.000	+1.817	0.9970	further than chance
+TCGA-LUSC	early	BRD-K93918653	quizartinib	30	0.102588	133	6	2.000	+1.787	0.9870	further than chance
+TCGA-LUSC	early	BRD-K99964838	bosutinib	31	0.102431	133	19	1.474	-1.082	0.1988	not proximal
+TCGA-LUSC	early	BRD-K78431006	crizotinib	32	0.10233	133	2	1.500	+0.139	0.8332	further than chance
+TCGA-LUSC	early	BRD-K44876623	zolpidem	33	0.0946251	133	3	3.333	+2.302	0.9960	further than chance
+TCGA-LUSC	early	BRD-K16730910	regorafenib	34	0.0944053	133	18	1.778	+1.689	0.9670	further than chance
+TCGA-LUSC	early	BRD-K32107296	temozolomide	35	0.0857694	133	1	2.000	-0.453	0.6334	not proximal
+TCGA-LUSC	early	BRD-K31627533	rimexolone	36	0.0830571	133	1	1.000	-0.913	0.5095	not proximal
+TCGA-LUSC	early	BRD-A36010170	amcinonide	37	0.0765729	133	1	1.000	-0.953	0.4945	not proximal
+TCGA-LUSC	early	BRD-A15297126	fluocinolone-acetonide	38	0.0759291	133	1	1.000	-0.936	0.4925	not proximal
+TCGA-LUSC	early	BRD-K03406345	azacitidine	39	0.0711034	133	2	1.000	-2.445	0.0420	PROXIMAL (z < -1.645)
+TCGA-LUSC	early	BRD-K19687926	lapatinib	40	0.0594456	133	2	1.000	-0.362	0.7752	not proximal
+TCGA-LUSC	early	BRD-K02113016	olaparib	41	0.058643	133	2	2.000	-0.070	0.7033	not proximal
+TCGA-LUSC	early	BRD-K56515112	medrysone	42	0.0571764	133	1	1.000	-0.967	0.4845	not proximal
+TCGA-LUSC	early	BRD-K13154216	everolimus	43	0.0531495	133	1	1.000	-0.429	0.7732	not proximal
+TCGA-LUSC	early	BRD-K08845546	tacrolimus	44	0.0475853	133	1	2.000	-0.528	0.6204	not proximal
+TCGA-LUSC	early	BRD-K64634304	tretinoin	45	0.0428967	133	4	0.750	-4.068	0.0010	PROXIMAL (z < -1.645)
+TCGA-LUSC	early	BRD-A26384407	chlortalidone	46	0.0414329	133	3	3.000	+1.310	0.9560	further than chance
+TCGA-LUSC	early	BRD-A47598013	citalopram	47	0.0260381	133	6	2.000	-0.067	0.6014	not proximal
+TCGA-LUSC	early	BRD-A35588707	teniposide	48	0.0212162	133	1	2.000	+0.174	0.8951	further than chance
+TCGA-LUSC	early	BRD-A69951442	dexamethasone	49	0.0151125	133	1	1.000	-0.890	0.5235	not proximal
+TCGA-LUSC	early	BRD-K17561142	amiodarone	50	0.0038199	133	3	1.667	-0.958	0.2867	not proximal
+TCGA-LUSC	early	BRD-K23984367	sorafenib	51	-0.0046786	133	11	1.909	+2.323	0.9980	further than chance
+TCGA-LUSC	early	BRD-A18419789	etoposide	52	-0.0136932	133	2	2.000	+0.098	0.8172	further than chance
+TCGA-LUSC	early	BRD-K19796430	sonidegib	53	-0.0218695	133	1	2.000	+0.948	0.9960	further than chance
+TCGA-LUSC	early	BRD-K49328571	dasatinib	54	-0.0250909	133	16	1.375	-1.177	0.1628	not proximal
+TCGA-LUSC	early	BRD-K49577446	flunisolide	55	-0.0258313	133	1	1.000	-0.978	0.4805	not proximal
+TCGA-LUSC	early	BRD-A30717181	triamcinolone	56	-0.0412226	133	1	1.000	-0.914	0.5095	not proximal
+TCGA-LUSC	early	BRD-K11267252	alectinib	57	-0.052808	133	2	1.500	+0.154	0.8192	further than chance
+TCGA-LUSC	early	BRD-A49160188	donepezil	58	-0.0559589	133	0	NA	NA	NA	no annotated target in the interactome
+TCGA-LUSC	early	BRD-K04210847	tamoxifen	59	-0.0596978	133	8	1.500	-0.298	0.5514	not proximal
+TCGA-LUSC	early	BRD-A97437073	rosiglitazone	60	-0.0682157	133	1	1.000	-0.872	0.5265	not proximal
+TCGA-LUSC	early	BRD-A96107863	nisoldipine	61	-0.0721646	133	3	2.000	+0.025	0.7463	further than chance
+TCGA-LUSC	early	BRD-K12994359	valdecoxib	62	-0.0745091	133	2	2.500	+0.646	0.9031	further than chance
+TCGA-LUSC	early	BRD-K28143534	cyproheptadine	63	-0.0750297	133	11	2.273	+2.276	0.9960	further than chance
+TCGA-LUSC	early	BRD-K74514084	pazopanib	64	-0.0875375	133	12	1.917	+1.750	0.9780	further than chance
+TCGA-LUSC	early	BRD-K32318651	acyclovir	65	-0.0902994	133	0	NA	NA	NA	no annotated target in the interactome
+TCGA-LUSC	early	BRD-K19034817	pacritinib	66	-0.0964789	133	4	1.250	-0.709	0.4266	not proximal
+TCGA-LUSC	early	BRD-K83896451	glutamine	67	-0.12583	133	3	2.333	-0.075	0.6484	not proximal
+TCGA-LUSC	early	BRD-K53857191	risperidone	68	-0.181025	133	20	2.400	+4.098	1.0000	further than chance
+TCGA-LUSC	early	BRD-K85606544	neratinib	69	-0.185392	133	3	1.333	+0.404	0.8711	further than chance
+TCGA-LUSC	early	BRD-K13646352	midostaurin	70	-0.196255	133	2	1.500	-0.247	0.6503	not proximal
+TCGA-LUSC	early	BRD-K66175015	afatinib	71	-0.196693	133	3	1.000	-0.940	0.4006	not proximal
+TCGA-LUSC	early	BRD-K88560311	rucaparib	72	-0.237274	133	2	2.000	-0.113	0.7013	not proximal
+TCGA-LUSC	early	BRD-K53972329	ruxolitinib	73	-0.438615	133	4	1.000	-1.464	0.1499	not proximal
+TCGA-LUSC	late	BRD-K24844714	fluorouracil	1	0.425289	133	2	2.000	-1.035	0.2507	not proximal
+TCGA-LUSC	late	BRD-K51313569	palbociclib	2	0.363437	133	2	1.000	-1.673	0.1668	PROXIMAL (z < -1.645)
+TCGA-LUSC	late	BRD-K92428153	mycophenolate-mofetil	3	0.357615	133	1	2.000	-0.808	0.4446	not proximal
+TCGA-LUSC	late	BRD-K29905972	axitinib	4	0.351295	133	5	2.200	+1.747	0.9910	further than chance
+TCGA-LUSC	late	BRD-K42828737	sunitinib	5	0.340909	133	10	1.900	+1.931	0.9910	further than chance
+TCGA-LUSC	late	BRD-K42805893	AZD-9291	6	0.32319	133	1	1.000	-0.044	0.9910	not proximal
+TCGA-LUSC	late	BRD-K32842773	pemetrexed	7	0.285271	133	3	2.333	-0.409	0.4895	not proximal
+TCGA-LUSC	late	BRD-K13646352	midostaurin	8	0.270267	133	2	1.500	-0.238	0.6573	not proximal
+TCGA-LUSC	late	BRD-A02180903	betamethasone	9	0.258989	133	1	1.000	-0.896	0.5245	not proximal
+TCGA-LUSC	late	BRD-K51544265	cabozantinib	10	0.258377	133	3	1.667	+0.931	0.9431	further than chance
+TCGA-LUSC	late	BRD-K57886322	fluocinonide	11	0.250261	133	2	1.500	+0.001	0.7483	further than chance
+TCGA-LUSC	late	BRD-K85606544	neratinib	12	0.224823	133	3	1.333	+0.462	0.8821	further than chance
+TCGA-LUSC	late	BRD-K89732114	trifluoperazine	13	0.218341	133	9	2.222	+1.794	0.9860	further than chance
+TCGA-LUSC	late	BRD-K13154216	everolimus	14	0.217684	133	1	1.000	-0.428	0.7752	not proximal
+TCGA-LUSC	late	BRD-K74514084	pazopanib	15	0.21768	133	12	1.917	+1.790	0.9850	further than chance
+TCGA-LUSC	late	BRD-K38003476	clocortolone-pivalate	16	0.208071	133	2	2.500	+1.320	0.9740	further than chance
+TCGA-LUSC	late	BRD-K73088654	floxuridine	17	0.194776	133	0	NA	NA	NA	no annotated target in the interactome
+TCGA-LUSC	late	BRD-K62310379	fluticasone-propionate	18	0.193236	133	4	1.250	-1.931	0.0589	PROXIMAL (z < -1.645)
+TCGA-LUSC	late	BRD-A49160188	donepezil	19	0.190275	133	0	NA	NA	NA	no annotated target in the interactome
+TCGA-LUSC	late	BRD-K87737963	CYT-387	20	0.189202	133	3	1.000	-1.123	0.2797	not proximal
+TCGA-LUSC	late	BRD-A79768653	sirolimus	21	0.182191	133	2	1.500	-0.652	0.4895	not proximal
+TCGA-LUSC	late	BRD-K49328571	dasatinib	22	0.162609	133	16	1.375	-1.233	0.1588	not proximal
+TCGA-LUSC	late	BRD-A62025033	temsirolimus	23	0.145262	133	1	1.000	-0.444	0.7542	not proximal
+TCGA-LUSC	late	BRD-K25433859	maprotiline	24	0.144263	133	1	2.000	-0.375	0.7303	not proximal
+TCGA-LUSC	late	BRD-K45192137	dexamethasone	25	0.1401	133	1	1.000	-0.923	0.5095	not proximal
+TCGA-LUSC	late	BRD-K10995081	perphenazine	26	0.139641	133	8	2.125	+1.790	0.9800	further than chance
+TCGA-LUSC	late	BRD-K60640630	mometasone	27	0.138339	133	1	1.000	-0.867	0.5265	not proximal
+TCGA-LUSC	late	BRD-K70401845	erlotinib	28	0.138104	133	2	1.500	+0.004	0.8881	further than chance
+TCGA-LUSC	late	BRD-K95142244	talazoparib	29	0.132833	133	1	3.000	+0.502	0.9131	further than chance
+TCGA-LUSC	late	BRD-A36010170	amcinonide	30	0.131224	133	1	1.000	-0.964	0.5035	not proximal
+TCGA-LUSC	late	BRD-K81709173	halcinonide	31	0.127411	133	1	1.000	-0.921	0.5025	not proximal
+TCGA-LUSC	late	BRD-K79254416	decitabine	32	0.121629	133	2	1.000	-2.458	0.0330	PROXIMAL (z < -1.645)
+TCGA-LUSC	late	BRD-A25143711	hydrocortisone-valerate	33	0.117758	133	1	1.000	-0.870	0.5255	not proximal
+TCGA-LUSC	late	BRD-K66175015	afatinib	34	0.117398	133	3	1.000	-1.002	0.3976	not proximal
+TCGA-LUSC	late	BRD-K88560311	rucaparib	35	0.110992	133	2	2.000	-0.122	0.6733	not proximal
+TCGA-LUSC	late	BRD-K53414658	tivozanib	36	0.107582	133	6	2.000	+1.844	0.9920	further than chance
+TCGA-LUSC	late	BRD-K35240538	methylprednisolone	37	0.10482	133	1	1.000	-0.923	0.5205	not proximal
+TCGA-LUSC	late	BRD-K76841105	tazarotene	38	0.102678	133	4	0.250	-5.998	0.0010	PROXIMAL (z < -1.645)
+TCGA-LUSC	late	BRD-K99964838	bosutinib	39	0.100234	133	19	1.474	-1.057	0.2118	not proximal
+TCGA-LUSC	late	BRD-K20285085	fostamatinib	40	0.0982272	133	2	2.000	+1.869	0.9980	further than chance
+TCGA-LUSC	late	BRD-K23478508	digoxin	41	0.0854356	133	1	2.000	-0.046	0.8651	not proximal
+TCGA-LUSC	late	BRD-K77625799	vandetanib	42	0.0719258	133	26	1.731	+0.356	0.7053	further than chance
+TCGA-LUSC	late	BRD-A40639672	ketorolac	43	0.0595211	133	2	2.000	-0.366	0.5504	not proximal
+TCGA-LUSC	late	BRD-K53972329	ruxolitinib	44	0.0492081	133	4	1.000	-1.497	0.1528	not proximal
+TCGA-LUSC	late	BRD-A34299591	budesonide	45	0.0436728	133	1	1.000	-0.977	0.4785	not proximal
+TCGA-LUSC	late	BRD-K16730910	regorafenib	46	0.0415144	133	18	1.778	+1.809	0.9850	further than chance
+TCGA-LUSC	late	BRD-K64052750	gefitinib	47	0.0349483	133	1	1.000	-0.060	0.9920	not proximal
+TCGA-LUSC	late	BRD-A93236127	digitoxin	48	0.0334042	133	1	2.000	+0.038	0.9101	further than chance
+TCGA-LUSC	late	BRD-A68723818	brompheniramine	49	0.0198673	133	1	2.000	+0.299	0.9431	further than chance
+TCGA-LUSC	late	BRD-A65449987	flunisolide	50	0.0143153	133	1	1.000	-0.940	0.4975	not proximal
+TCGA-LUSC	late	BRD-K19687926	lapatinib	51	0.0104891	133	2	1.000	-0.362	0.7822	not proximal
+TCGA-LUSC	late	BRD-K17674993	diflorasone	52	0.0104585	133	1	1.000	-0.900	0.5195	not proximal
+TCGA-LUSC	late	BRD-A35588707	teniposide	53	-0.00338384	133	1	2.000	+0.169	0.8841	further than chance
+TCGA-LUSC	late	BRD-K69608737	tacrolimus	54	-0.00799394	133	1	2.000	-0.512	0.6304	not proximal
+TCGA-LUSC	late	BRD-K93918653	quizartinib	55	-0.0156003	133	6	2.000	+1.733	0.9890	further than chance
+TCGA-LUSC	late	BRD-K55026842	azacitidine	56	-0.0184637	133	1	0.000	-3.035	0.0200	PROXIMAL (z < -1.645)
+TCGA-LUSC	late	BRD-A84481105	thioridazine	57	-0.0250204	133	11	2.364	+2.930	1.0000	further than chance
+TCGA-LUSC	late	BRD-K37798499	etoposide	58	-0.0321245	133	2	2.000	+0.078	0.7992	further than chance
+TCGA-LUSC	late	BRD-K77554836	triamcinolone	59	-0.0322126	133	1	1.000	-0.883	0.5415	not proximal
+TCGA-LUSC	late	BRD-K23984367	sorafenib	60	-0.0536808	133	11	1.909	+2.424	0.9990	further than chance
+TCGA-LUSC	late	BRD-K57169635	dacomitinib	61	-0.054781	133	3	1.000	-0.969	0.3966	not proximal
+TCGA-LUSC	late	BRD-A15297126	fluocinolone-acetonide	62	-0.0608335	133	1	1.000	-0.950	0.5065	not proximal
+TCGA-LUSC	late	BRD-K78431006	crizotinib	63	-0.0703504	133	2	1.500	+0.145	0.8272	further than chance
+TCGA-LUSC	late	BRD-K29968218	KX-2391	64	-0.0734665	133	1	1.000	+0.022	0.9970	further than chance
+TCGA-LUSC	late	BRD-K71879491	tretinoin	65	-0.0924133	133	14	0.786	-7.895	0.0010	PROXIMAL (z < -1.645)
+TCGA-LUSC	late	BRD-K22149900	ceritinib	66	-0.131676	133	4	1.500	+0.167	0.7802	further than chance
+TCGA-LUSC	late	BRD-A27887842	prednisolone	67	-0.170025	133	2	0.500	-3.386	0.0100	PROXIMAL (z < -1.645)
+TCGA-LUSC	late	BRD-K35559145	levomepromazine	68	-0.185508	133	19	2.368	+3.970	1.0000	further than chance
+TCGA-LUSC	late	BRD-K49075727	nintedanib	69	-0.232224	133	9	1.889	+2.054	0.9940	further than chance
+TCGA-LUSC	late	BRD-A84174393	meloxicam	70	-0.232353	133	2	2.000	-0.354	0.5794	not proximal
+TCGA-LUSC	late	BRD-A15131297	benazepril	71	-0.253012	133	1	2.000	-0.236	0.8012	not proximal
+TCGA-LUSC	late	BRD-A19195498	trimipramine	72	-0.32679	133	3	2.000	-0.602	0.4605	not proximal
+TCGA-LUSC	late	BRD-K19034817	pacritinib	73	-0.331588	133	4	1.250	-0.699	0.4106	not proximal
+TCGA-OV	early	BRD-K12994359	valdecoxib	1	0.0998837	105	2	3.000	+1.610	0.9880	further than chance
+TCGA-OV	early	BRD-K81418486	vorinostat	2	-0.0586426	105	9	1.556	-2.439	0.0110	PROXIMAL (z < -1.645)
+TCGA-OV	early	BRD-A26711594	nicardipine	3	-0.233386	105	1	3.000	+2.008	1.0000	further than chance
+TCGA-OV	late	BRD-K66175015	afatinib	1	0.268574	105	3	1.667	+0.959	0.9890	further than chance
+TCGA-OV	late	BRD-K19687926	lapatinib	2	-0.0160702	105	2	1.500	+0.493	0.9780	further than chance
+TCGA-PAAD	early	BRD-K51313569	palbociclib	1	0.198731	130	2	1.500	-0.140	0.6813	not proximal
+TCGA-PAAD	early	BRD-K57080016	selumetinib	2	0.158326	130	1	1.000	-0.822	0.5375	not proximal
+TCGA-PAAD	early	BRD-K74514084	pazopanib	3	0.0516729	130	12	1.583	-0.555	0.3836	not proximal
+TCGA-PAAD	early	BRD-K49865102	PD-0325901	4	0.038821	130	1	1.000	-0.854	0.5125	not proximal
+TCGA-PAAD	late	BRD-K42805893	AZD-9291	1	0.393157	130	1	1.000	-0.196	0.9630	not proximal
+TCGA-PAAD	late	BRD-K74514084	pazopanib	2	0.183242	130	12	1.583	-0.516	0.3866	not proximal
+TCGA-PAAD	late	BRD-K53414658	tivozanib	3	0.158623	130	6	1.333	-1.192	0.1998	not proximal
+TCGA-PAAD	late	BRD-K13646352	midostaurin	4	0.155006	130	2	2.000	+1.074	0.9870	further than chance
+TCGA-PAAD	late	BRD-A15297126	fluocinolone-acetonide	5	0.154494	130	1	1.000	-0.911	0.5135	not proximal
+TCGA-PAAD	late	BRD-K42828737	sunitinib	6	0.119339	130	10	1.500	-0.599	0.3696	not proximal
+TCGA-PAAD	late	BRD-K51544265	cabozantinib	7	0.118194	130	3	1.667	+0.505	0.8412	further than chance
+TCGA-PAAD	late	BRD-K49328571	dasatinib	8	0.0940191	130	16	1.500	-0.776	0.2997	not proximal
+TCGA-PAAD	late	BRD-K88506063	KD-025	9	0.0813998	130	1	2.000	+0.615	0.9880	further than chance
+TCGA-PAAD	late	BRD-K19416115	sitagliptin	10	0.069586	130	1	2.000	+0.657	0.9900	further than chance
+TCGA-PAAD	late	BRD-K67966701	lisinopril	11	0.0681106	130	2	2.000	-0.186	0.7423	not proximal
+TCGA-PAAD	late	BRD-K57169635	dacomitinib	12	0.0015635	130	3	1.667	+1.111	0.9910	further than chance
+TCGA-PAAD	late	BRD-K57080016	selumetinib	13	-0.0167006	130	1	1.000	-0.916	0.4975	not proximal
+TCGA-PAAD	late	BRD-A84481105	thioridazine	14	-0.0342729	130	11	2.091	+1.441	0.9630	further than chance
+TCGA-PAAD	late	BRD-K81272440	dantrolene	15	-0.036305	130	1	2.000	+0.286	0.9560	further than chance
+TCGA-PAAD	late	BRD-K43578482	defactinib	16	-0.0365992	130	1	2.000	+0.689	0.9970	further than chance
+TCGA-PAAD	late	BRD-A74667430	etodolac	17	-0.0489042	130	1	1.000	-1.559	0.2418	not proximal
+TCGA-PAAD	late	BRD-K85606544	neratinib	18	-0.0505533	130	3	1.333	-0.205	0.6533	not proximal
+TCGA-PAAD	late	BRD-K23984367	sorafenib	19	-0.0543516	130	11	1.545	-0.268	0.4855	not proximal
+TCGA-PAAD	late	BRD-K51313569	palbociclib	20	-0.0751959	130	2	1.500	-0.124	0.7083	not proximal
+TCGA-PAAD	late	BRD-K03390685	cobimetinib	21	-0.0848721	130	1	1.000	-0.823	0.5305	not proximal
+TCGA-PAAD	late	BRD-K77625799	vandetanib	22	-0.0854349	130	26	1.846	+1.304	0.9301	further than chance
+TCGA-PAAD	late	BRD-K78431006	crizotinib	23	-0.11306	130	2	2.000	+0.909	0.9860	further than chance
+TCGA-PAAD	late	BRD-A84174393	meloxicam	24	-0.115589	130	2	2.000	-0.396	0.5594	not proximal
+TCGA-PAAD	late	BRD-A87130939	masoprocol	25	-0.118718	130	1	2.000	+0.022	0.8841	further than chance
+TCGA-PAAD	late	BRD-K48812570	macitentan	26	-0.135863	130	2	2.000	+0.359	0.9101	further than chance
+TCGA-PAAD	late	BRD-K70401845	erlotinib	27	-0.136057	130	2	0.500	-3.459	0.0210	PROXIMAL (z < -1.645)
+TCGA-PAAD	late	BRD-K73088654	floxuridine	28	-0.161885	130	0	NA	NA	NA	no annotated target in the interactome
+TCGA-PAAD	late	BRD-K49865102	PD-0325901	29	-0.181839	130	1	1.000	-0.902	0.5065	not proximal
+TCGA-PAAD	late	BRD-K49075727	nintedanib	30	-0.270855	130	9	1.556	-0.027	0.5884	not proximal
+TCGA-PAAD	late	BRD-K12994359	valdecoxib	31	-0.294989	130	2	2.500	+0.557	0.8851	further than chance
+TCGA-PAAD	late	BRD-K29968218	KX-2391	32	-0.297187	130	1	1.000	-0.185	0.9670	not proximal
+TCGA-PAAD	late	BRD-K82244583	MEK-162	33	-0.445236	130	2	1.000	-1.577	0.1658	not proximal
+TCGA-PRAD	early	BRD-K49328571	dasatinib	1	0.65547	85	16	1.625	-0.622	0.3447	not proximal
+TCGA-PRAD	early	BRD-K03406345	azacitidine	2	0.509998	85	2	2.000	-0.264	0.7033	not proximal
+TCGA-PRAD	early	BRD-A69512159	carbidopa	3	0.364238	85	1	1.000	-1.990	0.0280	PROXIMAL (z < -1.645)
+TCGA-PRAD	early	BRD-K71289571	zafirlukast	4	0.331046	85	2	2.500	+1.071	0.9620	further than chance
+TCGA-PRAD	early	BRD-K06980535	promazine	5	0.278465	85	15	2.467	+2.986	0.9980	further than chance
+TCGA-PRAD	early	BRD-K66788707	fludarabine	6	0.249717	85	5	2.200	-0.181	0.5844	not proximal
+TCGA-PRAD	early	BRD-A13084692	troglitazone	7	0.245166	85	2	2.500	+0.635	0.9041	further than chance
+TCGA-PRAD	early	BRD-K64634304	tretinoin	8	0.223439	85	4	0.750	-4.805	0.0010	PROXIMAL (z < -1.645)
+TCGA-PRAD	early	BRD-K89997465	BRD-K89997465	9	0.190765	85	27	2.444	+3.420	0.9990	further than chance
+TCGA-PRAD	early	BRD-A96107863	nisoldipine	10	0.176639	85	3	2.000	-0.408	0.5664	not proximal
+TCGA-PRAD	early	BRD-K12502280	TG-101348	11	0.150025	85	5	1.200	-2.848	0.0160	PROXIMAL (z < -1.645)
+TCGA-PRAD	early	BRD-K36927236	glibenclamide	12	0.116621	85	7	2.000	-1.406	0.1209	not proximal
+TCGA-PRAD	early	BRD-A97437073	rosiglitazone	13	0.113305	85	1	1.000	-1.367	0.3407	not proximal
+TCGA-PRAD	early	BRD-A79803969	memantine	14	0.103622	85	1	2.000	-0.191	0.8332	not proximal
+TCGA-PRAD	early	BRD-A48720949	testosterone-propionate	15	0.0999648	85	1	0.000	-3.640	0.0200	PROXIMAL (z < -1.645)
+TCGA-PRAD	early	BRD-A35588707	teniposide	16	0.0989653	85	1	2.000	-0.059	0.8452	not proximal
+TCGA-PRAD	early	BRD-K89732114	trifluoperazine	17	0.0921015	85	9	2.333	+1.438	0.9610	further than chance
+TCGA-PRAD	early	BRD-K13646352	midostaurin	18	0.067885	85	2	1.500	-0.724	0.4575	not proximal
+TCGA-PRAD	early	BRD-K53972329	ruxolitinib	19	0.047508	85	4	1.000	-2.803	0.0140	PROXIMAL (z < -1.645)
+TCGA-PRAD	early	BRD-A18917088	estradiol	20	0.0413195	85	3	1.667	-1.047	0.2597	not proximal
+TCGA-PRAD	early	BRD-K82216340	BRD-K82216340	21	0.0363625	85	2	1.500	-0.946	0.2967	not proximal
+TCGA-PRAD	early	BRD-A50157456	terbutaline	22	0.0299411	85	1	2.000	+0.508	0.9920	further than chance
+TCGA-PRAD	early	BRD-A84481105	thioridazine	23	-0.000340584	85	11	2.364	+2.235	0.9900	further than chance
+TCGA-PRAD	early	BRD-K27316855	calcitriol	24	-0.0167289	85	1	1.000	-1.916	0.1229	PROXIMAL (z < -1.645)
+TCGA-PRAD	early	BRD-K45330754	BRD-K45330754	25	-0.0487068	85	4	1.250	-2.980	0.0070	PROXIMAL (z < -1.645)
+TCGA-PRAD	early	BRD-K49577446	flunisolide	26	-0.0606124	85	1	1.000	-1.382	0.3377	not proximal
+TCGA-PRAD	early	BRD-K85606544	neratinib	27	-0.0818907	85	3	1.667	+0.729	0.9680	further than chance
+TCGA-PRAD	early	BRD-K23984367	sorafenib	28	-0.0854727	85	11	1.909	+1.070	0.9191	further than chance
+TCGA-PRAD	early	BRD-K56515112	medrysone	29	-0.108756	85	1	1.000	-1.286	0.3706	not proximal
+TCGA-PRAD	early	BRD-K37798499	etoposide	30	-0.125431	85	2	2.000	-0.234	0.7063	not proximal
+TCGA-PRAD	early	BRD-K74741811	norgestrel	31	-0.130594	85	0	NA	NA	NA	no annotated target in the interactome
+TCGA-PRAD	early	BRD-K92073408	BRD-K92073408	32	-0.165146	85	1	2.000	-0.167	0.8531	not proximal
+TCGA-PRAD	early	BRD-K81418486	vorinostat	33	-0.165933	85	9	1.778	-1.771	0.0609	PROXIMAL (z < -1.645)
+TCGA-PRAD	early	BRD-K20285085	fostamatinib	34	-0.166734	85	2	2.000	+0.878	0.9910	further than chance
+TCGA-PRAD	early	BRD-A81233518	glycopyrrolate	35	-0.185833	85	5	2.800	+3.218	1.0000	further than chance
+TCGA-PRAD	early	BRD-K35189033	levonorgestrel	36	-0.196691	85	1	2.000	-0.097	0.8701	not proximal
+TCGA-PRAD	early	BRD-K08806317	timolol	37	-0.205235	85	2	2.000	+0.340	0.8901	further than chance
+TCGA-PRAD	early	BRD-K78431006	crizotinib	38	-0.207361	85	2	2.000	+0.562	0.9461	further than chance
+TCGA-PRAD	early	BRD-K32318651	acyclovir	39	-0.209321	85	0	NA	NA	NA	no annotated target in the interactome
+TCGA-PRAD	early	BRD-K30649484	mafenide	40	-0.230223	85	3	3.000	+0.763	0.8931	further than chance
+TCGA-PRAD	early	BRD-K66175015	afatinib	41	-0.232314	85	3	1.667	+0.779	0.9700	further than chance
+TCGA-PRAD	early	BRD-K63630713	etacrynic-acid	42	-0.252466	85	2	2.000	-0.531	0.6044	not proximal
+TCGA-PRAD	early	BRD-K39915878	loxapine	43	-0.25653	85	31	2.548	+4.540	1.0000	further than chance
+TCGA-PRAD	early	BRD-K90027355	spironolactone	44	-0.264903	85	15	1.867	-1.859	0.0529	PROXIMAL (z < -1.645)
+TCGA-PRAD	early	BRD-A92537424	danazol	45	-0.298356	85	2	1.000	-2.197	0.0729	PROXIMAL (z < -1.645)
+TCGA-PRAD	early	BRD-A64977602	mirtazapine	46	-0.31858	85	5	2.600	+2.597	1.0000	further than chance
+TCGA-PRAD	early	BRD-K26521938	dinoprostone	47	-0.415549	85	9	2.778	+3.140	0.9990	further than chance
+TCGA-PRAD	early	BRD-K37270826	mifepristone	48	-0.44429	85	4	1.250	-2.208	0.0350	PROXIMAL (z < -1.645)
+TCGA-PRAD	early	BRD-K64994968	progesterone	49	-0.533006	85	7	2.286	+0.891	0.8991	further than chance
+TCGA-PRAD	late	BRD-K51143828	lurasidone	1	0.322484	85	6	2.500	+2.512	0.9990	further than chance
+TCGA-PRAD	late	BRD-K12502280	TG-101348	2	0.277559	85	5	1.200	-2.683	0.0140	PROXIMAL (z < -1.645)
+TCGA-PRAD	late	BRD-K13646352	midostaurin	3	0.250067	85	2	1.500	-0.766	0.4326	not proximal
+TCGA-PRAD	late	BRD-K53972329	ruxolitinib	4	0.248832	85	4	1.000	-2.861	0.0120	PROXIMAL (z < -1.645)
+TCGA-PRAD	late	BRD-K28731095	calcitriol	5	0.174278	85	1	1.000	-1.933	0.1189	PROXIMAL (z < -1.645)
+TCGA-PRAD	late	BRD-K78692225	leflunomide	6	0.152458	85	2	2.000	-0.227	0.6643	not proximal
+TCGA-PRAD	late	BRD-K37798499	etoposide	7	0.149223	85	2	2.000	-0.218	0.7153	not proximal
+TCGA-PRAD	late	BRD-K20285085	fostamatinib	8	0.138344	85	2	2.000	+0.849	0.9880	further than chance
+TCGA-PRAD	late	BRD-K66175015	afatinib	9	0.120171	85	3	1.667	+0.775	0.9640	further than chance
+TCGA-PRAD	late	BRD-A84481105	thioridazine	10	0.117848	85	11	2.364	+2.164	0.9860	further than chance
+TCGA-PRAD	late	BRD-K28307902	flutamide	11	0.112247	85	2	1.000	-2.648	0.0320	PROXIMAL (z < -1.645)
+TCGA-PRAD	late	BRD-K98521173	desoxycortone	12	0.110096	85	2	1.500	-1.033	0.3516	not proximal
+TCGA-PRAD	late	BRD-K85606544	neratinib	13	0.0898036	85	3	1.667	+0.793	0.9700	further than chance
+TCGA-PRAD	late	BRD-K35245662	ciclesonide	14	0.0867805	85	1	1.000	-1.382	0.3357	not proximal
+TCGA-PRAD	late	BRD-K49328571	dasatinib	15	0.0808113	85	16	1.625	-0.662	0.3327	not proximal
+TCGA-PRAD	late	BRD-A97437073	rosiglitazone	16	0.0669609	85	1	1.000	-1.367	0.3407	not proximal
+TCGA-PRAD	late	BRD-K00259736	colchicine	17	0.0660076	85	15	2.533	+1.052	0.8981	further than chance
+TCGA-PRAD	late	BRD-K60866521	idelalisib	18	0.0649583	85	4	2.000	+0.447	0.8501	further than chance
+TCGA-PRAD	late	BRD-K07265709	razoxane	19	0.0636696	85	2	2.000	-0.204	0.7053	not proximal
+TCGA-PRAD	late	BRD-A20126139	medrysone	20	0.0629141	85	1	1.000	-1.300	0.3666	not proximal
+TCGA-PRAD	late	BRD-A48430263	pioglitazone	21	0.0535289	85	1	1.000	-1.312	0.3526	not proximal
+TCGA-PRAD	late	BRD-K81418486	vorinostat	22	0.052107	85	9	1.778	-1.763	0.0629	PROXIMAL (z < -1.645)
+TCGA-PRAD	late	BRD-A70858459	estramustine	23	0.0486014	85	4	1.750	-0.871	0.3137	not proximal
+TCGA-PRAD	late	BRD-K11267252	alectinib	24	0.046129	85	2	2.000	+0.507	0.9351	further than chance
+TCGA-PRAD	late	BRD-K71289571	zafirlukast	25	0.0376175	85	2	2.500	+1.052	0.9590	further than chance
+TCGA-PRAD	late	BRD-A35588707	teniposide	26	0.033073	85	1	2.000	-0.082	0.8312	not proximal
+TCGA-PRAD	late	BRD-K73088654	floxuridine	27	0.0231603	85	0	NA	NA	NA	no annotated target in the interactome
+TCGA-PRAD	late	BRD-K88506063	KD-025	28	0.0186944	85	1	2.000	+0.396	0.9700	further than chance
+TCGA-PRAD	late	BRD-A87130939	masoprocol	29	0.0149884	85	1	2.000	-0.182	0.8202	not proximal
+TCGA-PRAD	late	BRD-K63630713	etacrynic-acid	30	0.00806638	85	2	2.000	-0.503	0.5814	not proximal
+TCGA-PRAD	late	BRD-K19034817	pacritinib	31	0.00589852	85	4	1.250	-2.090	0.0579	PROXIMAL (z < -1.645)
+TCGA-PRAD	late	BRD-K60585088	paricalcitol	32	-0.00248127	85	1	1.000	-2.082	0.1009	PROXIMAL (z < -1.645)
+TCGA-PRAD	late	BRD-K75649340	tioguanine	33	-0.00340732	85	0	NA	NA	NA	no annotated target in the interactome
+TCGA-PRAD	late	BRD-K56429665	calcipotriol	34	-0.0177768	85	1	1.000	-2.029	0.1169	PROXIMAL (z < -1.645)
+TCGA-PRAD	late	BRD-K79254416	decitabine	35	-0.031558	85	2	2.000	-0.225	0.7163	not proximal
+TCGA-PRAD	late	BRD-K92428153	mycophenolate-mofetil	36	-0.0353016	85	1	2.000	-0.977	0.3746	not proximal
+TCGA-PRAD	late	BRD-K93918653	quizartinib	37	-0.0371704	85	6	2.000	+1.178	0.9580	further than chance
+TCGA-PRAD	late	BRD-K55026842	azacitidine	38	-0.0387274	85	1	2.000	-0.118	0.8202	not proximal
+TCGA-PRAD	late	BRD-K49865102	PD-0325901	39	-0.0432718	85	1	2.000	+0.708	0.9860	further than chance
+TCGA-PRAD	late	BRD-K01188359	vinblastine	40	-0.0452798	85	6	2.500	+1.140	0.9351	further than chance
+TCGA-PRAD	late	BRD-K24844714	fluorouracil	41	-0.0548865	85	2	2.000	-1.398	0.1578	not proximal
+TCGA-PRAD	late	BRD-K42828737	sunitinib	42	-0.0875652	85	10	1.900	+0.879	0.8841	further than chance
+TCGA-PRAD	late	BRD-K93442924	voapaxar	43	-0.103349	85	1	1.000	-1.534	0.2697	not proximal
+TCGA-PRAD	late	BRD-K82216340	BRD-K82216340	44	-0.105285	85	2	1.500	-0.967	0.3037	not proximal
+TCGA-PRAD	late	BRD-K23984367	sorafenib	45	-0.10568	85	11	1.909	+1.089	0.9251	further than chance
+TCGA-PRAD	late	BRD-K51313569	palbociclib	46	-0.110955	85	2	1.500	-0.638	0.4825	not proximal
+TCGA-PRAD	late	BRD-K87737963	CYT-387	47	-0.114732	85	3	1.000	-2.568	0.0380	PROXIMAL (z < -1.645)
+TCGA-PRAD	late	BRD-A44780397	mifepristone	48	-0.134337	85	3	1.000	-2.522	0.0200	PROXIMAL (z < -1.645)
+TCGA-PRAD	late	BRD-K78431006	crizotinib	49	-0.149697	85	2	2.000	+0.585	0.9590	further than chance
+TCGA-PRAD	late	BRD-K97514127	vinorelbine	50	-0.154666	85	1	1.000	-2.301	0.0470	PROXIMAL (z < -1.645)
+TCGA-PRAD	late	BRD-K66788707	fludarabine	51	-0.155029	85	5	2.200	-0.263	0.5524	not proximal
+TCGA-PRAD	late	BRD-A50928468	norgestrel	52	-0.160438	85	0	NA	NA	NA	no annotated target in the interactome
+TCGA-PRAD	late	BRD-K75641298	metoclopramide	53	-0.169898	85	3	2.667	+2.638	1.0000	further than chance
+TCGA-PRAD	late	BRD-A13084692	troglitazone	54	-0.187248	85	2	2.500	+0.535	0.8801	further than chance
+TCGA-PRAD	late	BRD-K57169635	dacomitinib	55	-0.19304	85	3	1.667	+0.788	0.9730	further than chance
+TCGA-PRAD	late	BRD-K16730910	regorafenib	56	-0.216216	85	18	1.889	+1.199	0.9281	further than chance
+TCGA-PRAD	late	BRD-A05821830	docetaxel	57	-0.263855	85	1	1.000	-2.163	0.0509	PROXIMAL (z < -1.645)
+TCGA-PRAD	late	BRD-A23723433	paclitaxel	58	-0.281332	85	2	1.500	-1.554	0.1089	not proximal
+TCGA-PRAD	late	BRD-A76528577	vincristine	59	-0.286999	85	1	1.000	-2.127	0.0619	PROXIMAL (z < -1.645)
+TCGA-PRAD	late	BRD-K83153774	mirtazapine	60	-0.294675	85	5	2.600	+2.496	0.9980	further than chance
+TCGA-PRAD	late	BRD-A56359832	zileuton	61	-0.29689	85	1	2.000	-0.218	0.8162	not proximal
+TCGA-PRAD	late	BRD-A00758722	noretynodrel	62	-0.331042	85	1	2.000	-0.181	0.8482	not proximal
+TCGA-PRAD	late	BRD-K18910433	estradiol	63	-0.376851	85	5	1.800	-0.980	0.2597	not proximal
+TCGA-PRAD	late	BRD-K52080565	nandrolone	64	-0.395594	85	3	1.333	-2.538	0.0140	PROXIMAL (z < -1.645)
+TCGA-PRAD	late	BRD-K92073408	BRD-K92073408	65	-0.509332	85	1	2.000	-0.129	0.8511	not proximal
+TCGA-PRAD	late	BRD-A20243730	danazol	66	-0.527662	85	2	1.000	-2.153	0.0789	PROXIMAL (z < -1.645)
+TCGA-PRAD	late	BRD-K35189033	levonorgestrel	67	-0.557643	85	1	2.000	-0.162	0.8492	not proximal
+TCGA-READ	early	BRD-K49810818	sorafenib	1	0.58551	57	11	1.909	+0.117	0.6673	further than chance
+TCGA-READ	early	BRD-K49865102	PD-0325901	2	0.489632	57	1	1.000	-1.762	0.2178	PROXIMAL (z < -1.645)
+TCGA-READ	early	BRD-K56343971	vemurafenib	3	0.484448	57	2	1.500	-1.073	0.2977	not proximal
+TCGA-READ	early	BRD-K51313569	palbociclib	4	0.46394	57	2	1.500	-1.114	0.3237	not proximal
+TCGA-READ	early	BRD-K99964838	bosutinib	5	0.421126	57	19	1.895	-0.057	0.5884	not proximal
+TCGA-READ	early	BRD-K91263825	nortriptyline	6	0.396113	57	25	2.600	+2.941	0.9990	further than chance
+TCGA-READ	early	BRD-K19796430	sonidegib	7	0.379064	57	1	2.000	+0.438	0.9710	further than chance
+TCGA-READ	early	BRD-K57080016	selumetinib	8	0.366126	57	1	1.000	-1.825	0.2178	PROXIMAL (z < -1.645)
+TCGA-READ	early	BRD-M64432851	sunitinib	9	0.34202	57	10	1.900	+0.043	0.6174	further than chance
+TCGA-READ	early	BRD-K46137903	prednicarbate	10	0.309438	57	1	1.000	-1.652	0.2478	PROXIMAL (z < -1.645)
+TCGA-READ	early	BRD-K37991163	paroxetine	11	0.286938	57	8	2.625	+1.824	0.9810	further than chance
+TCGA-READ	early	BRD-K32318651	acyclovir	12	0.269558	57	0	NA	NA	NA	no annotated target in the interactome
+TCGA-READ	early	BRD-K53414658	tivozanib	13	0.257795	57	6	2.000	+0.649	0.8741	further than chance
+TCGA-READ	early	BRD-K85606544	neratinib	14	0.25255	57	3	2.000	+1.219	0.9351	further than chance
+TCGA-READ	early	BRD-K49328571	dasatinib	15	0.241696	57	16	2.000	+1.149	0.9151	further than chance
+TCGA-READ	early	BRD-K13646352	midostaurin	16	0.18728	57	2	2.000	+0.311	0.8791	further than chance
+TCGA-READ	early	BRD-A48430263	pioglitazone	17	0.162824	57	1	1.000	-1.710	0.2328	PROXIMAL (z < -1.645)
+TCGA-READ	early	BRD-K92428153	mycophenolate-mofetil	18	0.149549	57	1	2.000	-1.202	0.2747	not proximal
+TCGA-READ	early	BRD-A46335897	promethazine	19	0.14404	57	1	2.000	-0.188	0.8511	not proximal
+TCGA-READ	early	BRD-K71879491	tretinoin	20	0.112686	57	14	2.357	-0.066	0.5594	not proximal
+TCGA-READ	early	BRD-A65767837	hydrocortisone-acetate	21	0.0967161	57	1	1.000	-1.790	0.2158	PROXIMAL (z < -1.645)
+TCGA-READ	early	BRD-K12502280	TG-101348	22	0.0256916	57	5	1.400	-2.230	0.0380	PROXIMAL (z < -1.645)
+TCGA-READ	early	BRD-A84481105	thioridazine	23	-0.0528962	57	11	2.727	+3.786	0.9990	further than chance
+TCGA-READ	early	BRD-K16406336	methylene-blue	24	-0.0533022	57	0	NA	NA	NA	no annotated target in the interactome
+TCGA-READ	early	BRD-A35588707	teniposide	25	-0.0853011	57	1	2.000	-0.230	0.7772	not proximal
+TCGA-READ	early	BRD-K28143534	cyproheptadine	26	-0.116152	57	11	2.636	+2.984	0.9970	further than chance
+TCGA-READ	early	BRD-K78431006	crizotinib	27	-0.17416	57	2	1.500	-1.217	0.2478	not proximal
+TCGA-READ	early	BRD-K66175015	afatinib	28	-0.227467	57	3	2.000	+1.132	0.9181	further than chance
+TCGA-READ	early	BRD-A97437073	rosiglitazone	29	-0.257955	57	1	1.000	-1.817	0.2038	PROXIMAL (z < -1.645)
+TCGA-READ	early	BRD-K10995081	perphenazine	30	-0.394095	57	8	2.500	+2.026	0.9850	further than chance
+TCGA-READ	early	BRD-K89732114	trifluoperazine	31	-0.441416	57	9	2.667	+2.412	0.9950	further than chance
+TCGA-READ	early	BRD-K36927236	glibenclamide	32	-0.488686	57	7	2.286	-0.706	0.3377	not proximal
+TCGA-READ	late	BRD-K42805893	AZD-9291	1	0.966546	57	1	2.000	+1.845	1.0000	further than chance
+TCGA-READ	late	BRD-K19687926	lapatinib	2	0.777483	57	2	2.000	+1.053	0.9021	further than chance
+TCGA-READ	late	BRD-K70401845	erlotinib	3	0.707907	57	2	2.000	+0.749	0.9181	further than chance
+TCGA-READ	late	BRD-K85606544	neratinib	4	0.617369	57	3	2.000	+1.179	0.9371	further than chance
+TCGA-READ	late	BRD-K66175015	afatinib	5	0.425174	57	3	2.000	+1.165	0.9261	further than chance
+TCGA-READ	late	BRD-K27316855	calcitriol	6	0.370912	57	1	2.000	-0.131	0.8372	not proximal
+TCGA-READ	late	BRD-K12343256	trametinib	7	0.346408	57	2	1.500	-1.113	0.2977	not proximal
+TCGA-READ	late	BRD-K49865102	PD-0325901	8	0.320782	57	1	1.000	-1.704	0.2398	PROXIMAL (z < -1.645)
+TCGA-READ	late	BRD-K09951645	dabrafenib	9	0.269041	57	5	1.800	-1.112	0.2278	not proximal
+TCGA-READ	late	BRD-K12994359	valdecoxib	10	0.24589	57	2	3.000	+1.141	0.9560	further than chance
+TCGA-READ	late	BRD-A97437073	rosiglitazone	11	0.23387	57	1	1.000	-1.716	0.2278	PROXIMAL (z < -1.645)
+TCGA-READ	late	BRD-K82244583	MEK-162	12	0.224375	57	2	1.500	-1.066	0.2917	not proximal
+TCGA-READ	late	BRD-K57080016	selumetinib	13	0.199635	57	1	1.000	-1.784	0.2278	PROXIMAL (z < -1.645)
+TCGA-READ	late	BRD-K53414658	tivozanib	14	0.194776	57	6	2.000	+0.628	0.8781	further than chance
+TCGA-READ	late	BRD-K23984367	sorafenib	15	0.190489	57	11	1.909	+0.135	0.6883	further than chance
+TCGA-READ	late	BRD-K56343971	vemurafenib	16	0.189963	57	2	1.500	-1.023	0.3097	not proximal
+TCGA-READ	late	BRD-K51544265	cabozantinib	17	0.16454	57	3	1.667	-0.613	0.4366	not proximal
+TCGA-READ	late	BRD-A50033377	rivaroxaban	18	0.140923	57	1	3.000	+1.770	0.9970	further than chance
+TCGA-READ	late	BRD-K03390685	cobimetinib	19	0.120467	57	1	1.000	-1.722	0.2318	PROXIMAL (z < -1.645)
+TCGA-READ	late	BRD-K53737926	amitriptyline	20	0.117235	57	35	2.486	+2.948	0.9990	further than chance
+TCGA-READ	late	BRD-K49328571	dasatinib	21	0.0902997	57	16	2.000	+1.100	0.9001	further than chance
+TCGA-READ	late	BRD-K51313569	palbociclib	22	0.0669435	57	2	1.500	-1.080	0.3267	not proximal
+TCGA-READ	late	BRD-A84174393	meloxicam	23	0.0556476	57	2	3.000	+1.104	0.9600	further than chance
+TCGA-READ	late	BRD-K42098891	protriptyline	24	0.0533913	57	2	2.000	-1.016	0.3277	not proximal
+TCGA-READ	late	BRD-K55127134	fluphenazine	25	0.044885	57	8	2.625	+2.625	0.9960	further than chance
+TCGA-READ	late	BRD-K16730910	regorafenib	26	0.0379093	57	18	2.000	+0.928	0.8871	further than chance
+TCGA-READ	late	BRD-K86301799	dipyridamole	27	0.0365776	57	17	2.294	-1.837	0.0420	PROXIMAL (z < -1.645)
+TCGA-READ	late	BRD-K42828737	sunitinib	28	0.0362569	57	10	1.900	+0.000	0.6304	further than chance
+TCGA-READ	late	BRD-K89732114	trifluoperazine	29	0.032167	57	9	2.667	+2.459	0.9940	further than chance
+TCGA-READ	late	BRD-K63675182	triflupromazine	30	0.0318154	57	5	2.600	+2.081	0.9920	further than chance
+TCGA-READ	late	BRD-A84481105	thioridazine	31	0.0194609	57	11	2.727	+3.530	1.0000	further than chance
+TCGA-READ	late	BRD-A62525898	prednisone	32	-0.000658487	57	1	1.000	-1.600	0.2567	not proximal
+TCGA-READ	late	BRD-K73088654	floxuridine	33	-0.00529871	57	0	NA	NA	NA	no annotated target in the interactome
+TCGA-READ	late	BRD-K78431006	crizotinib	34	-0.0153998	57	2	1.500	-1.297	0.2228	not proximal
+TCGA-READ	late	BRD-K12502280	TG-101348	35	-0.021998	57	5	1.400	-2.354	0.0190	PROXIMAL (z < -1.645)
+TCGA-READ	late	BRD-A74667430	etodolac	36	-0.0442229	57	1	2.000	+0.022	0.8901	further than chance
+TCGA-READ	late	BRD-K16295392	atrasentan	37	-0.0556757	57	1	3.000	+1.697	0.9800	further than chance
+TCGA-READ	late	BRD-K87737963	CYT-387	38	-0.0871318	57	3	1.333	-1.809	0.0839	PROXIMAL (z < -1.645)
+TCGA-READ	late	BRD-K49350383	thioguanine	39	-0.0988757	57	1	2.000	-1.214	0.2637	not proximal
+TCGA-READ	late	BRD-A75172220	hydrocortisone	40	-0.0994604	57	1	1.000	-1.629	0.2557	not proximal
+TCGA-READ	late	BRD-K57169635	dacomitinib	41	-0.124001	57	3	2.000	+1.180	0.9401	further than chance
+TCGA-READ	late	BRD-K97963946	EMD-1214063	42	-0.131788	57	1	1.000	-1.661	0.1728	PROXIMAL (z < -1.645)
+TCGA-READ	late	BRD-K49075727	nintedanib	43	-0.135052	57	9	2.000	+0.820	0.8971	further than chance
+TCGA-READ	late	BRD-K93442924	voapaxar	44	-0.137423	57	1	2.000	+0.187	0.9131	further than chance
+TCGA-READ	late	BRD-K91263825	nortriptyline	45	-0.146613	57	25	2.600	+3.048	0.9990	further than chance
+TCGA-READ	late	BRD-K29968218	KX-2391	46	-0.152687	57	1	2.000	+1.825	1.0000	further than chance
+TCGA-READ	late	BRD-K13646352	midostaurin	47	-0.165205	57	2	2.000	+0.312	0.8801	further than chance
+TCGA-READ	late	BRD-K70464547	sertraline	48	-0.192269	57	1	2.000	-0.529	0.6603	not proximal
+TCGA-READ	late	BRD-K16406336	methylene-blue	49	-0.241691	57	0	NA	NA	NA	no annotated target in the interactome
+TCGA-READ	late	BRD-K88506063	KD-025	50	-0.29031	57	1	2.000	+0.185	0.9331	further than chance
+TCGA-SKCM	early	BRD-K03406345	azacitidine	1	0.334495	95	2	1.000	-2.436	0.0390	PROXIMAL (z < -1.645)
+TCGA-SKCM	early	BRD-A75144621	digoxin	2	0.308633	95	1	2.000	-0.105	0.8701	not proximal
+TCGA-SKCM	early	BRD-A35588707	teniposide	3	0.250583	95	1	2.000	+0.191	0.9041	further than chance
+TCGA-SKCM	early	BRD-A93236127	digitoxin	4	0.197147	95	1	2.000	-0.041	0.8801	not proximal
+TCGA-SKCM	early	BRD-A47598013	citalopram	5	0.191278	95	6	2.167	+0.248	0.7413	further than chance
+TCGA-SKCM	early	BRD-K13514097	everolimus	6	0.176413	95	1	2.000	+0.589	0.9980	further than chance
+TCGA-SKCM	early	BRD-K89732114	trifluoperazine	7	0.171376	95	9	2.222	+1.360	0.9620	further than chance
+TCGA-SKCM	early	BRD-A37780065	triamcinolone	8	0.164112	95	1	1.000	-1.019	0.4296	not proximal
+TCGA-SKCM	early	BRD-K64634304	tretinoin	9	0.147961	95	4	1.750	-1.312	0.1568	not proximal
+TCGA-SKCM	early	BRD-K37798499	etoposide	10	0.147716	95	2	2.000	-0.005	0.7852	not proximal
+TCGA-SKCM	early	BRD-A65767837	hydrocortisone-acetate	11	0.126724	95	1	1.000	-0.960	0.4615	not proximal
+TCGA-SKCM	early	BRD-K78431006	crizotinib	12	0.112819	95	2	1.500	-0.547	0.4925	not proximal
+TCGA-SKCM	early	BRD-A37432947	ipratropium	13	0.11075	95	4	2.750	+3.200	0.9990	further than chance
+TCGA-SKCM	early	BRD-K00603606	ticlopidine	14	0.0906094	95	1	3.000	+1.437	0.9920	further than chance
+TCGA-SKCM	early	BRD-A62025033	temsirolimus	15	0.0867323	95	1	2.000	+0.582	0.9980	further than chance
+TCGA-SKCM	early	BRD-K51313569	palbociclib	16	0.084548	95	2	1.500	-0.314	0.6274	not proximal
+TCGA-SKCM	early	BRD-A15297126	fluocinolone-acetonide	17	0.0807326	95	1	1.000	-0.999	0.4525	not proximal
+TCGA-SKCM	early	BRD-K37991163	paroxetine	18	0.0549579	95	8	2.625	+3.031	1.0000	further than chance
+TCGA-SKCM	early	BRD-A76528577	vincristine	19	0.0326459	95	1	1.000	-2.161	0.0699	PROXIMAL (z < -1.645)
+TCGA-SKCM	early	BRD-A66559694	naltrexone	20	0.0216774	95	3	1.667	-0.609	0.4166	not proximal
+TCGA-SKCM	early	BRD-K46137903	prednicarbate	21	0.00481141	95	1	1.000	-0.957	0.4715	not proximal
+TCGA-SKCM	early	BRD-A93424738	dexamethasone-acetate	22	-0.00753824	95	1	1.000	-0.916	0.4725	not proximal
+TCGA-SKCM	early	BRD-K56429665	calcipotriol	23	-0.0114042	95	1	2.000	+0.153	0.9231	further than chance
+TCGA-SKCM	early	BRD-K49865102	PD-0325901	24	-0.0146934	95	1	1.000	-1.014	0.4346	not proximal
+TCGA-SKCM	early	BRD-A84481105	thioridazine	25	-0.0351923	95	11	2.455	+3.508	1.0000	further than chance
+TCGA-SKCM	early	BRD-K49328571	dasatinib	26	-0.0360461	95	16	1.750	+0.956	0.8961	further than chance
+TCGA-SKCM	early	BRD-A23770159	sirolimus	27	-0.0451869	95	2	2.000	-0.098	0.6993	not proximal
+TCGA-SKCM	early	BRD-K57080016	selumetinib	28	-0.0512682	95	1	1.000	-1.016	0.4356	not proximal
+TCGA-SKCM	early	BRD-K56343971	vemurafenib	29	-0.0576598	95	2	1.000	-1.718	0.1479	PROXIMAL (z < -1.645)
+TCGA-SKCM	early	BRD-K02113016	olaparib	30	-0.07453	95	2	2.500	+0.782	0.9111	further than chance
+TCGA-SKCM	early	BRD-K09951645	dabrafenib	31	-0.0866603	95	5	1.600	-1.051	0.2378	not proximal
+TCGA-SKCM	early	BRD-K93918653	quizartinib	32	-0.205593	95	6	1.333	-1.372	0.1618	not proximal
+TCGA-SKCM	early	BRD-K74514084	pazopanib	33	-0.214151	95	12	1.667	-0.298	0.4785	not proximal
+TCGA-SKCM	early	BRD-K72238567	fludarabine	34	-0.302108	95	1	2.000	-0.238	0.7852	not proximal
+TCGA-SKCM	early	BRD-K53414658	tivozanib	35	-0.322356	95	6	1.667	+0.115	0.6653	further than chance
+TCGA-SKCM	early	BRD-K23984367	sorafenib	36	-0.397132	95	11	1.455	-1.110	0.2098	not proximal
+TCGA-SKCM	late	BRD-A97437073	rosiglitazone	1	0.206442	95	1	1.000	-0.988	0.4595	not proximal
+TCGA-SKCM	late	BRD-A48430263	pioglitazone	2	0.184097	95	1	1.000	-0.918	0.4725	not proximal
+TCGA-SKCM	late	BRD-A35588707	teniposide	3	0.179722	95	1	2.000	+0.198	0.8971	further than chance
+TCGA-SKCM	late	BRD-A65767837	hydrocortisone-acetate	4	0.169097	95	1	1.000	-0.991	0.4565	not proximal
+TCGA-SKCM	late	BRD-A08545410	doxycycline	5	0.141597	95	1	3.000	+0.792	0.9500	further than chance
+TCGA-SKCM	late	BRD-K13514097	everolimus	6	0.128814	95	1	2.000	+0.581	0.9980	further than chance
+TCGA-SKCM	late	BRD-K01188359	vinblastine	7	0.0881197	95	6	2.333	+0.678	0.8541	further than chance
+TCGA-SKCM	late	BRD-K49865102	PD-0325901	8	0.085732	95	1	1.000	-1.031	0.4236	not proximal
+TCGA-SKCM	late	BRD-A13084692	troglitazone	9	0.0810694	95	2	2.500	+0.755	0.9211	further than chance
+TCGA-SKCM	late	BRD-A94756469	digoxin	10	0.0796012	95	1	2.000	-0.062	0.8891	not proximal
+TCGA-SKCM	late	BRD-K73088654	floxuridine	11	0.0470469	95	0	NA	NA	NA	no annotated target in the interactome
+TCGA-SKCM	late	BRD-A62025033	temsirolimus	12	0.044201	95	1	2.000	+0.617	1.0000	further than chance
+TCGA-SKCM	late	BRD-K03390685	cobimetinib	13	0.0416975	95	1	1.000	-0.949	0.4615	not proximal
+TCGA-SKCM	late	BRD-K56343971	vemurafenib	14	0.0414698	95	2	1.000	-1.634	0.1558	not proximal
+TCGA-SKCM	late	BRD-K62391742	GDC-0199	15	0.0312931	95	1	1.000	-0.980	0.4555	not proximal
+TCGA-SKCM	late	BRD-K19416115	sitagliptin	16	0.0193248	95	1	2.000	+0.559	0.9830	further than chance
+TCGA-SKCM	late	BRD-K22149900	ceritinib	17	0.0162772	95	4	1.750	+0.007	0.6683	further than chance
+TCGA-SKCM	late	BRD-K56429665	calcipotriol	18	0.00538336	95	1	2.000	+0.278	0.9411	further than chance
+TCGA-SKCM	late	BRD-K51544265	cabozantinib	19	0.00393374	95	3	1.333	-0.795	0.3876	not proximal
+TCGA-SKCM	late	BRD-K09951645	dabrafenib	20	-0.00588393	95	5	1.600	-1.011	0.2627	not proximal
+TCGA-SKCM	late	BRD-K55026842	azacitidine	21	-0.00831635	95	1	0.000	-3.232	0.0110	PROXIMAL (z < -1.645)
+TCGA-SKCM	late	BRD-A77824596	fluocinolone-acetonide	22	-0.0195317	95	1	1.000	-1.011	0.4386	not proximal
+TCGA-SKCM	late	BRD-A05821830	docetaxel	23	-0.0270235	95	1	1.000	-2.111	0.0759	PROXIMAL (z < -1.645)
+TCGA-SKCM	late	BRD-K82244583	MEK-162	24	-0.0504026	95	2	1.000	-1.676	0.1459	PROXIMAL (z < -1.645)
+TCGA-SKCM	late	BRD-K11267252	alectinib	25	-0.0551175	95	2	1.500	-0.540	0.4815	not proximal
+TCGA-SKCM	late	BRD-K42828737	sunitinib	26	-0.0565392	95	10	1.400	-1.522	0.1089	not proximal
+TCGA-SKCM	late	BRD-K89732114	trifluoperazine	27	-0.0678493	95	9	2.222	+1.354	0.9520	further than chance
+TCGA-SKCM	late	BRD-K13646352	midostaurin	28	-0.0708097	95	2	1.000	-1.614	0.1578	not proximal
+TCGA-SKCM	late	BRD-K19034817	pacritinib	29	-0.070826	95	4	1.000	-2.646	0.0160	PROXIMAL (z < -1.645)
+TCGA-SKCM	late	BRD-K06858286	cabazitaxel	30	-0.0847909	95	0	NA	NA	NA	no annotated target in the interactome
+TCGA-SKCM	late	BRD-K12343256	trametinib	31	-0.0896628	95	2	1.000	-1.744	0.1279	PROXIMAL (z < -1.645)
+TCGA-SKCM	late	BRD-K00259736	colchicine	32	-0.104475	95	15	2.533	+1.471	0.9461	further than chance
+TCGA-SKCM	late	BRD-K68867920	quetiapine	33	-0.108387	95	27	2.593	+6.008	1.0000	further than chance
+TCGA-SKCM	late	BRD-K48812570	macitentan	34	-0.109144	95	2	2.000	+0.310	0.8971	further than chance
+TCGA-SKCM	late	BRD-K57080016	selumetinib	35	-0.112163	95	1	1.000	-1.014	0.4366	not proximal
+TCGA-SKCM	late	BRD-K32744045	disulfiram	36	-0.1242	95	1	2.000	-0.300	0.7852	not proximal
+TCGA-SKCM	late	BRD-K35245662	ciclesonide	37	-0.130403	95	1	1.000	-0.969	0.4436	not proximal
+TCGA-SKCM	late	BRD-K02113016	olaparib	38	-0.132099	95	2	2.500	+0.776	0.9201	further than chance
+TCGA-SKCM	late	BRD-A28746609	paclitaxel	39	-0.132953	95	2	1.500	-1.462	0.1449	not proximal
+TCGA-SKCM	late	BRD-A84481105	thioridazine	40	-0.137823	95	11	2.455	+3.375	0.9990	further than chance
+TCGA-SKCM	late	BRD-K53414658	tivozanib	41	-0.138886	95	6	1.667	+0.149	0.7013	further than chance
+TCGA-SKCM	late	BRD-K03601870	ixabepilone	42	-0.142011	95	1	1.000	-2.276	0.0619	PROXIMAL (z < -1.645)
+TCGA-SKCM	late	BRD-K78431006	crizotinib	43	-0.151831	95	2	1.500	-0.660	0.4605	not proximal
+TCGA-SKCM	late	BRD-K62200014	anagrelide	44	-0.167533	95	1	2.000	-0.468	0.6773	not proximal
+TCGA-SKCM	late	BRD-K49328571	dasatinib	45	-0.175851	95	16	1.750	+0.923	0.8951	further than chance
+TCGA-SKCM	late	BRD-K95142244	talazoparib	46	-0.187981	95	1	3.000	+0.341	0.8701	further than chance
+TCGA-SKCM	late	BRD-A79768653	sirolimus	47	-0.194151	95	2	2.000	-0.182	0.6803	not proximal
+TCGA-SKCM	late	BRD-K51313569	palbociclib	48	-0.196201	95	2	1.500	-0.304	0.6154	not proximal
+TCGA-SKCM	late	BRD-K99964838	bosutinib	49	-0.217205	95	19	1.684	-0.016	0.5924	not proximal
+TCGA-SKCM	late	BRD-K16730910	regorafenib	50	-0.224755	95	18	1.611	-0.342	0.4416	not proximal
+TCGA-SKCM	late	BRD-K37798499	etoposide	51	-0.244303	95	2	2.000	+0.050	0.7892	further than chance
+TCGA-SKCM	late	BRD-K74514084	pazopanib	52	-0.249446	95	12	1.667	-0.341	0.4725	not proximal
+TCGA-SKCM	late	BRD-A70858459	estramustine	53	-0.257365	95	4	1.750	-0.544	0.4306	not proximal
+TCGA-SKCM	late	BRD-K77625799	vandetanib	54	-0.257617	95	26	1.846	+0.946	0.8751	further than chance
+TCGA-SKCM	late	BRD-K87737963	CYT-387	55	-0.288554	95	3	1.000	-2.343	0.0490	PROXIMAL (z < -1.645)
+TCGA-SKCM	late	BRD-K23984367	sorafenib	56	-0.327712	95	11	1.455	-1.136	0.1928	not proximal
+TCGA-SKCM	late	BRD-K33622447	LY-2835219	57	-0.44987	95	2	1.500	-0.310	0.6054	not proximal
+TCGA-STAD	early	BRD-A35588707	teniposide	1	0.475615	74	1	2.000	-0.199	0.8112	not proximal
+TCGA-STAD	early	BRD-K53414658	tivozanib	2	0.251164	74	6	1.667	-0.473	0.4515	not proximal
+TCGA-STAD	early	BRD-K06980535	promazine	3	0.175329	74	15	2.467	+2.654	0.9920	further than chance
+TCGA-STAD	early	BRD-K81418486	vorinostat	4	0.1656	74	9	1.778	-1.863	0.0509	PROXIMAL (z < -1.645)
+TCGA-STAD	early	BRD-A26711594	nicardipine	5	-0.0480721	74	1	3.000	+1.660	0.9940	further than chance
+TCGA-STAD	early	BRD-K16406336	methylene-blue	6	-0.219954	74	0	NA	NA	NA	no annotated target in the interactome
+TCGA-STAD	early	BRD-K85606544	neratinib	7	-0.249495	74	3	1.667	+1.311	0.9870	further than chance
+TCGA-UCS	late	BRD-K66175015	afatinib	1	0.836712	60	3	2.000	+1.973	0.9920	further than chance
+UCEC-EEC	late	BRD-K66175015	afatinib	1	0.581857	140	3	1.333	+0.033	0.7443	further than chance
+UCEC-SER	late	BRD-K42805893	AZD-9291	1	0.721396	137	1	1.000	-0.176	0.9700	not proximal
+UCEC-SER	late	BRD-K66175015	afatinib	2	0.518207	137	3	1.667	+1.149	0.9840	further than chance
+BLCA-basal-squamous-like	late	BRD-K42805893	AZD-9291	1	0.674528	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K49810818	sorafenib	1	0.565239	0	11	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K49865102	PD-0325901	2	0.478743	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K56343971	vemurafenib	3	0.450409	0	2	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K51313569	palbociclib	4	0.423246	0	2	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K99964838	bosutinib	5	0.423002	0	19	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K91263825	nortriptyline	6	0.384451	0	25	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K19796430	sonidegib	7	0.364713	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-M64432851	sunitinib	8	0.343273	0	10	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K57080016	selumetinib	9	0.33866	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K46137903	prednicarbate	10	0.314118	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K37991163	paroxetine	11	0.270984	0	8	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K32318651	acyclovir	12	0.260772	0	0	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K53414658	tivozanib	13	0.239181	0	6	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K85606544	neratinib	14	0.235907	0	3	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K11129031	gemfibrozil	15	0.226875	0	3	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K49328571	dasatinib	16	0.21071	0	16	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K13646352	midostaurin	17	0.171154	0	2	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K92428153	mycophenolate-mofetil	18	0.165811	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-A48430263	pioglitazone	19	0.137519	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-A46335897	promethazine	20	0.135313	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K71879491	tretinoin	21	0.121517	0	14	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-A65767837	hydrocortisone-acetate	22	0.0859327	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K12502280	TG-101348	23	0.0271428	0	5	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K01292756	pimozide	24	-0.0438732	0	10	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-A84481105	thioridazine	25	-0.0532407	0	11	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K16406336	methylene-blue	26	-0.0692921	0	0	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K28143534	cyproheptadine	27	-0.0715189	0	11	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-A35588707	teniposide	28	-0.0926768	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K78431006	crizotinib	29	-0.143122	0	2	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K89997465	BRD-K89997465	30	-0.16687	0	27	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K66175015	afatinib	31	-0.218101	0	3	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-A97437073	rosiglitazone	32	-0.263879	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K10995081	perphenazine	33	-0.375503	0	8	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K89732114	trifluoperazine	34	-0.439501	0	9	NA	NA	NA	no disease module
+COAD-CIN-like	early	BRD-K36927236	glibenclamide	35	-0.471554	0	7	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K42805893	AZD-9291	1	0.951778	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K19687926	lapatinib	2	0.755972	0	2	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K70401845	erlotinib	3	0.732874	0	2	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K85606544	neratinib	4	0.637214	0	3	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K66175015	afatinib	5	0.472584	0	3	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K12343256	trametinib	6	0.35377	0	2	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K49865102	PD-0325901	7	0.31606	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K27316855	calcitriol	8	0.310382	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K09951645	dabrafenib	9	0.262609	0	5	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-A97437073	rosiglitazone	10	0.237928	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K82244583	MEK-162	11	0.211352	0	2	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K12994359	valdecoxib	12	0.202078	0	2	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K57080016	selumetinib	13	0.197527	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K56343971	vemurafenib	14	0.185019	0	2	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K53414658	tivozanib	15	0.17011	0	6	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K23984367	sorafenib	16	0.167862	0	11	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K51544265	cabozantinib	17	0.149961	0	3	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-A50033377	rivaroxaban	18	0.138687	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K53737926	amitriptyline	19	0.127314	0	35	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K03390685	cobimetinib	20	0.103505	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K93754473	tamoxifen	21	0.0864811	0	11	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K49328571	dasatinib	22	0.0795849	0	16	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K55127134	fluphenazine	23	0.0540665	0	8	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K51313569	palbociclib	24	0.0531673	0	2	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K16730910	regorafenib	25	0.0459501	0	18	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K42098891	protriptyline	26	0.0430469	0	2	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-A84481105	thioridazine	27	0.0396711	0	11	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-A84174393	meloxicam	28	0.0370732	0	2	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K86301799	dipyridamole	29	0.0297178	0	17	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K89732114	trifluoperazine	30	0.027129	0	9	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K42828737	sunitinib	31	0.0223088	0	10	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K01292756	pimozide	32	0.0214577	0	10	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K06980535	promazine	33	0.00633071	0	15	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K63675182	triflupromazine	34	0.00585026	0	5	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K73088654	floxuridine	35	-0.00531404	0	0	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K78431006	crizotinib	36	-0.0139784	0	2	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K12502280	TG-101348	37	-0.0150428	0	5	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-A62525898	prednisone	38	-0.0294776	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-A74667430	etodolac	39	-0.0367473	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K16295392	atrasentan	40	-0.0898313	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K49350383	thioguanine	41	-0.0914971	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K87737963	CYT-387	42	-0.106894	0	3	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K57169635	dacomitinib	43	-0.107111	0	3	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K97963946	EMD-1214063	44	-0.112568	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-A75172220	hydrocortisone	45	-0.118429	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K49075727	nintedanib	46	-0.132863	0	9	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K93442924	voapaxar	47	-0.142893	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K13646352	midostaurin	48	-0.15574	0	2	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K29968218	KX-2391	49	-0.163307	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K91263825	nortriptyline	50	-0.167797	0	25	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K70464547	sertraline	51	-0.200094	0	1	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K16406336	methylene-blue	52	-0.229946	0	0	NA	NA	NA	no disease module
+COAD-CIN-like	late	BRD-K88506063	KD-025	53	-0.235512	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K56343971	vemurafenib	1	0.737261	0	2	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K49810818	sorafenib	2	0.725189	0	11	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K51313569	palbociclib	3	0.630965	0	2	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K49865102	PD-0325901	4	0.579549	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K32318651	acyclovir	5	0.471772	0	0	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K57080016	selumetinib	6	0.460665	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-M64432851	sunitinib	7	0.440946	0	10	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K46137903	prednicarbate	8	0.44053	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K49328571	dasatinib	9	0.437313	0	16	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K99964838	bosutinib	10	0.398938	0	19	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K85606544	neratinib	11	0.180761	0	3	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K53414658	tivozanib	12	0.172159	0	6	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K13646352	midostaurin	13	0.152198	0	2	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-A65767837	hydrocortisone-acetate	14	0.149082	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-A46335897	promethazine	15	0.121155	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K92428153	mycophenolate-mofetil	16	0.115708	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-A48430263	pioglitazone	17	0.113478	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K88560311	rucaparib	18	0.100043	0	2	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K12502280	TG-101348	19	0.0703493	0	5	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K71879491	tretinoin	20	0.0550275	0	14	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K01292756	pimozide	21	0.0328414	0	10	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-A84481105	thioridazine	22	-0.025374	0	11	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-A35588707	teniposide	23	-0.0710403	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K16406336	methylene-blue	24	-0.0946571	0	0	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K78431006	crizotinib	25	-0.144869	0	2	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K89997465	BRD-K89997465	26	-0.219457	0	27	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K66175015	afatinib	27	-0.239733	0	3	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K28143534	cyproheptadine	28	-0.247323	0	11	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K89732114	trifluoperazine	29	-0.342467	0	9	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-A97437073	rosiglitazone	30	-0.356783	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K53972329	ruxolitinib	31	-0.404824	0	4	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K26657438	imiquimod	32	-0.610601	0	2	NA	NA	NA	no disease module
+COAD-MSI-like	early	BRD-K36927236	glibenclamide	33	-0.70293	0	7	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K42805893	AZD-9291	1	1.20999	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K19687926	lapatinib	2	1.02793	0	2	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K12343256	trametinib	3	0.603822	0	2	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K49865102	PD-0325901	4	0.567201	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K82244583	MEK-162	5	0.441545	0	2	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K09951645	dabrafenib	6	0.421478	0	5	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K70401845	erlotinib	7	0.390626	0	2	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K57080016	selumetinib	8	0.370176	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K56343971	vemurafenib	9	0.319939	0	2	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K27316855	calcitriol	10	0.281418	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K53414658	tivozanib	11	0.257063	0	6	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K51544265	cabozantinib	12	0.251749	0	3	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K03390685	cobimetinib	13	0.244912	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K16730910	regorafenib	14	0.242871	0	18	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K12994359	valdecoxib	15	0.227517	0	2	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K23984367	sorafenib	16	0.207314	0	11	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K49328571	dasatinib	17	0.204964	0	16	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-A97437073	rosiglitazone	18	0.204884	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K06980535	promazine	19	0.17468	0	15	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K42828737	sunitinib	20	0.169183	0	10	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K66175015	afatinib	21	0.156819	0	3	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K85606544	neratinib	22	0.130187	0	3	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K51313569	palbociclib	23	0.117158	0	2	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-A84481105	thioridazine	24	0.0984458	0	11	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K86301799	dipyridamole	25	0.0979067	0	17	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K01292756	pimozide	26	0.0788336	0	10	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K89732114	trifluoperazine	27	0.0461321	0	9	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-A62525898	prednisone	28	0.0431088	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K78431006	crizotinib	29	-0.00626824	0	2	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K12502280	TG-101348	30	-0.0271932	0	5	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-A74667430	etodolac	31	-0.0341169	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K49350383	thioguanine	32	-0.0348119	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K53972329	ruxolitinib	33	-0.0609002	0	4	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K16295392	atrasentan	34	-0.0711999	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-A84174393	meloxicam	35	-0.0798675	0	2	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-A75172220	hydrocortisone	36	-0.158217	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K73088654	floxuridine	37	-0.169253	0	0	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K57169635	dacomitinib	38	-0.203274	0	3	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K93442924	voapaxar	39	-0.204433	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K97963946	EMD-1214063	40	-0.205144	0	1	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K49075727	nintedanib	41	-0.207878	0	9	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K87737963	CYT-387	42	-0.213544	0	3	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K13646352	midostaurin	43	-0.307481	0	2	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K16406336	methylene-blue	44	-0.316707	0	0	NA	NA	NA	no disease module
+COAD-MSI-like	late	BRD-K88506063	KD-025	45	-0.402522	0	1	NA	NA	NA	no disease module
+LGG-noncodel-LGr2	late	BRD-K42805893	AZD-9291	1	0.242162	0	1	NA	NA	NA	no disease module
+LGG-noncodel-LGr3	late	BRD-K42805893	AZD-9291	1	0.21249	0	1	NA	NA	NA	no disease module
+PHEO-kinase-signaling	late	BRD-K17743125	belinostat	1	0.112423	0	11	NA	NA	NA	no disease module
+PHEO-kinase-signaling	late	BRD-K81418486	vorinostat	2	-0.066006	0	9	NA	NA	NA	no disease module
+PHEO-pseudohypoxia-Wnt	late	BRD-K17743125	belinostat	1	0.241476	0	11	NA	NA	NA	no disease module
+PHEO-pseudohypoxia-Wnt	late	BRD-K81418486	vorinostat	2	-0.0686252	0	9	NA	NA	NA	no disease module

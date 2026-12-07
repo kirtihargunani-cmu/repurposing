@@ -1,0 +1,20 @@
+{
+ "interactome": "/home/kirti/projects/repurposing/data/raw/omnipath/omnipath_raw.tsv.gz",
+ "n_nodes": 8723,
+ "nes_cutoff": 2.0,
+ "n_random": 1000,
+ "seed": 20261207,
+ "n_ranked_rows": 1497,
+ "n_scored": 1281,
+ "n_unscored_no_target": 43,
+ "n_unscored_no_module": 173,
+ "median_z": -0.218,
+ "n_proximal": 146,
+ "pct_proximal": 11.4,
+ "n_units_top5_more_proximal": 10,
+ "n_units_compared": 25,
+ "median_top5_minus_rest_z": 0.023,
+ "median_spearman_rank_vs_z": -0.001,
+ "reading": "z < -1.645 is Guney's criterion for a proximal drug-disease pair. A negative difference in the per-unit table means the transcriptionally top-ranked drugs are ALSO closer in the network - independent corroboration. A value near zero means the two lines of evidence are unrelated, which is informative either way: it says the ranking is not merely recovering network topology.",
+ "limitation": "OmniPath is signalling-curated and smaller than the interactome Guney et al. used; distances are correspondingly inflated and differences compressed. The disease module is the pipeline's own dysregulated-TF set, not a literature disease-gene list, so this tests proximity to that definition of the disease."
+}

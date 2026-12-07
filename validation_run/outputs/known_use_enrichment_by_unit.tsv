@@ -1,0 +1,54 @@
+unit	window	n_drugs	n_known_use	AUROC	EF10	BEDROC	verdict
+BLCA-basal-squamous-like	late	1	0	NA	NA	NA	underpowered
+BRCA-Basal	early	42	4	0.5329	0.000	5.7814	ranks known uses above chance
+BRCA-Basal	late	62	9	0.5409	0.000	0.7142	ranks known uses above chance
+BRCA-Her2	early	56	13	0.6386	2.154	12.5321	ranks known uses above chance
+BRCA-Her2	late	77	20	0.7298	2.406	6.8380	ranks known uses above chance
+BRCA-LumA	early	47	12	0.5857	0.783	6.4744	ranks known uses above chance
+BRCA-LumA	late	67	17	0.5012	1.689	7.4931	ranks known uses above chance
+BRCA-LumB	early	55	12	0.6415	2.292	10.1788	ranks known uses above chance
+BRCA-LumB	late	69	17	0.6719	1.160	5.9602	ranks known uses above chance
+CESC-AD	early	6	0	NA	NA	NA	underpowered
+CESC-AD	late	36	0	NA	NA	NA	underpowered
+CESC-SCC	early	5	0	NA	NA	NA	underpowered
+CESC-SCC	late	36	0	NA	NA	NA	underpowered
+COAD-CIN-like	early	35	0	NA	NA	NA	underpowered
+COAD-CIN-like	late	53	0	NA	NA	NA	underpowered
+COAD-MSI-like	early	33	0	NA	NA	NA	underpowered
+COAD-MSI-like	late	45	0	NA	NA	NA	underpowered
+ESCA-AD	early	4	0	NA	NA	NA	underpowered
+ESCA-SCC	early	4	0	NA	NA	NA	underpowered
+LGG-IDHmut-codel	late	1	0	NA	NA	NA	underpowered
+LGG-IDHmut-noncodel	late	1	0	NA	NA	NA	underpowered
+LGG-IDHwt	late	1	0	NA	NA	NA	underpowered
+LGG-noncodel-LGr2	late	1	0	NA	NA	NA	underpowered
+LGG-noncodel-LGr3	late	1	0	NA	NA	NA	underpowered
+PCPG-PGL	late	2	0	NA	NA	NA	underpowered
+PCPG-PHEO	late	2	0	NA	NA	NA	underpowered
+PHEO-kinase-signaling	late	2	0	NA	NA	NA	underpowered
+PHEO-pseudohypoxia-Wnt	late	2	0	NA	NA	NA	underpowered
+TARGET-NBL	late	3	0	NA	NA	NA	underpowered
+TCGA-BLCA	late	1	0	NA	NA	NA	underpowered
+TCGA-COAD	early	34	0	NA	NA	NA	underpowered
+TCGA-COAD	late	51	6	0.4963	1.700	9.7160	ranks known uses below chance
+TCGA-GBM	late	1	0	NA	NA	NA	underpowered
+TCGA-LIHC	early	18	1	NA	NA	NA	underpowered
+TCGA-LIHC	late	15	2	0.5769	0.000	0.0525	ranks known uses above chance
+TCGA-LUAD	early	72	12	0.4764	0.857	9.1311	ranks known uses below chance
+TCGA-LUAD	late	66	15	0.5085	0.629	5.5245	ranks known uses above chance
+TCGA-LUSC	early	73	4	0.5036	0.000	5.9379	ranks known uses above chance
+TCGA-LUSC	late	73	4	0.3333	2.607	40.4045	ranks known uses below chance
+TCGA-OV	early	3	0	NA	NA	NA	underpowered
+TCGA-OV	late	2	0	NA	NA	NA	underpowered
+TCGA-PAAD	early	4	0	NA	NA	NA	underpowered
+TCGA-PAAD	late	33	1	NA	NA	NA	underpowered
+TCGA-PRAD	early	49	4	0.6944	2.450	40.7769	ranks known uses above chance
+TCGA-PRAD	late	67	12	0.5409	1.595	4.2893	ranks known uses above chance
+TCGA-READ	early	32	0	NA	NA	NA	underpowered
+TCGA-READ	late	50	6	0.4735	1.667	9.3705	ranks known uses below chance
+TCGA-SKCM	early	36	5	0.0774	0.000	0.0000	ranks known uses below chance
+TCGA-SKCM	late	57	9	0.5509	0.000	1.6903	ranks known uses above chance
+TCGA-STAD	early	7	0	NA	NA	NA	underpowered
+TCGA-UCS	late	1	0	NA	NA	NA	underpowered
+UCEC-EEC	late	1	0	NA	NA	NA	underpowered
+UCEC-SER	late	2	0	NA	NA	NA	underpowered

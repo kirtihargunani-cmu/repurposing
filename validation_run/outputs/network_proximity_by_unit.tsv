@@ -1,0 +1,45 @@
+unit	window	n_scored	mean_z_top5	mean_z_rest	difference	spearman_rank_vs_z	verdict
+BRCA-Basal	early	42	+0.248	-0.267	+0.515	-0.226	no proximity advantage for the top-5
+BRCA-Basal	late	60	+0.009	-0.398	+0.407	-0.019	no proximity advantage for the top-5
+BRCA-Her2	early	55	-0.007	-0.010	+0.003	+0.023	no proximity advantage for the top-5
+BRCA-Her2	late	75	-0.211	-0.233	+0.023	+0.191	no proximity advantage for the top-5
+BRCA-LumA	early	47	-1.065	-0.115	-0.950	+0.051	top-5 is more proximal than the rest
+BRCA-LumA	late	66	-0.434	-0.506	+0.072	-0.070	no proximity advantage for the top-5
+BRCA-LumB	early	55	+0.068	+0.021	+0.046	+0.028	no proximity advantage for the top-5
+BRCA-LumB	late	69	+0.180	-0.240	+0.420	-0.159	no proximity advantage for the top-5
+CESC-AD	early	5	NA	NA	NA	NA	underpowered
+CESC-AD	late	34	-0.134	-0.459	+0.325	-0.169	no proximity advantage for the top-5
+CESC-SCC	early	4	NA	NA	NA	NA	underpowered
+CESC-SCC	late	31	-1.290	-1.012	-0.278	-0.529	top-5 is more proximal than the rest
+ESCA-AD	early	3	NA	NA	NA	NA	underpowered
+ESCA-SCC	early	3	NA	NA	NA	NA	underpowered
+LGG-IDHmut-codel	late	1	NA	NA	NA	NA	underpowered
+LGG-IDHmut-noncodel	late	1	NA	NA	NA	NA	underpowered
+LGG-IDHwt	late	1	NA	NA	NA	NA	underpowered
+PCPG-PGL	late	2	NA	NA	NA	NA	underpowered
+PCPG-PHEO	late	2	NA	NA	NA	NA	underpowered
+TARGET-NBL	late	3	NA	NA	NA	NA	underpowered
+TCGA-BLCA	late	1	NA	NA	NA	NA	underpowered
+TCGA-COAD	early	32	-0.214	+0.316	-0.530	-0.008	top-5 is more proximal than the rest
+TCGA-COAD	late	49	+0.048	+0.225	-0.177	-0.083	top-5 is more proximal than the rest
+TCGA-GBM	late	1	NA	NA	NA	NA	underpowered
+TCGA-LIHC	early	17	-0.115	-0.134	+0.019	+0.061	no proximity advantage for the top-5
+TCGA-LIHC	late	15	-0.323	-0.839	+0.516	-0.411	no proximity advantage for the top-5
+TCGA-LUAD	early	70	-0.777	-0.286	-0.492	+0.102	top-5 is more proximal than the rest
+TCGA-LUAD	late	64	-0.682	-0.708	+0.026	+0.105	no proximity advantage for the top-5
+TCGA-LUSC	early	71	+0.514	+0.008	+0.506	-0.006	no proximity advantage for the top-5
+TCGA-LUSC	late	71	+0.033	-0.304	+0.336	+0.033	no proximity advantage for the top-5
+TCGA-OV	early	3	NA	NA	NA	NA	underpowered
+TCGA-OV	late	2	NA	NA	NA	NA	underpowered
+TCGA-PAAD	early	4	NA	NA	NA	NA	underpowered
+TCGA-PAAD	late	32	-0.348	-0.131	-0.217	-0.034	top-5 is more proximal than the rest
+TCGA-PRAD	early	47	+0.236	-0.222	+0.458	+0.188	no proximity advantage for the top-5
+TCGA-PRAD	late	64	-1.146	-0.414	-0.733	-0.001	top-5 is more proximal than the rest
+TCGA-READ	early	30	-0.778	+0.251	-1.029	+0.103	top-5 is more proximal than the rest
+TCGA-READ	late	48	+1.198	+0.040	+1.158	+0.012	no proximity advantage for the top-5
+TCGA-SKCM	early	36	-0.429	-0.065	-0.364	-0.160	top-5 is more proximal than the rest
+TCGA-SKCM	late	55	-0.381	-0.321	-0.060	+0.016	top-5 is more proximal than the rest
+TCGA-STAD	early	6	NA	NA	NA	NA	underpowered
+TCGA-UCS	late	1	NA	NA	NA	NA	underpowered
+UCEC-EEC	late	1	NA	NA	NA	NA	underpowered
+UCEC-SER	late	2	NA	NA	NA	NA	underpowered
