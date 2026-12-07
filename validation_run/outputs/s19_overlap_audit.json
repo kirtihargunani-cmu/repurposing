@@ -8,8 +8,8 @@
     },
     "deeppk": {
       "n_endpoints_auroc": 10,
-      "median_auroc_gap": -0.037,
-      "max_auroc_gap": 0.0923
+      "median_auroc_gap": -0.0306,
+      "max_auroc_gap": 0.1014
     },
     "minimol_control_refit": {
       "n_endpoints_auroc": 13,

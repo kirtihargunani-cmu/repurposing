@@ -91,7 +91,7 @@ exposure is certain by construction, then scored in-sample and out-of-sample.
 |---|---|---|---|
 | MiniMol control refit | **certain** | **+0.125** (max +0.473) | 13 |
 | ADMET-AI | documented: trained on the TDC ADMET group | **−0.010** (max +0.045) | 13 |
-| Deep-PK | unpublished | **−0.037** (max +0.092) | 10 |
+| Deep-PK | unpublished | **−0.031** (max +0.101) | 10 |
 
 **Reading.** The probe is clearly sensitive: certain exposure shows up as a large positive gap.
 ADMET-AI's gap is approximately zero and if anything slightly favours *test*. So **ADMET-AI's
@@ -113,27 +113,31 @@ bootstrap, 2,000 resamples, seed 20261207).
 A comparison counts as **resolved** only if the paired bootstrap 95% interval for the difference
 excludes zero *and* at least 10 compounds are in the three-way intersection.
 
-**Tally over 23 endpoint rows: 4 support Deep-PK, 1 supports ADMET-AI, 1 supports MiniMol, and 17
+**Tally over 23 endpoint rows: 4 support Deep-PK, 2 support ADMET-AI, 1 supports MiniMol, and 16
 are unresolved.**
 
-Resolved in favour of **Deep-PK**: `ames`, `cyp3a4_substrate_carbonmangels`, `ld50_zhu`,
-`pgp_broccatelli`. In favour of **ADMET-AI**: `cyp2d6_substrate_carbonmangels`. In favour of
-**MiniMol**: `half_life_obach` in hours (where Deep-PK cannot compete at all, since it returns no
-hours).
+Resolved in favour of **Deep-PK**: `ames` (n=1,450), `cyp2c9_substrate_carbonmangels` (116),
+`cyp3a4_substrate_carbonmangels` (122), `ld50_zhu` (125). In favour of **ADMET-AI**:
+`cyp2d6_substrate_carbonmangels` (116), `ppbr_az` (174). In favour of **MiniMol**: `half_life_obach`
+in hours, where Deep-PK cannot compete at all since it returns no hours.
+
+`pgp_broccatelli` was resolved for Deep-PK at lower coverage and became **unresolved** once more
+compounds landed: ADMET-AI and Deep-PK are now indistinguishable on it. That direction of movement
+is the expected one, and it is reported rather than quietly kept at the earlier verdict.
 
 The dominant reason for "unresolved" is sample size, not similarity of the models: outside Ames the
-three-way overlap is typically 18–183 compounds, where differences of a few AUROC points cannot be
-separated from sampling noise. This is a power limitation, and it is reported as such rather than
-being presented as "the models are equivalent".
+three-way overlap is 21–222 compounds, where differences of a few AUROC points cannot be separated
+from sampling noise. This is a power limitation, and it is reported as such rather than being
+presented as "the models are equivalent".
 
 ### 1.4a Deep-PK emits numerically invalid values
 
 Found while checking why Deep-PK's lipophilicity MAE was 16.7 when the other two models were near
 0.3. It is not an accuracy difference. `validation_run/outputs/deeppk_output_sanity.tsv`:
 
-- **252 numeric blow-ups** (|value| > 1e6) across **15 of 24** regression fields, with log D values
+- **259 numeric blow-ups** (|value| > 1e6) across **15 of 24** regression fields, with log D values
   observed down to **−5.2 × 10²⁶**.
-- **307 of 3,230 plasma-protein-binding predictions (9.5%) fall outside the physically possible
+- **325 of 3,518 plasma-protein-binding predictions (9.24%) fall outside the physically possible
   0–100% range**, from −29% to +121%.
 
 On lipophilicity, Deep-PK's **median** absolute error is **0.135 — the best of the three models**
@@ -199,15 +203,16 @@ molecule in TDC's test split. So overlap is not merely unexcluded; it is the exp
 The gap probe of §1.3 cannot settle this, because training on the full dataset produces no
 train/test gap. **Deep-PK's Ames advantage is therefore reported as unverified, and should not on
 its own justify replacing the current ADMET arm.** The same caution applies to its other
-classification wins (`cyp3a4_substrate_carbonmangels`, `pgp_broccatelli`, `ld50_zhu`), which rest on
+classification wins (`cyp2c9_substrate_carbonmangels`, `cyp3a4_substrate_carbonmangels`,
+`ld50_zhu`), which rest on
 the same unpublished provenance. Note also that a random rather than scaffold split makes Deep-PK's
 *own* published accuracy figures optimistic relative to scaffold-split evaluation.
 
 ### 1.6 Half-life: a reportable defect in Deep-PK
 
-On the derived ≥3 h task Deep-PK scores **AUROC 0.333 (n=102 three-way)** — below chance, i.e. the
-classifier ranks *inversely* to measured terminal half-life. MiniMol reaches 0.773 and ADMET-AI
-0.688 on the same compounds.
+On the derived ≥3 h task Deep-PK scores **AUROC 0.329 (n=118 three-way)** — below chance, i.e. the
+classifier ranks *inversely* to measured terminal half-life. MiniMol reaches 0.781 and ADMET-AI
+0.698 on the same compounds.
 
 This was checked for a parsing error on our side and is not one. On an independent
 Deep-PK-vs-measured overlap (n=79, computed directly from the raw payload) the AUROC is 0.334. The
@@ -225,9 +230,13 @@ usable as a ≥3 h call here.
 Deep-PK rejects some batches with `{"status": "ERROR while running!"}`. Bisection showed this is
 content-dependent, not purely size-dependent (10 molecules succeed, 100 fail; but 277- and
 1,451-molecule batches both succeeded). The remaining TDC-test molecules were submitted in 42
-chunks of 50: **31 succeeded and 11 were rejected**, and the rejected ones are being retried as
-22 batches of 25. Deep-PK predictions now cover 3,230 molecules (235,790 parsed predictions), up
-from 1,728.
+chunks of 50: **31 succeeded, 11 were rejected**. Those 11 were retried as 22 batches of 25, of
+which **11 succeeded and 11 were again rejected** — the same content-dependent failure, now
+isolated to roughly 275 molecules that the service will not score at any batch size tried.
+
+Final coverage: **3,412 distinct molecules, 256,814 parsed predictions, 0 identity mismatches**,
+up from 1,728 molecules at the start of this run. 46 polarity flags were raised and all 46 are
+exact p=0.5 ties.
 
 Molecules that never score are kept visible as unscored rather than dropped, so every `n` in the
 tables is the number actually scored.
@@ -438,20 +447,21 @@ configuration was not repeated.
 Stated explicitly, because several conclusions above are bounded by these gaps rather than by the
 models.
 
-**Statistical power.** 17 of 23 endpoint rows are unresolved. Outside Ames (n=1,450) the three-way
-overlap is 18–183 compounds, which cannot separate differences of a few AUROC points or a few
+**Statistical power.** 16 of 23 endpoint rows are unresolved. Outside Ames (n=1,450) the three-way
+overlap is 21–222 compounds, which cannot separate differences of a few AUROC points or a few
 percent MAE. Resolving them needs more measured compounds, not better analysis.
 
 **Deep-PK provenance.** Its per-endpoint training composition is unpublished, and its sources
 (ADMETlab 2.0, Interpretable-ADMET, toxCSM, pkCSM) plus a random 8:1:1 split make overlap with TDC
 the expected case. The train/test gap probe cannot detect full-dataset training. So all four
-Deep-PK wins — `ames`, `cyp3a4_substrate_carbonmangels`, `ld50_zhu`, `pgp_broccatelli` — are
-**unverified**. Settling this needs Deep-PK's actual training molecule lists, which are downloadable
+Deep-PK wins — `ames`, `cyp2c9_substrate_carbonmangels`, `cyp3a4_substrate_carbonmangels` and
+`ld50_zhu` — are **unverified**. Settling this needs Deep-PK's actual training molecule lists, which are downloadable
 from its data page but were not retrieved in this run.
 
-**Deep-PK batch rejections.** 11 of 42 chunks were rejected outright; retries at 25 molecules are in
-progress. A residual set of molecules may end with no Deep-PK prediction and is reported as
-unscored, not dropped.
+**Deep-PK batch rejections.** Roughly 275 molecules are never scored by Deep-PK: they were rejected
+at 50 per batch and again at 25 per batch, so the failure is content-dependent and not worked around
+by resizing. They are reported as unscored, not dropped, and the specific molecules are recoverable
+from the per-batch `input_order.tsv` files listed in the run manifest.
 
 **BAPULM aggregate accuracy.** Not estimable from five pairs, and deliberately not reported. The
 within-target ranking test *is* answerable, and BAPULM fails it on 10 groups spanning all five

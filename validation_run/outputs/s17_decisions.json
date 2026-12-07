@@ -2,8 +2,8 @@
   "n_endpoints": 23,
   "supports_tally": {
     "deeppk": 4,
-    "unresolved": 17,
-    "admet_ai": 1,
+    "unresolved": 16,
+    "admet_ai": 2,
     "minimol": 1
   },
   "min_n": 10
