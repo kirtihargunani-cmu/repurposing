@@ -1151,3 +1151,74 @@ higher in the cancer that carries their biomarker. Our biomarker check gets only
 groups right on it, against 16 of 20 for the previous ranking. Many drug-cancer pairs also have no
 timepoint-specific data and are marked "unknown". We adopted it as decided and flagged these results
 for review.
+
+## We checked the outside tools we rely on, and checked whether the ranking itself is real (D214-D216, 2026-12-07)
+
+Two different questions, answered over one long run. First: are the borrowed prediction tools any
+good? Second: does our own ranking actually know anything about these cancers?
+
+### The safety and drug-property predictors
+
+We use outside tools to predict whether a drug is likely to damage the liver, disturb the heart
+rhythm, cause mutations, and so on. We had never checked them against measured laboratory data, so we
+did, using a public benchmark of about 46,000 real measured molecules.
+
+**The good news.** The tool we had been most suspicious of, ADMET-AI, came out clean. The worry was
+that it had memorized the benchmark answers, since its authors trained it on that benchmark. We built
+a test for memorization and calibrated it on a model we deliberately *did* let memorize the answers.
+The deliberately-cheating model showed a large, obvious signature. ADMET-AI showed none. Its accuracy
+is real.
+
+**The bad news.** A second tool, Deep-PK, looked like the best of the three on almost every measure.
+It isn't. It publishes the lists of molecules it was trained on, and we downloaded them: **a typical
+Deep-PK "test" set is about 81% molecules it had already been trained on** - 89% for the mutagenicity
+test. That is not a test, it is a memory check. When we re-scored it using only the molecules it had
+genuinely never seen, most of its wins disappeared; its mutagenicity score fell from 0.978 to 0.909
+and it lost first place. One result survived - its prediction of whether a drug gets pumped back out
+of cells, where it happened to have seen very little of the test data in advance. That one we keep;
+the rest we do not act on.
+
+Deep-PK also has a plain defect we will not use at all: its half-life prediction runs *backwards*.
+Drugs that last a long time in the body get scored as short-lasting. A tool that is wrong in a
+consistent direction is worse than no tool, because it looks like information.
+
+**An honest limit.** All of these accuracy figures were measured on the benchmark's molecules, and
+only about a fifth of our own 278 candidate drugs are chemically similar enough for those figures to
+transfer confidently. And one of our four safety filters, ClinTox, has no measured counterpart in the
+benchmark at all - it has never been checked.
+
+### Our safety filter is set to miss most real problems
+
+This is the finding most likely to change what we do. Our filter only rejects a drug when the model
+is very confident (above 0.9 for liver damage, for example). We measured what that actually catches:
+**it misses about two-thirds of real liver-damage cases and nearly half of real heart-rhythm cases.**
+It almost never raises a false alarm, but that is the wrong trade for a safety screen.
+
+The statistically best cut points are considerably lower - roughly 0.6 and 0.65 instead of 0.9. Using
+them would roughly double the number of our candidates that get flagged. That is a real cost in
+candidates, so we have written the finding down and are leaving the decision to be made deliberately
+rather than changing the filter quietly.
+
+### Does our ranking actually know anything?
+
+The strongest check: take the drugs we ranked highest for one cancer and ask whether they would score
+just as well for a *different* cancer. If our ranking were only finding "generally active drugs", the
+disease label would not matter. **It does matter - in 25 of 29 cancers we could test, the real
+pairing scored better than shuffled pairings.** The ranking is genuinely matching particular drugs to
+particular cancers.
+
+Two honest qualifications. About a quarter of our top-5 picks are drugs that reverse *many* disease
+patterns rather than this one specifically; those are listed by name so they can be discounted. And a
+test we had been quietly relying on - "does our ranking rediscover the drugs already approved for
+this cancer?" - **turns out not to hold up.** It looked positive until we accounted for the fact that
+some drugs are approved for very many conditions and are therefore easy to hit by chance. Once we
+corrected for that, the apparent signal vanished. We are reporting that rather than keeping the
+flattering version, and it matters less than it might: finding drugs *not* already used is the whole
+point, so rediscovering known ones was never the goal.
+
+Finally, we added a completely independent check borrowed from network biology: is the drug's target
+physically close, in the map of how proteins talk to each other, to the genes disrupted in the
+cancer? About 11% of our ranked pairs are close by that standard. Usefully, this has **almost nothing
+to do with our own ranking** - the two disagree about as often as chance. That makes it real
+corroboration rather than the same evidence restated, and a drug-cancer pair that scores well on both
+has two genuinely separate reasons to believe it.

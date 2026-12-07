@@ -42,7 +42,7 @@ MODELS = ("minimol", "admet_ai", "deeppk")
 EXPOSURE_SHORT = {
     "minimol": "heads fit here on TDC train_val only; test held out",
     "admet_ai": "authors trained on TDC ADMET group; audited train/test gap ~0",
-    "deeppk": "training composition unpublished; overlap unknown",
+    "deeppk": "trained on data overlapping TDC test sets; per-endpoint overlap measured in s35",
 }
 # Lower n than this cannot support a claim about an endpoint even if an interval excludes zero.
 MIN_N = 10
@@ -59,7 +59,29 @@ def fnum(x):
         return None
 
 
+def _load_overlap():
+    """s35's measured overlap, so the provenance text states a number instead of a disclaimer."""
+    ov, clean = {}, {}
+    f = OUT / "deeppk_training_overlap.tsv"
+    if f.exists():
+        for r in csv.DictReader(f.open(), delimiter="\t"):
+            try:
+                ov[r["tdc_endpoint"]] = float(r["pct_overlap_loose"])
+            except (ValueError, KeyError):
+                pass
+    f = OUT / "deeppk_clean_subset_metrics.tsv"
+    if f.exists():
+        clean = {r["tdc_endpoint"]: r for r in csv.DictReader(f.open(), delimiter="\t")}
+    return ov, clean
+
+
+HIGH_OVERLAP = 40.0  # above this, a reported margin is materially a memory test
+OVERLAP, CLEAN = {}, {}
+
+
 def main():
+    global OVERLAP, CLEAN
+    OVERLAP, CLEAN = _load_overlap()
     cross = {r["tdc_endpoint"]: r for r in load(OUT / "endpoint_crosswalk.tsv")}
     metrics = load(OUT / "admet_three_way_metrics.tsv")
     boots = load(OUT / "admet_paired_bootstrap.tsv")
@@ -143,7 +165,15 @@ def main():
                 why += ("; trained on this benchmark by its authors, but the overlap audit finds "
                         "no train/test gap, so no memorisation of train_val is detectable")
             elif best == "deeppk":
-                why += "; training overlap with TDC unpublished and untestable by the gap probe"
+                ov = OVERLAP.get(ep)
+                if ov is None:
+                    why += "; training overlap with TDC not measurable for this endpoint"
+                elif ov >= HIGH_OVERLAP:
+                    why += (f"; but s35 measures {ov:.1f}% of this test set inside Deep-PK's own "
+                            f"published training data, so the margin is partly a memory test")
+                else:
+                    why += (f"; and only {ov:.1f}% of this test set is in Deep-PK's published "
+                            f"training data, so the margin is not explained by exposure")
         elif resolved_pairs:
             verdict, support = "partially_resolved", "unresolved"
             why = (f"some margins resolved ({'; '.join(resolved_pairs)}) but no model beats both "
@@ -169,8 +199,23 @@ def main():
             clean_note = ("trained on this benchmark; audited train/test gap ~0 against a control "
                           "gap of +0.12 AUROC, so the win is not explained by train_val exposure")
         elif support == "deeppk":
-            clean_note = ("training set unpublished; the gap probe cannot clear or convict it, so "
-                          "treat as promising but unverified provenance")
+            ov, cl = OVERLAP.get(ep), CLEAN.get(ep)
+            if ov is None:
+                clean_note = "overlap with Deep-PK's training data not measurable for this endpoint"
+            elif cl and cl.get("best_clean") == "deeppk":
+                # The clean-subset CI is only computed when the winner changes, so a surviving win
+                # carries no interval; qualify it by how many molecules are left instead.
+                n = int(cl["n_clean"])
+                clean_note = (f"{ov:.1f}% of this test set is in Deep-PK's training data, but the "
+                              f"win survives on the {n} molecules it did not train on"
+                              + ("" if n >= 50 else f" - though {n} molecules is thin support"))
+            elif cl and cl.get("best_clean") not in (None, "", "NA", "deeppk"):
+                clean_note = (f"{ov:.1f}% of this test set is in Deep-PK's training data; on the "
+                              f"{cl['n_clean']} clean molecules the lead passes to "
+                              f"{cl['best_clean']}, so do not act on this margin")
+            else:
+                clean_note = (f"{ov:.1f}% of this test set is in Deep-PK's training data; too few "
+                              f"clean molecules remain to rescore, so the margin is unverifiable")
         elif support == "minimol":
             clean_note = "held-out arm wins outright; provenance is fully known for this result"
         else:

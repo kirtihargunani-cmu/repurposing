@@ -128,8 +128,9 @@ def sec_overlap(ov, ovj):
                                   "This is what exposure looks like. It calibrates the probe."),
         "admet_ai": ("ADMET-AI &mdash; trained on the TDC ADMET group by its authors",
                      "Known exposure to train_val, yet no detectable gap."),
-        "deeppk": ("Deep-PK &mdash; training composition unpublished",
-                   "No detectable gap either. This neither clears nor convicts it."),
+        "deeppk": ("Deep-PK &mdash; trained on a median 80.9% of each TDC test set (&sect;11)",
+                   "No detectable gap &mdash; which is exactly what training on BOTH partitions "
+                   "looks like. Read this row as uninformative, not as exculpatory."),
     }
     for m in order:
         rs = by.get(m, [])
@@ -421,7 +422,64 @@ def sec_split(sp):
             "</tr></thead><tbody>" + "".join(rows) + "</tbody></table>")
 
 
+def sec_overlap_deeppk(ovl, cln):
+    """Deep-PK's measured training overlap, and what survives its removal."""
+    by = {r["tdc_endpoint"]: r for r in ovl}
+    rows = []
+    for r in sorted(cln, key=lambda x: -(num(by.get(x["tdc_endpoint"], {}).get(
+            "pct_overlap_loose")) or 0)):
+        ep = r["tdc_endpoint"]
+        pct = num(by.get(ep, {}).get("pct_overlap_loose"))
+        cls = "bad" if (pct or 0) >= 40 else "ok"
+        v = r["verdict"]
+        vcls = ("bad" if v.startswith("WINNER CHANGES") else
+                "ok" if v.startswith("unchanged") or "holds" in v else "warn")
+        rows.append(
+            f'<tr><td class="mono">{e(ep)}</td>'
+            f'<td class="n"><span class="chip {cls}">'
+            + (f"{pct:.1f}%" if pct is not None else "NA") + "</span></td>"
+            f'<td class="n">{e(r["n_full"])}</td><td class="n">{e(r["n_clean"])}</td>'
+            f'<td class="n">{e(r["deeppk_full"])}</td><td class="n">{e(r["deeppk_clean"])}</td>'
+            f'<td class="mono">{e(r["best_full"])}</td><td class="mono">{e(r["best_clean"])}</td>'
+            f'<td class="n mono">{e(r["clean_CI_best_minus_deeppk"])}</td>'
+            f'<td><span class="chip {vcls}">{e(v[:48])}</span></td></tr>')
+    return ('<table><thead><tr><th>Endpoint</th><th class="n">overlap</th>'
+            '<th class="n">n full</th><th class="n">n clean</th>'
+            '<th class="n">Deep-PK full</th><th class="n">Deep-PK clean</th>'
+            '<th>best, full</th><th>best, clean</th><th class="n">CI (best &minus; Deep-PK)</th>'
+            "<th>outcome</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>")
+
+
+def sec_known_use(ke):
+    rows = []
+    for r in ke:
+        pu, pd_ = num(r.get("p_vs_uniform")), num(r.get("p_vs_degree_matched"))
+        surv = pd_ is not None and pd_ < 0.05
+        rows.append(
+            f'<tr><td class="mono">{e(r.get("score", ""))}</td>'
+            f'<td>{e(r.get("metric", ""))}</td>'
+            f'<td class="n">{e(r.get("observed", ""))}</td>'
+            f'<td class="n"><span class="chip {"ok" if (pu or 1) < 0.05 else ""}">'
+            f'{e(r.get("p_vs_uniform", ""))}</span></td>'
+            f'<td class="n"><span class="chip {"ok" if surv else "bad"}">'
+            f'{e(r.get("p_vs_degree_matched", ""))}</span></td></tr>')
+    return ('<table><thead><tr><th>Score</th><th>Metric</th><th class="n">observed</th>'
+            '<th class="n">p, uniform null</th>'
+            '<th class="n">p, degree-matched null</th></tr></thead><tbody>'
+            + "".join(rows) + "</tbody></table>")
+
+
 def main():
+    ovl = tsv("deeppk_training_overlap.tsv")
+    cln = tsv("deeppk_clean_subset_metrics.tsv")
+    ke = tsv("known_use_enrichment.tsv")
+    rn = js("s32_ranking_nulls.json")
+    lp_auroc_p = next((r["p_vs_degree_matched"] for r in ke
+                       if r["score"].startswith("layered_pct") and r["metric"] == "AUROC"),
+                      "NA")
+    kej = js("s33_known_use_enrichment.json")
+    npx = js("s34_network_proximity.json")
+    ovj2 = js("s35_deeppk_overlap.json")
     dec = tsv("admet_endpoint_decisions.tsv")
     three = tsv("admet_three_way_metrics.tsv")
     ov = tsv("training_overlap_audit.tsv")
@@ -501,7 +559,8 @@ def main():
     toc = [("verdicts", "Verdicts"), ("overlap", "Contamination probe"), ("deeppk", "Deep-PK defects"),
            ("minimol", "MiniMol"), ("ames", "Ames"), ("calib", "Calibration"),
            ("bapulm", "BAPULM"), ("pose", "Boltz-2 poses"), ("domain", "Applicability domain"),
-           ("tier1", "Follow-up analyses"), ("takeaways", "Takeaways"),
+           ("tier1", "Follow-up analyses"), ("tier2", "Ranking &amp; overlap"),
+           ("takeaways", "Takeaways"),
            ("next", "What to run next")]
 
     page = f"""<!DOCTYPE html>
@@ -539,7 +598,7 @@ the measured data, not a finding that the models are equivalent.</div>
 </section>
 
 <section class="sec" id="overlap">
-<h2>2. The training-overlap probe<span class="sub">the result that reframes everything else</span></h2>
+<h2>2. The training-overlap probe<span class="sub">what it settled for ADMET-AI, and what it could not settle for Deep-PK &mdash; see &sect;11.4</span></h2>
 <p class="lede">The obvious objection to any three-way comparison is that one model has seen the test
 molecules. Rather than assume it, we measured it: each model was scored separately on TDC
 <span class="mono">train_val</span> and <span class="mono">test</span>, and the gap between them is
@@ -559,7 +618,7 @@ the measurement instead of the assumption.</p>
 </section>
 
 <section class="sec" id="deeppk">
-<h2>3. Deep-PK: strongest classifier, three concrete defects</h2>
+<h2>3. Deep-PK: three concrete defects<span class="sub">and an apparent lead that &sect;11.4 later dismantles</span></h2>
 <div class="grid2">
 <div class="bad-note"><b>1. The half-life endpoint is inverted.</b> On the derived &ge;3&nbsp;h task
 Deep-PK scores AUROC <b>{hl.get('deeppk', 0):.3f}</b> (n=130) &mdash; below chance, i.e. it ranks
@@ -580,11 +639,16 @@ any molecule in it. Proven by controlled test: a 4-molecule batch whose only mul
 was <span class="mono">&hellip;C2.[Br-]</span> failed; the same batch desalted returned all 4. Batch
 size is irrelevant. This had been costing ~275 molecules of coverage, of which only <b>12</b> were
 actually salts &mdash; the rest were bystanders, and are now recovered.</div>
-<div class="good"><b>And yet it is the strongest classifier here.</b> Deep-PK wins
-{tally.get('deeppk', 0)} of the {n_resolved} resolved endpoints, including Ames at AUROC 0.978 on
-1,450 compounds, and it has the best Brier score on 9 of 13 classification endpoints. The three
-defects above are specific and avoidable; they do not generalise into "Deep-PK is unreliable". The
-real caveat on its wins is provenance, not quality.</div>
+<div class="note"><b>And on the full test sets it still looks like the strongest classifier
+&mdash; but that is mostly an artefact.</b> Deep-PK wins {tally.get('deeppk', 0)} of the
+{n_resolved} resolved endpoints, including Ames at AUROC 0.978 on 1,450 compounds, and has the best
+Brier score on 9 of 13 classification endpoints. <b>&sect;11.4 shows why that is not what it
+appears to be:</b> a median {ovj2['median_pct_overlap_loose']:.1f}% of each TDC test set is inside
+Deep-PK's own published training data, and on the molecules it did <i>not</i> train on, Ames falls
+to 0.9087 and the lead passes to ADMET-AI. The three defects above remain specific and avoidable
+&mdash; they do not generalise into "Deep-PK is unreliable" &mdash; but the wins above should be
+read together with &sect;11.4, not on their own. The one that survives is
+<span class="mono">pgp_broccatelli</span>.</div>
 </div>
 </section>
 
@@ -838,14 +902,128 @@ error. Since a higher-capacity model has more to gain from analogue leakage than
 this is a <b>lower bound</b> on what Deep-PK's split buys its published figures.</div>
 </section>
 
-<section class="sec" id="takeaways">
-<h2>11. Highlights and main takeaways</h2>
+<section class="sec" id="tier2">
+<h2>11. Does the ranking know anything?<span class="sub">permutation nulls, known-use enrichment, network proximity, and the overlap that reframes &sect;2</span></h2>
+<p class="lede">Sections 1&ndash;10 ask whether the <i>inputs</i> are trustworthy. These ask the harder
+question: does the production ranking carry disease-specific signal that a shuffled copy of itself
+would not? Short answer &mdash; <b>the drug&ndash;disease pairing does, the known-use recovery does
+not, and the Deep-PK comparison in &sect;2 had to be reopened.</b></p>
+
+<div class="kpi">
+<div class="tile"><div class="k">units beating random pairing</div><div class="v">{rn['null3_toplist']['n_beats_random_pairing']}/{rn['null3_toplist']['n_pairing_judgeable']}</div>
+<div class="shared">top-5 scores higher for the true disease than for other diseases</div></div>
+<div class="tile"><div class="k">top-5 pairs that are promiscuous</div><div class="v">{rn['null2_specificity']['n_promiscuous']}/{rn['null2_specificity']['n_judgeable']}</div>
+<div class="shared">drugs that reverse many signatures, not this one</div></div>
+<div class="tile"><div class="k">pairs network-proximal</div><div class="v">{npx['pct_proximal']:.1f}%</div>
+<div class="shared">{npx['n_proximal']} of {npx['n_scored']} scored, z &lt; &minus;1.645</div></div>
+<div class="tile"><div class="k">median TDC test set inside Deep-PK's training data</div>
+<div class="v sm" style="color:var(--bad)">{ovj2['median_pct_overlap_loose']:.1f}%</div>
+<div class="shared">{ovj2['total_in_deeppk_training']:,} of {ovj2['total_tdc_test_molecules_scored']:,} molecules</div></div>
+</div>
+
+<h3>11.1 Permutation nulls for the ranking</h3>
+<p class="lede">Four nulls, {rn['n_permutations']:,} permutations each, over {rn['n_scored_rows']:,} scored rows.</p>
 <div class="grid2">
-<div class="rec"><div class="t">1. Deep-PK is the best classifier on this evidence, and its wins are
-unverifiable</div><div class="m">It takes {tally.get('deeppk', 0)} of {n_resolved} resolved endpoints
-and the best Brier score almost everywhere. But its training composition is unpublished, its sources
-overlap TDC, and it used a random split. The gap probe can neither clear nor convict it. Treat as
-promising, do not adopt on this evidence alone.</div></div>
+<div class="rec b"><div class="t">The true disease&ndash;drug pairing beats a random one in
+{rn['null3_toplist']['n_beats_random_pairing']} of {rn['null3_toplist']['n_pairing_judgeable']} powered units</div>
+<div class="m">Each unit's drugs are re-paired against <i>other</i> units' diseases and the top-5 rescored.
+Median specificity percentile {rn['null3_toplist']['median_top5_specificity_percentile']:.1f}. This is the
+strongest positive result on the page: the ranking is matching particular drugs to particular diseases,
+not just surfacing generically active compounds.</div></div>
+
+<div class="rec warn"><div class="t">But {rn['null2_specificity']['n_promiscuous']} of
+{rn['null2_specificity']['n_judgeable']} top-5 pairs are promiscuous reversers</div><div class="m">
+{rn['null2_specificity']['n_disease_specific']} are disease-specific and
+{rn['null2_specificity']['n_weakly_specific']} weakly so. About a quarter of top-5 picks are drugs that
+reverse many disease signatures &mdash; discount those individually; they are named in
+<span class="mono">ranking_null_specificity.tsv</span>.</div></div>
+
+<div class="rec"><div class="t">The eligibility filter helps, modestly</div><div class="m">
+{rn['null1_filter']['n_significant']} of {rn['null1_filter']['n_powered']} powered units significant,
+median difference +{rn['null1_filter']['median_difference']:.4f} over the filter applied to shuffled labels.</div></div>
+
+<div class="rec"><div class="t">The two scoring axes are close to independent</div><div class="m">
+Median Spearman +{rn['null4_axis_agreement']['median_spearman']:.3f},
+{rn['null4_axis_agreement']['n_significant']} of {rn['null4_axis_agreement']['n_powered']} significant.
+That argues against collapsing them into one number.</div></div>
+</div>
+<div class="note"><b>A confounded arm, kept and labelled.</b> The first version of null 3 compared each
+unit's top-5 to the <i>pooled</i> cross-unit distribution and reported a misleading 6/29. Per-unit score
+offsets are real (between-unit spread of medians 0.076 against a within-unit sd of 0.200), so that
+comparison was biased. The offset-free pairing version above is the one to read.
+<b>Limitation:</b> these nulls test the <i>selection</i>, not the <i>construction</i> of the score &mdash;
+a score mis-specified identically for every pair would pass all four.</div>
+
+<h3>11.2 Known-use enrichment, and why the null matters more than the statistic</h3>
+<p class="lede">Does the ranking put a disease's already-approved drugs near the top?
+{kej['n_positives_in_scorable_cells']} positives across {kej['n_scorable_cells_rev_gene']} scorable cells.</p>
+{sec_known_use(ke)}
+<div class="note" style="margin-top:6px"><b>This is the clearest demonstration on the page that the null
+choice decides the answer.</b> Under a uniform null the production <span class="mono">rev_gene</span> score
+looks enriched (EF1 {kej['observed_rev_gene']['EF1']:.2f}, p=0.0020). Under a degree-preserving bipartite
+swap null &mdash; holding each drug's number of indications and each disease's number of approved drugs
+fixed &mdash; it is unremarkable (p=0.3218, null mean 2.43). <b>The apparent enrichment was drug
+popularity.</b> Only <span class="mono">layered_pct</span> survives on AUROC
+(p={lp_auroc_p}), and it has no top-of-list enrichment at all
+(EF1 {kej['observed_layered_pct']['EF1']:.2f}).
+<br><br><b>Reported, not weighted.</b> Known use is weak validation by design here: the objective is drugs
+<i>not</i> already used for the disease, so strong recovery would mean the pipeline is rediscovering rather
+than discovering. Read this as a check that the ranking is not inverted; &sect;11.1 carries the real
+evidence of specificity.</div>
+
+<h3>11.3 Network proximity &mdash; an informative null result</h3>
+<p class="lede"><i>Guney, Barab&aacute;si et al., Nat Commun 2016.</i> Shortest-path distance in the
+OmniPath interactome ({npx['n_nodes']:,}-node largest connected component) from each drug's targets to the
+disease module, z-scored against degree-matched random target sets.
+{npx['n_scored']:,} of {npx['n_ranked_rows']:,} ranked rows scored.</p>
+<div class="grid2">
+<div class="rec b"><div class="t">Proximity is orthogonal to the transcriptional ranking &mdash; which is
+what makes it useful</div><div class="m">Median within-unit Spearman of rank against z is
+<b>{npx['median_spearman_rank_vs_z']:+.3f}</b>; top-5 pairs sit just
+{npx['median_top5_minus_rest_z']:+.3f} from the rest, and only {npx['n_units_top5_more_proximal']} of
+{npx['n_units_compared']} units have more proximal top-5s. The two lines of evidence are unrelated, so a
+pair that is both top-ranked <i>and</i> proximal has genuinely independent support. The
+{npx['n_proximal']} proximal pairs are the natural shortlist.</div></div>
+<div class="rec"><div class="t">Limitation</div><div class="m">OmniPath is signalling-curated and smaller
+than Guney's interactome, so distances are inflated and differences compressed. The disease module is the
+pipeline's own dysregulated-TF set (|NES| &ge; 2), not a literature disease-gene list &mdash; this measures
+proximity to <i>our</i> definition of the disease.</div></div>
+</div>
+
+<h3>11.4 Deep-PK's training overlap &mdash; the caveat that ran through this whole report</h3>
+<p class="lede">Every Deep-PK result above was qualified with &ldquo;training composition unpublished&rdquo;.
+<b>That premise was wrong: it is published.</b> <span class="mono">biosig.lab.uq.edu.au/deeppk/data</span>
+serves per-endpoint train/val/test splits. {ovj2['n_endpoints_mapped']} map onto TDC endpoints.</p>
+<div class="note"><b>&sect;2's near-zero Deep-PK gap was never exculpatory.</b> It is the expected signature
+of a model trained on <i>both</i> partitions &mdash; exactly the hole that section named as its own
+limitation. Median overlap <b>{ovj2['median_pct_overlap_loose']:.1f}%</b>, max
+<b>{ovj2['max_pct_overlap'][0]:.1f}%</b> ({ovj2['max_pct_overlap'][1]}),
+{ovj2['n_endpoints_overlap_above_50pct']} of {ovj2['n_endpoints_mapped']} endpoints above 50%, none at zero.</div>
+{sec_overlap_deeppk(ovl, cln)}
+<div class="note" style="margin-top:6px"><b>What to conclude, stated precisely.</b>
+{ovj2['n_winner_changes']} of {ovj2['n_endpoints_rescored']} rescored endpoints change winner, but only
+{ovj2['n_winner_changes_bootstrap_resolved']} of those changes are resolved by a 2,000-resample bootstrap &mdash;
+once the memorised molecules are removed there is often not enough left to make a claim with. So the
+defensible statement is <i>not</i> &ldquo;ADMET-AI is better at Ames&rdquo;; it is that <b>Deep-PK's Ames lead
+is not real</b> (0.9777 &rarr; 0.9087 on 154 clean molecules), and four of its five wins should not inform a
+decision. The exception is <b><span class="mono">pgp_broccatelli</span></b> &mdash; the one endpoint with low
+overlap (15.5%) and the one whose margin barely moves (0.9887 &rarr; 0.9880 on 221 clean molecules). That win
+is credible and is the single Deep-PK result worth carrying forward.
+<br><br><b>Limitation.</b> The published splits are assumed to be those the deployed service was trained on.
+If the live model was retrained on more data these overlaps are underestimates, which strengthens rather than
+weakens the conclusion.</div>
+</section>
+
+<section class="sec" id="takeaways">
+<h2>12. Highlights and main takeaways</h2>
+<div class="grid2">
+<div class="rec b"><div class="t">1. Deep-PK's wins are an artefact of training overlap &mdash;
+with one exception</div><div class="m">It takes {tally.get('deeppk', 0)} of {n_resolved} resolved
+endpoints on the full test sets. But Deep-PK publishes its own training splits, and they contain a
+median <b>80.9%</b> of each TDC test set (89.3% for Ames). Rescored on only the molecules it did not
+train on, Ames falls <b>0.9777 &rarr; 0.9087</b> and 7 of 16 endpoints change winner. The one to
+keep is <b>pgp_broccatelli</b>: 15.5% overlap, and the win barely moves (0.9887 &rarr; 0.9880 on 221
+clean molecules). Do not adopt the rest.</div></div>
 
 <div class="rec"><div class="t">2. The contamination worry we started with was not supported</div>
 <div class="m">ADMET-AI shows a train&minus;test gap of &minus;0.010 against a positive control's
@@ -886,7 +1064,7 @@ compounds sit inside the chemical space these accuracies were measured on.</div>
 </section>
 
 <section class="sec" id="next">
-<h2>12. Published analyses worth running next</h2>
+<h2>13. Published analyses worth running next</h2>
 <p class="lede">Ranked by what they would change about a decision, not by novelty. The first three use
 data already on disk and need no new measurements.</p>
 
@@ -898,7 +1076,28 @@ calibration and out-of-fold recalibration (Guo et al. 2017), concordance index f
 Two of them produced actions rather than confirmations: the liability gate's thresholds are not
 supported by the measured data, and recalibration is worth adopting for the layered score.</p>
 
-<h3>Tier 2 &mdash; the analyses that would tell us where our drug&ndash;disease pairs actually stand</h3>
+<h3>Tier 2 &mdash; <span style="color:var(--ok)">done</span>, see &sect;11</h3>
+<p class="lede">Five of the six have been run and are reported in &sect;11: permutation nulls for the
+ranking (R&uuml;cker 2007), degree-matched known-use enrichment (Truchon &amp; Bayly 2007; Guney 2016),
+network proximity (Guney 2016), the connectivity-score null (folded into the specificity arm of
+&sect;11.1), and Deep-PK's training overlap &mdash; which was listed below as needing an external
+benchmark and turned out to be answerable directly from Deep-PK's own published splits. Two of them
+changed conclusions rather than confirming them: known-use enrichment does not survive a
+popularity-matched null, and four of Deep-PK's five wins do not survive removing its training
+molecules. What remains:</p>
+<div class="grid2">
+<div class="rec"><div class="t">Expand the affinity and pose reference sets <span class="chip warn">the one Tier 2 item still open</span></div><div class="m">
+BAPULM's null result rests on 10 within-target groups and Boltz-2's success on 3 structures. Both
+scale by adding targets from the ranking that have both a curated assay series and a holo structure
+&mdash; the curation machinery built for the five pilot pairs now exists and is reusable.</div></div>
+<div class="rec"><div class="t">An external ADMET benchmark outside everyone's training data</div>
+<div class="m">Now narrower than it was. &sect;11.4 settled Deep-PK's provenance, so this is no longer
+the dominant open question &mdash; but a measured set absent from all three models' sources (the Biogen
+ADME dataset, Fang et al. JCIM 2023, or ChEMBL assays filtered by deposition date) would still give the
+first genuinely clean three-way comparison, on more than the 15&ndash;221 clean molecules per endpoint
+left after &sect;11.4's subtraction.</div></div>
+</div>
+<h3 style="opacity:.62">Tier 2 as originally proposed, for the record</h3>
 <div class="grid2">
 <div class="rec"><div class="t">Label-permutation null for the layered score</div><div class="m">
 <i>R&uuml;cker et al., J Chem Inf Model 2007 (y-scrambling).</i> Permute the disease&ndash;drug

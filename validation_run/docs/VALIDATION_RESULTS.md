@@ -92,7 +92,7 @@ exposure is certain by construction, then scored in-sample and out-of-sample.
 |---|---|---|---|
 | MiniMol control refit | **certain** | **+0.125** (max +0.473) | 13 |
 | ADMET-AI | documented: trained on the TDC ADMET group | **−0.010** (max +0.045) | 13 |
-| Deep-PK | unpublished | **−0.031** (max +0.101) | 10 |
+| Deep-PK | measured: median 80.9% of each TDC test set is in its training data (§9.4) | **−0.031** (max +0.101) | 10 |
 
 **Reading.** The probe is clearly sensitive: certain exposure shows up as a large positive gap.
 ADMET-AI's gap is approximately zero and if anything slightly favours *test*. So **ADMET-AI's
@@ -100,9 +100,15 @@ TDC-test numbers carry no detectable memorisation of the train_val labels**, and
 assumption that its benchmark wins are inflated is not supported by this evidence. Deep-PK behaves
 the same way.
 
-**The limitation that survives.** The probe cannot detect a model trained on the *whole* dataset,
-test split included: such a model is equally exposed to both partitions and shows no gap either.
-That case has to be argued from absolute level — see the Ames caveat in §1.5.
+**The limitation that survives — and how it was closed.** The probe cannot detect a model trained
+on the *whole* dataset, test split included: such a model is equally exposed to both partitions and
+shows no gap either. Deep-PK's near-zero gap was therefore uninformative, not exculpatory. That
+hole has since been closed directly by measurement rather than by argument: Deep-PK publishes its
+per-endpoint splits, and **a median 80.9% of each TDC test set is inside them** (§9.4). Deep-PK's
+−0.031 row above should be read as the predicted signature of full-dataset training, not as
+evidence of clean held-out performance. ADMET-AI's row is unaffected: its gap is near zero *and*
+its training set is the TDC `train_val` split by construction, so there is no third partition for
+it to have absorbed.
 
 ### 1.4 Endpoint-by-endpoint result
 
@@ -212,11 +218,28 @@ split provides no structural barrier between a molecule in Deep-PK's training se
 molecule in TDC's test split. So overlap is not merely unexcluded; it is the expected case.
 
 The gap probe of §1.3 cannot settle this, because training on the full dataset produces no
-train/test gap. **Deep-PK's Ames advantage is therefore reported as unverified, and should not on
-its own justify replacing the current ADMET arm.** The same caution applies to its other
-classification wins (`pgp_broccatelli`, `cyp2c9_substrate_carbonmangels`,
-`cyp3a4_substrate_carbonmangels`, `ld50_zhu`), which rest on the same unpublished provenance. Note also that a random rather than scaffold split makes Deep-PK's
-*own* published accuracy figures optimistic relative to scaffold-split evaluation.
+train/test gap.
+
+**This was left as an open hypothesis in the first pass. It has since been measured, and it was
+correct** — see §9.4. Deep-PK's own published splits contain **89.3% of the TDC `ames` test set**,
+and on the 154 molecules it did not train on its AUROC falls **0.9777 → 0.9087**, behind ADMET-AI's
+0.9397. The conclusion stands and hardens: **Deep-PK's Ames advantage is an artefact of training
+overlap, and must not justify replacing the current ADMET arm.**
+
+Its other wins separate rather than share that fate, which is the value of having measured
+per-endpoint rather than reasoned globally:
+
+- `cyp2c9_substrate_carbonmangels` (77.9% overlap) and `ld50_zhu` (84.3%) behave like Ames — the
+  lead passes to ADMET-AI on the clean subset.
+- `cyp3a4_substrate_carbonmangels` (82.0%) keeps its lead on the 25 clean molecules, but 25 is thin
+  support.
+- **`pgp_broccatelli` is the exception and the one to keep.** Only 15.5% of that test set is in
+  Deep-PK's training data, and the win barely moves on the 221 clean molecules (0.9887 → 0.9880).
+  This margin is real.
+
+Note also that a random rather than scaffold split makes Deep-PK's *own* published accuracy figures
+optimistic relative to scaffold-split evaluation; §8.6 puts a number on that premium (+0.14 AUROC
+on `dili` for a ridge head, which is a lower bound for a higher-capacity network).
 
 ### 1.6 Half-life: a reportable defect in Deep-PK
 
@@ -481,12 +504,12 @@ models.
 overlap is 23–216 compounds, which cannot separate differences of a few AUROC points or a few
 percent MAE. Resolving them needs more measured compounds, not better analysis.
 
-**Deep-PK provenance.** Its per-endpoint training composition is unpublished, and its sources
-(ADMETlab 2.0, Interpretable-ADMET, toxCSM, pkCSM) plus a random 8:1:1 split make overlap with TDC
-the expected case. The train/test gap probe cannot detect full-dataset training. So all five
-Deep-PK wins — `ames`, `pgp_broccatelli`, `cyp2c9_substrate_carbonmangels`,
-`cyp3a4_substrate_carbonmangels` and `ld50_zhu` — are **unverified**. Settling this needs Deep-PK's actual training molecule lists, which are downloadable
-from its data page but were not retrieved in this run.
+**Deep-PK provenance — CLOSED (was the largest gap in this run).** This section previously read
+"all five Deep-PK wins are unverified… settling this needs Deep-PK's actual training molecule
+lists, which are downloadable from its data page but were not retrieved in this run." They were
+retrieved, and they settle it (§9.4). Median overlap with the TDC test sets is **80.9%**; four of
+the five wins are explained wholly or partly by that overlap, and `pgp_broccatelli` survives it.
+No longer a limitation — it is a result.
 
 **Deep-PK batch rejections — resolved, and no longer a coverage gap.** This was listed here as
 ~275 unscorable molecules. The cause was found (a single disconnected-fragment SMILES rejects the
@@ -603,8 +626,9 @@ unresolved anyway. Negligible, but it is a genuine leak and is recorded rather t
 ### 5.4 What this audit does not establish
 
 It does not verify that any external model parsed a structure the way we intended, only that the
-right structure was sent and the right prediction came back. It does not revisit Deep-PK's
-unpublished training composition, which remains the dominant unverified assumption in §1.5. And the
+right structure was sent and the right prediction came back. It does not itself revisit Deep-PK's
+training composition — that was the dominant unverified assumption in §1.5 when this audit was
+written, and it has since been measured separately in §9.4. And the
 unit probe is distributional: it would not detect a unit error that happens to preserve both centre
 and spread, such as a consistent sign-preserving rescaling.
 
@@ -782,3 +806,142 @@ concentrated rather than uniform.
 
 Since a higher-capacity model has more to gain from analogue leakage than a ridge head does, this is
 a **lower bound** on what Deep-PK's split buys its published numbers.
+
+---
+
+## 9. Tier 2 analyses: is the ranking itself carrying signal?
+
+Sections 1–8 ask whether the *inputs* are trustworthy — whether the ADMET predictions are accurate,
+whether the affinities rank, whether the poses are physically valid. Tier 2 asks the different and
+harder question: does the production ranking know anything about these diseases that a shuffled
+version of itself would not?
+
+The honest summary is that **the ranking's disease–drug pairing carries signal, its known-use
+recovery does not, and its headline ADMET comparison needed to be re-litigated.** Each in turn.
+
+### 9.1 Permutation nulls for the ranking (`s32_ranking_permutation_null.py`)
+
+Four nulls over 2,450 scored rows, 10,000 permutations each, against the production `rev_gene`
+score (D211 Stage 2).
+
+**Null 1 — does the eligibility filter select?** Comparing eligible rows against the filter applied
+to shuffled labels: **9 of 29 powered units significant**, median difference +0.0297. The filter
+helps, modestly, on about a third of units.
+
+**Null 2 — are top-ranked drugs disease-specific or just promiscuous reversers?** Of 158 judgeable
+top-5 pairs, **67 disease-specific, 48 weakly specific, 43 promiscuous** (median specificity
+percentile 84.6). So roughly **27% of top-5 picks are drugs that reverse many disease signatures**,
+not this one in particular. Those are exactly the pairs a reader should discount, and they are
+individually identified in `ranking_null_specificity.tsv`.
+
+**Null 3 — does a unit's top-5 beat a randomly paired top-5?** This is the central question, and
+the first version of this arm was **confounded** and is kept only as a cautionary row: it compared
+each unit's top-5 to the *pooled* cross-unit score distribution, and because per-unit offsets are
+real (between-unit spread of medians 0.076 against a within-unit sd of 0.200) it reported a
+misleadingly weak 6 of 29. The offset-free version pairs each unit's drugs against *other units'*
+diseases and asks whether the true pairing scores higher. **25 of 29 powered units beat random
+pairing**, median top-5 specificity percentile 85.1.
+
+**That 25/29 is the strongest positive result in this report.** The ranking is not simply reporting
+"generically active compound" — it is matching particular drugs to particular diseases.
+
+**Null 4 — do the two scoring axes agree more than chance?** Median Spearman +0.081, 5 of 29
+significant. Weak. The axes are close to independent, which argues against collapsing them.
+
+**Limitation.** These nulls test the *selection*, not the *construction* of `rev_gene`. They re-use
+scores computed once rather than recomputing them for counterfactual pairings, so a score
+mis-specified identically for every pair would pass all four.
+
+### 9.2 Known-use enrichment (`s33_known_use_enrichment.py`)
+
+Does the ranking put a disease's already-approved drugs near the top? 19 scorable cells, 185
+positives, scored with AUROC, enrichment factor at 1/5/10% and BEDROC (α=20), against **two** nulls.
+
+| arm | AUROC | p (uniform) | p (degree-matched) | EF1 | p (uniform) | p (degree-matched) |
+|---|---|---|---|---|---|---|
+| `rev_gene` | 0.5620 | 0.0070 | **0.2979** | 2.6284 | 0.0020 | **0.3218** |
+| `layered_pct` | 0.5919 | 0.0015 | **0.0005** | 0.9781 | 0.4923 | 0.9735 |
+
+**The uniform null is the wrong null, and this is the clearest demonstration of it in the run.**
+Under it, `rev_gene` looks enriched (EF1 2.63, p=0.002). Under a degree-preserving bipartite swap
+null — which holds each drug's number of indications and each disease's number of approved drugs
+fixed, and only reshuffles which pairs exist — the same number is unremarkable (p=0.32, null mean
+EF1 2.43). **The apparent enrichment was drug popularity:** widely-indicated drugs are easy to hit
+by chance, and a uniform null does not know that.
+
+Only `layered_pct` survives the degree-matched null on AUROC (p=0.0005), and it has no
+top-of-list enrichment at all (EF1 0.98). It separates known uses globally without concentrating
+them in the head of the list.
+
+**This is reported, not weighted.** Known use is weak validation here by design — the objective is
+drugs *not* already used for the disease, so strong known-use recovery would indicate the pipeline
+is rediscovering rather than discovering. Read §9.2 as a check that the ranking is not inverted,
+and §9.1's 25/29 as the actual evidence of disease specificity.
+
+### 9.3 Network proximity (`s34_network_proximity.py`)
+
+An orthogonal, non-transcriptional test (Guney et al., *Nat Commun* 2016): the mean shortest-path
+distance in the OmniPath interactome (8,723-node largest connected component, 83,875 edges) from a
+drug's targets to the disease module, z-scored against degree-matched random target sets.
+
+**1,281 of 1,497 ranked rows scored** (43 have no mapped target, 173 no module). Median z −0.218;
+**146 pairs (11.4%) proximal** at Guney's z < −1.645 threshold.
+
+**The important result is a null one.** Proximity is essentially uncorrelated with the
+transcriptional ranking: median within-unit Spearman of rank against z is **−0.001**, top-5 pairs
+sit only 0.023 closer than the rest, and only 10 of 25 units have more proximal top-5s.
+
+That is good news, not bad. It means network proximity is **genuinely independent corroboration**
+rather than a restatement of the same signal — a pair that is both top-ranked and proximal has two
+unrelated lines of evidence behind it. The 146 proximal pairs are the natural shortlist.
+
+**Limitation.** OmniPath is signalling-curated and smaller than Guney's interactome, so distances
+are inflated and differences compressed. The disease module is the pipeline's own dysregulated-TF
+set (|NES| ≥ 2), not a literature disease-gene list, so this measures proximity to *our* definition
+of the disease.
+
+### 9.4 Deep-PK's training overlap — the caveat that ran through this whole report
+
+Every Deep-PK result above was qualified with "training composition unpublished; the gap probe
+cannot clear or convict it". **That qualification was wrong on its premise: the composition is
+published.** `biosig.lab.uq.edu.au/deeppk/data` serves per-endpoint train/val/test CSVs. 19 of them
+map onto TDC endpoints (Deep-PK's clearance is deliberately *not* mapped — it is total systemic
+clearance, TDC's is hepatocyte).
+
+Matching on InChIKey:
+
+- **Median 80.9%** of each TDC test set is in Deep-PK's training data; max **89.3%** (`ames`).
+- **14 of 19** endpoints above 50% overlap. **None at zero.**
+- **4,867 of the 7,274** scored TDC test molecules were in its training set.
+
+So §1.3's near-zero Deep-PK gap was never evidence of clean performance — it is the expected
+signature of a model trained on both partitions, exactly as that section's stated limitation
+predicted.
+
+**Rescoring on the molecules Deep-PK did not train on**, with a 2,000-resample bootstrap on each
+clean-subset gap so that small subsets cannot masquerade as results:
+
+| endpoint | overlap | Deep-PK full → clean | n clean | outcome |
+|---|---|---|---|---|
+| `ames` | 89.3% | 0.9777 → **0.9087** | 154 | lead passes to ADMET-AI (0.9397); gap itself unresolved (CI −0.005…+0.073) |
+| `cyp2c9_substrate` | 77.9% | 0.9143 → **0.6104** | 29 | lead passes to ADMET-AI |
+| `ld50_zhu` | 84.3% | 0.2537 → 0.3105 MAE | 22 | lead passes to ADMET-AI |
+| `solubility_aqsoldb` | 84.3% | 0.4976 → 0.7411 MAE | 28 | lead passes to ADMET-AI, **bootstrap-resolved** |
+| `vdss_lombardo` | 59.9% | 1.8319 → 4.1375 MAE | 84 | lead passes to MiniMol, **bootstrap-resolved** |
+| `cyp3a4_substrate` | 82.0% | 0.9332 → 0.8100 | 25 | **holds**, but 25 molecules is thin support |
+| `pgp_broccatelli` | **15.5%** | 0.9887 → **0.9880** | 221 | **holds on real evidence** |
+
+**7 of 16 rescored endpoints change winner; 2 of those changes are resolved by bootstrap.** The
+rest move against Deep-PK on subsets too small to settle individually, which is itself the point:
+once the memorised molecules are removed there is often not enough left to make a claim with.
+
+**What to conclude, stated precisely.** The defensible claim is *not* "ADMET-AI is better at Ames"
+— that margin is unresolved on clean data. It is that **Deep-PK's Ames lead is not real**, and
+that four of its five wins should not inform any decision. The exception is
+**`pgp_broccatelli`**, which is the one endpoint with low overlap and the one whose margin barely
+moves when the overlap is removed. That win is credible and is the single Deep-PK result worth
+carrying forward.
+
+**Limitation.** The published splits are assumed to be those the deployed service was trained on.
+If the live model was retrained on more data, these overlaps are underestimates, which would
+strengthen rather than weaken the conclusion.
