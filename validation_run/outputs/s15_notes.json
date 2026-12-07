@@ -1,0 +1,16 @@
+{
+  "notes": [
+    "caco2_wang: 2 molecules dropped for conflicting duplicate TDC labels",
+    "bbb_martins: 2 molecules dropped for conflicting duplicate TDC labels",
+    "ppbr_az: 140 molecules dropped for conflicting duplicate TDC labels",
+    "vdss_lombardo: 5 molecules dropped for conflicting duplicate TDC labels",
+    "cyp2d6_substrate_carbonmangels: 1 molecules dropped for conflicting duplicate TDC labels",
+    "half_life_obach: 1 molecules dropped for conflicting duplicate TDC labels",
+    "clearance_hepatocyte_az: 40 molecules dropped for conflicting duplicate TDC labels",
+    "ld50_zhu: 10 molecules dropped for conflicting duplicate TDC labels",
+    "herg: 3 molecules dropped for conflicting duplicate TDC labels",
+    "ames: 1 molecules dropped for conflicting duplicate TDC labels"
+  ],
+  "seed": 20261207,
+  "n_bootstrap": 2000
+}

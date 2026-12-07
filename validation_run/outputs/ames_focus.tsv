@@ -1,0 +1,7 @@
+kind	a	b	n	spearman	binary_agreement	AUROC	accuracy	sensitivity	precision	calls_positive
+pair	minimol	admet_ai	1451	+0.7865	0.8208	NA	NA	NA	NA	NA
+pair	minimol	deeppk	1451	+0.6148	0.7719	NA	NA	NA	NA	NA
+pair	admet_ai	deeppk	1451	+0.8281	0.8697	NA	NA	NA	NA	NA
+model	minimol	measured	1451	NA	NA	0.8372	0.7581	0.7803	0.8074	0.5762
+model	admet_ai	measured	1451	NA	NA	0.9298	0.8546	0.9098	0.8554	0.6340
+model	deeppk	measured	1451	NA	NA	0.9775	0.9504	0.9699	0.9480	0.6099

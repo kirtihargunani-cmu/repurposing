@@ -1,0 +1,25 @@
+deeppk_field	n_values	n_nonnumeric	n_blowups	pct_blowups	most_extreme	physical_range	n_range_violations	pct_range_violations
+[Absorption/Caco-2 (logPaap)]	3230	0	0	0.000	-7.39	none asserted	0	NA
+[Absorption/Madin-Darby Canine Kidney]	3230	0	9	0.279	3.53802e+28	none asserted	0	NA
+[Absorption/Skin Permeability]	3230	0	19	0.588	4.62378e+30	none asserted	0	NA
+[Distribution/Blood-Brain Barrier (Central Nervous System)]	3230	0	0	0.000	-5.32	none asserted	0	NA
+[Distribution/Fraction Unbound (Human)]	3230	0	0	0.000	3.06	none asserted	0	NA
+[Distribution/Plasma Protein Binding]	3230	0	0	0.000	121.05	[0.0,100.0] percent bound	307	9.505
+[Distribution/Steady State Volume of Distribution]	3230	0	0	0.000	9.68	none asserted	0	NA
+[Excretion/Clearance]	3230	0	0	0.000	25.32	none asserted	0	NA
+[General Properties/Boiling Point]	3230	0	51	1.579	9.43859e+32	none asserted	0	NA
+[General Properties/Hydration Free Energy]	3230	0	0	0.000	-23.63	none asserted	0	NA
+[General Properties/Log S]	3230	0	0	0.000	-9.62	none asserted	0	NA
+[General Properties/Log(D) at pH=7.4]	3230	0	7	0.217	-5.24692e+26	none asserted	0	NA
+[General Properties/Log(P)]	3230	0	3	0.093	-6.10803e+22	none asserted	0	NA
+[General Properties/Log(Vapor Pressure)]	3230	0	27	0.836	-3.10808e+31	none asserted	0	NA
+[General Properties/Melting Point]	3230	0	3	0.093	-9.44434e+24	none asserted	0	NA
+[General Properties/pKa Acid]	3230	0	12	0.372	-2.26473e+29	none asserted	0	NA
+[General Properties/pKa Basic]	3230	0	7	0.217	-1.82197e+27	none asserted	0	NA
+[Toxicity/Bioconcentration Factor]	3230	0	10	0.310	-1.07539e+29	none asserted	0	NA
+[Toxicity/Daphnia Maga]	3230	0	0	0.000	11.8	none asserted	0	NA
+[Toxicity/Fathead Minnow]	3230	0	24	0.743	1.0593e+31	none asserted	0	NA
+[Toxicity/Maximum Tolerated Dose]	3230	0	3	0.093	-4.39093e+22	none asserted	0	NA
+[Toxicity/Rat (Acute)]	3230	0	3	0.093	6.76774e+18	none asserted	0	NA
+[Toxicity/Rat (Chronic Oral)]	3230	0	3	0.093	1.8e+25	none asserted	0	NA
+[Toxicity/T. Pyriformis]	3230	0	71	2.198	-8.39193e+33	none asserted	0	NA

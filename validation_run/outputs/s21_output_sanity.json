@@ -1,0 +1,23 @@
+{
+  "blowup_threshold_abs": 1000000.0,
+  "total_blowup_values": 252,
+  "regression_fields_affected": 15,
+  "fields_affected": [
+    "[Absorption/Madin-Darby Canine Kidney]",
+    "[Absorption/Skin Permeability]",
+    "[General Properties/Boiling Point]",
+    "[General Properties/Log(D) at pH=7.4]",
+    "[General Properties/Log(P)]",
+    "[General Properties/Log(Vapor Pressure)]",
+    "[General Properties/Melting Point]",
+    "[General Properties/pKa Acid]",
+    "[General Properties/pKa Basic]",
+    "[Toxicity/Bioconcentration Factor]",
+    "[Toxicity/Fathead Minnow]",
+    "[Toxicity/Maximum Tolerated Dose]",
+    "[Toxicity/Rat (Acute)]",
+    "[Toxicity/Rat (Chronic Oral)]",
+    "[Toxicity/T. Pyriformis]"
+  ],
+  "policy": "invalid values are counted, never silently dropped; mean-based metrics are reported alongside median-based ones wherever they disagree"
+}

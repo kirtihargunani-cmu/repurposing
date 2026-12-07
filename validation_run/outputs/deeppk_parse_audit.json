@@ -1,0 +1,371 @@
+{
+  "batches": [
+    "panel277",
+    "tdc_ames",
+    "sm50_001",
+    "sm50_003",
+    "sm50_004",
+    "sm50_005",
+    "sm50_007",
+    "sm50_008",
+    "sm50_010",
+    "sm50_011",
+    "sm50_012",
+    "sm50_014",
+    "sm50_015",
+    "sm50_016",
+    "sm50_017",
+    "sm50_018",
+    "sm50_019",
+    "sm50_023",
+    "sm50_024",
+    "sm50_025",
+    "sm50_026",
+    "sm50_027",
+    "sm50_031",
+    "sm50_033",
+    "sm50_034",
+    "sm50_035",
+    "sm50_036",
+    "sm50_037",
+    "sm50_038",
+    "sm50_039",
+    "sm50_040",
+    "sm50_041",
+    "sm50_042"
+  ],
+  "rows": 235790,
+  "identity_issues": 0,
+  "identity_issue_examples": [],
+  "polarity_violations": 41,
+  "polarity_examples": [
+    [
+      "panel277",
+      69,
+      "[Toxicity/hERG Blockers]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      134,
+      "[Absorption/Human Oral Bioavailability 50%]",
+      "Non-Bioavailable",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      256,
+      "[Metabolism/CYP 2C9 Inhibitor]",
+      "Non-Inhibitor",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      262,
+      "[Absorption/Human Oral Bioavailability 50%]",
+      "Non-Bioavailable",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      263,
+      "[Absorption/Human Oral Bioavailability 50%]",
+      "Non-Bioavailable",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      263,
+      "[Toxicity/Bee]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      357,
+      "[Metabolism/CYP 2C19_substrate]",
+      "Non-Substrate",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      425,
+      "[Toxicity/Skin Sensitisation]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      638,
+      "[Toxicity/Liver Injury II]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      701,
+      "[Toxicity/NR-AR]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      821,
+      "[Absorption/Human Oral Bioavailability 50%]",
+      "Non-Bioavailable",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      1110,
+      "[Metabolism/CYP 2C19_substrate]",
+      "Non-Substrate",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      1130,
+      "[Metabolism/CYP 2C19_substrate]",
+      "Non-Substrate",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      1154,
+      "[Toxicity/NR-AR]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      1217,
+      "[Absorption/Human Oral Bioavailability 50%]",
+      "Non-Bioavailable",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      1330,
+      "[Toxicity/NR-GR]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      1363,
+      "[Toxicity/Liver Injury I (DILI)]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      1368,
+      "[Metabolism/CYP 2D6 Substrate]",
+      "Non-Substrate",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      1371,
+      "[Toxicity/Liver Injury II]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      1408,
+      "[Toxicity/NR-ER-LBD]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "tdc_ames",
+      1441,
+      "[Absorption/P-Glycoprotein Substrate]",
+      "Non-Substrate",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_003",
+      7,
+      "[Metabolism/CYP 2C19_substrate]",
+      "Non-Substrate",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_004",
+      23,
+      "[Metabolism/CYP 2C19_substrate]",
+      "Non-Substrate",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_004",
+      38,
+      "[Absorption/Human Oral Bioavailability 50%]",
+      "Non-Bioavailable",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_005",
+      10,
+      "[Metabolism/CYP 2C19_substrate]",
+      "Non-Substrate",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_011",
+      9,
+      "[Metabolism/Breast Cancer Resistance Protein]",
+      "Non-Inhibitor",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_014",
+      22,
+      "[Toxicity/Skin Sensitisation]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_014",
+      48,
+      "[Metabolism/CYP 2D6 Substrate]",
+      "Non-Substrate",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_015",
+      12,
+      "[Toxicity/Crustacean]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_016",
+      10,
+      "[Toxicity/Carcinogenesis]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_016",
+      14,
+      "[Metabolism/CYP 2C19_substrate]",
+      "Non-Substrate",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_016",
+      19,
+      "[Absorption/Human Oral Bioavailability 20%]",
+      "Non-Bioavailable",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_026",
+      7,
+      "[Absorption/Human Oral Bioavailability 50%]",
+      "Non-Bioavailable",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_026",
+      35,
+      "[Toxicity/Liver Injury I (DILI)]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_027",
+      12,
+      "[Toxicity/Biodegradation]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_031",
+      43,
+      "[Toxicity/Bee]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_033",
+      27,
+      "[Metabolism/CYP 1A2_substrate]",
+      "Non-Substrate",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_033",
+      42,
+      "[Absorption/Human Oral Bioavailability 50%]",
+      "Non-Bioavailable",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_036",
+      5,
+      "[Metabolism/CYP 3A4 Inhibitor]",
+      "Non-Inhibitor",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_039",
+      27,
+      "[Toxicity/Liver Injury I (DILI)]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "sm50_039",
+      31,
+      "[Absorption/P-Glycoprotein Substrate]",
+      "Non-Substrate",
+      0.5,
+      "neg label but p>=0.5"
+    ]
+  ]
+}

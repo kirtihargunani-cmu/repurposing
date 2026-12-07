@@ -1,0 +1,21 @@
+{
+  "min_n_per_partition": 30,
+  "summary": {
+    "admet_ai": {
+      "n_endpoints_auroc": 13,
+      "median_auroc_gap": -0.0098,
+      "max_auroc_gap": 0.0452
+    },
+    "deeppk": {
+      "n_endpoints_auroc": 10,
+      "median_auroc_gap": -0.037,
+      "max_auroc_gap": 0.0923
+    },
+    "minimol_control_refit": {
+      "n_endpoints_auroc": 13,
+      "median_auroc_gap": 0.1246,
+      "max_auroc_gap": 0.4727
+    }
+  },
+  "probe_limitation": "cannot detect training on the full dataset including test; that case shows no gap and must be read from absolute level"
+}
