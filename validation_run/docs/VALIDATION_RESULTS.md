@@ -67,10 +67,11 @@ Two deliberate separations, both required by the spec:
   not the documented `Predictions_<cat>_<model>`. Anything written against the published docs
   silently parses nothing.
 - `Probability` is **P(one fixed class per endpoint)**, and the `Predictions` label is simply that
-  probability thresholded at 0.5. It is *not* P(the label named in that row). Verified exhaustively:
-  across 277 molecules the half-life field gives `< 3hs` whenever p<0.5 (270/270) and `>= 3hs`
-  whenever p≥0.5 (7/7), with no exceptions. Across all 126,144 parsed predictions the only
-  apparent violations are 21 exact p=0.5 ties.
+  probability thresholded at 0.5. It is *not* P(the label named in that row). Verified exhaustively
+  at final coverage: across all 3,666 scored molecules the half-life field gives `< 3hs` whenever
+  p<0.5 (3,352/3,352) and `>= 3hs` whenever p>0.5 (422/422), with **zero** exceptions and no ties.
+  Across all 275,502 parsed predictions the only apparent violations anywhere are 48 exact p=0.5
+  ties, where the threshold itself is ambiguous.
 
 The adapter (`s11_deeppk_api.py`) persists the job ID before polling, never auto-resubmits an
 ambiguous acknowledgement, submits only structures, and sends no contact address.
@@ -113,20 +114,29 @@ bootstrap, 2,000 resamples, seed 20261207).
 A comparison counts as **resolved** only if the paired bootstrap 95% interval for the difference
 excludes zero *and* at least 10 compounds are in the three-way intersection.
 
-**Tally over 23 endpoint rows: 4 support Deep-PK, 2 support ADMET-AI, 1 supports MiniMol, and 16
-are unresolved.**
+**Tally over 23 endpoint rows (final coverage): 5 support Deep-PK, 1 supports ADMET-AI, 1 supports
+MiniMol, and 16 are unresolved.**
 
-Resolved in favour of **Deep-PK**: `ames` (n=1,450), `cyp2c9_substrate_carbonmangels` (116),
-`cyp3a4_substrate_carbonmangels` (122), `ld50_zhu` (125). In favour of **ADMET-AI**:
-`cyp2d6_substrate_carbonmangels` (116), `ppbr_az` (174). In favour of **MiniMol**: `half_life_obach`
-in hours, where Deep-PK cannot compete at all since it returns no hours.
+Resolved in favour of **Deep-PK**: `ames` (n=1,450), `pgp_broccatelli` (245),
+`cyp2c9_substrate_carbonmangels` (135), `cyp3a4_substrate_carbonmangels` (134), `ld50_zhu` (133).
+In favour of **ADMET-AI**: `cyp2d6_substrate_carbonmangels` (133). In favour of **MiniMol**:
+`half_life_obach` in hours, where Deep-PK cannot compete at all since it returns no hours.
 
-`pgp_broccatelli` was resolved for Deep-PK at lower coverage and became **unresolved** once more
-compounds landed: ADMET-AI and Deep-PK are now indistinguishable on it. That direction of movement
-is the expected one, and it is reported rather than quietly kept at the earlier verdict.
+Two endpoints moved as coverage grew, and both movements are reported rather than the earlier
+verdict being quietly kept:
+
+- `pgp_broccatelli` was resolved for Deep-PK at low coverage, became **unresolved** at intermediate
+  coverage, and is **resolved for Deep-PK again** at the final n=245. A verdict that flips twice on
+  roughly 200 compounds is a weak verdict regardless of which side it lands on, and it should be
+  read as "Deep-PK is probably ahead here" rather than as a settled result.
+- `ppbr_az` supported ADMET-AI on mean absolute error but is now **unresolved**: ADMET-AI has the
+  lower MAE while MiniMol has the lower *median* absolute error, so ADMET-AI's win is being carried
+  by a small number of large errors in the other arms rather than by typical-case accuracy. The
+  mean/median robustness check (§1.4a) downgrades it for that reason. `lipophilicity_astrazeneca`
+  is downgraded the same way, there because of Deep-PK's numeric blow-ups.
 
 The dominant reason for "unresolved" is sample size, not similarity of the models: outside Ames the
-three-way overlap is 21–222 compounds, where differences of a few AUROC points cannot be separated
+three-way overlap is 23–216 compounds, where differences of a few AUROC points cannot be separated
 from sampling noise. This is a power limitation, and it is reported as such rather than being
 presented as "the models are equivalent".
 
@@ -203,16 +213,16 @@ molecule in TDC's test split. So overlap is not merely unexcluded; it is the exp
 The gap probe of §1.3 cannot settle this, because training on the full dataset produces no
 train/test gap. **Deep-PK's Ames advantage is therefore reported as unverified, and should not on
 its own justify replacing the current ADMET arm.** The same caution applies to its other
-classification wins (`cyp2c9_substrate_carbonmangels`, `cyp3a4_substrate_carbonmangels`,
-`ld50_zhu`), which rest on
-the same unpublished provenance. Note also that a random rather than scaffold split makes Deep-PK's
+classification wins (`pgp_broccatelli`, `cyp2c9_substrate_carbonmangels`,
+`cyp3a4_substrate_carbonmangels`, `ld50_zhu`), which rest on the same unpublished provenance. Note also that a random rather than scaffold split makes Deep-PK's
 *own* published accuracy figures optimistic relative to scaffold-split evaluation.
 
 ### 1.6 Half-life: a reportable defect in Deep-PK
 
-On the derived ≥3 h task Deep-PK scores **AUROC 0.329 (n=118 three-way)** — below chance, i.e. the
-classifier ranks *inversely* to measured terminal half-life. MiniMol reaches 0.781 and ADMET-AI
-0.698 on the same compounds.
+On the derived ≥3 h task Deep-PK scores **AUROC 0.319 (n=130 three-way)** — below chance, i.e. the
+classifier ranks *inversely* to measured terminal half-life. MiniMol reaches 0.788 and ADMET-AI
+0.721 on the same compounds. The inversion held at every coverage level reached during this run
+(0.329 at n=118, 0.319 at n=130), so it is not an artefact of which compounds happened to score.
 
 This was checked for a parsing error on our side and is not one. On an independent
 Deep-PK-vs-measured overlap (n=79, computed directly from the raw payload) the AUROC is 0.334. The
@@ -225,18 +235,37 @@ model, not the mapping.
 definition or a defective model cannot be determined from outside, but either way its output is not
 usable as a ≥3 h call here.
 
-### 1.7 Coverage still outstanding
+### 1.7 Coverage: the Deep-PK batch failures, and their actual cause
 
-Deep-PK rejects some batches with `{"status": "ERROR while running!"}`. Bisection showed this is
-content-dependent, not purely size-dependent (10 molecules succeed, 100 fail; but 277- and
-1,451-molecule batches both succeeded). The remaining TDC-test molecules were submitted in 42
-chunks of 50: **31 succeeded, 11 were rejected**. Those 11 were retried as 22 batches of 25, of
-which **11 succeeded and 11 were again rejected** — the same content-dependent failure, now
-isolated to roughly 275 molecules that the service will not score at any batch size tried.
+Deep-PK was rejecting whole batches with `{"status": "ERROR while running!"}`. The first diagnosis
+was wrong, and is recorded here because it shaped several intermediate numbers: bisection showed
+the failures were content-dependent rather than size-dependent (10 molecules succeeded, 100 failed,
+yet 277- and 1,451-molecule batches both succeeded), and that was reported as the cause. It was not
+a cause, only a symptom — "some molecule in there" is not an explanation.
 
-Final coverage: **3,412 distinct molecules, 256,814 parsed predictions, 0 identity mismatches**,
-up from 1,728 molecules at the start of this run. 46 polarity flags were raised and all 46 are
-exact p=0.5 ties.
+**The real cause, established by controlled test rather than inferred.** A single SMILES containing
+a disconnected fragment — a `.`, i.e. a salt, hydrate or co-crystal — makes the service reject the
+*entire* submission and return nothing for any molecule in it. A 4-molecule batch whose only
+multi-fragment member was `…C2.[Br-]` failed; the identical batch with that one counterion stripped
+returned all 4 predictions. Batch size is irrelevant.
+
+This explains the pattern exactly. Of the ~275 molecules that had never scored, only **12** were
+actually salts; the other ~263 were bystanders in a poisoned batch. All 7 salt-free recovery
+batches submitted after the diagnosis succeeded (`rec_00`…`rec_06`, all exit 0).
+
+`s11_deeppk_api.py` now refuses at submission any batch containing a `.` SMILES, naming the
+offender, rather than discovering it as a whole-batch failure. It refuses rather than silently
+desalting: stripping a counterion changes the chemical entity, and downstream identity
+reconciliation requires an exact InChIKey match against the source record, so that is the caller's
+decision to make.
+
+**Final coverage: 3,666 of 3,678 distinct submitted molecules scored, 275,502 parsed predictions,
+54 complete batches**, up from 1,728 at the start of this run. The 12 unscored molecules are
+precisely the 12 multi-fragment structures, and they are genuinely unscorable by this service in
+their submitted form, not a transient failure. 48 polarity flags were raised and all 48 are exact
+p=0.5 ties. The submitted-vs-returned structure check passes on every row, but note what that
+proves: Deep-PK echoes the submitted SMILES verbatim, so the check verifies positional alignment,
+not the service's structure parsing (see §5.1).
 
 Molecules that never score are kept visible as unscored rather than dropped, so every `n` in the
 tables is the number actually scored.
@@ -448,20 +477,22 @@ Stated explicitly, because several conclusions above are bounded by these gaps r
 models.
 
 **Statistical power.** 16 of 23 endpoint rows are unresolved. Outside Ames (n=1,450) the three-way
-overlap is 21–222 compounds, which cannot separate differences of a few AUROC points or a few
+overlap is 23–216 compounds, which cannot separate differences of a few AUROC points or a few
 percent MAE. Resolving them needs more measured compounds, not better analysis.
 
 **Deep-PK provenance.** Its per-endpoint training composition is unpublished, and its sources
 (ADMETlab 2.0, Interpretable-ADMET, toxCSM, pkCSM) plus a random 8:1:1 split make overlap with TDC
-the expected case. The train/test gap probe cannot detect full-dataset training. So all four
-Deep-PK wins — `ames`, `cyp2c9_substrate_carbonmangels`, `cyp3a4_substrate_carbonmangels` and
-`ld50_zhu` — are **unverified**. Settling this needs Deep-PK's actual training molecule lists, which are downloadable
+the expected case. The train/test gap probe cannot detect full-dataset training. So all five
+Deep-PK wins — `ames`, `pgp_broccatelli`, `cyp2c9_substrate_carbonmangels`,
+`cyp3a4_substrate_carbonmangels` and `ld50_zhu` — are **unverified**. Settling this needs Deep-PK's actual training molecule lists, which are downloadable
 from its data page but were not retrieved in this run.
 
-**Deep-PK batch rejections.** Roughly 275 molecules are never scored by Deep-PK: they were rejected
-at 50 per batch and again at 25 per batch, so the failure is content-dependent and not worked around
-by resizing. They are reported as unscored, not dropped, and the specific molecules are recoverable
-from the per-batch `input_order.tsv` files listed in the run manifest.
+**Deep-PK batch rejections — resolved, and no longer a coverage gap.** This was listed here as
+~275 unscorable molecules. The cause was found (a single disconnected-fragment SMILES rejects the
+whole batch, §1.7) and the bystanders were recovered. **12** molecules remain unscored, all of them
+genuine multi-fragment salts that the service will not accept in their submitted form. They are
+reported as unscored rather than dropped or silently desalted, and are recoverable from the
+per-batch `input_order.tsv` files listed in the run manifest.
 
 **BAPULM aggregate accuracy.** Not estimable from five pairs, and deliberately not reported. The
 within-target ranking test *is* answerable, and BAPULM fails it on 10 groups spanning all five
@@ -500,3 +531,78 @@ conserved pocket rather than establishing it for the human protein.
 **Deep-PK clearance and half-life-in-hours are definitionally absent**, not missing data: it reports
 total systemic clearance and only a ≥3 h half-life class. Those comparisons are two-model by
 construction.
+
+---
+
+## 5. Audit of the external model calls and data preparation
+
+Every number above rests on four assumptions that fail silently rather than loudly: that the
+prediction at row *i* belongs to the molecule submitted at row *i* (**alignment**), that the
+molecule scored is the one intended (**identity**), that predictions and measurements share a scale
+(**units**), and that "higher" means the same thing for both (**polarity**). Each was checked
+against evidence. Script: `s23_call_audit.py`; outputs: `call_audit_*.tsv`, `s23_call_audit.json`.
+
+### 5.1 Alignment and identity
+
+| check | result |
+|---|---|
+| Deep-PK batches: every submitted index returned exactly once | **54/54 scored batches clean**, 0 missing, 0 extra, 0 misaligned (80 batch directories audited; the other 26 produced no payload and are reported unscored, not dropped) |
+| Deep-PK: returned SMILES matches submitted, at every index | **3,774/3,774 exact** |
+| ADMET-AI: output row order matches input row order | **13,786/13,786 exact** |
+| ADMET-AI: `inchikey` column agrees with RDKit on the same row's SMILES | 0 mismatches in 400 sampled |
+| ADMET-AI: TDC endpoint → output column resolution | **22/22 resolved**, none missing |
+| BAPULM/Boltz-2: all 7 protein sequences vs recorded sha256 | **7/7 match**, 0 non-standard residues |
+| BAPULM: protein or ligand truncation | **none** — longest sequence 2,221 aa vs 3,200 limit; max 99 ligand tokens vs 278 |
+| Boltz-2: YAML chain composition and ligand identity | all 5 jobs correct |
+
+**A limitation worth stating rather than glossing.** Deep-PK echoes the submitted SMILES back
+verbatim, so comparing submitted to returned verifies *positional alignment* — a dropped molecule
+would shift every later index and be caught — but it does **not** confirm how the service parsed the
+structure. The earlier description of this as "0 identity mismatches" overstated what it proves.
+
+### 5.2 Units and polarity
+
+66 model×endpoint combinations were probed distributionally: a unit mismatch shows up as a median
+offset large relative to the measured spread, or an interquartile ratio far from 1; an inverted sign
+shows up as negative rank correlation against measurement.
+
+**65 of 66 clean. One flag, and it is a known design mismatch rather than a prep bug:** Deep-PK
+returns a *class probability* for half-life while TDC measures *hours*. These are not comparable at
+any scale, which is exactly why the crosswalk marks the endpoint `convertible` and why `s15` scores
+Deep-PK there as `insufficient_overlap` (n=0), using the derived ≥3 h binary task instead. **No
+probability-vs-continuous comparison reached any reported metric** — verified by enumerating every
+case where a Deep-PK classification field maps to a TDC regression endpoint; `half_life_obach` is
+the only one. Incidentally the probe corroborates §1.6 independently: ρ = −0.325 over 344 compounds.
+
+### 5.3 Two real defects found, both small and both quantified
+
+**Cross-model SMILES strings are not always identical.** The three models are joined on InChIKey,
+which correctly identifies the chemical entity — but a model consumes a *string*, and tautomers and
+resonance forms collapse under standard InChI. Different strings were supplied for 16/3,479
+molecules (0.46%) between Deep-PK and ADMET-AI, 37/3,556 (1.04%) Deep-PK vs MiniMol, 37/13,786
+(0.27%) ADMET-AI vs MiniMol — e.g. allopurinol as two tautomers, verapamil with and without
+nitrogen stereo annotation. This arose because Deep-PK's panel batch drew SMILES from the drug panel
+while the TDC batches drew from the benchmark table.
+
+Since BAPULM was shown to be SMILES-form sensitive, the effect was measured rather than assumed. On
+the 16 affected molecules the median inter-model |Δp| is **0.123, versus 0.140 for the 3,463
+identical-SMILES molecules** — no elevated disagreement, and if anything slightly less. **Real, disclosed, and with no detectable
+effect on any result.**
+
+**TDC's own splits contain 3 cross-split molecules.** One molecule appears in both `train_val` and
+`test` for `ames`, `bbb_martins` and `herg` — each a resonance or tautomer pair collapsing to one
+standard InChIKey (rhodamine B; a triazole tautomer; prazosin). This is a property of the TDC splits,
+and it affects MiniMol (heads fit here on train_val) and ADMET-AI (trained on the same splits).
+
+Of the three, the `ames` case carries **contradictory labels** (1.0 vs 0.0) and was already removed
+by the conflicting-duplicate-label filter, so it never reached a metric. The other two reach a
+metric and represent 0.254% and 0.794% of their test sets respectively — both on endpoints that are
+unresolved anyway. Negligible, but it is a genuine leak and is recorded rather than smoothed over.
+
+### 5.4 What this audit does not establish
+
+It does not verify that any external model parsed a structure the way we intended, only that the
+right structure was sent and the right prediction came back. It does not revisit Deep-PK's
+unpublished training composition, which remains the dominant unverified assumption in §1.5. And the
+unit probe is distributional: it would not detect a unit error that happens to preserve both centre
+and spread, such as a consistent sign-preserving rescaling.

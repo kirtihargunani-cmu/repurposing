@@ -2,6 +2,14 @@
   "batches": [
     "bis10",
     "panel277",
+    "rec_00",
+    "rec_01",
+    "rec_02",
+    "rec_03",
+    "rec_04",
+    "rec_05",
+    "rec_06",
+    "salttestB",
     "sm50_001",
     "sm50_003",
     "sm50_004",
@@ -47,15 +55,31 @@
     "smoke",
     "tdc_ames"
   ],
-  "rows": 256814,
+  "rows": 275502,
   "identity_issues": 0,
   "identity_issue_examples": [],
-  "polarity_violations": 46,
+  "polarity_violations": 48,
   "polarity_examples": [
     [
       "panel277",
       69,
       "[Toxicity/hERG Blockers]",
+      "Safe",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "rec_02",
+      29,
+      "[Metabolism/Breast Cancer Resistance Protein]",
+      "Non-Inhibitor",
+      0.5,
+      "neg label but p>=0.5"
+    ],
+    [
+      "rec_04",
+      30,
+      "[Toxicity/Crustacean]",
       "Safe",
       0.5,
       "neg label but p>=0.5"

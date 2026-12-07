@@ -43,20 +43,20 @@ admet_ai	pgp_broccatelli	classification	AUROC	150	245	0.9058	0.9645	-0.0587	DOCU
 admet_ai	ppbr_az	regression	MAE	249	203	6.0004	5.0908	-0.9097	DOCUMENTED: authors trained on the TDC ADMET Benchmark Group
 admet_ai	solubility_aqsoldb	regression	MAE	527	1995	0.4983	0.5373	+0.0390	DOCUMENTED: authors trained on the TDC ADMET Benchmark Group
 admet_ai	vdss_lombardo	regression	MAE	121	216	3.2774	3.7381	+0.4607	DOCUMENTED: authors trained on the TDC ADMET Benchmark Group
-deeppk	ames	classification	AUROC	110	1449	0.9397	0.9777	-0.0380	UNKNOWN: per-endpoint training composition not published
-deeppk	bbb_martins	classification	AUROC	213	52	0.8525	0.9211	-0.0686	UNKNOWN: per-endpoint training composition not published
-deeppk	bioavailability_ma	classification	AUROC	219	111	0.7020	0.8036	-0.1016	UNKNOWN: per-endpoint training composition not published
-deeppk	caco2_wang	regression	MAE	86	158	0.3106	0.2464	-0.0642	UNKNOWN: per-endpoint training composition not published
-deeppk	cyp2c9_substrate_carbonmangels	classification	AUROC	228	116	0.9564	0.9098	+0.0467	UNKNOWN: per-endpoint training composition not published
-deeppk	cyp2d6_substrate_carbonmangels	classification	AUROC	227	116	0.7728	0.7816	-0.0088	UNKNOWN: per-endpoint training composition not published
-deeppk	cyp2d6_veith	classification	AUROC	109	33	0.9918	0.9900	+0.0018	UNKNOWN: per-endpoint training composition not published
-deeppk	cyp3a4_substrate_carbonmangels	classification	AUROC	221	122	0.8790	0.9262	-0.0472	UNKNOWN: per-endpoint training composition not published
-deeppk	dili	classification	AUROC	104	75	0.8894	0.7880	+0.1014	UNKNOWN: per-endpoint training composition not published
-deeppk	half_life_obach	regression	MAE	189	118	14.3391	10.7745	-3.5646	UNKNOWN: per-endpoint training composition not published
-deeppk	herg	classification	AUROC	53	105	0.8101	0.9065	-0.0964	UNKNOWN: per-endpoint training composition not published
-deeppk	ld50_zhu	regression	MAE	230	125	0.2484	0.2520	+0.0036	UNKNOWN: per-endpoint training composition not published
-deeppk	lipophilicity_astrazeneca	regression	MAE	472	131	0.4649	14.8393	+14.3744	UNKNOWN: per-endpoint training composition not published
-deeppk	pgp_broccatelli	classification	AUROC	83	222	0.9654	0.9885	-0.0231	UNKNOWN: per-endpoint training composition not published
-deeppk	ppbr_az	regression	MAE	146	174	17.0896	14.6304	-2.4592	UNKNOWN: per-endpoint training composition not published
-deeppk	solubility_aqsoldb	regression	MAE	265	148	0.4981	0.5014	+0.0033	UNKNOWN: per-endpoint training composition not published
-deeppk	vdss_lombardo	regression	MAE	96	182	1.8482	1.9296	+0.0814	UNKNOWN: per-endpoint training composition not published
+deeppk	ames	classification	AUROC	126	1449	0.9471	0.9777	-0.0306	UNKNOWN: per-endpoint training composition not published
+deeppk	bbb_martins	classification	AUROC	244	55	0.8569	0.9236	-0.0667	UNKNOWN: per-endpoint training composition not published
+deeppk	bioavailability_ma	classification	AUROC	242	128	0.6970	0.7961	-0.0992	UNKNOWN: per-endpoint training composition not published
+deeppk	caco2_wang	regression	MAE	94	177	0.3151	0.2499	-0.0652	UNKNOWN: per-endpoint training composition not published
+deeppk	cyp2c9_substrate_carbonmangels	classification	AUROC	254	135	0.9612	0.9143	+0.0469	UNKNOWN: per-endpoint training composition not published
+deeppk	cyp2d6_substrate_carbonmangels	classification	AUROC	255	133	0.7785	0.8015	-0.0231	UNKNOWN: per-endpoint training composition not published
+deeppk	cyp2d6_veith	classification	AUROC	119	38	0.9855	0.9770	+0.0085	UNKNOWN: per-endpoint training composition not published
+deeppk	cyp3a4_substrate_carbonmangels	classification	AUROC	254	134	0.8814	0.9332	-0.0517	UNKNOWN: per-endpoint training composition not published
+deeppk	dili	classification	AUROC	116	90	0.9019	0.8321	+0.0698	UNKNOWN: per-endpoint training composition not published
+deeppk	half_life_obach	regression	MAE	214	130	14.0813	10.1805	-3.9008	UNKNOWN: per-endpoint training composition not published
+deeppk	herg	classification	AUROC	57	121	0.8270	0.8875	-0.0604	UNKNOWN: per-endpoint training composition not published
+deeppk	ld50_zhu	regression	MAE	249	133	0.2482	0.2537	+0.0055	UNKNOWN: per-endpoint training composition not published
+deeppk	lipophilicity_astrazeneca	regression	MAE	539	149	0.4624	13.1054	+12.6430	UNKNOWN: per-endpoint training composition not published
+deeppk	pgp_broccatelli	classification	AUROC	91	245	0.9667	0.9887	-0.0221	UNKNOWN: per-endpoint training composition not published
+deeppk	ppbr_az	regression	MAE	162	203	17.0321	14.3326	-2.6995	UNKNOWN: per-endpoint training composition not published
+deeppk	solubility_aqsoldb	regression	MAE	295	158	0.4843	0.4976	+0.0133	UNKNOWN: per-endpoint training composition not published
+deeppk	vdss_lombardo	regression	MAE	103	216	1.7580	1.8319	+0.0740	UNKNOWN: per-endpoint training composition not published

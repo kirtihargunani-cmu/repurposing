@@ -9,6 +9,12 @@ structure is never submitted twice under two identities.
 Only molecular structures are submitted. No contact address is sent: the `email` field the
 service offers is optional and is deliberately left unset.
 
+KNOWN SERVICE DEFECT, handled at submission. Deep-PK fails an entire batch if ANY SMILES in it
+contains a disconnected fragment - a salt, hydrate or co-crystal, i.e. anything with a `.`. It
+answers {"status": "ERROR while running!"} and returns nothing at all, so one such molecule costs
+every other molecule in the submission. Confirmed by controlled test (see submit()), and it is not
+a size effect: a 4-molecule batch reproduces it. Batches are therefore screened before submission.
+
 Protocol (per the provider's api_docs):
   POST  /deeppk/api/predict   multipart: smiles_file=@<csv>, pred_type=admet   -> {"job_id": ...}
   GET   /deeppk/api/predict   multipart: job_id=<id>   -> {"status":"running"} | {<idx>: {...}}
@@ -78,6 +84,25 @@ def submit(name, smiles_tsv):
                          f"See {state_path(name)}")
 
     rows = [r for r in csv.DictReader(smiles_tsv.open(), delimiter="\t")]
+
+    # A single multi-fragment SMILES poisons the WHOLE batch: the service answers
+    # {"status": "ERROR while running!"} and returns nothing for any molecule in it.
+    # Established by controlled test, not inferred: a 4-molecule batch whose only
+    # multi-fragment member was `...C2.[Br-]` failed, and the identical batch with that
+    # counterion stripped returned all 4 predictions. Batch size is irrelevant.
+    #
+    # This is refused at submission rather than silently desalted. Stripping a counterion
+    # changes the chemical entity, and identity reconciliation downstream requires an exact
+    # InChIKey match against the source record. The caller decides what to do.
+    multi = [r for r in rows if "." in r["smiles"]]
+    if multi:
+        raise SystemExit(
+            f"[{name}] refusing to submit: {len(multi)} of {len(rows)} SMILES contain a "
+            f"disconnected fragment (salt/hydrate/co-crystal), which makes Deep-PK reject the "
+            f"entire batch and return nothing for the other {len(rows) - len(multi)} molecules.\n"
+            f"  first offender: {multi[0]['id']}  {multi[0]['smiles']}\n"
+            f"Resubmit without these rows, and record them as unscored.")
+
     d = batch_dir(name)
     # The service expects a CSV of SMILES. Submitted order is kept so responses, which come
     # back keyed by positional index, can be reconciled.

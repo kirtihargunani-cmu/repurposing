@@ -1,0 +1,19 @@
+{
+  "deeppk_batches_audited": 80,
+  "deeppk_batches_misaligned": 0,
+  "deeppk_alignment_check_limitation": "Deep-PK echoes the submitted SMILES verbatim, so this verifies positional alignment (a dropped molecule would shift later indices and be caught) but NOT how the service parsed the structure.",
+  "admet_ai_columns_resolved": 22,
+  "admet_ai_endpoints_without_column": [],
+  "unit_polarity_rows": 66,
+  "unit_polarity_flagged": 1,
+  "flagged": [
+    "deeppk:half_life_obach=NOT_COMPARABLE_probability_vs_continuous__excluded_from_scoring"
+  ],
+  "cross_model_smiles_string_differences": {
+    "deeppk_vs_admet_ai": "16/3479 (0.46%)",
+    "deeppk_vs_minimol": "37/3556 (1.04%)",
+    "admet_ai_vs_minimol": "37/13786 (0.27%)"
+  },
+  "tdc_split_leaks": 3,
+  "tdc_split_leaks_reaching_a_metric": 2
+}

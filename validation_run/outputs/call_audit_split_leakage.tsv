@@ -1,0 +1,4 @@
+endpoint	inchikey	n_train_val	n_test	pct_of_test	labels_contradictory	handled
+ames	CVAVMIODJQHEEH-UHFFFAOYSA-O	5798	1451	0.069	yes	dropped by the conflicting-duplicate-label filter, so it never reached a metric
+bbb_martins	LJSSPQRYKZTFBZ-UHFFFAOYSA-N	1578	394	0.254	no	retained; this molecule WAS seen in training by minimol
+herg	IENZQIKPVFGBNW-UHFFFAOYSA-N	519	126	0.794	no	retained; this molecule WAS seen in training by minimol

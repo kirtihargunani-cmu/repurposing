@@ -1,0 +1,67 @@
+endpoint	task	unit	model	n	measured_median	predicted_median	median_offset	measured_iqr	predicted_iqr	spread_ratio	spearman	range_check	verdict
+ames	classification	-	minimol	1449	1	0.599	NA	NA	NA	NA	+0.574	[0.00145,0.998]	ok
+ames	classification	-	admet_ai	1845	1	0.5934	NA	NA	NA	NA	+0.754	[0.000262,1]	ok
+ames	classification	-	deeppk	1575	1	0.879	NA	NA	NA	NA	+0.823	[0,1]	ok
+bbb_martins	classification	-	minimol	392	1	0.8223	NA	NA	NA	NA	+0.588	[0.0039,0.99]	ok
+bbb_martins	classification	-	admet_ai	712	1	0.9334	NA	NA	NA	NA	+0.619	[0.0002,0.998]	ok
+bbb_martins	classification	-	deeppk	299	1	0.996	NA	NA	NA	NA	+0.624	[0,1]	ok
+bioavailability_ma	classification	-	minimol	128	1	0.8828	NA	NA	NA	NA	+0.273	[0.00909,0.999]	ok
+bioavailability_ma	classification	-	admet_ai	414	1	0.8562	NA	NA	NA	NA	+0.422	[0.000405,0.977]	ok
+bioavailability_ma	classification	-	deeppk	370	1	0.7655	NA	NA	NA	NA	+0.329	[0.006,0.959]	ok
+caco2_wang	regression	log10 cm/s	minimol	178	-5.3	-5.231	+0.0688	1.075	0.7567	0.704	+0.790	NA	ok
+caco2_wang	regression	log10 cm/s	admet_ai	294	-4.975	-5.06	-0.08514	1.11	0.869	0.783	+0.894	NA	ok
+caco2_wang	regression	log10 cm/s	deeppk	271	-5.05	-5.2	-0.15	1.19	1.04	0.874	+0.859	NA	ok
+clearance_hepatocyte_az	regression	uL/min/10^6 cells	minimol	163	21	17	-3.999	63.01	23.49	0.373	+0.511	NA	ok
+clearance_hepatocyte_az	regression	uL/min/10^6 cells	admet_ai	431	20.89	34.04	+13.15	70.92	47.21	0.666	+0.790	NA	ok
+clearance_hepatocyte_az	regression	uL/min/10^6 cells	deeppk	0	NA	NA	NA	NA	NA	NA	NA	NA	too_few_overlapping_compounds
+clearance_microsome_az	regression	uL/min/mg	minimol	221	8	11.36	+3.355	30	24.28	0.809	+0.585	NA	ok
+clearance_microsome_az	regression	uL/min/mg	admet_ai	562	11.11	25.22	+14.11	38	38.88	1.02	+0.771	NA	ok
+clearance_microsome_az	regression	uL/min/mg	deeppk	0	NA	NA	NA	NA	NA	NA	NA	NA	too_few_overlapping_compounds
+cyp2c9_substrate_carbonmangels	classification	-	minimol	135	0	0.3289	NA	NA	NA	NA	+0.231	[0.0635,0.811]	ok
+cyp2c9_substrate_carbonmangels	classification	-	admet_ai	429	0	0.1782	NA	NA	NA	NA	+0.415	[0.000161,0.684]	ok
+cyp2c9_substrate_carbonmangels	classification	-	deeppk	389	0	0.045	NA	NA	NA	NA	+0.650	[0,1]	ok
+cyp2c9_veith	classification	-	minimol	2419	0	0.181	NA	NA	NA	NA	+0.641	[0.0004,0.998]	ok
+cyp2c9_veith	classification	-	admet_ai	5319	0	0.1343	NA	NA	NA	NA	+0.703	[9.18e-07,0.995]	ok
+cyp2c9_veith	classification	-	deeppk	150	0	0.035	NA	NA	NA	NA	+0.569	[0,0.999]	ok
+cyp2d6_substrate_carbonmangels	classification	-	minimol	133	0	0.3465	NA	NA	NA	NA	+0.484	[0.0202,0.926]	ok
+cyp2d6_substrate_carbonmangels	classification	-	admet_ai	428	0	0.1812	NA	NA	NA	NA	+0.592	[0.00393,0.87]	ok
+cyp2d6_substrate_carbonmangels	classification	-	deeppk	388	0	0.443	NA	NA	NA	NA	+0.460	[0.021,0.739]	ok
+cyp2d6_veith	classification	-	minimol	2626	0	0.09098	NA	NA	NA	NA	+0.484	[0.00067,0.99]	ok
+cyp2d6_veith	classification	-	admet_ai	5578	0	0.06656	NA	NA	NA	NA	+0.591	[9.3e-06,0.998]	ok
+cyp2d6_veith	classification	-	deeppk	157	0	0.002	NA	NA	NA	NA	+0.791	[0,1]	ok
+cyp3a4_substrate_carbonmangels	classification	-	minimol	134	1	0.5418	NA	NA	NA	NA	+0.259	[0.058,0.963]	ok
+cyp3a4_substrate_carbonmangels	classification	-	admet_ai	428	1	0.5744	NA	NA	NA	NA	+0.491	[0.0777,0.941]	ok
+cyp3a4_substrate_carbonmangels	classification	-	deeppk	388	1	0.733	NA	NA	NA	NA	+0.682	[0,1]	ok
+cyp3a4_veith	classification	-	minimol	2467	0	0.4179	NA	NA	NA	NA	+0.653	[0.000697,1]	ok
+cyp3a4_veith	classification	-	admet_ai	5474	0	0.2586	NA	NA	NA	NA	+0.763	[1.07e-06,1]	ok
+cyp3a4_veith	classification	-	deeppk	142	0	0.086	NA	NA	NA	NA	+0.660	[0,0.926]	ok
+dili	classification	-	minimol	96	1	0.6027	NA	NA	NA	NA	+0.779	[0.0115,0.972]	ok
+dili	classification	-	admet_ai	258	1	0.6325	NA	NA	NA	NA	+0.765	[4.97e-08,0.995]	ok
+dili	classification	-	deeppk	206	1	0.411	NA	NA	NA	NA	+0.646	[0.028,0.995]	ok
+half_life_obach	regression	hours	minimol	133	3.9	4.752	+0.8517	7.6	8.902	1.17	+0.604	NA	ok
+half_life_obach	regression	hours	admet_ai	380	4.65	9.841	+5.191	9.1	23.28	2.56	+0.395	NA	ok
+half_life_obach	regression	hours	deeppk	344	4.8	0.233	-4.567	9	0.248	0.0276	-0.325	NA	NOT_COMPARABLE_probability_vs_continuous__excluded_from_scoring
+herg	classification	-	minimol	123	1	0.7959	NA	NA	NA	NA	+0.515	[0.00411,0.981]	ok
+herg	classification	-	admet_ai	205	1	0.7687	NA	NA	NA	NA	+0.730	[0.00243,0.997]	ok
+herg	classification	-	deeppk	178	1	0.8975	NA	NA	NA	NA	+0.590	[0,1]	ok
+hia_hou	classification	-	minimol	117	1	0.9194	NA	NA	NA	NA	+0.711	[0.004,0.995]	ok
+hia_hou	classification	-	admet_ai	262	1	0.9991	NA	NA	NA	NA	+0.533	[3.9e-06,1]	ok
+hia_hou	classification	-	deeppk	218	1	0.98	NA	NA	NA	NA	+0.571	[0,1]	ok
+ld50_zhu	regression	log(1/(mol/kg))	minimol	1456	2.55	2.51	-0.041	1.368	0.8764	0.641	+0.538	NA	ok
+ld50_zhu	regression	log(1/(mol/kg))	admet_ai	1927	2.481	2.438	-0.04302	1.212	0.9131	0.753	+0.860	NA	ok
+ld50_zhu	regression	log(1/(mol/kg))	deeppk	382	2.479	2.365	-0.1135	1.034	0.77	0.745	+0.870	NA	ok
+lipophilicity_astrazeneca	regression	logD at pH 7.4	minimol	840	2.5	2.392	-0.1083	1.64	1.35	0.823	+0.800	NA	ok
+lipophilicity_astrazeneca	regression	logD at pH 7.4	admet_ai	1417	2.3	2.309	+0.009029	1.83	1.69	0.924	+0.947	NA	ok
+lipophilicity_astrazeneca	regression	logD at pH 7.4	deeppk	688	2.1	2.42	+0.32	1.98	1.82	0.919	+0.867	NA	ok
+pgp_broccatelli	classification	-	minimol	245	1	0.4521	NA	NA	NA	NA	+0.751	[0.00069,0.998]	ok
+pgp_broccatelli	classification	-	admet_ai	395	0	0.273	NA	NA	NA	NA	+0.766	[0.000212,0.998]	ok
+pgp_broccatelli	classification	-	deeppk	336	0	0.061	NA	NA	NA	NA	+0.868	[0,1]	ok
+ppbr_az	regression	percent bound	minimol	203	96.26	95.99	-0.2747	13.91	10.65	0.766	+0.622	NA	ok
+ppbr_az	regression	percent bound	admet_ai	452	95.12	93	-2.117	17.6	16.21	0.921	+0.834	NA	ok
+ppbr_az	regression	percent bound	deeppk	365	95.82	84.87	-10.95	18.02	29.18	1.62	+0.493	NA	ok
+solubility_aqsoldb	regression	log10 mol/L	minimol	1995	-3.2	-3.196	+0.003706	2.996	2.795	0.933	+0.819	NA	ok
+solubility_aqsoldb	regression	log10 mol/L	admet_ai	2522	-3.137	-3.176	-0.03878	2.941	2.775	0.943	+0.941	NA	ok
+solubility_aqsoldb	regression	log10 mol/L	deeppk	453	-3.36	-3.29	+0.07	2.5	2.3	0.92	+0.936	NA	ok
+vdss_lombardo	regression	L/kg	minimol	216	0.75	0.9795	+0.2295	1.57	1.578	1.01	+0.653	NA	ok
+vdss_lombardo	regression	L/kg	admet_ai	337	0.84	0.9504	+0.1104	1.3	5.083	3.91	+0.408	NA	ok
+vdss_lombardo	regression	L/kg	deeppk	319	0.83	0.94	+0.11	1.48	0.95	0.642	+0.685	NA	ok

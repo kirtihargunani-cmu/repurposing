@@ -1,0 +1,81 @@
+batch	status	n_submitted	n_returned	missing_indices	extra_indices	echo_mismatches	verdict
+bis10	complete	10	10	0	0	0	aligned
+bis100	service_error	100	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+panel277	complete	277	277	0	0	0	aligned
+rec_00	complete	40	40	0	0	0	aligned
+rec_01	complete	40	40	0	0	0	aligned
+rec_02	complete	40	40	0	0	0	aligned
+rec_03	complete	40	40	0	0	0	aligned
+rec_04	complete	40	40	0	0	0	aligned
+rec_05	complete	40	40	0	0	0	aligned
+rec_06	complete	12	12	0	0	0	aligned
+salttestA	service_error	4	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+salttestB	complete	4	4	0	0	0	aligned
+sm50_001	complete	50	50	0	0	0	aligned
+sm50_002	service_error	50	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_002r1	service_error	25	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_002r2	service_error	25	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_003	complete	50	50	0	0	0	aligned
+sm50_004	complete	50	50	0	0	0	aligned
+sm50_005	complete	50	50	0	0	0	aligned
+sm50_006	service_error	50	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_006r1	complete	25	25	0	0	0	aligned
+sm50_006r2	service_error	25	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_007	complete	50	50	0	0	0	aligned
+sm50_008	complete	50	50	0	0	0	aligned
+sm50_009	service_error	50	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_009r1	service_error	25	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_009r2	complete	25	25	0	0	0	aligned
+sm50_010	complete	50	50	0	0	0	aligned
+sm50_011	complete	50	50	0	0	0	aligned
+sm50_012	complete	50	50	0	0	0	aligned
+sm50_013	service_error	50	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_013r1	service_error	25	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_013r2	complete	25	25	0	0	0	aligned
+sm50_014	complete	50	50	0	0	0	aligned
+sm50_015	complete	50	50	0	0	0	aligned
+sm50_016	complete	50	50	0	0	0	aligned
+sm50_017	complete	50	50	0	0	0	aligned
+sm50_018	complete	50	50	0	0	0	aligned
+sm50_019	complete	50	50	0	0	0	aligned
+sm50_020	service_error	50	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_020r1	service_error	25	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_020r2	complete	25	25	0	0	0	aligned
+sm50_021	service_error	50	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_021r1	complete	25	25	0	0	0	aligned
+sm50_021r2	service_error	25	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_022	service_error	50	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_022r1	service_error	25	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_022r2	complete	25	25	0	0	0	aligned
+sm50_023	complete	50	50	0	0	0	aligned
+sm50_024	complete	50	50	0	0	0	aligned
+sm50_025	complete	50	50	0	0	0	aligned
+sm50_026	complete	50	50	0	0	0	aligned
+sm50_027	complete	50	50	0	0	0	aligned
+sm50_028	service_error	50	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_028r1	service_error	25	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_028r2	complete	25	25	0	0	0	aligned
+sm50_029	service_error	50	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_029r1	complete	25	25	0	0	0	aligned
+sm50_029r2	complete	25	25	0	0	0	aligned
+sm50_030	service_error	50	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_030r1	complete	25	25	0	0	0	aligned
+sm50_030r2	service_error	25	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_031	complete	50	50	0	0	0	aligned
+sm50_032	service_error	50	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_032r1	service_error	25	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+sm50_032r2	complete	25	25	0	0	0	aligned
+sm50_033	complete	50	50	0	0	0	aligned
+sm50_034	complete	50	50	0	0	0	aligned
+sm50_035	complete	50	50	0	0	0	aligned
+sm50_036	complete	50	50	0	0	0	aligned
+sm50_037	complete	50	50	0	0	0	aligned
+sm50_038	complete	50	50	0	0	0	aligned
+sm50_039	complete	50	50	0	0	0	aligned
+sm50_040	complete	50	50	0	0	0	aligned
+sm50_041	complete	50	50	0	0	0	aligned
+sm50_042	complete	2	2	0	0	0	aligned
+small2_a	service_error	684	0	NA	NA	NA	not scored; molecules reported unscored, not dropped
+smoke	complete	3	3	0	0	0	aligned
+tdc_ames	complete	1451	1451	0	0	0	aligned
+tdc_small	resolved_no_job_created	2052	0	NA	NA	NA	not scored; molecules reported unscored, not dropped

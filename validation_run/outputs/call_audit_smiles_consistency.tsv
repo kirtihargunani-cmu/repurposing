@@ -1,0 +1,4 @@
+model_a	model_b	n_shared_molecules	n_different_smiles_string	pct	example
+deeppk	admet_ai	3479	16	0.46	GYDJEQRTZSCIOI-UHFFFAOYSA-N
+deeppk	minimol	3556	37	1.04	NFMIMWNQWAWNDW-UHFFFAOYSA-N
+admet_ai	minimol	13786	37	0.27	NFMIMWNQWAWNDW-UHFFFAOYSA-N
