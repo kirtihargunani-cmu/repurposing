@@ -1,0 +1,71 @@
+{
+ "production_gate": {
+  "DILI": 0.9,
+  "AMES": 0.8,
+  "ClinTox": 0.7,
+  "hERG": 0.9
+ },
+ "gates_with_measured_evidence": [
+  "DILI",
+  "AMES",
+  "hERG"
+ ],
+ "gates_without_measured_evidence": [
+  "ClinTox"
+ ],
+ "n_model_gate_combinations_scored": 18,
+ "n_that_never_fire": 0,
+ "n_with_no_net_benefit": 0,
+ "n_doing_useful_work": 18,
+ "mcc_at_production_threshold": {
+  "DILI:minimol": "0.3307",
+  "DILI:admet_ai": "0.4677",
+  "DILI:deeppk": "0.1410",
+  "AMES:minimol": "0.4387",
+  "AMES:admet_ai": "0.6372",
+  "AMES:deeppk": "0.8342",
+  "hERG:minimol": "0.3060",
+  "hERG:admet_ai": "0.4538",
+  "hERG:deeppk": "0.5063"
+ },
+ "best_mcc_threshold": {
+  "DILI:minimol": {
+   "threshold": "0.55",
+   "mcc": "0.7714"
+  },
+  "DILI:admet_ai": {
+   "threshold": "0.60",
+   "mcc": "0.7522"
+  },
+  "DILI:deeppk": {
+   "threshold": "0.45",
+   "mcc": "0.6652"
+  },
+  "AMES:minimol": {
+   "threshold": "0.60",
+   "mcc": "0.5269"
+  },
+  "AMES:admet_ai": {
+   "threshold": "0.50",
+   "mcc": "0.7197"
+  },
+  "AMES:deeppk": {
+   "threshold": "0.50",
+   "mcc": "0.8937"
+  },
+  "hERG:minimol": {
+   "threshold": "0.45",
+   "mcc": "0.6420"
+  },
+  "hERG:admet_ai": {
+   "threshold": "0.65",
+   "mcc": "0.7717"
+  },
+  "hERG:deeppk": {
+   "threshold": "0.65",
+   "mcc": "0.6500"
+  }
+ },
+ "candidates_flagged_by_any_gate": 129,
+ "candidates_total": 278
+}

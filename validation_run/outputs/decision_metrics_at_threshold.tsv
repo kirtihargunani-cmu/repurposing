@@ -1,0 +1,20 @@
+gate	threshold	tdc_endpoint	model	basis	n	prevalence	tp	fp	fn	tn	sensitivity	specificity	precision	balanced_accuracy	mcc	net_benefit	nb_flag_everything	beats_flag_nothing	verdict
+DILI	0.9	dili	minimol	model_coverage	96	0.521	11	0	39	46	0.2200	1.0000	1.0000	0.6100	0.3450	0.1146	-3.7917	yes	gate does useful work
+DILI	0.9	dili	admet_ai	model_coverage	258	0.539	56	3	83	116	0.4029	0.9748	0.9492	0.6888	0.4483	0.1124	-3.6124	yes	gate does useful work
+DILI	0.9	dili	deeppk	model_coverage	206	0.568	7	0	110	89	0.0598	1.0000	1.0000	0.5299	0.1636	0.0340	-3.3204	yes	gate does useful work
+DILI	0.9	dili	minimol	three_way_common	90	0.533	10	0	38	42	0.2083	1.0000	1.0000	0.6042	0.3307	0.1111	-3.6667	yes	gate does useful work
+DILI	0.9	dili	admet_ai	three_way_common	90	0.533	18	0	30	42	0.3750	1.0000	1.0000	0.6875	0.4677	0.2000	-3.6667	yes	gate does useful work
+DILI	0.9	dili	deeppk	three_way_common	90	0.533	2	0	46	42	0.0417	1.0000	1.0000	0.5208	0.1410	0.0222	-3.6667	yes	gate does useful work
+AMES	0.8	ames	minimol	model_coverage	1449	0.596	431	46	433	539	0.4988	0.9214	0.9036	0.7101	0.4387	0.1705	-1.0186	yes	gate does useful work
+AMES	0.8	ames	admet_ai	model_coverage	1845	0.527	663	38	310	834	0.6814	0.9564	0.9458	0.8189	0.6561	0.2770	-1.3631	yes	gate does useful work
+AMES	0.8	ames	deeppk	model_coverage	1575	0.569	799	34	97	645	0.8917	0.9499	0.9592	0.9208	0.8350	0.4210	-1.1556	yes	gate does useful work
+AMES	0.8	ames	minimol	three_way_common	1449	0.596	431	46	433	539	0.4988	0.9214	0.9036	0.7101	0.4387	0.1705	-1.0186	yes	gate does useful work
+AMES	0.8	ames	admet_ai	three_way_common	1449	0.596	611	36	253	549	0.7072	0.9385	0.9444	0.8228	0.6372	0.3223	-1.0186	yes	gate does useful work
+AMES	0.8	ames	deeppk	three_way_common	1449	0.596	778	33	86	552	0.9005	0.9436	0.9593	0.9220	0.8342	0.4458	-1.0186	yes	gate does useful work
+ClinTox	0.7	NONE	ALL	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	UNMEASURED: no TDC ADMET Benchmark Group counterpart
+hERG	0.9	herg	minimol	model_coverage	123	0.740	25	0	66	32	0.2747	1.0000	1.0000	0.6374	0.2995	0.2033	-1.6016	yes	gate does useful work
+hERG	0.9	herg	admet_ai	model_coverage	205	0.644	71	2	61	71	0.5379	0.9726	0.9726	0.7552	0.5105	0.2585	-2.5610	yes	gate does useful work
+hERG	0.9	herg	deeppk	model_coverage	178	0.685	81	8	41	48	0.6639	0.8571	0.9101	0.7605	0.4839	0.0506	-2.1461	yes	gate does useful work
+hERG	0.9	herg	minimol	three_way_common	121	0.736	25	0	64	32	0.2809	1.0000	1.0000	0.6404	0.3060	0.2066	-1.6446	yes	gate does useful work
+hERG	0.9	herg	admet_ai	three_way_common	121	0.736	51	2	38	30	0.5730	0.9375	0.9623	0.7553	0.4538	0.2727	-1.6446	yes	gate does useful work
+hERG	0.9	herg	deeppk	three_way_common	121	0.736	62	4	27	28	0.6966	0.8750	0.9394	0.7858	0.5063	0.2149	-1.6446	yes	gate does useful work

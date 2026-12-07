@@ -1,0 +1,22 @@
+{
+ "cutoffs": [
+  0.4,
+  0.3
+ ],
+ "min_near_for_a_verdict": 25,
+ "n_endpoints": 22,
+ "median_pct_of_test_in_domain": 0.193,
+ "n_endpoints_powered_in_domain": 11,
+ "n_endpoints_underpowered_in_domain": 11,
+ "n_verdict_flips": 1,
+ "flips": [
+  {
+   "endpoint": "hia_hou",
+   "cutoff": 0.4,
+   "full": "deeppk",
+   "near": "admet_ai",
+   "n_near": 29
+  }
+ ],
+ "note": "A flip means the model with the best metric on the whole TDC test split is not the model with the best metric on the part of it that resembles our compounds."
+}

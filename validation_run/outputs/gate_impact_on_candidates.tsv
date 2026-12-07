@@ -1,0 +1,9 @@
+gate	threshold	model_in_production	n_compounds_scored	n_compounds_flagged	pct_compounds_flagged	n_ranked_rows_hit	pct_ranked_rows_hit	measured_evidence
+DILI	0.9	admet_ai	278	65	23.4	567	37.9	validated as dili
+AMES	0.8	admet_ai	278	13	4.7	117	7.8	validated as ames
+ClinTox	0.7	admet_ai	278	20	7.2	161	10.8	none - endpoint never validated
+hERG	0.9	admet_ai	278	65	23.4	406	27.1	validated as herg
+DILI@best_MCC	0.6	admet_ai	278	129	46.4	928	62.0	MCC 0.7522 at 0.6 vs 0.9 in production
+AMES@best_MCC	0.5	admet_ai	278	66	23.7	492	32.9	MCC 0.7197 at 0.5 vs 0.8 in production
+hERG@best_MCC	0.65	admet_ai	278	136	48.9	891	59.5	MCC 0.7717 at 0.65 vs 0.9 in production
+ANY_OF_THE_FOUR	-	admet_ai	278	129	46.4	950	63.5	3 of 4 gates validated; ClinTox is not
