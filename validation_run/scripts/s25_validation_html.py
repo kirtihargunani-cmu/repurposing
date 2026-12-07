@@ -280,6 +280,147 @@ def sec_ad(ad):
 
 # --------------------------------------------------------------------------- page
 
+
+def sec_domain_cond(dc):
+    """Powered endpoints only at the 0.40 cutoff: does the winner survive restriction?"""
+    rows = []
+    for r in dc:
+        if r["cutoff"] != "0.40":
+            continue
+        und = r["verdict"] == "UNDERPOWERED_in_domain"
+        chip = ('<span class="chip">underpowered in domain</span>' if und else
+                '<span class="chip bad">winner changes</span>'
+                if r["verdict"] == "VERDICT_FLIPS_in_domain" else
+                '<span class="chip ok">winner holds</span>')
+        cells = []
+        for m in MODELS:
+            full, near = r[f"{m}_full"], r[f"{m}_near"]
+            if full == "excluded":
+                cells.append('<td class="n" style="color:var(--muted)">excluded</td>')
+                continue
+            cells.append(f'<td class="n">{full}<span class="shared"> &rarr; </span>'
+                         f'<b>{near}</b></td>')
+        rows.append(f'<tr><td class="mono">{e(r["endpoint"])}</td><td>{e(r["metric"])}</td>'
+                    f'<td class="n">{e(r["n_full"])}</td><td class="n">{e(r["n_near"])}</td>'
+                    f'<td class="n">{e(r["pct_of_test_in_domain"])}</td>'
+                    + "".join(cells)
+                    + f'<td>{e(LABEL.get(r["best_full"], r["best_full"]))}'
+                      f'<span class="shared"> &rarr; </span>'
+                      f'<b>{e(LABEL.get(r["best_near"], r["best_near"]))}</b></td>'
+                      f'<td>{chip}</td></tr>')
+    head = "".join(f'<th class="n">{LABEL[m]} full &rarr; in-domain</th>' for m in MODELS)
+    return ('<table><thead><tr><th>Endpoint</th><th>Metric</th><th class="n">n test</th>'
+            '<th class="n">n in domain</th><th class="n">frac</th>' + head
+            + "<th>Best full &rarr; in-domain</th><th>Verdict</th></tr></thead><tbody>"
+            + "".join(rows) + "</tbody></table>")
+
+
+def sec_decision(dm):
+    rows = []
+    for r in dm:
+        if r.get("basis") not in ("three_way_common", "NA"):
+            continue
+        if r["model"] == "ALL":
+            rows.append(f'<tr><td class="mono">{e(r["gate"])}</td><td class="n">{e(r["threshold"])}</td>'
+                        f'<td colspan="8" style="color:var(--bad)">{e(r["verdict"])}</td></tr>')
+            continue
+        sens = num(r["sensitivity"])
+        scls = "n worst" if (sens is not None and sens < 0.6) else "n"
+        rows.append(
+            f'<tr><td class="mono">{e(r["gate"])}</td><td class="n">{e(r["threshold"])}</td>'
+            f'<td>{e(LABEL.get(r["model"], r["model"]))}</td><td class="n">{e(r["n"])}</td>'
+            f'<td class="{scls}">{e(r["sensitivity"])}</td><td class="n">{e(r["specificity"])}</td>'
+            f'<td class="n">{e(r["precision"])}</td><td class="n">{e(r["mcc"])}</td>'
+            f'<td class="n">{e(r["net_benefit"])}</td>'
+            f'<td class="n">{e(r["fn"])}</td></tr>')
+    return ('<table><thead><tr><th>Gate</th><th class="n">threshold</th><th>Model</th>'
+            '<th class="n">n</th><th class="n">sensitivity</th><th class="n">specificity</th>'
+            '<th class="n">precision</th><th class="n">MCC</th><th class="n">net benefit</th>'
+            '<th class="n">liabilities missed</th></tr></thead><tbody>'
+            + "".join(rows) + "</tbody></table>")
+
+
+def sec_gate_impact(gi):
+    rows = []
+    for r in gi:
+        best = "@best_MCC" in r["gate"]
+        cls = ' style="background:var(--soft)"' if best else ""
+        rows.append(
+            f'<tr{cls}><td class="mono">{e(r["gate"])}</td><td class="n">{e(r["threshold"])}</td>'
+            f'<td class="n">{e(r["n_compounds_flagged"])}</td>'
+            f'<td class="n">{e(r["pct_compounds_flagged"])}%</td>'
+            f'<td class="n">{e(r["n_ranked_rows_hit"])}</td>'
+            f'<td class="n">{e(r["pct_ranked_rows_hit"])}%</td>'
+            f'<td style="font-size:.84rem;color:var(--muted)">{e(r["measured_evidence"])}</td></tr>')
+    return ('<table><thead><tr><th>Gate</th><th class="n">threshold</th>'
+            '<th class="n">compounds flagged</th><th class="n">% of 278</th>'
+            '<th class="n">ranked rows hit</th><th class="n">% of 1,497</th>'
+            '<th>Measured evidence</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>")
+
+
+def sec_calib2(cm):
+    gates = {"dili", "ames", "herg"}
+    rows = []
+    for r in cm:
+        if r["endpoint"] not in gates:
+            continue
+        ece, after = num(r["ECE"]), num(r["ECE_after_best"])
+        cls = "n worst" if (ece is not None and ece >= 0.10) else "n"
+        rows.append(
+            f'<tr><td class="mono">{e(r["endpoint"])}</td><td>{e(LABEL.get(r["model"], r["model"]))}</td>'
+            f'<td class="n">{e(r["n"])}</td><td>{e(r["bias_direction"])}</td>'
+            f'<td class="{cls}">{e(r["ECE"])}</td><td class="n">{e(r["MCE"])}</td>'
+            f'<td class="n">{e(r["ECE_after_best"])}</td>'
+            f'<td>{e(r["best_recalibration"])}</td></tr>')
+    return ('<table><thead><tr><th>Endpoint</th><th>Model</th><th class="n">n</th>'
+            '<th>Bias</th><th class="n">ECE</th><th class="n">max CE</th>'
+            '<th class="n">ECE after recal.</th><th>Calibrator</th></tr></thead><tbody>'
+            + "".join(rows) + "</tbody></table>")
+
+
+def sec_ci(ci):
+    rows = []
+    for r in ci:
+        v = num(r["concordance_index"])
+        cls = ("bad" if v is not None and v < 0.5 else
+               "warn" if v is not None and v < 0.7 else "ok")
+        scope = {"within_target": "within target", "pooled_all_targets": "POOLED, all targets",
+                 "pooled_within_stratum": "pooled within stratum"}.get(r["scope"], r["scope"])
+        bold = ' style="font-weight:600"' if r["scope"] == "pooled_all_targets" else ""
+        rows.append(
+            f'<tr{bold}><td>{scope}</td><td class="mono">{e(r["pair_id"])}</td>'
+            f'<td>{e(r["stratum"])}</td><td class="n">{e(r["n_measurements"])}</td>'
+            f'<td class="n">{e(r["n_comparable_pairs"])}</td>'
+            f'<td class="n"><span class="chip {cls}">{e(r["concordance_index"])}</span></td>'
+            f'<td style="font-size:.84rem;color:var(--muted)">{e(r["verdict"])}</td></tr>')
+    return ('<table><thead><tr><th>Scope</th><th>Pair</th><th>Stratum</th>'
+            '<th class="n">n meas.</th><th class="n">comparable pairs</th>'
+            '<th class="n">CI</th><th>Reading</th></tr></thead><tbody>'
+            + "".join(rows) + "</tbody></table>")
+
+
+def sec_split(sp):
+    rows = []
+    for r in sorted(sp, key=lambda x: -abs(float(x["inflation_from_random_split"]))):
+        d = float(r["inflation_from_random_split"])
+        cls = "bad" if d > 0.03 else ("warn" if d > 0.01 else "")
+        rel = r.get("relative_inflation_pct", "NA")
+        rows.append(
+            f'<tr><td class="mono">{e(r["endpoint"])}</td><td>{e(r["metric"])}</td>'
+            f'<td class="n">{e(r["n_test"])}</td>'
+            f'<td class="n">{e(r["official_split_score"])}</td>'
+            f'<td class="n">{e(r["random_split_score"])}</td>'
+            f'<td class="n"><span class="chip {cls}">{e(r["inflation_from_random_split"])}'
+            + (f" ({rel}%)" if rel not in ("NA", None) else "") + "</span></td>"
+            f'<td class="n">{e(r["scaffold_leak_official"])}</td>'
+            f'<td class="n">{e(r["scaffold_leak_random"])}</td></tr>')
+    return ('<table><thead><tr><th>Endpoint</th><th>Metric</th><th class="n">n test</th>'
+            '<th class="n">official split</th><th class="n">random split</th>'
+            '<th class="n">premium from a random split</th>'
+            '<th class="n">scaffold leak, official</th><th class="n">scaffold leak, random</th>'
+            "</tr></thead><tbody>" + "".join(rows) + "</tbody></table>")
+
+
 def main():
     dec = tsv("admet_endpoint_decisions.tsv")
     three = tsv("admet_three_way_metrics.tsv")
@@ -289,6 +430,19 @@ def main():
     pv = tsv("boltz_pose_validation.tsv")
     ad = tsv("applicability_domain.tsv")
     san = tsv("deeppk_output_sanity.tsv")
+    dc = tsv("domain_conditioned_accuracy.tsv")
+    dm = tsv("decision_metrics_at_threshold.tsv")
+    gi = tsv("gate_impact_on_candidates.tsv")
+    cm = tsv("calibration_metrics.tsv")
+    cidx = tsv("bapulm_concordance_index.tsv")
+    pb = tsv("posebusters_checks.tsv")
+    sp = tsv("split_sensitivity.tsv")
+    dcj = js("s26_domain_conditioned.json")
+    dmj = js("s27_decision_metrics.json")
+    cmj = js("s28_calibration.json")
+    cij = js("s29_bapulm_ci.json")
+    pbj = js("s30_posebusters.json")
+    spj = js("s31_split_sensitivity.json")
     aud = js("s23_call_audit.json")
     adj = js("s24_applicability_domain.json")
     sanj = js("s21_output_sanity.json")
@@ -311,6 +465,18 @@ def main():
                                 capture_output=True, text=True).stdout.strip() or "unknown"
     except Exception:
         commit = "unknown"
+
+    # headline numbers pulled out of the Tier 1 tables for the prose
+    def dmrow(gate, model, basis="three_way_common"):
+        for r in dm:
+            if r["gate"] == gate and r["model"] == model and r.get("basis") == basis:
+                return r
+        return {}
+    aai_sens = {g: dmrow(g, "admet_ai").get("sensitivity", "NA") for g in ("DILI", "hERG", "AMES")}
+    aai_fn = {g: dmrow(g, "admet_ai").get("fn", "NA") for g in ("DILI", "hERG", "AMES")}
+    bestthr = dmj.get("best_mcc_threshold", {})
+    gi_by = {r["gate"]: r for r in gi}
+    big_split = spj.get("largest_AUROC_inflations", [])
 
     tiles = [
         ("Endpoint comparisons resolved", f"{n_resolved} / {len(dec)}",
@@ -335,7 +501,8 @@ def main():
     toc = [("verdicts", "Verdicts"), ("overlap", "Contamination probe"), ("deeppk", "Deep-PK defects"),
            ("minimol", "MiniMol"), ("ames", "Ames"), ("calib", "Calibration"),
            ("bapulm", "BAPULM"), ("pose", "Boltz-2 poses"), ("domain", "Applicability domain"),
-           ("takeaways", "Takeaways"), ("next", "What to run next")]
+           ("tier1", "Follow-up analyses"), ("takeaways", "Takeaways"),
+           ("next", "What to run next")]
 
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -540,8 +707,139 @@ of generalisation. They are identified per compound in
 <span class="mono">applicability_domain_compounds.tsv</span>.</p>
 </section>
 
+<section class="sec" id="tier1">
+<h2>10. Follow-up analyses<span class="sub">six standard methods, run on the data already in hand</span></h2>
+<p class="lede">These are the Tier&nbsp;1 analyses listed as worth running. All six are now done.
+They did not overturn the headline verdicts; two of them changed what should be done about the
+ranking.</p>
+
+<h3>10.1 Domain-conditioned accuracy &mdash; do the verdicts survive restriction?</h3>
+<p class="lede">Each model's metric recomputed using only the TDC test molecules that resemble our
+278 compounds (max ECFP4 Tanimoto &ge;&nbsp;0.40). Nothing is added; the benchmark is re-weighted
+toward our chemistry.</p>
+{sec_domain_cond(dc)}
+<div class="good"><b>The winners hold.</b> Of the {dcj.get('n_endpoints_powered_in_domain', 0)}
+endpoints with enough in-domain compounds to read,
+{dcj.get('n_endpoints_powered_in_domain', 0) - dcj.get('n_verdict_flips', 0)} keep the same winner;
+the one change is <span class="mono">hia_hou</span>, which was unresolved anyway and where both
+models score 1.000 in domain. Deep-PK's Ames lead survives at 0.964, and its lipophilicity mean
+error collapses from 13.1 to 0.707 once restricted &mdash; the blow-ups sit outside our
+neighbourhood.</div>
+<div class="note"><b>The cost is power.</b> {dcj.get('n_endpoints_underpowered_in_domain', 0)} of
+{dcj.get('n_endpoints', 0)} endpoints have too few in-domain compounds to read at all, and Ames
+keeps only 56 of 1,449. So this strengthens the verdicts it can test and leaves half of them
+untestable in our chemical space, which is a statement about our measured data, not about the
+models.</div>
+
+<h3>10.2 The liability gate at its own thresholds</h3>
+<p class="lede">The ranking flags a candidate when DILI&nbsp;&gt;&nbsp;0.9, AMES&nbsp;&gt;&nbsp;0.8,
+ClinTox&nbsp;&gt;&nbsp;0.7 or hERG&nbsp;&gt;&nbsp;0.9. AUROC never sees a threshold; these numbers
+do. Scored on the common three-way subset so the models are compared on the same compounds.</p>
+{sec_decision(dm)}
+<div class="bad-note"><b>The gate is set far too conservatively, and the error lands on the costly
+side.</b> At its production cut points ADMET-AI &mdash; the model actually in the ranking &mdash;
+catches {aai_sens['DILI']} of true DILI liabilities, {aai_sens['hERG']} of hERG and
+{aai_sens['AMES']} of Ames. Specificity is 0.94&ndash;1.00 and precision 0.94&ndash;1.00, so when
+it fires it is almost always right; the problem is that it rarely fires. On the measured subset
+alone it lets {aai_fn['DILI']} DILI, {aai_fn['hERG']} hERG and {aai_fn['AMES']} Ames liabilities
+through. Because a flag <i>demotes</i> a candidate, every miss is a liability carried into the top
+of the shortlist.</div>
+<div class="note"><b>The arm choice matters as much as the threshold.</b> On the same compounds and
+the same 0.8 Ames cut point, Deep-PK catches 0.9005 and misses 86 where ADMET-AI misses 253 &mdash;
+but that is the win whose provenance cannot be verified (&sect;2), so it is a reason to settle
+Deep-PK's training composition, not a reason to swap the arm today. In the other direction Deep-PK
+is the worst of the three on DILI, catching 0.0417 and missing 46 of 48.</div>
+<p>Net benefit is positive at every cut point, so the gate is doing useful work rather than harm.
+But Matthews correlation says much more is available: the best threshold on measured data is
+<b>{bestthr.get('DILI:admet_ai', {}).get('threshold', 'NA')}</b> for DILI (MCC
+{bestthr.get('DILI:admet_ai', {}).get('mcc', 'NA')} vs 0.4483 at 0.9),
+<b>{bestthr.get('hERG:admet_ai', {}).get('threshold', 'NA')}</b> for hERG and
+<b>{bestthr.get('AMES:admet_ai', {}).get('threshold', 'NA')}</b> for Ames.</p>
+<h3>10.2b What moving the cut point would do to our own candidates</h3>
+{sec_gate_impact(gi)}
+<div class="note">Roughly a doubling. DILI goes from {gi_by.get('DILI', {}).get('n_compounds_flagged', 'NA')}
+flagged compounds to {gi_by.get('DILI@best_MCC', {}).get('n_compounds_flagged', 'NA')}, hERG from
+{gi_by.get('hERG', {}).get('n_compounds_flagged', 'NA')} to
+{gi_by.get('hERG@best_MCC', {}).get('n_compounds_flagged', 'NA')}, Ames from
+{gi_by.get('AMES', {}).get('n_compounds_flagged', 'NA')} to
+{gi_by.get('AMES@best_MCC', {}).get('n_compounds_flagged', 'NA')}. That is a real decision, not an
+obvious improvement: a tighter gate removes candidates from a shortlist whose purpose is discovery.
+What this analysis establishes is the size of the trade, not which side to take &mdash; and that the
+current setting was not chosen from measured evidence.</div>
+
+<h3>10.3 Calibration</h3>
+<p class="lede">Both the gate and the layered score treat these outputs as probabilities. Expected
+calibration error measures whether they are. Recalibration is fit and scored out of fold, so the
+improvement is not the calibrator grading its own work.</p>
+{sec_calib2(cm)}
+<p>Across all {cmj.get('n_endpoint_model_pairs', 0)} endpoint&times;model pairs, ADMET-AI is the
+best calibrated (median ECE {cmj.get('median_ECE_by_model', {}).get('admet_ai', 'NA')}), Deep-PK
+next ({cmj.get('median_ECE_by_model', {}).get('deeppk', 'NA')}), MiniMol worst
+({cmj.get('median_ECE_by_model', {}).get('minimol', 'NA')}). Recalibration helps
+{cmj.get('n_recalibration_helps', 0)} of them, median ECE down to
+{cmj.get('median_ECE_after_best', 'NA')}.</p>
+<div class="good"><b>At the gate specifically, the probabilities mean roughly what they say.</b>
+Among measured compounds ADMET-AI scores above 0.9 for DILI, 94.9% genuinely carry the liability;
+above 0.9 for hERG, 97.3%. So the conservative gate is not conservative because of miscalibration
+&mdash; it is conservative because the cut point is high. Recalibration is worth adopting for the
+layered score, where probabilities are combined; it will not fix the gate's sensitivity.</div>
+
+<h3>10.4 BAPULM on the field-standard metric</h3>
+<p class="lede">Concordance index &mdash; the probability the model orders a pair of measurements
+the way the experiment does &mdash; so the null result can be set beside published
+drug&ndash;target-affinity numbers rather than only read internally.</p>
+{sec_ci(cidx)}
+<div class="bad-note"><b>Pooled CI {cij.get('pooled_CI_all_targets', 'NA')} over
+{cij.get('pooled_CI_comparable_pairs', 0):,} comparable pairs.</b> 0.5 is a coin flip. Within target
+the median is {cij.get('within_target_CI_median', 'NA')} across
+{cij.get('n_powered', 0)} powered groups, range
+{cij.get('within_target_CI_range', ['NA', 'NA'])[0]}&ndash;{cij.get('within_target_CI_range', ['NA', 'NA'])[1]},
+and <b>{cij.get('n_groups_usable', 0)} groups reach 0.70</b>. This corroborates the Spearman result
+on an independent metric.</div>
+<div class="note"><b>Two things bound the comparison, and they pull in opposite directions.</b> The
+usual pooled-over-within inflation does not appear here &mdash; pooled is no higher than the
+within-target median &mdash; because these five targets' affinities overlap heavily in range, so
+there is no target-level prior to exploit. The pooled number is therefore not flattering the model.
+Against that, this is five targets with deliberately curated control series, not a Davis/KIBA-style
+benchmark of hundreds; published CI values on those are context, not a like-for-like baseline.</div>
+
+<h3>10.5 Physical validity of the poses</h3>
+<p class="lede">A sub-2&nbsp;&Aring; RMSD with broken chemistry is a known deep-docking failure
+mode, which is why the field pairs RMSD with a validity battery.</p>
+<div class="good"><b>All {pbj.get('n_poses_checked', 0)} recovered poses pass all
+{pbj.get('n_checks_per_pose', 0)} checks</b> &mdash; chemical validity, bond lengths, angles,
+planarity, internal energy ratio, no internal clash, minimum distance to protein, no volume
+overlap. And digoxin, the hard case, has <b>all 21 stereocentres matching the reference</b> in
+every sampled pose. Taken with the sub-2&nbsp;&Aring; RMSDs in &sect;8, Boltz-2 is producing
+physically sound poses here, not just well-placed atom clouds.</div>
+<div class="note"><b>Two defects were found in our own preparation and fixed, not reported as model
+failures.</b> Boltz writes heavy atoms only; read back naively, every missing hydrogen became an
+unpaired electron and all 12 poses failed the <span class="mono">no_radicals</span> check. And the
+first identity guard compared isomeric SMILES, so digoxin's stereocentres made it reject valid
+poses before they were ever tested. The guard now checks constitution only, and stereochemistry is
+reported as its own result rather than being allowed to veto a pose.</div>
+
+<h3>10.6 What a random split is worth</h3>
+<p class="lede">The main reason Deep-PK's published numbers cannot be set beside ADMET-AI's is that
+its paper describes a random 8:1:1 split. MiniMol is the only arm we can retrain, so it is the only
+one that can price that difference: the same frozen embeddings and the same ridge head, refit on
+the official split and on random repartitions of exactly the same molecules at the same sizes.</p>
+{sec_split(sp)}
+<div class="bad-note"><b>The split is worth up to +0.14 AUROC, and it is worth most on the endpoints
+that matter here.</b> The official split is confirmed scaffold-based empirically rather than
+assumed: median scaffold leakage {spj.get('median_scaffold_leak_official_split', 'NA')} against
+{spj.get('median_scaffold_leak_random_split', 'NA')} under randomisation. The premium is
+{big_split[0][1] if big_split else 'NA'} on <span class="mono">dili</span>
+({big_split[0][2] if big_split else 'NA'} &rarr; {big_split[0][3] if big_split else 'NA'}),
+{big_split[1][1] if len(big_split) > 1 else 'NA'} on <span class="mono">herg</span> and
+{big_split[2][1] if len(big_split) > 2 else 'NA'} on <span class="mono">ames</span>. On regression a
+random split removes a median {spj.get('median_regression_error_reduction_pct', 'NA')}% of the
+error. Since a higher-capacity model has more to gain from analogue leakage than a ridge head does,
+this is a <b>lower bound</b> on what Deep-PK's split buys its published figures.</div>
+</section>
+
 <section class="sec" id="takeaways">
-<h2>10. Highlights and main takeaways</h2>
+<h2>11. Highlights and main takeaways</h2>
 <div class="grid2">
 <div class="rec"><div class="t">1. Deep-PK is the best classifier on this evidence, and its wins are
 unverifiable</div><div class="m">It takes {tally.get('deeppk', 0)} of {n_resolved} resolved endpoints
@@ -588,44 +886,17 @@ compounds sit inside the chemical space these accuracies were measured on.</div>
 </section>
 
 <section class="sec" id="next">
-<h2>11. Published analyses worth running next</h2>
+<h2>12. Published analyses worth running next</h2>
 <p class="lede">Ranked by what they would change about a decision, not by novelty. The first three use
 data already on disk and need no new measurements.</p>
 
-<h3>Tier 1 &mdash; runnable now from existing artifacts</h3>
-<div class="grid2">
-<div class="rec"><div class="t">Domain-conditioned accuracy</div><div class="m">
-<i>Sheridan, J Chem Inf Model 2004; Tetko 2008.</i> Recompute each model's accuracy restricted to the
-TDC test molecules that are actually near our 278 compounds. Turns &sect;1's endpoint verdicts into
-accuracy estimates that transfer to our ranking. &sect;9 is step one of this; step two is one script.</div></div>
-
-<div class="rec"><div class="t">Decision-level metrics at our actual thresholds</div><div class="m">
-<i>Chicco &amp; Jurman, BMC Genomics 2020; Vickers &amp; Elkin, Med Decis Making 2006.</i> The ranking
-applies cut points to these probabilities; AUROC never sees a cut point. Matthews correlation,
-balanced accuracy and net benefit <i>at the thresholds we actually use</i> would say whether the ADMET
-filter helps or hurts at our prevalence and our cost ratio for dropping a true hit.</div></div>
-
-<div class="rec"><div class="t">Probability recalibration</div><div class="m">
-<i>Guo et al., ICML 2017; Niculescu-Mizil &amp; Caruana 2005.</i> We have Brier scores; add reliability
-diagrams and expected calibration error, then fit Platt or isotonic recalibration on TDC test. The
-layered score currently treats these outputs as probabilities &mdash; this is what makes that true.</div></div>
-
-<div class="rec"><div class="t">Concordance index for BAPULM</div><div class="m">
-<i>Pahikkala et al., Brief Bioinform 2015; &Ouml;zt&uuml;rk, DeepDTA 2018.</i> CI is the field-standard
-drug&ndash;target-affinity metric. Computing it on the within-target data we already curated makes our
-null result directly comparable to BAPULM's and DeepDTA's published numbers, instead of only
-internally interpretable.</div></div>
-
-<div class="rec"><div class="t">PoseBusters validity checks</div><div class="m">
-<i>Buttenschoen et al., Chem Sci 2024.</i> The standard companion to RMSD: chemical validity, internal
-geometry, steric clashes, protein&ndash;ligand distance. A sub-2&nbsp;&Aring; RMSD with a busted
-geometry is a known failure mode of deep docking models, and we have the poses on disk.</div></div>
-
-<div class="rec"><div class="t">Scaffold vs random split delta</div><div class="m">
-Re-score MiniMol under both split types to quantify how much a random split inflates reported
-accuracy. This puts a number on the main reason Deep-PK's published figures are not comparable to
-ADMET-AI's, instead of leaving it as a qualitative caveat.</div></div>
-</div>
+<h3>Tier 1 &mdash; <span style="color:var(--ok)">done</span>, see &sect;10</h3>
+<p class="lede">All six have been run: domain-conditioned accuracy (Sheridan 2004), decision-level
+metrics and net benefit at our real thresholds (Chicco &amp; Jurman 2020; Vickers &amp; Elkin 2006),
+calibration and out-of-fold recalibration (Guo et al. 2017), concordance index for BAPULM
+(Pahikkala 2015), PoseBusters validity (Buttenschoen 2024) and the scaffold-vs-random split premium.
+Two of them produced actions rather than confirmations: the liability gate's thresholds are not
+supported by the measured data, and recalibration is worth adopting for the layered score.</p>
 
 <h3>Tier 2 &mdash; the analyses that would tell us where our drug&ndash;disease pairs actually stand</h3>
 <div class="grid2">

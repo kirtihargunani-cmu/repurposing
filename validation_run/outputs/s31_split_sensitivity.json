@@ -1,0 +1,45 @@
+{
+ "n_endpoints": 22,
+ "seeds": [
+  20261207,
+  20261208,
+  20261209,
+  20261210,
+  20261211
+ ],
+ "median_scaffold_leak_official_split": 0.0,
+ "median_scaffold_leak_random_split": 0.467,
+ "median_AUROC_inflation_from_random_split": 0.0052,
+ "n_classification_endpoints": 13,
+ "median_regression_error_reduction_pct": 11.5,
+ "largest_AUROC_inflations": [
+  [
+   "dili",
+   "+0.1401",
+   "0.6730",
+   "0.8131"
+  ],
+  [
+   "herg",
+   "+0.0712",
+   "0.7160",
+   "0.7872"
+  ],
+  [
+   "ames",
+   "+0.0379",
+   "0.8266",
+   "0.8645"
+  ],
+  [
+   "cyp3a4_substrate_carbonmangels",
+   "+0.0330",
+   "0.5437",
+   "0.5767"
+  ]
+ ],
+ "n_regression_endpoints": 9,
+ "n_endpoints_random_flatters": 14,
+ "reading": "A positive inflation means the same model, same features and same sample sizes score better when the split is random. It is the premium a paper collects by not using a scaffold split, and it is why Deep-PK's published figures cannot be set beside ADMET-AI's.",
+ "limit": "Measured with a ridge head on frozen embeddings. A higher-capacity model has more to gain from analogue leakage, so treat this as a lower bound."
+}

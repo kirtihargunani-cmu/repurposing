@@ -657,3 +657,128 @@ single assay's chemical series. That explains the number; it does not change wha
 summary of everything above with the highlights, the takeaways and a prioritised list of standard
 published analyses worth running next. Every figure on that page is read from the output tables at
 render time rather than typed into the template, so the page cannot drift from the artifacts.
+
+---
+
+## 8. Tier 1 follow-up analyses
+
+Six standard published methods, run on data already on disk. None overturned a headline verdict;
+two produced actions rather than confirmations. Full renderings in
+`validation_run/outputs/html/validation_report.html` §10.
+
+### 8.1 Domain-conditioned accuracy (`s26_domain_conditioned.py`)
+
+Sheridan, *JCIM* 2004; Tetko et al. 2008. Each model's metric recomputed using only the TDC test
+molecules within ECFP4 Tanimoto 0.40 of our 278 production entities (0.30 run as a sensitivity
+check). The benchmark is re-weighted toward our chemistry; nothing is added.
+
+Median 19.3% of each test split is in domain. **10 of 22 endpoints are too thin in domain to read.**
+Of the 10 that are powered, **9 keep the same winner**; the one change is `hia_hou`, already
+unresolved, where both models reach 1.000 in domain. Deep-PK's Ames lead survives at 0.964 (n=56 of
+1,449), and its lipophilicity mean absolute error falls from 13.1 to 0.707 once restricted — the
+numeric blow-ups of §1.4a sit outside our neighbourhood.
+
+The script honours the call audit's `NOT_COMPARABLE` list, so Deep-PK's half-life class probability
+is never differenced against measured hours. That exclusion was added after the first run scored it
+and produced a meaningless "MAE" of 10.18 h.
+
+### 8.2 The liability gate at its own thresholds (`s27_decision_metrics.py`)
+
+Chicco & Jurman, *BMC Genomics* 2020; Vickers & Elkin, *Med Decis Making* 2006. The ranking flags a
+candidate when `DILI > 0.9`, `AMES > 0.8`, `ClinTox > 0.7` or `hERG > 0.9` (from `s7_analyze_admet.py`).
+AUROC never sees a threshold; these do. Scored on the common three-way subset.
+
+**ADMET-AI, the model actually in the ranking, has sensitivity 0.375 on DILI, 0.573 on hERG and
+0.707 on Ames at those cut points.** Specificity and precision are 0.94–1.00, so when it fires it is
+almost always right — it simply rarely fires. On the measured subset alone it lets 30 DILI, 38 hERG
+and 253 Ames liabilities through. Because a flag *demotes* a candidate, every miss is a liability
+carried into the top of the shortlist.
+
+Net benefit is positive at every cut point, so the gate does useful work rather than harm. But the
+Matthews-optimal thresholds on measured data are **0.60 for DILI** (MCC 0.752 vs 0.448 at 0.9),
+**0.65 for hERG** and **0.50 for Ames**. Applied to our candidates that roughly doubles the flag
+count: DILI 65 → 129 compounds, hERG 65 → 136, Ames 13 → 66.
+
+That is a real trade, not a free improvement — a tighter gate removes candidates from a shortlist
+whose purpose is discovery. What this establishes is the size of the trade, and that the current
+setting was not chosen from measured evidence.
+
+Also worth recording: on the same compounds and the same Ames cut point Deep-PK catches 0.901 and
+misses 86 where ADMET-AI misses 253 — but that is the win whose provenance cannot be verified, so it
+argues for settling Deep-PK's training composition, not for swapping the arm. In the other direction
+Deep-PK is the worst of the three on DILI, catching 0.042 and missing 46 of 48.
+
+**`ClinTox` is one of the four gates and has no measured counterpart**, so nothing here scores it. It
+is carried only through the candidate-impact table.
+
+### 8.3 Calibration (`s28_calibration.py`)
+
+Guo et al., ICML 2017; Niculescu-Mizil & Caruana, ICML 2005. Expected and maximum calibration error
+with reliability bins, then Platt and isotonic recalibration fit and scored **out of fold** (5-fold
+inside the TDC test split), so the improvement is not the calibrator grading its own work.
+
+ADMET-AI is best calibrated (median ECE 0.044), Deep-PK next (0.060), MiniMol worst (0.085).
+Recalibration helps 33 of 39 endpoint × model pairs, median ECE 0.085 → 0.036.
+
+At the gate thresholds specifically the probabilities mean roughly what they say: among measured
+compounds ADMET-AI scores above 0.9 for DILI, 94.9% genuinely carry the liability; above 0.9 for
+hERG, 97.3%. **The gate is conservative because the cut point is high, not because the model is
+miscalibrated.** Recalibration is worth adopting for the layered score, where probabilities are
+combined; it will not fix the gate's sensitivity.
+
+### 8.4 Concordance index for BAPULM (`s29_bapulm_ci.py`)
+
+Gönen & Heller 2005; Pahikkala et al., *Brief Bioinform* 2015; Öztürk et al., DeepDTA 2018. The
+field-standard drug–target-affinity metric, so the null result is comparable to published numbers
+rather than only internally interpretable.
+
+**Pooled CI 0.510** over 8,007 comparable pairs — 0.5 is a coin flip. Within target the median is
+0.546 across 11 powered groups, range 0.397–0.680, and **no group reaches 0.70**. Censored
+measurements are dropped from any pair whose ordering they cannot settle rather than treated as
+exact. This corroborates the Spearman result of §2.4 on an independent metric.
+
+Two caveats pull in opposite directions. The usual pooled-over-within inflation does not appear
+here — pooled is no higher than the within-target median — because these five targets' affinities
+overlap heavily in range, so there is no target-level prior to exploit; the pooled figure is
+therefore not flattering the model. Against that, this is five targets with curated control series,
+not a Davis/KIBA-style benchmark of hundreds, so published CI values are context rather than a
+like-for-like baseline.
+
+### 8.5 PoseBusters validity (`s30_posebusters.py`)
+
+Buttenschoen, Ferla, Deane et al., *Chem Sci* 2024. A sub-2 Å RMSD with broken chemistry is a known
+deep-docking failure mode, which is why the field pairs RMSD with a validity battery.
+
+**All 12 recovered poses pass all 22 checks** — chemical validity, bond lengths, angles, planarity,
+internal energy ratio, no internal clash, minimum distance to protein, no volume overlap. And
+digoxin, the hard case, has **all 21 stereocentres matching the reference** in every sampled pose.
+With the sub-2 Å RMSDs of §3, Boltz-2 is producing physically sound poses here.
+
+PoseBusters' `redock` config is deliberately not used: its RMSD check assumes a shared coordinate
+frame, which a Boltz-2 prediction does not have, and pose accuracy is already measured properly in
+`s16_pose_validation.py` with pocket superposition and symmetry correction.
+
+Two defects were found in **our own preparation** and fixed rather than reported as model failures.
+Boltz writes heavy atoms only; read back naively every missing hydrogen became an unpaired electron
+and all 12 poses failed `no_radicals`. And the first identity guard compared isomeric SMILES, so
+digoxin's stereocentres made it reject valid poses before they were tested. The guard now checks
+constitution only, and stereochemistry is reported as its own result.
+
+### 8.6 What a random split is worth (`s31_split_sensitivity.py`)
+
+The main reason Deep-PK's published figures cannot be set beside ADMET-AI's is that its paper
+describes a random 8:1:1 split. MiniMol is the only arm we can retrain, so it is the only one that
+can price that difference: frozen embeddings and the same ridge head, refit on the official split
+and on random repartitions of exactly the same molecules at exactly the same sizes, 5 seeds.
+
+The official split is **confirmed scaffold-based empirically** rather than assumed: median Murcko
+scaffold leakage from train into test is 0.000, against 0.467 under randomisation.
+
+**The premium is up to +0.14 AUROC, and it is largest on the endpoints that matter here**: `dili`
++0.140 (0.673 → 0.813), `herg` +0.071, `ames` +0.038, `cyp3a4_veith` +0.025. On regression a random
+split removes a median 11.5% of the error (`vdss_lombardo` −25%, `ld50_zhu` −23%, `half_life_obach`
+−19%). Median AUROC inflation across all 13 classification endpoints is +0.005, so the effect is
+concentrated rather than uniform.
+
+Since a higher-capacity model has more to gain from analogue leakage than a ridge head does, this is
+a **lower bound** on what Deep-PK's split buys its published numbers.
