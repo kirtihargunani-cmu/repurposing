@@ -1,0 +1,21 @@
+deeppk_dataset	tdc_endpoint	n_deeppk_train	n_deeppk_val	n_tdc_test	n_overlap_strict	n_overlap_loose	pct_overlap_loose	verdict	mapping_reason
+ames	ames	6085	766	1575	1341	1407	89.3	SEVERE: most scored molecules were in Deep-PK's training data	both are the Ames mutagenicity assay
+bbb_cns	bbb_martins	122	16	299	41	46	15.4	some training overlap	both are blood-brain barrier penetration
+caco2_reg	caco2_wang	1978	248	271	67	91	33.6	substantial training overlap	both are Caco-2 permeability
+cyp2c9_inhibitor	cyp2c9_veith	15409	1933	150	113	124	82.7	SEVERE: most scored molecules were in Deep-PK's training data	TDC's veith sets are CYP inhibition
+cyp2c9_substrate	cyp2c9_substrate_carbonmangels	826	104	389	245	303	77.9	SEVERE: most scored molecules were in Deep-PK's training data	same CYP, same substrate task
+cyp2d6_inhibitor	cyp2d6_veith	15745	1970	157	121	133	84.7	SEVERE: most scored molecules were in Deep-PK's training data	TDC's veith sets are CYP inhibition
+cyp2d6_substrate	cyp2d6_substrate_carbonmangels	733	92	388	265	314	80.9	SEVERE: most scored molecules were in Deep-PK's training data	same CYP, same substrate task
+cyp3a4_inhibitor	cyp3a4_veith	18413	2305	142	109	119	83.8	SEVERE: most scored molecules were in Deep-PK's training data	TDC's veith sets are CYP inhibition
+cyp3a4_substrate	cyp3a4_substrate_carbonmangels	1241	155	388	261	318	82.0	SEVERE: most scored molecules were in Deep-PK's training data	same CYP, same substrate task
+dili	dili	971	121	206	174	178	86.4	SEVERE: most scored molecules were in Deep-PK's training data	both are drug-induced liver injury
+f20	bioavailability_ma	804	101	370	149	247	66.8	SEVERE: most scored molecules were in Deep-PK's training data	both are oral bioavailability, thresholded
+herg	herg	16582	2073	178	45	99	55.6	SEVERE: most scored molecules were in Deep-PK's training data	both are hERG blockade
+hia	hia_hou	1150	144	218	153	179	82.1	SEVERE: most scored molecules were in Deep-PK's training data	both are human intestinal absorption
+logd	lipophilicity_astrazeneca	8503	1063	688	281	313	45.5	substantial training overlap	both are logD at pH 7.4
+logs	solubility_aqsoldb	7961	998	453	359	382	84.3	SEVERE: most scored molecules were in Deep-PK's training data	both are aqueous solubility
+pgp_substrate	pgp_broccatelli	993	124	336	39	52	15.5	some training overlap	both are P-glycoprotein substrate classification
+ppb	ppbr_az	2886	360	365	43	49	13.4	some training overlap	both are plasma protein binding
+rat_acute_reg	ld50_zhu	8103	1013	382	322	322	84.3	SEVERE: most scored molecules were in Deep-PK's training data	both are rat acute oral toxicity
+vd	vdss_lombardo	866	109	319	99	191	59.9	SEVERE: most scored molecules were in Deep-PK's training data	both are steady-state volume of distribution
+cl	NOT MAPPED	NA	NA	NA	NA	NA	NA	deliberately not compared: different quantity	TDC's clearance endpoints are hepatocyte and microsome in-vitro clearance; Deep-PK's `cl` is total systemic clearance - a different quantity, kept separate throughout this run

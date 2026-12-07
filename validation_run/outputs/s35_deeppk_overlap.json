@@ -1,0 +1,22 @@
+{
+ "source": "https://biosig.lab.uq.edu.au/deeppk/data (published train/val/test splits)",
+ "n_endpoints_mapped": 19,
+ "n_endpoints_with_data": 19,
+ "n_endpoints_not_mapped": 1,
+ "median_pct_overlap_loose": 80.9,
+ "max_pct_overlap": [
+  89.3,
+  "ames"
+ ],
+ "n_endpoints_overlap_above_50pct": 14,
+ "n_endpoints_overlap_above_20pct": 16,
+ "n_endpoints_zero_overlap": 0,
+ "total_tdc_test_molecules_scored": 7274,
+ "total_in_deeppk_training": 4867,
+ "n_endpoints_rescored": 16,
+ "n_winner_changes": 7,
+ "n_winner_changes_bootstrap_resolved": 2,
+ "n_winner_unchanged": 9,
+ "n_no_clean_subset": 3,
+ "note": "Overlap is reported LOOSE (InChIKey first block: same constitution, ignoring stereo and salt form) because a model that has seen one enantiomer has seen the scaffold. The strict column is the same comparison on the full key."
+}
