@@ -180,16 +180,28 @@ odd arm out (lowest agreement with both others) *and* the least accurate; the tw
 best with each other are the two most accurate. A frozen-embedding linear head is simply a weak
 Ames predictor.
 
-**Caveat on the Deep-PK number, which should not be taken at face value.** 0.950 accuracy on a
-single fixed label set is above what the underlying assay supports for genuine generalisation.
-Interlaboratory agreement on Ames is roughly 84% (Ames II collaborative study: 84.2% overall
-agreement, 16/19 compounds), and a European 19-laboratory study found only 60–80% of results within
-a half- to two-fold band. If the labels carry that much irreducible disagreement, a model that
-truly generalises to unseen compounds cannot reach 95% accuracy against them — unless it has seen
-those specific labels. Deep-PK's training composition is unpublished and its Ames model is very
-likely trained on the same public Ames compilation TDC draws from. The gap probe of §1.3 cannot
-settle this, because full-dataset training produces no gap. **Deep-PK's Ames advantage is therefore
-reported as unverified, and should not be used to justify replacing the current ADMET arm.**
+**Caveat on the Deep-PK number, which should not be taken at face value.** Two independent reasons.
+
+*First, the number exceeds what the assay supports.* 0.950 accuracy against a fixed label set is
+above the Ames assay's own reproducibility: the Ames II collaborative study reports 84.2% overall
+agreement (16/19 compounds) with standard Ames results, and a European 19-laboratory study found
+only 60–80% of results within a half- to two-fold band. If the labels carry that much irreducible
+disagreement, a model that genuinely generalises to unseen compounds cannot reach 95% accuracy
+against them — unless it has already seen those specific labels.
+
+*Second, there is a concrete mechanism for overlap.* Per the Deep-PK paper (Nucleic Acids Research
+2024, 52:W469), its training data was assembled from four existing tools — **ADMETlab 2.0,
+Interpretable-ADMET, toxCSM and pkCSM** — and split **randomly** 8:1:1. Those sources are themselves
+compiled from the public Ames compilations that TDC's `ames` endpoint also draws on, and a *random*
+split provides no structural barrier between a molecule in Deep-PK's training set and the same
+molecule in TDC's test split. So overlap is not merely unexcluded; it is the expected case.
+
+The gap probe of §1.3 cannot settle this, because training on the full dataset produces no
+train/test gap. **Deep-PK's Ames advantage is therefore reported as unverified, and should not on
+its own justify replacing the current ADMET arm.** The same caution applies to its other
+classification wins (`cyp3a4_substrate_carbonmangels`, `pgp_broccatelli`, `ld50_zhu`), which rest on
+the same unpublished provenance. Note also that a random rather than scaffold split makes Deep-PK's
+*own* published accuracy figures optimistic relative to scaffold-split evaluation.
 
 ### 1.6 Half-life: a reportable defect in Deep-PK
 
@@ -280,9 +292,19 @@ Per-pair, against the most directly comparable stratum:
 | dabrafenib–BRAF | enzyme IC50 | 8.01–9.40 | 7.655 | −0.36 to −1.74 | under-predicts the enzymatic potency |
 | palbociclib–CDK4 | Ki | 8.52, 9.10 | 7.613 | −0.91, −1.48 | **subunit only**; measured on CDK4/cyclin D1 |
 | palbociclib–CDK4 | direct binding Kd | 6.24–7.40 | 7.613 | +0.22 to +1.37 | **subunit only** |
+| digoxin–ATP1A1 | enzyme IC50 | 6.398 (400 nM, human holoenzyme) | 8.007 | **+1.63** | **subunit only**; measured on the α/β complex |
+| digoxin–ATP1A1 | enzyme IC50 | 6.301 (500 nM, dog kidney) | 8.007 | +1.73 | cross-species check, 0.1 log from human |
 | acyclovir–PNP | Ki | 4.04 (91 µM, Tuttle & Krenitsky 1984) | 6.646 | **+2.61** | large over-prediction |
 | nicardipine–CACNA1C | radioligand Ki | 9.08 (0.84 nM, rat cortex) | 4.916 | **−4.16** | large under-prediction |
 | nicardipine–CACNA1C | functional IC50 | 4.62–5.02 (9.6–24 µM, human Cav1.2) | 4.916 | ≈ −0.30 | matches the functional, not the binding, scale |
+
+**The two subunit-only pairs are assessed against a compatible assay, as required.** For
+palbociclib, BAPULM saw CDK4 alone while every measurement is on the CDK4/cyclin D1 complex — CDK4
+has no measurable kinase activity without cyclin D, so no isolated-subunit functional assay exists
+to compare against. The same holds for digoxin: BAPULM saw ATP1A1 α1 alone, while the 400 nM human
+value is an ATPase-inhibition IC50 on the α/β holoenzyme. In both cases the prediction is against
+less protein than the measurement, and both rows are labelled `subunit_only` in the output table.
+Note also that both digoxin numbers are IC50 under catalytic turnover, not equilibrium Kd.
 
 **Nicardipine shows why a single "measured affinity" is not well defined here.** Its measured values
 span five log units — 0.84 nM by radioligand displacement on depolarised rat cortical membranes,
@@ -384,7 +406,45 @@ configuration was not repeated.
 
 ## 4. Evidence still missing
 
-See the closing section of the reply. Briefly: Deep-PK coverage for most non-Ames TDC endpoints is
-still filling; the measured panel is too small to resolve 17 of 23 endpoints; Deep-PK's training
-composition is unpublished so its Ames advantage cannot be verified; no experimental palbociclib–
-CDK4 structure exists; and nicardipine has neither a Boltz-2 pose nor an affinity prediction.
+Stated explicitly, because several conclusions above are bounded by these gaps rather than by the
+models.
+
+**Statistical power.** 17 of 23 endpoint rows are unresolved. Outside Ames (n=1,450) the three-way
+overlap is 18–183 compounds, which cannot separate differences of a few AUROC points or a few
+percent MAE. Resolving them needs more measured compounds, not better analysis.
+
+**Deep-PK provenance.** Its per-endpoint training composition is unpublished, and its sources
+(ADMETlab 2.0, Interpretable-ADMET, toxCSM, pkCSM) plus a random 8:1:1 split make overlap with TDC
+the expected case. The train/test gap probe cannot detect full-dataset training. So all four
+Deep-PK wins — `ames`, `cyp3a4_substrate_carbonmangels`, `ld50_zhu`, `pgp_broccatelli` — are
+**unverified**. Settling this needs Deep-PK's actual training molecule lists, which are downloadable
+from its data page but were not retrieved in this run.
+
+**Deep-PK batch rejections.** 11 of 42 chunks were rejected outright; retries at 25 molecules are in
+progress. A residual set of molecules may end with no Deep-PK prediction and is reported as
+unscored, not dropped.
+
+**BAPULM aggregate accuracy.** Not estimable from five pairs, and deliberately not reported. The
+within-target ranking test *is* answerable and BAPULM fails it, but on 3–7 ligands per target. A
+larger control series per target would sharpen this; it would be unlikely to reverse it, given the
+compression toward the training mean is visible directly in the predicted ranges.
+
+**Nicardipine's "true" affinity is not a single number.** Measured values span five log units
+depending on channel state and assay format. Any error figure for this pair is a statement about
+which assay was chosen, and is reported that way.
+
+**Palbociclib pose accuracy is unknown and cannot currently be fixed.** No experimental structure
+pairs palbociclib with CDK4; all six LQQ entries are other proteins. This needs a new structure, not
+more searching — the search was exhaustive over all 15 CDK4 and 11 cyclin D1 entries.
+
+**Nicardipine has no Boltz-2 pose and no Boltz-2 affinity.** The 2,221-residue job exceeds the 49 GB
+card. It would need either a smaller construct or a larger card; the failed configuration was
+deliberately not repeated.
+
+**No experimental digoxin structure with human ATP1A1 exists.** The pose claim rests on a pig
+construct whose digoxin-contacting residues are all identical to human, which bounds the claim to a
+conserved pocket rather than establishing it for the human protein.
+
+**Deep-PK clearance and half-life-in-hours are definitionally absent**, not missing data: it reports
+total systemic clearance and only a ≥3 h half-life class. Those comparisons are two-model by
+construction.
