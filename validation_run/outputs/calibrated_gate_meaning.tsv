@@ -1,0 +1,11 @@
+gate	tdc_endpoint	model	raw_threshold	n_above_threshold	observed_frequency_at_threshold	calibrator	calibrated_value_of_threshold	note
+DILI	dili	minimol	0.9	11	1.0000	platt	0.9769	the gate claims >0.90; among measured compounds above it, 100.0% actually carry the liability
+DILI	dili	admet_ai	0.9	59	0.9492	platt	0.9444	the gate claims >0.90; among measured compounds above it, 94.9% actually carry the liability
+DILI	dili	deeppk	0.9	7	1.0000	isotonic	1.0000	the gate claims >0.90; among measured compounds above it, 100.0% actually carry the liability
+AMES	ames	minimol	0.8	477	0.9036	platt	0.7994	the gate claims >0.80; among measured compounds above it, 90.4% actually carry the liability
+AMES	ames	admet_ai	0.8	701	0.9458	platt	0.8211	the gate claims >0.80; among measured compounds above it, 94.6% actually carry the liability
+AMES	ames	deeppk	0.8	833	0.9592	isotonic	0.8108	the gate claims >0.80; among measured compounds above it, 95.9% actually carry the liability
+ClinTox	NONE	ALL	0.7	NA	NA	NA	NA	never validated; no measured data to calibrate against
+hERG	herg	minimol	0.9	25	1.0000	none	NA	the gate claims >0.90; among measured compounds above it, 100.0% actually carry the liability
+hERG	herg	admet_ai	0.9	73	0.9726	platt	0.9312	the gate claims >0.90; among measured compounds above it, 97.3% actually carry the liability
+hERG	herg	deeppk	0.9	89	0.9101	none	NA	the gate claims >0.90; among measured compounds above it, 91.0% actually carry the liability

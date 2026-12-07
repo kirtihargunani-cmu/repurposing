@@ -1,0 +1,17 @@
+{
+ "n_endpoint_model_pairs": 39,
+ "n_well_calibrated_raw": 20,
+ "n_recalibration_helps": 33,
+ "median_ECE_by_model": {
+  "minimol": 0.085,
+  "admet_ai": 0.0436,
+  "deeppk": 0.06
+ },
+ "median_ECE_after_best": 0.036,
+ "bias_directions": {
+  "overconfident": 10,
+  "underconfident": 9,
+  "centred": 20
+ },
+ "note": "Out-of-fold means the calibrator never scored the data it was fit on. The gate mapping in calibrated_gate_meaning.tsv does use a calibrator fit on the whole test split, which is appropriate for applying it forward but not for claiming it as an improvement."
+}

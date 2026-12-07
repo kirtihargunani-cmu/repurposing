@@ -1,0 +1,21 @@
+scope	pair_id	stratum	n_measurements	n_comparable_pairs	n_distinct_predictions	concordance_index	verdict
+within_target	acyclovir_PNP	Ki	15	104	12	0.3990	below random
+within_target	dabrafenib_BRAF	cellular_response	5	10	3	0.5500	no better than random
+within_target	dabrafenib_BRAF	direct_binding_Kd	7	21	7	0.6190	weak
+within_target	dabrafenib_BRAF	enzyme_IC50	14	85	3	0.6000	weak
+within_target	digoxin_ATP1A1_ATP1B1	Ki	8	28	5	0.6786	weak
+within_target	digoxin_ATP1A1_ATP1B1	direct_binding_Kd	20	190	7	0.5211	no better than random
+within_target	digoxin_ATP1A1_ATP1B1	enzyme_IC50	11	53	1	0.5000	no better than random
+within_target	nicardipine_CACNA1C	functional_electrophysiology_IC50	12	65	7	0.5462	no better than random
+within_target	nicardipine_CACNA1C	radioligand_displacement_Ki	13	78	11	0.3974	below random
+within_target	palbociclib_CDK4	Ki	2	1	1	0.5000	underpowered
+within_target	palbociclib_CDK4	cellular_response	2	1	1	0.5000	underpowered
+within_target	palbociclib_CDK4	direct_binding_Kd	9	36	7	0.4583	below random
+within_target	palbociclib_CDK4	enzyme_IC50	10	39	6	0.6795	weak
+pooled_all_targets	ALL	ALL	128	8007	52	0.5096	comparable to published DTA benchmarks, and inflated the same way
+pooled_within_stratum	ALL	Ki	25	299	18	0.5485	mixes targets but not assay types
+pooled_within_stratum	ALL	cellular_response	7	21	4	0.6667	mixes targets but not assay types
+pooled_within_stratum	ALL	direct_binding_Kd	36	628	21	0.6441	mixes targets but not assay types
+pooled_within_stratum	ALL	enzyme_IC50	35	567	10	0.4409	mixes targets but not assay types
+pooled_within_stratum	ALL	functional_electrophysiology_IC50	12	65	7	0.5462	mixes targets but not assay types
+pooled_within_stratum	ALL	radioligand_displacement_Ki	13	78	11	0.3974	mixes targets but not assay types

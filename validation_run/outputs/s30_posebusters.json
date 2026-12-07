@@ -1,0 +1,41 @@
+{
+ "config": "dock",
+ "n_poses_checked": 12,
+ "n_poses_in_table": 12,
+ "n_prepared_failures": 0,
+ "prep_failures": [],
+ "n_checks_per_pose": 22,
+ "checks": [
+  "mol_pred_loaded",
+  "mol_cond_loaded",
+  "sanitization",
+  "inchi_convertible",
+  "all_atoms_connected",
+  "no_radicals",
+  "bond_lengths",
+  "bond_angles",
+  "internal_steric_clash",
+  "aromatic_ring_flatness",
+  "non-aromatic_ring_non-flatness",
+  "double_bond_flatness",
+  "internal_energy",
+  "protein-ligand_maximum_distance",
+  "minimum_distance_to_protein",
+  "minimum_distance_to_organic_cofactors",
+  "minimum_distance_to_inorganic_cofactors",
+  "minimum_distance_to_waters",
+  "volume_overlap_with_protein",
+  "volume_overlap_with_organic_cofactors",
+  "volume_overlap_with_inorganic_cofactors",
+  "volume_overlap_with_waters"
+ ],
+ "n_fully_valid": 12,
+ "n_top_poses": 4,
+ "n_top_poses_fully_valid": 4,
+ "failed_check_counts": {},
+ "stereochemistry": {
+  "no_stereocentres": 9,
+  "stereo_matches_reference(21_centres)": 3
+ },
+ "note": "RMSD to the experimental ligand is NOT checked here - PoseBusters' redock config assumes a shared coordinate frame, which a Boltz-2 prediction does not have. Pose accuracy is measured in s16_pose_validation.py with pocket superposition and symmetry correction."
+}

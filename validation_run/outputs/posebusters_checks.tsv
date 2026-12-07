@@ -1,0 +1,13 @@
+drug	target	job_id	model_id	is_top_confidence_pose	n_protein_residues	n_ligand_heavy_atoms	n_checks	n_passed	pb_valid	failed_checks	stereochemistry	bond_order_source
+acyclovir	PNP	8487dc34624d4982	0	yes	289	27	22	22	yes	none	no_stereocentres	bond_orders_from_smiles;implicit_H_restored;H_added_with_coords
+acyclovir	PNP	8487dc34624d4982	1	no	289	27	22	22	yes	none	no_stereocentres	bond_orders_from_smiles;implicit_H_restored;H_added_with_coords
+acyclovir	PNP	8487dc34624d4982	2	no	289	27	22	22	yes	none	no_stereocentres	bond_orders_from_smiles;implicit_H_restored;H_added_with_coords
+dabrafenib	BRAF	5464206f1ac84232	0	yes	766	55	22	22	yes	none	no_stereocentres	bond_orders_from_smiles;implicit_H_restored;H_added_with_coords
+dabrafenib	BRAF	5464206f1ac84232	1	no	766	55	22	22	yes	none	no_stereocentres	bond_orders_from_smiles;implicit_H_restored;H_added_with_coords
+dabrafenib	BRAF	5464206f1ac84232	2	no	766	55	22	22	yes	none	no_stereocentres	bond_orders_from_smiles;implicit_H_restored;H_added_with_coords
+digoxin	ATP1A1+ATP1B1	a3be42d274e51241	0	yes	1326	119	22	22	yes	none	stereo_matches_reference(21_centres)	bond_orders_from_smiles;implicit_H_restored;H_added_with_coords
+digoxin	ATP1A1+ATP1B1	a3be42d274e51241	1	no	1326	119	22	22	yes	none	stereo_matches_reference(21_centres)	bond_orders_from_smiles;implicit_H_restored;H_added_with_coords
+digoxin	ATP1A1+ATP1B1	a3be42d274e51241	2	no	1326	119	22	22	yes	none	stereo_matches_reference(21_centres)	bond_orders_from_smiles;implicit_H_restored;H_added_with_coords
+palbociclib	CDK4+CCND1	237dcb0035265cd7	0	yes	598	62	22	22	yes	none	no_stereocentres	bond_orders_from_smiles;implicit_H_restored;H_added_with_coords
+palbociclib	CDK4+CCND1	237dcb0035265cd7	1	no	598	62	22	22	yes	none	no_stereocentres	bond_orders_from_smiles;implicit_H_restored;H_added_with_coords
+palbociclib	CDK4+CCND1	237dcb0035265cd7	2	no	598	62	22	22	yes	none	no_stereocentres	bond_orders_from_smiles;implicit_H_restored;H_added_with_coords
