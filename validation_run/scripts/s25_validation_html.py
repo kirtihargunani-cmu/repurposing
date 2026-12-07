@@ -1088,11 +1088,14 @@ molecules. What remains:</p>
 <div class="grid2">
 <div class="rec"><div class="t">Expand the affinity and pose reference sets <span class="chip warn">the one Tier 2 item still open</span></div><div class="m">
 BAPULM's null result rests on 10 within-target groups and Boltz-2's success on 3 structures.
-<b>Surveyed in &sect;9.5 of the narrative report, and half-answered:</b> of the 106 targets s4 already
-resolved, <b>91 are pose-ready</b> across <b>3,722</b> ligand-bound PDB entries, so the pose set can be
-expanded by a large factor &mdash; enough to turn "3 of 3 poses passed" into an actual success rate.
-The affinity half is <b>unfinished</b>: the ChEMBL API went down mid-survey and 103 of 106 targets were
-never queried. The survey caches per target and resumes, so finishing it costs one re-run.</div></div>
+<b>Surveyed and scoped in &sect;9.5 of the narrative report (106/106 targets, 0 failed queries).</b>
+<b>81 of 106 targets have both</b> a usable assay series and a ligand-bound structure, and <b>77 are in
+neither current reference set</b> &mdash; against 5 affinity groups and 4 pose structures today. Median
+<b>181 distinct ligands</b> among them (vs 12 in the largest pilot group) and <b>3,618</b> holo entries.
+Going to ~30 structures turns "3 of 3 poses passed" into a success rate with an interval; going to ~80
+affinity groups makes BAPULM's null result conclusive or overturns it. The 16 targets that are not ready
+are obligate complex subunits and never-crystallised minor kinases &mdash; not a collection failure.
+The remaining work is curation, which this survey deliberately does not do.</div></div>
 <div class="rec"><div class="t">An external ADMET benchmark outside everyone's training data</div>
 <div class="m">Now narrower than it was. &sect;11.4 settled Deep-PK's provenance, so this is no longer
 the dominant open question &mdash; but a measured set absent from all three models' sources (the Biogen

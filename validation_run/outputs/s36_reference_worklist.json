@@ -1,144 +1,144 @@
 {
- "generated": "2026-12-07T22:02:23+00:00",
+ "generated": "2026-12-07T23:55:08+00:00",
  "sources": [
   "EBI ChEMBL REST API",
   "RCSB PDB Search API v2"
  ],
  "min_distinct_ligands_for_affinity": 8,
  "n_targets_surveyed": 106,
- "n_targets_with_a_failed_query": 103,
- "n_with_chembl_target": 6,
- "n_affinity_ready": 3,
+ "n_targets_with_a_failed_query": 0,
+ "n_with_chembl_target": 95,
+ "n_affinity_ready": 90,
  "n_pose_ready": 91,
- "n_affinity_unknown": 103,
+ "n_affinity_unknown": 0,
  "n_pose_unknown": 0,
- "survey_complete": false,
- "n_ready_for_both": 3,
- "n_ready_for_both_and_not_already_used": 3,
- "median_distinct_ligands_among_both": 161,
- "total_holo_entries_available": 90,
+ "survey_complete": true,
+ "n_ready_for_both": 81,
+ "n_ready_for_both_and_not_already_used": 77,
+ "median_distinct_ligands_among_both": 181,
+ "total_holo_entries_available": 3618,
  "current_affinity_groups": 5,
  "current_pose_structures": 4,
  "top_20_targets": [
   [
-   "AKT1",
+   "PRKCI",
+   "IC50",
+   200,
+   10
+  ],
+  [
+   "HCK",
+   "IC50",
+   199,
+   29
+  ],
+  [
+   "FLT4",
    "Ki",
-   190,
-   51
-  ],
-  [
-   "AKT2",
-   "IC50",
-   161,
-   13
-  ],
-  [
-   "ALDH2",
-   "IC50",
-   157,
-   26
-  ],
-  [
-   "AKT3",
-   "IC50",
-   186,
+   198,
    2
   ],
   [
-   "ATP1A1",
+   "OPRM1",
+   "Ki",
+   197,
+   35
+  ],
+  [
+   "ITK",
+   "Ki",
+   197,
+   34
+  ],
+  [
+   "OPRK1",
    "IC50",
-   5,
-   14
-  ],
-  [
-   "ESR1",
-   "NA",
-   0,
-   495
-  ],
-  [
-   "PPARG",
-   "NA",
-   0,
-   363
-  ],
-  [
-   "EGFR",
-   "NA",
-   0,
-   360
-  ],
-  [
-   "JAK2",
-   "NA",
-   0,
-   167
-  ],
-  [
-   "PIK3CA",
-   "NA",
-   0,
-   127
+   197,
+   33
   ],
   [
    "MET",
-   "NA",
-   0,
+   "Ki",
+   195,
    113
   ],
   [
-   "PARP1",
-   "NA",
-   0,
-   102
+   "RET",
+   "Ki",
+   195,
+   33
   ],
   [
-   "MAP2K1",
-   "NA",
-   0,
-   101
+   "HTR2A",
+   "IC50",
+   194,
+   49
   ],
   [
-   "SYK",
-   "NA",
-   0,
-   86
+   "FYN",
+   "Ki",
+   194,
+   28
+  ],
+  [
+   "FLT3",
+   "Ki",
+   194,
+   9
+  ],
+  [
+   "FLT1",
+   "Ki",
+   194,
+   8
+  ],
+  [
+   "TYK2",
+   "Ki",
+   193,
+   51
+  ],
+  [
+   "JAK3",
+   "Ki",
+   193,
+   43
   ],
   [
    "ALK",
-   "NA",
-   0,
+   "Ki",
+   192,
    66
   ],
   [
-   "TYMS",
-   "NA",
-   0,
-   61
+   "CDK6",
+   "IC50",
+   192,
+   18
   ],
   [
-   "SRC",
-   "NA",
-   0,
-   56
+   "LYN",
+   "Ki",
+   192,
+   3
   ],
   [
-   "NR3C1",
-   "NA",
-   0,
-   55
+   "JAK2",
+   "Ki",
+   191,
+   167
   ],
   [
-   "HDAC8",
-   "NA",
-   0,
-   53
+   "LCK",
+   "Ki",
+   191,
+   48
   ],
   [
-   "VDR",
-   "NA",
-   0,
-   52
+   "KDR",
+   "IC50",
+   191,
+   45
   ]
  ],
  "reading": "A target is affinity-ready only if ONE assay type has >= 8 distinct ligands with pChEMBL values; types are never pooled, because pooling across assay types is what manufactures a spurious within-target correlation (s22). It is pose-ready if any PDB entry with that accession carries a non-polymer entity.",

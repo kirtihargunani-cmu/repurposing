@@ -1,107 +1,107 @@
 gene	uniprot_accession	chembl_target_id	chembl_pref_name	n_Ki	n_ligands_Ki	n_IC50	n_ligands_IC50	n_Kd	n_ligands_Kd	largest_single_type	n_measurements_largest	n_distinct_ligands_largest	n_holo_pdb_entries	best_resolution_pdb_ids	ligand_count_is_lower_bound	query_status	n_binding_jobs	already_in_affinity_set	already_in_pose_set	affinity_ready	pose_ready	priority
+PRKCI	P41743	CHEMBL2598	Protein kinase C iota type	53	50	564	200	14	13	IC50	564	200	10	5LI9;3A8X;5LI1;3A8W;3ZH8	yes	ok	1	no	no	yes	yes	both
+HCK	P08631	CHEMBL3234	Tyrosine-protein kinase HCK	25	23	508	199	113	76	IC50	508	199	29	5H0B;5ZJ6;5H0H;5H0G;9BYJ	yes	ok	2	no	no	yes	yes	both
+FLT4	P35916	CHEMBL1955	Vascular endothelial growth factor receptor 3	335	198	591	186	77	43	Ki	335	198	2	4BSJ;4BSK	yes	ok	5	no	no	yes	yes	both
+OPRM1	P35372	CHEMBL233	Mu-type opioid receptor	6787	197	1689	190	39	36	Ki	6787	197	35	8Y72;9PY4;9YH5;8EFO;8Y73	yes	ok	1	no	no	yes	yes	both
+ITK	Q08881	CHEMBL2959	Tyrosine-protein kinase ITK/TSK	276	197	1697	158	51	41	Ki	276	197	34	9NWX;4HCU;4HCT;4HCV;4M15	yes	ok	1	no	no	yes	yes	both
+OPRK1	P41145	CHEMBL237	Kappa-type opioid receptor	4743	178	2771	197	19	19	IC50	2771	197	33	7UL2;22ES;9PA4;9XDR;9ZZO	yes	ok	1	no	no	yes	yes	both
+MET	P08581	CHEMBL3717	Hepatocyte growth factor receptor	642	195	6708	168	228	108	Ki	642	195	113	9T6K;9T0D;4R1V;9SXJ;3F66	yes	ok	2	no	no	yes	yes	both
+RET	P07949	CHEMBL2041	Proto-oncogene tyrosine-protein kinase receptor Ret	352	195	24481	188	344	49	Ki	352	195	33	7DUA;4CKJ;6NEC;6I83;7JU5	yes	ok	1	no	no	yes	yes	both
+HTR2A	P28223	CHEMBL224	5-hydroxytryptamine receptor 2A	6323	164	1431	194	6	4	IC50	1431	194	49	7WC8;7WC9;9AS8;7WC6;7WC7	yes	ok	2	no	no	yes	yes	both
+FYN	P06241	CHEMBL1841	Tyrosine-protein kinase Fyn	274	194	1763	158	107	76	Ki	274	194	28	7A2P;7A2O;7A2Q;7A2W;7A2T	yes	ok	1	no	no	yes	yes	both
+FLT3	P36888	CHEMBL1974	Receptor-type tyrosine-protein kinase FLT3	582	194	5181	192	900	67	Ki	582	194	9	6JQR;5X02;6IL3;8XB1;4RT7	yes	ok	4	no	no	yes	yes	both
+FLT1	P17948	CHEMBL1868	Vascular endothelial growth factor receptor 1	528	194	1202	177	78	46	Ki	528	194	8	5ABD;4CL7;4CKV;5EX3;1RV6	yes	ok	6	no	no	yes	yes	both
+TYK2	P29597	CHEMBL3553	Non-receptor tyrosine-protein kinase TYK2	1605	193	5487	187	3221	157	Ki	1605	193	51	3LXP;8S99;4WOV;8S9A;8S98	yes	ok	1	no	no	yes	yes	both
+JAK3	P52333	CHEMBL2148	Tyrosine-protein kinase JAK3	1550	193	8921	189	133	83	Ki	1550	193	43	5LWM;5LWN;6DUD;6DB4;6GL9	yes	ok	1	no	no	yes	yes	both
+ALK	Q9UM73	CHEMBL4247	ALK tyrosine kinase receptor	404	192	3789	168	92	60	Ki	404	192	66	7MZY;4Z55;9GBE;5A9U;8ARJ	yes	ok	1	no	no	yes	yes	both
+CDK6	Q00534	CHEMBL2508	Cyclin-dependent kinase 6	3	3	1023	192	25	22	IC50	1023	192	18	9PE8;1BLX;6OQO;9D8U;9PE7	yes	ok	0	no	no	yes	yes	both
+LYN	P07948	CHEMBL3905	Tyrosine-protein kinase Lyn	219	192	447	189	117	77	Ki	219	192	3	8WFF;5XY1;3A4O	yes	ok	2	no	no	yes	yes	both
+JAK2	O60674	CHEMBL2971	Tyrosine-protein kinase JAK2	3333	191	14160	168	290	127	Ki	3333	191	167	8BXH;7LL4;3UGC;7REE;8BA3	yes	ok	1	no	no	yes	yes	both
+LCK	P06239	CHEMBL258	Tyrosine-protein kinase Lck	415	191	2309	175	234	144	Ki	415	191	48	1LKK;2IIM;8X2P;1QPC;3LCK	yes	ok	1	no	no	yes	yes	both
+KDR	P35968	CHEMBL279	Vascular endothelial growth factor receptor 2	1119	184	13091	191	184	115	IC50	13091	191	45	2XIR;3VO3;6GQQ;3VHE;3WZD	yes	ok	6	no	no	yes	yes	both
+ESR1	P03372	CHEMBL206	Estrogen receptor	702	190	5935	145	52	38	Ki	702	190	495	7BAA;8BZC;8BZW;8C04;7B9R	yes	ok	1	no	no	yes	yes	both
+PARP1	P09874	CHEMBL3105	Poly [ADP-ribose] polymerase 1	1200	188	4189	190	146	122	IC50	4189	190	102	6NRH;9ETQ;7AAC;6NRJ;7KK2	yes	ok	2	no	no	yes	yes	both
 AKT1	P31749	CHEMBL4282	RAC-alpha serine/threonine-protein kinase	265	190	5881	177	210	111	Ki	265	190	51	1UNQ;1UNR;1H10;8JOW;4GV1	yes	ok	1	no	no	yes	yes	both
+MMP13	P45452	CHEMBL280	Collagenase 3	371	178	3002	190	0	0	IC50	3002	190	49	5B5O;3ZXH;4JP4;3WV3;5B5P	yes	ok	1	no	no	yes	yes	both
+PRKCQ	Q04759	CHEMBL3920	Protein kinase C theta type	250	189	935	190	48	32	IC50	935	190	7	1XJD;5F9E;2JED;4Q9Z;4RA5	yes	ok	1	no	no	yes	yes	both
+PPARG	P37231	CHEMBL235	Peroxisome proliferator-activated receptor gamma	566	173	1969	189	82	70	IC50	1969	189	363	9F7W;9V8G;9V8H;8FKC;6MS7	yes	ok	2	no	no	yes	yes	both
+PIK3CA	P42336	CHEMBL4005	Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit alpha isoform	1466	188	7912	186	137	65	Ki	1466	188	127	9CMK;9ASF;9CX0;7L1C;9CWY	yes	ok	1	no	no	yes	yes	both
+EGFR	P00533	CHEMBL203	Epidermal growth factor receptor	661	187	19378	147	910	28	Ki	661	187	360	8A27;8A2D;5UG9;5HG8;8A2A	yes	ok	5	no	no	yes	yes	both
+SLC6A2	P23975	CHEMBL222	Sodium-dependent noradrenaline transporter	2355	154	2585	187	28	23	IC50	2585	187	38	8ZP2;9KDA;9KDM;8HFE;8HFI	yes	ok	2	no	no	yes	yes	both
+OPRD1	P41143	CHEMBL236	Delta-type opioid receptor	4527	187	1081	182	41	39	Ki	4527	187	16	4N6H;9CGK;4RWD;9XDQ;6PT2	yes	ok	1	no	no	yes	yes	both
+AKT3	Q9Y243	CHEMBL4816	RAC-gamma serine/threonine-protein kinase	139	132	368	186	35	31	IC50	368	186	2	8ZXW;2X18	yes	ok	1	no	no	yes	yes	both
+JAK1	P23458	CHEMBL2835	Tyrosine-protein kinase JAK1	3237	185	11231	185	133	76	Ki	3237	185	47	6N7A;10PI;6N77;6N7C;6GGH	yes	ok	2	no	no	yes	yes	both
+CYSLTR1	Q9Y271	CHEMBL1798	Cysteinyl leukotriene receptor 1	11	10	248	185	9	9	IC50	248	185	3	6RZ5;6RZ4;45DG	yes	ok	1	no	no	yes	yes	both
+SYK	P43405	CHEMBL2599	Tyrosine-protein kinase SYK	174	167	6653	184	80	55	IC50	6653	184	86	4YJR;4YJQ;4FYO;5LMA;6ZCS	yes	ok	1	no	no	yes	yes	both
+PTGS1	P23219	CHEMBL221	Prostaglandin G/H synthase 1	3	3	2142	184	6	6	IC50	2142	184	1	6Y3C	yes	ok	1	no	no	yes	yes	both
+SRC	P12931	CHEMBL267	Proto-oncogene tyrosine-protein kinase Src	627	168	4815	182	122	75	IC50	4815	182	56	9OFX;1O43;1O4A;1O4R;2SRC	yes	ok	1	no	no	yes	yes	both
+IMPDH2	P12268	CHEMBL2002	Inosine-5'-monophosphate dehydrogenase 2	160	137	530	182	2	2	IC50	530	182	25	9DMU;8FOZ;8FUZ;9MUC;9MUB	yes	ok	1	no	no	yes	yes	both
+TOP2A	P11388	CHEMBL1806	DNA topoisomerase 2-alpha	1	1	432	182	5	5	IC50	432	182	15	5NNE;9BQB;1ZXM;9BQ6;9BQ9	yes	ok	0	no	no	yes	yes	both
+ERBB4	Q15303	CHEMBL3009	Receptor tyrosine-protein kinase erbB-4	91	87	286	182	46	39	IC50	286	182	10	2AHX;2R4B;3BCE;3U2P;3BBT	yes	ok	1	no	no	yes	yes	both
+HDAC8	Q9BY41	CHEMBL3192	Histone deacetylase 8	159	110	3774	181	44	41	IC50	3774	181	53	5VI6;5DC8;5D1C;7JVU;5DC6	yes	ok	1	no	no	yes	yes	both
+DRD2	P14416	CHEMBL217	D(2) dopamine receptor	11957	156	1091	180	130	100	IC50	1091	180	12	5AER;9BS9;9BSB;7JVR;6CM4	yes	ok	1	no	no	yes	yes	both
+PTGS2	P35354	CHEMBL230	Prostaglandin G/H synthase 2	27	27	6116	179	8	8	IC50	6116	179	7	5F19;5IKR;5F1A;5IKQ;5IKT	yes	ok	2	no	no	yes	yes	both
+HDAC6	Q9UBN7	CHEMBL1865	Protein deacetylase HDAC6	160	118	8602	177	69	63	IC50	8602	177	22	5B8D;5KH9;3C5K;5WPB;6CE8	yes	ok	2	no	no	yes	yes	both
+PRKCA	P17252	CHEMBL299	Protein kinase C alpha type	582	167	769	174	47	37	IC50	769	174	6	4DNL;8U37;4RA4;3IW4;8UAK	yes	ok	1	no	no	yes	yes	both
+ROS1	P08922	CHEMBL5568	Proto-oncogene tyrosine-protein kinase ROS	176	149	360	172	44	30	IC50	360	172	6	7Z5X;3ZBF;9QEK;7Z5W;4UXL	yes	ok	1	no	no	yes	yes	both
+XDH	P47989	CHEMBL1929	Xanthine dehydrogenase/oxidase	62	50	789	170	0	0	IC50	789	170	2	2E1Q;2CKJ	yes	ok	1	no	no	yes	yes	both
+VDR	P11473	CHEMBL1977	Vitamin D3 receptor	16	16	462	169	9	7	IC50	462	169	52	3B0T;3AZ3;1IE9;3A40;3AZ1	yes	ok	1	no	no	yes	yes	both
+HDAC2	Q92769	CHEMBL1937	Histone deacetylase 2	174	129	3572	169	87	87	IC50	3572	169	48	7KBG;6WBZ;6WBW;7LTL;6XEB	yes	ok	2	no	no	yes	yes	both
+MAP2K1	Q02750	CHEMBL3587	Dual specificity mitogen-activated protein kinase kinase 1	161	155	1141	167	134	89	IC50	1141	167	101	7B7R;7B9L;3EQC;3EQI;3EQH	yes	ok	4	no	no	yes	yes	both
+PRKCG	P05129	CHEMBL2938	Protein kinase C gamma type	243	167	207	156	9	4	Ki	243	167	2	2UZP;2E73	yes	ok	1	no	no	yes	yes	both
+SLC6A4	P31645	CHEMBL228	Sodium-dependent serotonin transporter	3394	166	3657	147	23	22	Ki	3394	166	34	9HCO;23BC;7TXT;5I6X;5I71	yes	ok	3	no	no	yes	yes	both
+ERBB2	P04626	CHEMBL1824	Receptor tyrosine-protein kinase erbB-2	71	68	3375	166	78	58	IC50	3375	166	32	8VB5;8JYR;8U8X;7PCD;6LBX	yes	ok	3	no	no	yes	yes	both
+PRKCB	P05771	CHEMBL3045	Protein kinase C beta type	392	166	684	115	30	24	Ki	392	166	7	9C5F;2I0E;8SE3;8SE4;8SE2	yes	ok	1	no	no	yes	yes	both
+HDAC3	O15379	CHEMBL1829	Histone deacetylase 3	109	77	3219	166	1	1	IC50	3219	166	1	4A69	yes	ok	1	no	no	yes	yes	both
+HDAC9	Q9UKV0	CHEMBL4145	Histone deacetylase 9	44	30	557	165	0	0	IC50	557	165	1	8Q9N	yes	ok	1	no	no	yes	yes	both
+PRKCH	P24723	CHEMBL3616	Protein kinase C eta type	44	29	250	162	27	14	IC50	250	162	3	8FP1;3TXO;8FP3	yes	ok	1	no	no	yes	yes	both
 AKT2	P31751	CHEMBL2431	RAC-beta serine/threonine-protein kinase	154	145	1560	161	30	23	IC50	1560	161	13	1O6L;1O6K;2JDO;2X39;3D0E	yes	ok	1	no	no	yes	yes	both
+NR3C1	P04150	CHEMBL2034	Glucocorticoid receptor	1363	159	3376	136	15	12	Ki	1363	159	55	4UDD;5E69;4HN5;4P6W;8A9G	yes	ok	10	no	no	yes	yes	both
+PRKCE	Q02156	CHEMBL3582	Protein kinase C epsilon type	180	134	356	159	34	20	IC50	356	159	2	2WH0;5LIH	yes	ok	1	no	no	yes	yes	both
+HDAC7	Q8WUI4	CHEMBL2716	Histone deacetylase 7	43	30	479	158	21	21	IC50	479	158	5	3C10;3C0Y;3C0Z;3ZNR;3ZNS	yes	ok	1	no	no	yes	yes	both
 ALDH2	P05091	CHEMBL1935	Aldehyde dehydrogenase, mitochondrial	12	9	198	157	0	0	IC50	198	157	26	1O04;3N80;8DR9;3INJ;3N81	no	ok	1	no	no	yes	yes	both
-AKT3	Q9Y243	CHEMBL4816	RAC-gamma serine/threonine-protein kinase	139	132	368	186	0	0	IC50	368	186	2	8ZXW;2X18	yes	chembl_failed: giving up after 4 tries: The read operation timed out	1	no	no	unknown	yes	pose only
-ATP1A1	P05023	CHEMBL1807	Sodium/potassium-transporting ATPase subunit alpha-1	0	0	5	5	0	0	IC50	5	5	14	9WAJ;24RC;7E20;9WAK;7E21	no	chembl_failed: giving up after 4 tries: The read operation timed out	0	no	no	unknown	yes	pose only
-ESR1	P03372	NA	NA	0	0	0	0	0	0	NA	0	0	495	7BAA;8BZC;8BZW;8C04;7B9R	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-PPARG	P37231	NA	NA	0	0	0	0	0	0	NA	0	0	363	9F7W;9V8G;9V8H;8FKC;6MS7	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
-EGFR	P00533	NA	NA	0	0	0	0	0	0	NA	0	0	360	8A27;8A2D;5UG9;5HG8;8A2A	no	chembl_not_attempted: service down this run, re-run to resume	5	no	no	unknown	yes	pose only
-JAK2	O60674	NA	NA	0	0	0	0	0	0	NA	0	0	167	8BXH;7LL4;3UGC;7REE;8BA3	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-PIK3CA	P42336	NA	NA	0	0	0	0	0	0	NA	0	0	127	9CMK;9ASF;9CX0;7L1C;9CWY	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-MET	P08581	NA	NA	0	0	0	0	0	0	NA	0	0	113	9T6K;9T0D;4R1V;9SXJ;3F66	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
-PARP1	P09874	NA	NA	0	0	0	0	0	0	NA	0	0	102	6NRH;9ETQ;7AAC;6NRJ;7KK2	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
-MAP2K1	Q02750	NA	NA	0	0	0	0	0	0	NA	0	0	101	7B7R;7B9L;3EQC;3EQI;3EQH	no	chembl_not_attempted: service down this run, re-run to resume	4	no	no	unknown	yes	pose only
-SYK	P43405	NA	NA	0	0	0	0	0	0	NA	0	0	86	4YJR;4YJQ;4FYO;5LMA;6ZCS	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-ALK	Q9UM73	CHEMBL4247	ALK tyrosine kinase receptor	0	0	0	0	0	0	NA	0	0	66	7MZY;4Z55;9GBE;5A9U;8ARJ	no	chembl_failed: giving up after 4 tries: HTTP Error 500: Internal Server Error	1	no	no	unknown	yes	pose only
-TYMS	P04818	NA	NA	0	0	0	0	0	0	NA	0	0	61	3ED7;3GH0;3EDW;3GH2;1YPV	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
-SRC	P12931	NA	NA	0	0	0	0	0	0	NA	0	0	56	9OFX;1O43;1O4A;1O4R;2SRC	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-NR3C1	P04150	NA	NA	0	0	0	0	0	0	NA	0	0	55	4UDD;5E69;4HN5;4P6W;8A9G	no	chembl_not_attempted: service down this run, re-run to resume	10	no	no	unknown	yes	pose only
-HDAC8	Q9BY41	NA	NA	0	0	0	0	0	0	NA	0	0	53	5VI6;5DC8;5D1C;7JVU;5DC6	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-VDR	P11473	NA	NA	0	0	0	0	0	0	NA	0	0	52	3B0T;3AZ3;1IE9;3A40;3AZ1	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-TYK2	P29597	NA	NA	0	0	0	0	0	0	NA	0	0	51	3LXP;8S99;4WOV;8S9A;8S98	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-HTR2A	P28223	NA	NA	0	0	0	0	0	0	NA	0	0	49	7WC8;7WC9;9AS8;7WC6;7WC7	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
-MMP13	P45452	NA	NA	0	0	0	0	0	0	NA	0	0	49	5B5O;3ZXH;4JP4;3WV3;5B5P	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-HDAC2	Q92769	NA	NA	0	0	0	0	0	0	NA	0	0	48	7KBG;6WBZ;6WBW;7LTL;6XEB	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
-LCK	P06239	NA	NA	0	0	0	0	0	0	NA	0	0	48	1LKK;2IIM;8X2P;1QPC;3LCK	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-JAK1	P23458	NA	NA	0	0	0	0	0	0	NA	0	0	47	6N7A;10PI;6N77;6N7C;6GGH	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
-KDR	P35968	NA	NA	0	0	0	0	0	0	NA	0	0	45	2XIR;3VO3;6GQQ;3VHE;3WZD	no	chembl_not_attempted: service down this run, re-run to resume	6	no	no	unknown	yes	pose only
-DNMT3A	Q9Y6K1	NA	NA	0	0	0	0	0	0	NA	0	0	43	8BA5;4QBS;4QBR;3A1B;3A1A	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
-JAK3	P52333	NA	NA	0	0	0	0	0	0	NA	0	0	43	5LWM;5LWN;6DUD;6DB4;6GL9	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-SLC6A2	P23975	NA	NA	0	0	0	0	0	0	NA	0	0	38	8ZP2;9KDA;9KDM;8HFE;8HFI	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
-OPRM1	P35372	NA	NA	0	0	0	0	0	0	NA	0	0	35	8Y72;9PY4;9YH5;8EFO;8Y73	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-ITK	Q08881	NA	NA	0	0	0	0	0	0	NA	0	0	34	9NWX;4HCU;4HCT;4HCV;4M15	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-SLC6A4	P31645	NA	NA	0	0	0	0	0	0	NA	0	0	34	9HCO;23BC;7TXT;5I6X;5I71	no	chembl_not_attempted: service down this run, re-run to resume	3	no	no	unknown	yes	pose only
-OPRK1	P41145	NA	NA	0	0	0	0	0	0	NA	0	0	33	7UL2;22ES;9PA4;9XDR;9ZZO	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-RET	P07949	NA	NA	0	0	0	0	0	0	NA	0	0	33	7DUA;4CKJ;6NEC;6I83;7JU5	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-ERBB2	P04626	NA	NA	0	0	0	0	0	0	NA	0	0	32	8VB5;8JYR;8U8X;7PCD;6LBX	no	chembl_not_attempted: service down this run, re-run to resume	3	no	no	unknown	yes	pose only
-HCK	P08631	NA	NA	0	0	0	0	0	0	NA	0	0	29	5H0B;5ZJ6;5H0H;5H0G;9BYJ	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
-FYN	P06241	NA	NA	0	0	0	0	0	0	NA	0	0	28	7A2P;7A2O;7A2Q;7A2W;7A2T	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-IMPDH2	P12268	NA	NA	0	0	0	0	0	0	NA	0	0	25	9DMU;8FOZ;8FUZ;9MUC;9MUB	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-HDAC6	Q9UBN7	NA	NA	0	0	0	0	0	0	NA	0	0	22	5B8D;5KH9;3C5K;5WPB;6CE8	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
-IMPDH1	P20839	NA	NA	0	0	0	0	0	0	NA	0	0	22	8U8Y;32WQ;32YD;32YO;32YI	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-TOP2B	Q02880	NA	NA	0	0	0	0	0	0	NA	0	0	22	9BQ8;9BQC;9BQD;7QFO;9BQA	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
-PARP2	Q9UGN5	NA	NA	0	0	0	0	0	0	NA	0	0	19	4ZZX;3KJD;3KCZ;7R59;4TVJ	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
-CDK6	Q00534	NA	NA	0	0	0	0	0	0	NA	0	0	18	9PE8;1BLX;6OQO;9D8U;9PE7	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
-ATP1A3	P13637	NA	NA	0	0	0	0	0	0	NA	0	0	16	9ROG;9ROH;9ROE;9ROI;9ROA	no	chembl_failed: giving up after 4 tries: HTTP Error 500: Internal Server Error	0	no	no	unknown	yes	pose only
-OPRD1	P41143	NA	NA	0	0	0	0	0	0	NA	0	0	16	4N6H;9CGK;4RWD;9XDQ;6PT2	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-HDAC4	P56524	NA	NA	0	0	0	0	0	0	NA	0	0	15	3V31;2VQM;3UXG;5ZOO;3UZD	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-PARP3	Q9Y6F1	NA	NA	0	0	0	0	0	0	NA	0	0	15	4GV2;4GV4;4L7N;4GV0;4L6Z	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
-TOP2A	P11388	NA	NA	0	0	0	0	0	0	NA	0	0	15	5NNE;9BQB;1ZXM;9BQ6;9BQ9	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
-GUCY1B1	Q02153	NA	NA	0	0	0	0	0	0	NA	0	0	14	2WZ1;4NI2;3UVJ;8HBF;8HBH	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
-HDAC1	Q13547	NA	NA	0	0	0	0	0	0	NA	0	0	14	12GR;12GT;7SME;9R4I;4BKX	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
-COMT	P21964	NA	NA	0	0	0	0	0	0	NA	0	0	12	3BWY;6I3C;4PYI;6I3D;5LSA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-DRD2	P14416	NA	NA	0	0	0	0	0	0	NA	0	0	12	5AER;9BS9;9BSB;7JVR;6CM4	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-GUCY1A1	Q02108	NA	NA	0	0	0	0	0	0	NA	0	0	12	4NI2;3UVJ;8HBF;8HBH;8HBE	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
-ERBB4	Q15303	NA	NA	0	0	0	0	0	0	NA	0	0	10	2AHX;2R4B;3BCE;3U2P;3BBT	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-PRKCI	P41743	NA	NA	0	0	0	0	0	0	NA	0	0	10	5LI9;3A8X;5LI1;3A8W;3ZH8	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-DDC	P20711	NA	NA	0	0	0	0	0	0	NA	0	0	9	9HRH;8OR9;9GNS;9HRI;31JF	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-FLT3	P36888	NA	NA	0	0	0	0	0	0	NA	0	0	9	6JQR;5X02;6IL3;8XB1;4RT7	no	chembl_not_attempted: service down this run, re-run to resume	4	no	no	unknown	yes	pose only
-ATP1B3	P54709	NA	NA	0	0	0	0	0	0	NA	0	0	8	24RC;9KCI;9KCK;9KCL;9KCM	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
-FLT1	P17948	NA	NA	0	0	0	0	0	0	NA	0	0	8	5ABD;4CL7;4CKV;5EX3;1RV6	no	chembl_not_attempted: service down this run, re-run to resume	6	no	no	unknown	yes	pose only
-PRKCB	P05771	NA	NA	0	0	0	0	0	0	NA	0	0	7	9C5F;2I0E;8SE3;8SE4;8SE2	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-PRKCQ	Q04759	NA	NA	0	0	0	0	0	0	NA	0	0	7	1XJD;5F9E;2JED;4Q9Z;4RA5	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-PTGS2	P35354	NA	NA	0	0	0	0	0	0	NA	0	0	7	5F19;5IKR;5F1A;5IKQ;5IKT	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
-CACNA1D	Q01668	NA	NA	0	0	0	0	0	0	NA	0	0	6	3LV3;7UHG;7UHF;8E59;8E5A	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-FGR	P09769	NA	NA	0	0	0	0	0	0	NA	0	0	6	10FS;10GA;10DT;10FV;7UY0	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-PRKCA	P17252	NA	NA	0	0	0	0	0	0	NA	0	0	6	4DNL;8U37;4RA4;3IW4;8UAK	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-ROS1	P08922	NA	NA	0	0	0	0	0	0	NA	0	0	6	7Z5X;3ZBF;9QEK;7Z5W;4UXL	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-HDAC7	Q8WUI4	NA	NA	0	0	0	0	0	0	NA	0	0	5	3C10;3C0Y;3C0Z;3ZNR;3ZNS	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-CCND1	P24385	NA	NA	0	0	0	0	0	0	NA	0	0	4	9CSK;2W96;6P8E;5VZU	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
-CYSLTR1	Q9Y271	NA	NA	0	0	0	0	0	0	NA	0	0	3	6RZ5;6RZ4;45DG	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-FXYD2	P54710	NA	NA	0	0	0	0	0	0	NA	0	0	3	7E20;7E21;7E1Z	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
-LYN	P07948	NA	NA	0	0	0	0	0	0	NA	0	0	3	8WFF;5XY1;3A4O	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
-PRKCH	P24723	NA	NA	0	0	0	0	0	0	NA	0	0	3	8FP1;3TXO;8FP3	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-CACNA1S	Q13698	NA	NA	0	0	0	0	0	0	NA	0	0	2	6B27;2VAY	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-FLT4	P35916	NA	NA	0	0	0	0	0	0	NA	0	0	2	4BSJ;4BSK	no	chembl_not_attempted: service down this run, re-run to resume	5	no	no	unknown	yes	pose only
-PRKCD	Q05655	NA	NA	0	0	0	0	0	0	NA	0	0	2	1YRK;2YUU	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-PRKCE	Q02156	NA	NA	0	0	0	0	0	0	NA	0	0	2	2WH0;5LIH	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-PRKCG	P05129	NA	NA	0	0	0	0	0	0	NA	0	0	2	2UZP;2E73	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-XDH	P47989	NA	NA	0	0	0	0	0	0	NA	0	0	2	2E1Q;2CKJ	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-ATP1A4	Q13733	NA	NA	0	0	0	0	0	0	NA	0	0	1	8ZYJ	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
-HDAC3	O15379	NA	NA	0	0	0	0	0	0	NA	0	0	1	4A69	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-HDAC5	Q9UQL6	NA	NA	0	0	0	0	0	0	NA	0	0	1	5UWI	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-HDAC9	Q9UKV0	NA	NA	0	0	0	0	0	0	NA	0	0	1	8Q9N	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-PTGS1	P23219	NA	NA	0	0	0	0	0	0	NA	0	0	1	6Y3C	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-SRD5A2	P31213	NA	NA	0	0	0	0	0	0	NA	0	0	1	7BW1	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-YES1	P07947	NA	NA	0	0	0	0	0	0	NA	0	0	1	2HDA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
-BRAF	P15056	NA	NA	0	0	0	0	0	0	NA	0	0	128	8VSO;8JNB;8C7X;8C7Y;9EW6	no	chembl_not_attempted: service down this run, re-run to resume	3	yes	yes	unknown	yes	pose only
-PNP	P00491	NA	NA	0	0	0	0	0	0	NA	0	0	41	4EAR;7ZSL;7ZSO;3BGS;1RSZ	no	chembl_not_attempted: service down this run, re-run to resume	1	yes	yes	unknown	yes	pose only
-CACNA1C	Q13936	NA	NA	0	0	0	0	0	0	NA	0	0	32	2F3Y;2F3Z;6DAD;6U3A;5V2Q	no	chembl_not_attempted: service down this run, re-run to resume	1	yes	no	unknown	yes	pose only
-ATP1B1	P05026	NA	NA	0	0	0	0	0	0	NA	0	0	23	8ZYJ;9WAJ;7E20;9ROG;9WAK	no	chembl_not_attempted: service down this run, re-run to resume	0	yes	no	unknown	yes	pose only
-CDK4	P11802	NA	NA	0	0	0	0	0	0	NA	0	0	8	9CSK;2W96;6P8E;7SJ3;5FWK	no	chembl_not_attempted: service down this run, re-run to resume	0	yes	no	unknown	yes	pose only
-ATP1A2	P50993	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_failed: giving up after 4 tries: HTTP Error 500: Internal Server Error	0	no	no	unknown	no	unknown - not fully queried
-ATP1B2	P14415	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	no	unknown - not fully queried
-BLK	P51451	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
-CACNA1F	O60840	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
-FRK	P42685	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
-GUCY1A2	P33402	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	no	unknown - not fully queried
-GUCY1B2	O75343	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	no	unknown - not fully queried
-HDAC10	Q969S8	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
-HDAC11	Q96DB2	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
-PRKCZ	Q05513	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
-PRKD1	Q15139	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
-PRKD3	O94806	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
-SRD5A1	P18405	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
-SRD5A3	Q9H8P0	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
-SRMS	Q9H3Y6	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
+PRKCD	Q05655	CHEMBL2996	Protein kinase C delta type	463	147	591	156	67	46	IC50	591	156	2	1YRK;2YUU	yes	ok	1	no	no	yes	yes	both
+PARP2	Q9UGN5	CHEMBL5366	Poly [ADP-ribose] polymerase 2	36	31	947	152	96	65	IC50	947	152	19	4ZZX;3KJD;3KCZ;7R59;4TVJ	yes	ok	2	no	no	yes	yes	both
+SRD5A2	P31213	CHEMBL1856	3-oxo-5-alpha-steroid 4-dehydrogenase 2	89	77	419	152	0	0	IC50	419	152	1	7BW1	yes	ok	1	no	no	yes	yes	both
+HDAC5	Q9UQL6	CHEMBL2563	Histone deacetylase 5	54	37	616	151	0	0	IC50	616	151	1	5UWI	yes	ok	1	no	no	yes	yes	both
+YES1	P07947	CHEMBL2073	Tyrosine-protein kinase Yes	14	13	201	149	111	78	IC50	201	149	1	2HDA	yes	ok	1	no	no	yes	yes	both
+HDAC4	P56524	CHEMBL3524	Histone deacetylase 4	84	57	1571	146	8	7	IC50	1571	146	15	3V31;2VQM;3UXG;5ZOO;3UZD	yes	ok	1	no	no	yes	yes	both
+HDAC1	Q13547	CHEMBL325	Histone deacetylase 1	187	136	10355	144	91	90	IC50	10355	144	14	12GR;12GT;7SME;9R4I;4BKX	yes	ok	2	no	no	yes	yes	both
+TYMS	P04818	CHEMBL1952	Thymidylate synthase	305	126	566	141	3	3	IC50	566	141	61	3ED7;3GH0;3EDW;3GH2;1YPV	yes	ok	0	no	no	yes	yes	both
+COMT	P21964	CHEMBL2023	Catechol O-methyltransferase	21	16	166	131	9	9	IC50	166	131	12	3BWY;6I3C;4PYI;6I3D;5LSA	no	ok	1	no	no	yes	yes	both
+IMPDH1	P20839	CHEMBL1822	Inosine-5'-monophosphate dehydrogenase 1	139	117	51	47	0	0	Ki	139	117	22	8U8Y;32WQ;32YD;32YO;32YI	no	ok	1	no	no	yes	yes	both
+PARP3	Q9Y6F1	CHEMBL5083	Protein mono-ADP-ribosyltransferase PARP3	0	0	105	82	22	22	IC50	105	82	15	4GV2;4GV4;4L7N;4GV0;4L6Z	no	ok	2	no	no	yes	yes	both
+FGR	P09769	CHEMBL4454	Tyrosine-protein kinase Fgr	2	2	90	80	78	50	IC50	90	80	6	10FS;10GA;10DT;10FV;7UY0	no	ok	1	no	no	yes	yes	both
+DNMT3A	Q9Y6K1	CHEMBL1992	DNA (cytosine-5)-methyltransferase 3A	8	2	50	45	2	2	IC50	50	45	43	8BA5;4QBS;4QBR;3A1B;3A1A	no	ok	0	no	no	yes	yes	both
+CACNA1S	Q13698	CHEMBL3805	Voltage-dependent L-type calcium channel subunit alpha-1S	5	5	0	0	37	36	Kd	37	36	2	6B27;2VAY	no	ok	1	no	no	yes	yes	both
+CACNA1D	Q01668	CHEMBL4138	Voltage-dependent L-type calcium channel subunit alpha-1D	0	0	27	26	0	0	IC50	27	26	6	3LV3;7UHG;7UHF;8E59;8E5A	no	ok	1	no	no	yes	yes	both
+TOP2B	Q02880	CHEMBL3396	DNA topoisomerase 2-beta	0	0	29	24	4	4	IC50	29	24	22	9BQ8;9BQC;9BQD;7QFO;9BQA	no	ok	0	no	no	yes	yes	both
+CDK4	P11802	CHEMBL331	Cyclin-dependent kinase 4	79	75	1596	188	53	32	IC50	1596	188	8	9CSK;2W96;6P8E;7SJ3;5FWK	yes	ok	0	yes	no	yes	yes	both
+CACNA1C	Q13936	CHEMBL1940	Voltage-dependent L-type calcium channel subunit alpha-1C	28	28	223	175	22	21	IC50	223	175	32	2F3Y;2F3Z;6DAD;6U3A;5V2Q	yes	ok	1	yes	no	yes	yes	both
+BRAF	P15056	CHEMBL5145	Serine/threonine-protein kinase B-raf	31	19	9086	162	566	152	IC50	9086	162	128	8VSO;8JNB;8C7X;8C7Y;9EW6	yes	ok	3	yes	yes	yes	yes	both
+PNP	P00491	CHEMBL4338	Purine nucleoside phosphorylase	297	153	199	155	34	34	IC50	199	155	41	4EAR;7ZSL;7ZSO;3BGS;1RSZ	yes	ok	1	yes	yes	yes	yes	both
+PRKD3	O94806	CHEMBL2595	Serine/threonine-protein kinase D3	452	197	32	28	73	56	Ki	452	197	0	NA	yes	ok	1	no	no	yes	no	affinity only
+BLK	P51451	CHEMBL2250	Tyrosine-protein kinase Blk	234	196	260	172	82	59	Ki	234	196	0	NA	yes	ok	1	no	no	yes	no	affinity only
+FRK	P42685	CHEMBL4223	Tyrosine-protein kinase FRK	202	192	55	47	131	80	Ki	202	192	0	NA	yes	ok	1	no	no	yes	no	affinity only
+SRD5A1	P18405	CHEMBL1787	3-oxo-5-alpha-steroid 4-dehydrogenase 1	176	133	398	167	0	0	IC50	398	167	0	NA	yes	ok	1	no	no	yes	no	affinity only
+HDAC10	Q969S8	CHEMBL5103	Polyamine deacetylase HDAC10	49	39	621	164	2	2	IC50	621	164	0	NA	yes	ok	1	no	no	yes	no	affinity only
+HDAC11	Q96DB2	CHEMBL3310	Histone deacetylase 11	45	37	665	164	0	0	IC50	665	164	0	NA	yes	ok	1	no	no	yes	no	affinity only
+PRKCZ	Q05513	CHEMBL3438	Protein kinase C zeta type	67	65	279	153	3	3	IC50	279	153	0	NA	yes	ok	1	no	no	yes	no	affinity only
+PRKD1	Q15139	CHEMBL3863	Serine/threonine-protein kinase D1	12	12	186	133	32	24	IC50	186	133	0	NA	no	ok	1	no	no	yes	no	affinity only
+SRMS	Q9H3Y6	CHEMBL5703	Tyrosine-protein kinase Srms	51	49	22	20	34	22	Ki	51	49	0	NA	no	ok	1	no	no	yes	no	affinity only
+ATP1A1	P05023	CHEMBL1807	Sodium/potassium-transporting ATPase subunit alpha-1	0	0	5	5	2	2	IC50	5	5	14	9WAJ;24RC;7E20;9WAK;7E21	no	ok	0	no	no	no	yes	pose only
+CCND1	P24385	CHEMBL3610	G1/S-specific cyclin-D1	4	4	0	0	0	0	Ki	4	4	4	9CSK;2W96;6P8E;5VZU	no	ok	0	no	no	no	yes	pose only
+DDC	P20711	CHEMBL1843	Aromatic-L-amino-acid decarboxylase	0	0	0	0	2	2	Kd	2	2	9	9HRH;8OR9;9GNS;9HRI;31JF	no	ok	1	no	no	no	yes	pose only
+ATP1B3	P54709	CHEMBL3256	Sodium/potassium-transporting ATPase subunit beta-3	0	0	0	0	1	1	Kd	1	1	8	24RC;9KCI;9KCK;9KCL;9KCM	no	ok	0	no	no	no	yes	pose only
+ATP1A3	P13637	NA	NA	0	0	0	0	0	0	NA	0	0	16	9ROG;9ROH;9ROE;9ROI;9ROA	no	ok	0	no	no	no	yes	pose only
+GUCY1B1	Q02153	NA	NA	0	0	0	0	0	0	NA	0	0	14	2WZ1;4NI2;3UVJ;8HBF;8HBH	no	ok	0	no	no	no	yes	pose only
+GUCY1A1	Q02108	NA	NA	0	0	0	0	0	0	NA	0	0	12	4NI2;3UVJ;8HBF;8HBH;8HBE	no	ok	0	no	no	no	yes	pose only
+FXYD2	P54710	NA	NA	0	0	0	0	0	0	NA	0	0	3	7E20;7E21;7E1Z	no	ok	0	no	no	no	yes	pose only
+ATP1A4	Q13733	NA	NA	0	0	0	0	0	0	NA	0	0	1	8ZYJ	no	ok	0	no	no	no	yes	pose only
+ATP1B1	P05026	CHEMBL2379	Sodium/potassium-transporting ATPase subunit beta-1	0	0	0	0	2	2	Kd	2	2	23	8ZYJ;9WAJ;7E20;9ROG;9WAK	no	ok	0	yes	no	no	yes	pose only
+ATP1A2	P50993	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	ok	0	no	no	no	no	neither
+ATP1B2	P14415	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	ok	0	no	no	no	no	neither
+CACNA1F	O60840	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	ok	1	no	no	no	no	neither
+GUCY1A2	P33402	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	ok	0	no	no	no	no	neither
+GUCY1B2	O75343	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	ok	0	no	no	no	no	neither
+SRD5A3	Q9H8P0	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	ok	1	no	no	no	no	neither

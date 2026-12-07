@@ -948,66 +948,84 @@ strengthen rather than weaken the conclusion.
 
 ### 9.5 Worklist for expanding the affinity and pose reference sets (`s36_reference_set_worklist.py`)
 
-> **STATUS: the structure half is complete; the affinity half is NOT.** The EBI ChEMBL REST API
-> went down during this survey (see "Service outage" below), so **103 of 106 targets were never
-> successfully queried for assay data**. Those are recorded as `unknown - not fully queried`,
-> which is deliberately distinct from "no data". The survey resumes from a cache; re-running it
-> retries only the missing 103. **Do not read the affinity columns of
-> `reference_set_worklist.tsv` as a finding until `survey_complete` is `true` in
-> `s36_reference_worklist.json`.**
+**Complete: 106 of 106 targets, 0 failed queries, `survey_complete: true`.** (This survey was
+blocked partway through by a ChEMBL API outage and finished on a later run from its cache — see
+"Service outage" below, which is kept because it is the reason the script is built the way it is.)
 
 The two weakest results in this report are weak for the same reason — too few references. BAPULM's
 null result rests on ~11 within-target groups; Boltz-2's pose success rests on 3 structures, which
 is why no success *rate* is reported anywhere. This step does not re-curate anything: it reuses the
 106 targets s4 already resolved to reviewed human UniProt entries, and asks how much reference data
-each one has, so the expansion can be scoped before it is run.
+each has, so the expansion can be scoped before it is run.
 
-**The structure half is finished and the answer is unambiguous: the pose set can be expanded by a
-large factor.** Of 106 resolved targets, **91 are pose-ready** (at least one PDB entry carrying that
-accession and a non-polymer entity), across **3,722 holo entries**. Only 2 are already in the pose
-set. The depth is concentrated where it is useful:
+**The headline: 81 of 106 targets have both a usable assay series and a ligand-bound structure, and
+77 of those are in neither current reference set.** Against 5 affinity groups and 4 pose structures
+today, the reference sets are not near any ceiling — they are at roughly 5% of what is already
+available for targets we have resolved.
 
-| target | holo entries | binding jobs | best-resolution entries |
-|---|---|---|---|
-| `ESR1` | 495 | 1 | 7BAA, 8BZC, 8BZW |
-| `PPARG` | 363 | 2 | 9F7W, 9V8G, 9V8H |
-| `EGFR` | 360 | 5 | 8A27, 8A2D, 5UG9 |
-| `JAK2` | 167 | 1 | 8BXH, 7LL4, 3UGC |
-| `BRAF` | 128 | 3 | 8VSO, 8JNB, 8C7X *(already in the pose set)* |
-| `PIK3CA` | 127 | 1 | 9CMK, 9ASF, 9CX0 |
+| priority | targets | meaning |
+|---|---|---|
+| **both** | **81** | ≥8 distinct ligands in one assay type *and* ≥1 holo structure |
+| affinity only | 9 | series exists, no ligand-bound structure |
+| pose only | 10 | structure exists, no usable series |
+| neither | 6 | |
 
-Going from 3 structures to even 30 of these would convert "three poses passed every PoseBusters
-check" into an actual success rate with a usable confidence interval.
+Depth among the 81, top of the list by distinct ligands:
 
-**The affinity half, from the 3 targets that were queried before the outage,** suggests the series
-are there: `AKT1` (≥190 distinct ligands with pChEMBL values on Ki), `AKT2` (≥161 on IC50), `ALDH2`
-(≥157 on IC50) — against the 12 distinct ligands the largest pilot group actually used. If that
-holds across the remaining 103, the within-target affinity test could be rebuilt an order of
-magnitude larger. **That is a hypothesis about 3 of 106 targets, not a result.**
+| target | type | distinct ligands | measurements | holo entries | binding jobs |
+|---|---|---|---|---|---|
+| `PRKCI` | IC50 | ≥200 | 564 | 10 | 1 |
+| `HCK` | IC50 | ≥199 | 508 | 29 | 2 |
+| `OPRM1` | Ki | ≥197 | 6,787 | 35 | 1 |
+| `MET` | Ki | ≥195 | 642 | 113 | 2 |
+| `TYK2` | Ki | ≥193 | 1,605 | 51 | 1 |
+| `ALK` | Ki | ≥192 | 404 | 66 | 1 |
+
+Median 181 distinct ligands among the 81, minimum 24 — **against the 12 distinct ligands in the
+largest pilot group.** 3,618 holo entries are available across them; the structure-rich targets are
+`ESR1` (495), `PPARG` (363), `EGFR` (360), `JAK2` (167), `MET` (113).
+
+**What this makes possible, stated as scope rather than as a result.** Going from 3 structures to
+even 30 converts "3 of 3 poses passed every PoseBusters check" into a success rate with a usable
+confidence interval. Going from ~11 within-target affinity groups to ~80, each an order of
+magnitude deeper, would make BAPULM's null result either conclusive or overturned — at present it
+is only suggestive, and §2.4 says so.
+
+**The 16 targets that are not ready are not ready for an explainable reason.** The `pose only` list
+is almost entirely Na⁺/K⁺-ATPase and guanylate cyclase subunits (`ATP1A1`, `ATP1B1`, `ATP1A3`,
+`GUCY1A1`, `GUCY1B1`, `FXYD2` …) — obligate complex subunits that do not have assay series of their
+own, exactly the units s4 classified as `physical_complex`. The `affinity only` list is mostly
+minor kinases and HDAC isoforms (`PRKD3`, `BLK`, `FRK`, `HDAC10`, `HDAC11`, `SRMS`) that have been
+screened but never crystallised with a ligand. Neither gap is a data-collection failure.
 
 **Method notes that matter for reading the table.** Assay types are counted *separately and never
 pooled*: s22 found that pooling types across a target is exactly what manufactures a spurious
 within-target correlation, because the types have different dynamic ranges. The usable series is
-therefore the largest *single* type, not the sum. Ligand counts past one page are reported as lower
-bounds (`ligand_count_is_lower_bound`), since any target above the page is already far above the
-8-ligand floor and its exact count cannot change its priority.
+therefore the largest *single* type, not the sum. Ligand counts past one 200-record page are
+reported as lower bounds (`ligand_count_is_lower_bound`, true for 72 of the 81) — any target above
+the page is already far above the 8-ligand floor, so its exact count cannot change its priority.
 
 **Two upper bounds, stated plainly.** A non-polymer entity is not necessarily the ligand of
 interest — it may be a buffer component, an ion or a cryoprotectant — so the holo count is an upper
 bound and every shortlisted structure still needs the by-hand check the three pilot structures got.
 The ligand counts are an upper bound too: they do not apply the assay-confidence and duplicate
-filters s14 applies when a series is actually curated, so a target near the floor may fall below it.
+filters s14 applies when a series is actually curated, so a target near the 8-ligand floor may fall
+below it on curation. The 81 figure should be read as "worth curating", not as "81 usable groups".
 
-**Service outage (recorded, not worked around).** The ChEMBL REST API began returning HTTP 500 and
-timeouts partway through. This was diagnosed rather than assumed: `www.ebi.ac.uk` was healthy
-throughout (the UniProt proteins API answered in 0.7 s and the ChEMBL *website* in 1.2 s), RCSB was
-healthy throughout (0 failures in 106 queries), and the ChEMBL API failed even on a single
-molecule-by-primary-key lookup — hanging for 25 s rather than refusing fast. A hanging backend on
-the cheapest possible query is a server-side fault, not rate-limiting and not query cost; our own
-rate was ~2 requests/second. The script now trips a circuit breaker after 4 consecutive failures
-and caches per-target, per-service results, so an outage costs a re-run of the missing part rather
-than the whole survey.
+**Service outage, and why the script is built this way.** The ChEMBL REST API returned HTTP 500s
+and timeouts partway through the first attempt and stayed down, leaving 103 of 106 targets
+unqueried. This was diagnosed rather than assumed: `www.ebi.ac.uk` was healthy throughout (UniProt
+API 0.7 s, the ChEMBL *website* 1.2 s), RCSB had 0 failures in 106 queries, and the ChEMBL API
+failed even on a single molecule-by-primary-key lookup — hanging 25 s rather than refusing fast. A
+hanging backend on the cheapest possible query is a server-side fault, not rate-limiting and not
+query cost; our own rate was ~2 requests/second. The script therefore caches per target *and* per
+service, and trips a circuit breaker after 4 consecutive failures instead of spending ~30 s of
+retry backoff per target rediscovering the same outage. When the API recovered, finishing cost one
+re-run of the 103 missing halves with 0 failures; the 106 cached structure queries were not
+repeated. A target never successfully queried is recorded as `unknown`, never as `no` — without
+that distinction a dead API reads as "this target has no assay series" when the truth is "we never
+asked".
 
-**Boundary.** This survey deliberately does not download assay series or structures. Pulling ~100
-series and ~100 structures is a different size of job and should be chosen deliberately, not
+**Boundary.** This survey deliberately does not download assay series or structures. Pulling ~80
+series and ~80 structures is a different size of job and should be chosen deliberately, not
 triggered as a side effect of a survey.
