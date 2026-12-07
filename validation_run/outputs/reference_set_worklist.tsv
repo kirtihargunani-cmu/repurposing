@@ -1,0 +1,107 @@
+gene	uniprot_accession	chembl_target_id	chembl_pref_name	n_Ki	n_ligands_Ki	n_IC50	n_ligands_IC50	n_Kd	n_ligands_Kd	largest_single_type	n_measurements_largest	n_distinct_ligands_largest	n_holo_pdb_entries	best_resolution_pdb_ids	ligand_count_is_lower_bound	query_status	n_binding_jobs	already_in_affinity_set	already_in_pose_set	affinity_ready	pose_ready	priority
+AKT1	P31749	CHEMBL4282	RAC-alpha serine/threonine-protein kinase	265	190	5881	177	210	111	Ki	265	190	51	1UNQ;1UNR;1H10;8JOW;4GV1	yes	ok	1	no	no	yes	yes	both
+AKT2	P31751	CHEMBL2431	RAC-beta serine/threonine-protein kinase	154	145	1560	161	30	23	IC50	1560	161	13	1O6L;1O6K;2JDO;2X39;3D0E	yes	ok	1	no	no	yes	yes	both
+ALDH2	P05091	CHEMBL1935	Aldehyde dehydrogenase, mitochondrial	12	9	198	157	0	0	IC50	198	157	26	1O04;3N80;8DR9;3INJ;3N81	no	ok	1	no	no	yes	yes	both
+AKT3	Q9Y243	CHEMBL4816	RAC-gamma serine/threonine-protein kinase	139	132	368	186	0	0	IC50	368	186	2	8ZXW;2X18	yes	chembl_failed: giving up after 4 tries: The read operation timed out	1	no	no	unknown	yes	pose only
+ATP1A1	P05023	CHEMBL1807	Sodium/potassium-transporting ATPase subunit alpha-1	0	0	5	5	0	0	IC50	5	5	14	9WAJ;24RC;7E20;9WAK;7E21	no	chembl_failed: giving up after 4 tries: The read operation timed out	0	no	no	unknown	yes	pose only
+ESR1	P03372	NA	NA	0	0	0	0	0	0	NA	0	0	495	7BAA;8BZC;8BZW;8C04;7B9R	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+PPARG	P37231	NA	NA	0	0	0	0	0	0	NA	0	0	363	9F7W;9V8G;9V8H;8FKC;6MS7	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
+EGFR	P00533	NA	NA	0	0	0	0	0	0	NA	0	0	360	8A27;8A2D;5UG9;5HG8;8A2A	no	chembl_not_attempted: service down this run, re-run to resume	5	no	no	unknown	yes	pose only
+JAK2	O60674	NA	NA	0	0	0	0	0	0	NA	0	0	167	8BXH;7LL4;3UGC;7REE;8BA3	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+PIK3CA	P42336	NA	NA	0	0	0	0	0	0	NA	0	0	127	9CMK;9ASF;9CX0;7L1C;9CWY	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+MET	P08581	NA	NA	0	0	0	0	0	0	NA	0	0	113	9T6K;9T0D;4R1V;9SXJ;3F66	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
+PARP1	P09874	NA	NA	0	0	0	0	0	0	NA	0	0	102	6NRH;9ETQ;7AAC;6NRJ;7KK2	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
+MAP2K1	Q02750	NA	NA	0	0	0	0	0	0	NA	0	0	101	7B7R;7B9L;3EQC;3EQI;3EQH	no	chembl_not_attempted: service down this run, re-run to resume	4	no	no	unknown	yes	pose only
+SYK	P43405	NA	NA	0	0	0	0	0	0	NA	0	0	86	4YJR;4YJQ;4FYO;5LMA;6ZCS	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+ALK	Q9UM73	CHEMBL4247	ALK tyrosine kinase receptor	0	0	0	0	0	0	NA	0	0	66	7MZY;4Z55;9GBE;5A9U;8ARJ	no	chembl_failed: giving up after 4 tries: HTTP Error 500: Internal Server Error	1	no	no	unknown	yes	pose only
+TYMS	P04818	NA	NA	0	0	0	0	0	0	NA	0	0	61	3ED7;3GH0;3EDW;3GH2;1YPV	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
+SRC	P12931	NA	NA	0	0	0	0	0	0	NA	0	0	56	9OFX;1O43;1O4A;1O4R;2SRC	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+NR3C1	P04150	NA	NA	0	0	0	0	0	0	NA	0	0	55	4UDD;5E69;4HN5;4P6W;8A9G	no	chembl_not_attempted: service down this run, re-run to resume	10	no	no	unknown	yes	pose only
+HDAC8	Q9BY41	NA	NA	0	0	0	0	0	0	NA	0	0	53	5VI6;5DC8;5D1C;7JVU;5DC6	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+VDR	P11473	NA	NA	0	0	0	0	0	0	NA	0	0	52	3B0T;3AZ3;1IE9;3A40;3AZ1	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+TYK2	P29597	NA	NA	0	0	0	0	0	0	NA	0	0	51	3LXP;8S99;4WOV;8S9A;8S98	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+HTR2A	P28223	NA	NA	0	0	0	0	0	0	NA	0	0	49	7WC8;7WC9;9AS8;7WC6;7WC7	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
+MMP13	P45452	NA	NA	0	0	0	0	0	0	NA	0	0	49	5B5O;3ZXH;4JP4;3WV3;5B5P	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+HDAC2	Q92769	NA	NA	0	0	0	0	0	0	NA	0	0	48	7KBG;6WBZ;6WBW;7LTL;6XEB	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
+LCK	P06239	NA	NA	0	0	0	0	0	0	NA	0	0	48	1LKK;2IIM;8X2P;1QPC;3LCK	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+JAK1	P23458	NA	NA	0	0	0	0	0	0	NA	0	0	47	6N7A;10PI;6N77;6N7C;6GGH	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
+KDR	P35968	NA	NA	0	0	0	0	0	0	NA	0	0	45	2XIR;3VO3;6GQQ;3VHE;3WZD	no	chembl_not_attempted: service down this run, re-run to resume	6	no	no	unknown	yes	pose only
+DNMT3A	Q9Y6K1	NA	NA	0	0	0	0	0	0	NA	0	0	43	8BA5;4QBS;4QBR;3A1B;3A1A	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
+JAK3	P52333	NA	NA	0	0	0	0	0	0	NA	0	0	43	5LWM;5LWN;6DUD;6DB4;6GL9	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+SLC6A2	P23975	NA	NA	0	0	0	0	0	0	NA	0	0	38	8ZP2;9KDA;9KDM;8HFE;8HFI	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
+OPRM1	P35372	NA	NA	0	0	0	0	0	0	NA	0	0	35	8Y72;9PY4;9YH5;8EFO;8Y73	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+ITK	Q08881	NA	NA	0	0	0	0	0	0	NA	0	0	34	9NWX;4HCU;4HCT;4HCV;4M15	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+SLC6A4	P31645	NA	NA	0	0	0	0	0	0	NA	0	0	34	9HCO;23BC;7TXT;5I6X;5I71	no	chembl_not_attempted: service down this run, re-run to resume	3	no	no	unknown	yes	pose only
+OPRK1	P41145	NA	NA	0	0	0	0	0	0	NA	0	0	33	7UL2;22ES;9PA4;9XDR;9ZZO	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+RET	P07949	NA	NA	0	0	0	0	0	0	NA	0	0	33	7DUA;4CKJ;6NEC;6I83;7JU5	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+ERBB2	P04626	NA	NA	0	0	0	0	0	0	NA	0	0	32	8VB5;8JYR;8U8X;7PCD;6LBX	no	chembl_not_attempted: service down this run, re-run to resume	3	no	no	unknown	yes	pose only
+HCK	P08631	NA	NA	0	0	0	0	0	0	NA	0	0	29	5H0B;5ZJ6;5H0H;5H0G;9BYJ	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
+FYN	P06241	NA	NA	0	0	0	0	0	0	NA	0	0	28	7A2P;7A2O;7A2Q;7A2W;7A2T	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+IMPDH2	P12268	NA	NA	0	0	0	0	0	0	NA	0	0	25	9DMU;8FOZ;8FUZ;9MUC;9MUB	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+HDAC6	Q9UBN7	NA	NA	0	0	0	0	0	0	NA	0	0	22	5B8D;5KH9;3C5K;5WPB;6CE8	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
+IMPDH1	P20839	NA	NA	0	0	0	0	0	0	NA	0	0	22	8U8Y;32WQ;32YD;32YO;32YI	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+TOP2B	Q02880	NA	NA	0	0	0	0	0	0	NA	0	0	22	9BQ8;9BQC;9BQD;7QFO;9BQA	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
+PARP2	Q9UGN5	NA	NA	0	0	0	0	0	0	NA	0	0	19	4ZZX;3KJD;3KCZ;7R59;4TVJ	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
+CDK6	Q00534	NA	NA	0	0	0	0	0	0	NA	0	0	18	9PE8;1BLX;6OQO;9D8U;9PE7	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
+ATP1A3	P13637	NA	NA	0	0	0	0	0	0	NA	0	0	16	9ROG;9ROH;9ROE;9ROI;9ROA	no	chembl_failed: giving up after 4 tries: HTTP Error 500: Internal Server Error	0	no	no	unknown	yes	pose only
+OPRD1	P41143	NA	NA	0	0	0	0	0	0	NA	0	0	16	4N6H;9CGK;4RWD;9XDQ;6PT2	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+HDAC4	P56524	NA	NA	0	0	0	0	0	0	NA	0	0	15	3V31;2VQM;3UXG;5ZOO;3UZD	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+PARP3	Q9Y6F1	NA	NA	0	0	0	0	0	0	NA	0	0	15	4GV2;4GV4;4L7N;4GV0;4L6Z	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
+TOP2A	P11388	NA	NA	0	0	0	0	0	0	NA	0	0	15	5NNE;9BQB;1ZXM;9BQ6;9BQ9	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
+GUCY1B1	Q02153	NA	NA	0	0	0	0	0	0	NA	0	0	14	2WZ1;4NI2;3UVJ;8HBF;8HBH	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
+HDAC1	Q13547	NA	NA	0	0	0	0	0	0	NA	0	0	14	12GR;12GT;7SME;9R4I;4BKX	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
+COMT	P21964	NA	NA	0	0	0	0	0	0	NA	0	0	12	3BWY;6I3C;4PYI;6I3D;5LSA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+DRD2	P14416	NA	NA	0	0	0	0	0	0	NA	0	0	12	5AER;9BS9;9BSB;7JVR;6CM4	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+GUCY1A1	Q02108	NA	NA	0	0	0	0	0	0	NA	0	0	12	4NI2;3UVJ;8HBF;8HBH;8HBE	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
+ERBB4	Q15303	NA	NA	0	0	0	0	0	0	NA	0	0	10	2AHX;2R4B;3BCE;3U2P;3BBT	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+PRKCI	P41743	NA	NA	0	0	0	0	0	0	NA	0	0	10	5LI9;3A8X;5LI1;3A8W;3ZH8	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+DDC	P20711	NA	NA	0	0	0	0	0	0	NA	0	0	9	9HRH;8OR9;9GNS;9HRI;31JF	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+FLT3	P36888	NA	NA	0	0	0	0	0	0	NA	0	0	9	6JQR;5X02;6IL3;8XB1;4RT7	no	chembl_not_attempted: service down this run, re-run to resume	4	no	no	unknown	yes	pose only
+ATP1B3	P54709	NA	NA	0	0	0	0	0	0	NA	0	0	8	24RC;9KCI;9KCK;9KCL;9KCM	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
+FLT1	P17948	NA	NA	0	0	0	0	0	0	NA	0	0	8	5ABD;4CL7;4CKV;5EX3;1RV6	no	chembl_not_attempted: service down this run, re-run to resume	6	no	no	unknown	yes	pose only
+PRKCB	P05771	NA	NA	0	0	0	0	0	0	NA	0	0	7	9C5F;2I0E;8SE3;8SE4;8SE2	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+PRKCQ	Q04759	NA	NA	0	0	0	0	0	0	NA	0	0	7	1XJD;5F9E;2JED;4Q9Z;4RA5	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+PTGS2	P35354	NA	NA	0	0	0	0	0	0	NA	0	0	7	5F19;5IKR;5F1A;5IKQ;5IKT	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
+CACNA1D	Q01668	NA	NA	0	0	0	0	0	0	NA	0	0	6	3LV3;7UHG;7UHF;8E59;8E5A	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+FGR	P09769	NA	NA	0	0	0	0	0	0	NA	0	0	6	10FS;10GA;10DT;10FV;7UY0	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+PRKCA	P17252	NA	NA	0	0	0	0	0	0	NA	0	0	6	4DNL;8U37;4RA4;3IW4;8UAK	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+ROS1	P08922	NA	NA	0	0	0	0	0	0	NA	0	0	6	7Z5X;3ZBF;9QEK;7Z5W;4UXL	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+HDAC7	Q8WUI4	NA	NA	0	0	0	0	0	0	NA	0	0	5	3C10;3C0Y;3C0Z;3ZNR;3ZNS	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+CCND1	P24385	NA	NA	0	0	0	0	0	0	NA	0	0	4	9CSK;2W96;6P8E;5VZU	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
+CYSLTR1	Q9Y271	NA	NA	0	0	0	0	0	0	NA	0	0	3	6RZ5;6RZ4;45DG	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+FXYD2	P54710	NA	NA	0	0	0	0	0	0	NA	0	0	3	7E20;7E21;7E1Z	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
+LYN	P07948	NA	NA	0	0	0	0	0	0	NA	0	0	3	8WFF;5XY1;3A4O	no	chembl_not_attempted: service down this run, re-run to resume	2	no	no	unknown	yes	pose only
+PRKCH	P24723	NA	NA	0	0	0	0	0	0	NA	0	0	3	8FP1;3TXO;8FP3	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+CACNA1S	Q13698	NA	NA	0	0	0	0	0	0	NA	0	0	2	6B27;2VAY	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+FLT4	P35916	NA	NA	0	0	0	0	0	0	NA	0	0	2	4BSJ;4BSK	no	chembl_not_attempted: service down this run, re-run to resume	5	no	no	unknown	yes	pose only
+PRKCD	Q05655	NA	NA	0	0	0	0	0	0	NA	0	0	2	1YRK;2YUU	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+PRKCE	Q02156	NA	NA	0	0	0	0	0	0	NA	0	0	2	2WH0;5LIH	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+PRKCG	P05129	NA	NA	0	0	0	0	0	0	NA	0	0	2	2UZP;2E73	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+XDH	P47989	NA	NA	0	0	0	0	0	0	NA	0	0	2	2E1Q;2CKJ	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+ATP1A4	Q13733	NA	NA	0	0	0	0	0	0	NA	0	0	1	8ZYJ	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	yes	pose only
+HDAC3	O15379	NA	NA	0	0	0	0	0	0	NA	0	0	1	4A69	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+HDAC5	Q9UQL6	NA	NA	0	0	0	0	0	0	NA	0	0	1	5UWI	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+HDAC9	Q9UKV0	NA	NA	0	0	0	0	0	0	NA	0	0	1	8Q9N	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+PTGS1	P23219	NA	NA	0	0	0	0	0	0	NA	0	0	1	6Y3C	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+SRD5A2	P31213	NA	NA	0	0	0	0	0	0	NA	0	0	1	7BW1	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+YES1	P07947	NA	NA	0	0	0	0	0	0	NA	0	0	1	2HDA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	yes	pose only
+BRAF	P15056	NA	NA	0	0	0	0	0	0	NA	0	0	128	8VSO;8JNB;8C7X;8C7Y;9EW6	no	chembl_not_attempted: service down this run, re-run to resume	3	yes	yes	unknown	yes	pose only
+PNP	P00491	NA	NA	0	0	0	0	0	0	NA	0	0	41	4EAR;7ZSL;7ZSO;3BGS;1RSZ	no	chembl_not_attempted: service down this run, re-run to resume	1	yes	yes	unknown	yes	pose only
+CACNA1C	Q13936	NA	NA	0	0	0	0	0	0	NA	0	0	32	2F3Y;2F3Z;6DAD;6U3A;5V2Q	no	chembl_not_attempted: service down this run, re-run to resume	1	yes	no	unknown	yes	pose only
+ATP1B1	P05026	NA	NA	0	0	0	0	0	0	NA	0	0	23	8ZYJ;9WAJ;7E20;9ROG;9WAK	no	chembl_not_attempted: service down this run, re-run to resume	0	yes	no	unknown	yes	pose only
+CDK4	P11802	NA	NA	0	0	0	0	0	0	NA	0	0	8	9CSK;2W96;6P8E;7SJ3;5FWK	no	chembl_not_attempted: service down this run, re-run to resume	0	yes	no	unknown	yes	pose only
+ATP1A2	P50993	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_failed: giving up after 4 tries: HTTP Error 500: Internal Server Error	0	no	no	unknown	no	unknown - not fully queried
+ATP1B2	P14415	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	no	unknown - not fully queried
+BLK	P51451	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
+CACNA1F	O60840	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
+FRK	P42685	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
+GUCY1A2	P33402	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	no	unknown - not fully queried
+GUCY1B2	O75343	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	0	no	no	unknown	no	unknown - not fully queried
+HDAC10	Q969S8	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
+HDAC11	Q96DB2	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
+PRKCZ	Q05513	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
+PRKD1	Q15139	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
+PRKD3	O94806	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
+SRD5A1	P18405	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
+SRD5A3	Q9H8P0	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried
+SRMS	Q9H3Y6	NA	NA	0	0	0	0	0	0	NA	0	0	0	NA	no	chembl_not_attempted: service down this run, re-run to resume	1	no	no	unknown	no	unknown - not fully queried

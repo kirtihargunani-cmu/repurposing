@@ -1,0 +1,109 @@
+{"uniprot_accession": "P31749", "gene": "AKT1", "chembl": {"ok": true, "tid": "CHEMBL4282", "pref": "RAC-alpha serine/threonine-protein kinase", "counts": {"Ki": [265, 190], "IC50": [5881, 177], "Kd": [210, 111]}, "truncated": true}}
+{"uniprot_accession": "P31749", "gene": "AKT1", "pdb": {"ok": true, "n_holo": 51, "pdbs": ["1UNQ", "1UNR", "1H10", "8JOW", "4GV1"]}}
+{"uniprot_accession": "P31751", "gene": "AKT2", "chembl": {"ok": true, "tid": "CHEMBL2431", "pref": "RAC-beta serine/threonine-protein kinase", "counts": {"Ki": [154, 145], "IC50": [1560, 161], "Kd": [30, 23]}, "truncated": true}}
+{"uniprot_accession": "P31751", "gene": "AKT2", "pdb": {"ok": true, "n_holo": 13, "pdbs": ["1O6L", "1O6K", "2JDO", "2X39", "3D0E"]}}
+{"uniprot_accession": "Q9Y243", "gene": "AKT3", "pdb": {"ok": true, "n_holo": 2, "pdbs": ["8ZXW", "2X18"]}}
+{"uniprot_accession": "P05091", "gene": "ALDH2", "chembl": {"ok": true, "tid": "CHEMBL1935", "pref": "Aldehyde dehydrogenase, mitochondrial", "counts": {"Ki": [12, 9], "IC50": [198, 157], "Kd": [0, 0]}, "truncated": false}}
+{"uniprot_accession": "P05091", "gene": "ALDH2", "pdb": {"ok": true, "n_holo": 26, "pdbs": ["1O04", "3N80", "8DR9", "3INJ", "3N81"]}}
+{"uniprot_accession": "Q9UM73", "gene": "ALK", "pdb": {"ok": true, "n_holo": 66, "pdbs": ["7MZY", "4Z55", "9GBE", "5A9U", "8ARJ"]}}
+{"uniprot_accession": "P05023", "gene": "ATP1A1", "pdb": {"ok": true, "n_holo": 14, "pdbs": ["9WAJ", "24RC", "7E20", "9WAK", "7E21"]}}
+{"uniprot_accession": "P50993", "gene": "ATP1A2", "pdb": {"ok": true, "n_holo": 0, "pdbs": []}}
+{"uniprot_accession": "P13637", "gene": "ATP1A3", "pdb": {"ok": true, "n_holo": 16, "pdbs": ["9ROG", "9ROH", "9ROE", "9ROI", "9ROA"]}}
+{"uniprot_accession": "Q13733", "gene": "ATP1A4", "pdb": {"ok": true, "n_holo": 1, "pdbs": ["8ZYJ"]}}
+{"uniprot_accession": "P05026", "gene": "ATP1B1", "pdb": {"ok": true, "n_holo": 23, "pdbs": ["8ZYJ", "9WAJ", "7E20", "9ROG", "9WAK"]}}
+{"uniprot_accession": "P14415", "gene": "ATP1B2", "pdb": {"ok": true, "n_holo": 0, "pdbs": []}}
+{"uniprot_accession": "P54709", "gene": "ATP1B3", "pdb": {"ok": true, "n_holo": 8, "pdbs": ["24RC", "9KCI", "9KCK", "9KCL", "9KCM"]}}
+{"uniprot_accession": "P51451", "gene": "BLK", "pdb": {"ok": true, "n_holo": 0, "pdbs": []}}
+{"uniprot_accession": "P15056", "gene": "BRAF", "pdb": {"ok": true, "n_holo": 128, "pdbs": ["8VSO", "8JNB", "8C7X", "8C7Y", "9EW6"]}}
+{"uniprot_accession": "Q13936", "gene": "CACNA1C", "pdb": {"ok": true, "n_holo": 32, "pdbs": ["2F3Y", "2F3Z", "6DAD", "6U3A", "5V2Q"]}}
+{"uniprot_accession": "Q01668", "gene": "CACNA1D", "pdb": {"ok": true, "n_holo": 6, "pdbs": ["3LV3", "7UHG", "7UHF", "8E59", "8E5A"]}}
+{"uniprot_accession": "O60840", "gene": "CACNA1F", "pdb": {"ok": true, "n_holo": 0, "pdbs": []}}
+{"uniprot_accession": "Q13698", "gene": "CACNA1S", "pdb": {"ok": true, "n_holo": 2, "pdbs": ["6B27", "2VAY"]}}
+{"uniprot_accession": "P24385", "gene": "CCND1", "pdb": {"ok": true, "n_holo": 4, "pdbs": ["9CSK", "2W96", "6P8E", "5VZU"]}}
+{"uniprot_accession": "P11802", "gene": "CDK4", "pdb": {"ok": true, "n_holo": 8, "pdbs": ["9CSK", "2W96", "6P8E", "7SJ3", "5FWK"]}}
+{"uniprot_accession": "Q00534", "gene": "CDK6", "pdb": {"ok": true, "n_holo": 18, "pdbs": ["9PE8", "1BLX", "6OQO", "9D8U", "9PE7"]}}
+{"uniprot_accession": "P21964", "gene": "COMT", "pdb": {"ok": true, "n_holo": 12, "pdbs": ["3BWY", "6I3C", "4PYI", "6I3D", "5LSA"]}}
+{"uniprot_accession": "Q9Y271", "gene": "CYSLTR1", "pdb": {"ok": true, "n_holo": 3, "pdbs": ["6RZ5", "6RZ4", "45DG"]}}
+{"uniprot_accession": "P20711", "gene": "DDC", "pdb": {"ok": true, "n_holo": 9, "pdbs": ["9HRH", "8OR9", "9GNS", "9HRI", "31JF"]}}
+{"uniprot_accession": "Q9Y6K1", "gene": "DNMT3A", "pdb": {"ok": true, "n_holo": 43, "pdbs": ["8BA5", "4QBS", "4QBR", "3A1B", "3A1A"]}}
+{"uniprot_accession": "P14416", "gene": "DRD2", "pdb": {"ok": true, "n_holo": 12, "pdbs": ["5AER", "9BS9", "9BSB", "7JVR", "6CM4"]}}
+{"uniprot_accession": "P00533", "gene": "EGFR", "pdb": {"ok": true, "n_holo": 360, "pdbs": ["8A27", "8A2D", "5UG9", "5HG8", "8A2A"]}}
+{"uniprot_accession": "P04626", "gene": "ERBB2", "pdb": {"ok": true, "n_holo": 32, "pdbs": ["8VB5", "8JYR", "8U8X", "7PCD", "6LBX"]}}
+{"uniprot_accession": "Q15303", "gene": "ERBB4", "pdb": {"ok": true, "n_holo": 10, "pdbs": ["2AHX", "2R4B", "3BCE", "3U2P", "3BBT"]}}
+{"uniprot_accession": "P03372", "gene": "ESR1", "pdb": {"ok": true, "n_holo": 495, "pdbs": ["7BAA", "8BZC", "8BZW", "8C04", "7B9R"]}}
+{"uniprot_accession": "P09769", "gene": "FGR", "pdb": {"ok": true, "n_holo": 6, "pdbs": ["10FS", "10GA", "10DT", "10FV", "7UY0"]}}
+{"uniprot_accession": "P17948", "gene": "FLT1", "pdb": {"ok": true, "n_holo": 8, "pdbs": ["5ABD", "4CL7", "4CKV", "5EX3", "1RV6"]}}
+{"uniprot_accession": "P36888", "gene": "FLT3", "pdb": {"ok": true, "n_holo": 9, "pdbs": ["6JQR", "5X02", "6IL3", "8XB1", "4RT7"]}}
+{"uniprot_accession": "P35916", "gene": "FLT4", "pdb": {"ok": true, "n_holo": 2, "pdbs": ["4BSJ", "4BSK"]}}
+{"uniprot_accession": "P42685", "gene": "FRK", "pdb": {"ok": true, "n_holo": 0, "pdbs": []}}
+{"uniprot_accession": "P54710", "gene": "FXYD2", "pdb": {"ok": true, "n_holo": 3, "pdbs": ["7E20", "7E21", "7E1Z"]}}
+{"uniprot_accession": "P06241", "gene": "FYN", "pdb": {"ok": true, "n_holo": 28, "pdbs": ["7A2P", "7A2O", "7A2Q", "7A2W", "7A2T"]}}
+{"uniprot_accession": "Q02108", "gene": "GUCY1A1", "pdb": {"ok": true, "n_holo": 12, "pdbs": ["4NI2", "3UVJ", "8HBF", "8HBH", "8HBE"]}}
+{"uniprot_accession": "P33402", "gene": "GUCY1A2", "pdb": {"ok": true, "n_holo": 0, "pdbs": []}}
+{"uniprot_accession": "Q02153", "gene": "GUCY1B1", "pdb": {"ok": true, "n_holo": 14, "pdbs": ["2WZ1", "4NI2", "3UVJ", "8HBF", "8HBH"]}}
+{"uniprot_accession": "O75343", "gene": "GUCY1B2", "pdb": {"ok": true, "n_holo": 0, "pdbs": []}}
+{"uniprot_accession": "P08631", "gene": "HCK", "pdb": {"ok": true, "n_holo": 29, "pdbs": ["5H0B", "5ZJ6", "5H0H", "5H0G", "9BYJ"]}}
+{"uniprot_accession": "Q13547", "gene": "HDAC1", "pdb": {"ok": true, "n_holo": 14, "pdbs": ["12GR", "12GT", "7SME", "9R4I", "4BKX"]}}
+{"uniprot_accession": "Q969S8", "gene": "HDAC10", "pdb": {"ok": true, "n_holo": 0, "pdbs": []}}
+{"uniprot_accession": "Q96DB2", "gene": "HDAC11", "pdb": {"ok": true, "n_holo": 0, "pdbs": []}}
+{"uniprot_accession": "Q92769", "gene": "HDAC2", "pdb": {"ok": true, "n_holo": 48, "pdbs": ["7KBG", "6WBZ", "6WBW", "7LTL", "6XEB"]}}
+{"uniprot_accession": "O15379", "gene": "HDAC3", "pdb": {"ok": true, "n_holo": 1, "pdbs": ["4A69"]}}
+{"uniprot_accession": "P56524", "gene": "HDAC4", "pdb": {"ok": true, "n_holo": 15, "pdbs": ["3V31", "2VQM", "3UXG", "5ZOO", "3UZD"]}}
+{"uniprot_accession": "Q9UQL6", "gene": "HDAC5", "pdb": {"ok": true, "n_holo": 1, "pdbs": ["5UWI"]}}
+{"uniprot_accession": "Q9UBN7", "gene": "HDAC6", "pdb": {"ok": true, "n_holo": 22, "pdbs": ["5B8D", "5KH9", "3C5K", "5WPB", "6CE8"]}}
+{"uniprot_accession": "Q8WUI4", "gene": "HDAC7", "pdb": {"ok": true, "n_holo": 5, "pdbs": ["3C10", "3C0Y", "3C0Z", "3ZNR", "3ZNS"]}}
+{"uniprot_accession": "Q9BY41", "gene": "HDAC8", "pdb": {"ok": true, "n_holo": 53, "pdbs": ["5VI6", "5DC8", "5D1C", "7JVU", "5DC6"]}}
+{"uniprot_accession": "Q9UKV0", "gene": "HDAC9", "pdb": {"ok": true, "n_holo": 1, "pdbs": ["8Q9N"]}}
+{"uniprot_accession": "P28223", "gene": "HTR2A", "pdb": {"ok": true, "n_holo": 49, "pdbs": ["7WC8", "7WC9", "9AS8", "7WC6", "7WC7"]}}
+{"uniprot_accession": "P20839", "gene": "IMPDH1", "pdb": {"ok": true, "n_holo": 22, "pdbs": ["8U8Y", "32WQ", "32YD", "32YO", "32YI"]}}
+{"uniprot_accession": "P12268", "gene": "IMPDH2", "pdb": {"ok": true, "n_holo": 25, "pdbs": ["9DMU", "8FOZ", "8FUZ", "9MUC", "9MUB"]}}
+{"uniprot_accession": "Q08881", "gene": "ITK", "pdb": {"ok": true, "n_holo": 34, "pdbs": ["9NWX", "4HCU", "4HCT", "4HCV", "4M15"]}}
+{"uniprot_accession": "P23458", "gene": "JAK1", "pdb": {"ok": true, "n_holo": 47, "pdbs": ["6N7A", "10PI", "6N77", "6N7C", "6GGH"]}}
+{"uniprot_accession": "O60674", "gene": "JAK2", "pdb": {"ok": true, "n_holo": 167, "pdbs": ["8BXH", "7LL4", "3UGC", "7REE", "8BA3"]}}
+{"uniprot_accession": "P52333", "gene": "JAK3", "pdb": {"ok": true, "n_holo": 43, "pdbs": ["5LWM", "5LWN", "6DUD", "6DB4", "6GL9"]}}
+{"uniprot_accession": "P35968", "gene": "KDR", "pdb": {"ok": true, "n_holo": 45, "pdbs": ["2XIR", "3VO3", "6GQQ", "3VHE", "3WZD"]}}
+{"uniprot_accession": "P06239", "gene": "LCK", "pdb": {"ok": true, "n_holo": 48, "pdbs": ["1LKK", "2IIM", "8X2P", "1QPC", "3LCK"]}}
+{"uniprot_accession": "P07948", "gene": "LYN", "pdb": {"ok": true, "n_holo": 3, "pdbs": ["8WFF", "5XY1", "3A4O"]}}
+{"uniprot_accession": "Q02750", "gene": "MAP2K1", "pdb": {"ok": true, "n_holo": 101, "pdbs": ["7B7R", "7B9L", "3EQC", "3EQI", "3EQH"]}}
+{"uniprot_accession": "P08581", "gene": "MET", "pdb": {"ok": true, "n_holo": 113, "pdbs": ["9T6K", "9T0D", "4R1V", "9SXJ", "3F66"]}}
+{"uniprot_accession": "P45452", "gene": "MMP13", "pdb": {"ok": true, "n_holo": 49, "pdbs": ["5B5O", "3ZXH", "4JP4", "3WV3", "5B5P"]}}
+{"uniprot_accession": "P04150", "gene": "NR3C1", "pdb": {"ok": true, "n_holo": 55, "pdbs": ["4UDD", "5E69", "4HN5", "4P6W", "8A9G"]}}
+{"uniprot_accession": "P41143", "gene": "OPRD1", "pdb": {"ok": true, "n_holo": 16, "pdbs": ["4N6H", "9CGK", "4RWD", "9XDQ", "6PT2"]}}
+{"uniprot_accession": "P41145", "gene": "OPRK1", "pdb": {"ok": true, "n_holo": 33, "pdbs": ["7UL2", "22ES", "9PA4", "9XDR", "9ZZO"]}}
+{"uniprot_accession": "P35372", "gene": "OPRM1", "pdb": {"ok": true, "n_holo": 35, "pdbs": ["8Y72", "9PY4", "9YH5", "8EFO", "8Y73"]}}
+{"uniprot_accession": "P09874", "gene": "PARP1", "pdb": {"ok": true, "n_holo": 102, "pdbs": ["6NRH", "9ETQ", "7AAC", "6NRJ", "7KK2"]}}
+{"uniprot_accession": "Q9UGN5", "gene": "PARP2", "pdb": {"ok": true, "n_holo": 19, "pdbs": ["4ZZX", "3KJD", "3KCZ", "7R59", "4TVJ"]}}
+{"uniprot_accession": "Q9Y6F1", "gene": "PARP3", "pdb": {"ok": true, "n_holo": 15, "pdbs": ["4GV2", "4GV4", "4L7N", "4GV0", "4L6Z"]}}
+{"uniprot_accession": "P42336", "gene": "PIK3CA", "pdb": {"ok": true, "n_holo": 127, "pdbs": ["9CMK", "9ASF", "9CX0", "7L1C", "9CWY"]}}
+{"uniprot_accession": "P00491", "gene": "PNP", "pdb": {"ok": true, "n_holo": 41, "pdbs": ["4EAR", "7ZSL", "7ZSO", "3BGS", "1RSZ"]}}
+{"uniprot_accession": "P37231", "gene": "PPARG", "pdb": {"ok": true, "n_holo": 363, "pdbs": ["9F7W", "9V8G", "9V8H", "8FKC", "6MS7"]}}
+{"uniprot_accession": "P17252", "gene": "PRKCA", "pdb": {"ok": true, "n_holo": 6, "pdbs": ["4DNL", "8U37", "4RA4", "3IW4", "8UAK"]}}
+{"uniprot_accession": "P05771", "gene": "PRKCB", "pdb": {"ok": true, "n_holo": 7, "pdbs": ["9C5F", "2I0E", "8SE3", "8SE4", "8SE2"]}}
+{"uniprot_accession": "Q05655", "gene": "PRKCD", "pdb": {"ok": true, "n_holo": 2, "pdbs": ["1YRK", "2YUU"]}}
+{"uniprot_accession": "Q02156", "gene": "PRKCE", "pdb": {"ok": true, "n_holo": 2, "pdbs": ["2WH0", "5LIH"]}}
+{"uniprot_accession": "P05129", "gene": "PRKCG", "pdb": {"ok": true, "n_holo": 2, "pdbs": ["2UZP", "2E73"]}}
+{"uniprot_accession": "P24723", "gene": "PRKCH", "pdb": {"ok": true, "n_holo": 3, "pdbs": ["8FP1", "3TXO", "8FP3"]}}
+{"uniprot_accession": "P41743", "gene": "PRKCI", "pdb": {"ok": true, "n_holo": 10, "pdbs": ["5LI9", "3A8X", "5LI1", "3A8W", "3ZH8"]}}
+{"uniprot_accession": "Q04759", "gene": "PRKCQ", "pdb": {"ok": true, "n_holo": 7, "pdbs": ["1XJD", "5F9E", "2JED", "4Q9Z", "4RA5"]}}
+{"uniprot_accession": "Q05513", "gene": "PRKCZ", "pdb": {"ok": true, "n_holo": 0, "pdbs": []}}
+{"uniprot_accession": "Q15139", "gene": "PRKD1", "pdb": {"ok": true, "n_holo": 0, "pdbs": []}}
+{"uniprot_accession": "O94806", "gene": "PRKD3", "pdb": {"ok": true, "n_holo": 0, "pdbs": []}}
+{"uniprot_accession": "P23219", "gene": "PTGS1", "pdb": {"ok": true, "n_holo": 1, "pdbs": ["6Y3C"]}}
+{"uniprot_accession": "P35354", "gene": "PTGS2", "pdb": {"ok": true, "n_holo": 7, "pdbs": ["5F19", "5IKR", "5F1A", "5IKQ", "5IKT"]}}
+{"uniprot_accession": "P07949", "gene": "RET", "pdb": {"ok": true, "n_holo": 33, "pdbs": ["7DUA", "4CKJ", "6NEC", "6I83", "7JU5"]}}
+{"uniprot_accession": "P08922", "gene": "ROS1", "pdb": {"ok": true, "n_holo": 6, "pdbs": ["7Z5X", "3ZBF", "9QEK", "7Z5W", "4UXL"]}}
+{"uniprot_accession": "P23975", "gene": "SLC6A2", "pdb": {"ok": true, "n_holo": 38, "pdbs": ["8ZP2", "9KDA", "9KDM", "8HFE", "8HFI"]}}
+{"uniprot_accession": "P31645", "gene": "SLC6A4", "pdb": {"ok": true, "n_holo": 34, "pdbs": ["9HCO", "23BC", "7TXT", "5I6X", "5I71"]}}
+{"uniprot_accession": "P12931", "gene": "SRC", "pdb": {"ok": true, "n_holo": 56, "pdbs": ["9OFX", "1O43", "1O4A", "1O4R", "2SRC"]}}
+{"uniprot_accession": "P18405", "gene": "SRD5A1", "pdb": {"ok": true, "n_holo": 0, "pdbs": []}}
+{"uniprot_accession": "P31213", "gene": "SRD5A2", "pdb": {"ok": true, "n_holo": 1, "pdbs": ["7BW1"]}}
+{"uniprot_accession": "Q9H8P0", "gene": "SRD5A3", "pdb": {"ok": true, "n_holo": 0, "pdbs": []}}
+{"uniprot_accession": "Q9H3Y6", "gene": "SRMS", "pdb": {"ok": true, "n_holo": 0, "pdbs": []}}
+{"uniprot_accession": "P43405", "gene": "SYK", "pdb": {"ok": true, "n_holo": 86, "pdbs": ["4YJR", "4YJQ", "4FYO", "5LMA", "6ZCS"]}}
+{"uniprot_accession": "P11388", "gene": "TOP2A", "pdb": {"ok": true, "n_holo": 15, "pdbs": ["5NNE", "9BQB", "1ZXM", "9BQ6", "9BQ9"]}}
+{"uniprot_accession": "Q02880", "gene": "TOP2B", "pdb": {"ok": true, "n_holo": 22, "pdbs": ["9BQ8", "9BQC", "9BQD", "7QFO", "9BQA"]}}
+{"uniprot_accession": "P29597", "gene": "TYK2", "pdb": {"ok": true, "n_holo": 51, "pdbs": ["3LXP", "8S99", "4WOV", "8S9A", "8S98"]}}
+{"uniprot_accession": "P04818", "gene": "TYMS", "pdb": {"ok": true, "n_holo": 61, "pdbs": ["3ED7", "3GH0", "3EDW", "3GH2", "1YPV"]}}
+{"uniprot_accession": "P11473", "gene": "VDR", "pdb": {"ok": true, "n_holo": 52, "pdbs": ["3B0T", "3AZ3", "1IE9", "3A40", "3AZ1"]}}
+{"uniprot_accession": "P47989", "gene": "XDH", "pdb": {"ok": true, "n_holo": 2, "pdbs": ["2E1Q", "2CKJ"]}}
+{"uniprot_accession": "P07947", "gene": "YES1", "pdb": {"ok": true, "n_holo": 1, "pdbs": ["2HDA"]}}

@@ -1,0 +1,148 @@
+{
+ "generated": "2026-12-07T22:02:23+00:00",
+ "sources": [
+  "EBI ChEMBL REST API",
+  "RCSB PDB Search API v2"
+ ],
+ "min_distinct_ligands_for_affinity": 8,
+ "n_targets_surveyed": 106,
+ "n_targets_with_a_failed_query": 103,
+ "n_with_chembl_target": 6,
+ "n_affinity_ready": 3,
+ "n_pose_ready": 91,
+ "n_affinity_unknown": 103,
+ "n_pose_unknown": 0,
+ "survey_complete": false,
+ "n_ready_for_both": 3,
+ "n_ready_for_both_and_not_already_used": 3,
+ "median_distinct_ligands_among_both": 161,
+ "total_holo_entries_available": 90,
+ "current_affinity_groups": 5,
+ "current_pose_structures": 4,
+ "top_20_targets": [
+  [
+   "AKT1",
+   "Ki",
+   190,
+   51
+  ],
+  [
+   "AKT2",
+   "IC50",
+   161,
+   13
+  ],
+  [
+   "ALDH2",
+   "IC50",
+   157,
+   26
+  ],
+  [
+   "AKT3",
+   "IC50",
+   186,
+   2
+  ],
+  [
+   "ATP1A1",
+   "IC50",
+   5,
+   14
+  ],
+  [
+   "ESR1",
+   "NA",
+   0,
+   495
+  ],
+  [
+   "PPARG",
+   "NA",
+   0,
+   363
+  ],
+  [
+   "EGFR",
+   "NA",
+   0,
+   360
+  ],
+  [
+   "JAK2",
+   "NA",
+   0,
+   167
+  ],
+  [
+   "PIK3CA",
+   "NA",
+   0,
+   127
+  ],
+  [
+   "MET",
+   "NA",
+   0,
+   113
+  ],
+  [
+   "PARP1",
+   "NA",
+   0,
+   102
+  ],
+  [
+   "MAP2K1",
+   "NA",
+   0,
+   101
+  ],
+  [
+   "SYK",
+   "NA",
+   0,
+   86
+  ],
+  [
+   "ALK",
+   "NA",
+   0,
+   66
+  ],
+  [
+   "TYMS",
+   "NA",
+   0,
+   61
+  ],
+  [
+   "SRC",
+   "NA",
+   0,
+   56
+  ],
+  [
+   "NR3C1",
+   "NA",
+   0,
+   55
+  ],
+  [
+   "HDAC8",
+   "NA",
+   0,
+   53
+  ],
+  [
+   "VDR",
+   "NA",
+   0,
+   52
+  ]
+ ],
+ "reading": "A target is affinity-ready only if ONE assay type has >= 8 distinct ligands with pChEMBL values; types are never pooled, because pooling across assay types is what manufactures a spurious within-target correlation (s22). It is pose-ready if any PDB entry with that accession carries a non-polymer entity.",
+ "limitation": "The holo count is an UPPER BOUND: a non-polymer entity may be a buffer component, ion or cryoprotectant rather than a ligand at the site of interest, so each shortlisted structure still needs the same by-hand check the three pilot structures got. The ligand counts are an upper bound too - they do not apply the assay-confidence and duplicate filters that s14 applies when a series is actually curated, so a target near the floor may fall below it on curation.",
+ "resume": "Per-target, per-service results are cached in outputs/s36_target_cache.jsonl. Re-running the script skips what succeeded and retries only what failed or was skipped, so a service outage costs a re-run rather than the whole survey. A target counted as 'unknown' was never successfully queried - that is not the same as having no data, and it is kept distinct from 'neither' throughout.",
+ "boundary": "This survey does not download assay series or structures. Expanding the reference sets is a separate, larger job and should be chosen deliberately."
+}

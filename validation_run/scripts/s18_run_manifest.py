@@ -77,6 +77,10 @@ TARGETS = [
     ("audit", RUN / "outputs" / "s33_known_use_enrichment.json", True),
     ("audit", RUN / "outputs" / "s34_network_proximity.json", True),
     ("audit", RUN / "outputs" / "s35_deeppk_overlap.json", True),
+    # s36 is a PARTIAL survey: the ChEMBL half is incomplete after a service outage (see §9.5).
+    ("table", RUN / "outputs" / "reference_set_worklist.tsv", True),
+    ("audit", RUN / "outputs" / "s36_reference_worklist.json", True),
+    ("cache", RUN / "outputs" / "s36_target_cache.jsonl", True),
     ("table", RUN / "outputs" / "boltz_pose_validation.tsv", True),
     ("table", RUN / "outputs" / "boltz_pilot_affinity.tsv", True),
     ("table", RUN / "outputs" / "boltz_pilot_pose_confidence.tsv", True),

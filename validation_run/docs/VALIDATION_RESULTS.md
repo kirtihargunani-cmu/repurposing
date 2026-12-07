@@ -945,3 +945,69 @@ carrying forward.
 **Limitation.** The published splits are assumed to be those the deployed service was trained on.
 If the live model was retrained on more data, these overlaps are underestimates, which would
 strengthen rather than weaken the conclusion.
+
+### 9.5 Worklist for expanding the affinity and pose reference sets (`s36_reference_set_worklist.py`)
+
+> **STATUS: the structure half is complete; the affinity half is NOT.** The EBI ChEMBL REST API
+> went down during this survey (see "Service outage" below), so **103 of 106 targets were never
+> successfully queried for assay data**. Those are recorded as `unknown - not fully queried`,
+> which is deliberately distinct from "no data". The survey resumes from a cache; re-running it
+> retries only the missing 103. **Do not read the affinity columns of
+> `reference_set_worklist.tsv` as a finding until `survey_complete` is `true` in
+> `s36_reference_worklist.json`.**
+
+The two weakest results in this report are weak for the same reason — too few references. BAPULM's
+null result rests on ~11 within-target groups; Boltz-2's pose success rests on 3 structures, which
+is why no success *rate* is reported anywhere. This step does not re-curate anything: it reuses the
+106 targets s4 already resolved to reviewed human UniProt entries, and asks how much reference data
+each one has, so the expansion can be scoped before it is run.
+
+**The structure half is finished and the answer is unambiguous: the pose set can be expanded by a
+large factor.** Of 106 resolved targets, **91 are pose-ready** (at least one PDB entry carrying that
+accession and a non-polymer entity), across **3,722 holo entries**. Only 2 are already in the pose
+set. The depth is concentrated where it is useful:
+
+| target | holo entries | binding jobs | best-resolution entries |
+|---|---|---|---|
+| `ESR1` | 495 | 1 | 7BAA, 8BZC, 8BZW |
+| `PPARG` | 363 | 2 | 9F7W, 9V8G, 9V8H |
+| `EGFR` | 360 | 5 | 8A27, 8A2D, 5UG9 |
+| `JAK2` | 167 | 1 | 8BXH, 7LL4, 3UGC |
+| `BRAF` | 128 | 3 | 8VSO, 8JNB, 8C7X *(already in the pose set)* |
+| `PIK3CA` | 127 | 1 | 9CMK, 9ASF, 9CX0 |
+
+Going from 3 structures to even 30 of these would convert "three poses passed every PoseBusters
+check" into an actual success rate with a usable confidence interval.
+
+**The affinity half, from the 3 targets that were queried before the outage,** suggests the series
+are there: `AKT1` (≥190 distinct ligands with pChEMBL values on Ki), `AKT2` (≥161 on IC50), `ALDH2`
+(≥157 on IC50) — against the 12 distinct ligands the largest pilot group actually used. If that
+holds across the remaining 103, the within-target affinity test could be rebuilt an order of
+magnitude larger. **That is a hypothesis about 3 of 106 targets, not a result.**
+
+**Method notes that matter for reading the table.** Assay types are counted *separately and never
+pooled*: s22 found that pooling types across a target is exactly what manufactures a spurious
+within-target correlation, because the types have different dynamic ranges. The usable series is
+therefore the largest *single* type, not the sum. Ligand counts past one page are reported as lower
+bounds (`ligand_count_is_lower_bound`), since any target above the page is already far above the
+8-ligand floor and its exact count cannot change its priority.
+
+**Two upper bounds, stated plainly.** A non-polymer entity is not necessarily the ligand of
+interest — it may be a buffer component, an ion or a cryoprotectant — so the holo count is an upper
+bound and every shortlisted structure still needs the by-hand check the three pilot structures got.
+The ligand counts are an upper bound too: they do not apply the assay-confidence and duplicate
+filters s14 applies when a series is actually curated, so a target near the floor may fall below it.
+
+**Service outage (recorded, not worked around).** The ChEMBL REST API began returning HTTP 500 and
+timeouts partway through. This was diagnosed rather than assumed: `www.ebi.ac.uk` was healthy
+throughout (the UniProt proteins API answered in 0.7 s and the ChEMBL *website* in 1.2 s), RCSB was
+healthy throughout (0 failures in 106 queries), and the ChEMBL API failed even on a single
+molecule-by-primary-key lookup — hanging for 25 s rather than refusing fast. A hanging backend on
+the cheapest possible query is a server-side fault, not rate-limiting and not query cost; our own
+rate was ~2 requests/second. The script now trips a circuit breaker after 4 consecutive failures
+and caches per-target, per-service results, so an outage costs a re-run of the missing part rather
+than the whole survey.
+
+**Boundary.** This survey deliberately does not download assay series or structures. Pulling ~100
+series and ~100 structures is a different size of job and should be chosen deliberately, not
+triggered as a side effect of a survey.

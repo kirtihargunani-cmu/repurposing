@@ -1087,9 +1087,12 @@ popularity-matched null, and four of Deep-PK's five wins do not survive removing
 molecules. What remains:</p>
 <div class="grid2">
 <div class="rec"><div class="t">Expand the affinity and pose reference sets <span class="chip warn">the one Tier 2 item still open</span></div><div class="m">
-BAPULM's null result rests on 10 within-target groups and Boltz-2's success on 3 structures. Both
-scale by adding targets from the ranking that have both a curated assay series and a holo structure
-&mdash; the curation machinery built for the five pilot pairs now exists and is reusable.</div></div>
+BAPULM's null result rests on 10 within-target groups and Boltz-2's success on 3 structures.
+<b>Surveyed in &sect;9.5 of the narrative report, and half-answered:</b> of the 106 targets s4 already
+resolved, <b>91 are pose-ready</b> across <b>3,722</b> ligand-bound PDB entries, so the pose set can be
+expanded by a large factor &mdash; enough to turn "3 of 3 poses passed" into an actual success rate.
+The affinity half is <b>unfinished</b>: the ChEMBL API went down mid-survey and 103 of 106 targets were
+never queried. The survey caches per target and resumes, so finishing it costs one re-run.</div></div>
 <div class="rec"><div class="t">An external ADMET benchmark outside everyone's training data</div>
 <div class="m">Now narrower than it was. &sect;11.4 settled Deep-PK's provenance, so this is no longer
 the dominant open question &mdash; but a measured set absent from all three models' sources (the Biogen
