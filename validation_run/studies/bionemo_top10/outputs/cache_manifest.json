@@ -1,0 +1,20 @@
+{
+  "frozen_at": "pre-acquisition",
+  "ranked_rows_sha": "1c2a450ab6175df7",
+  "binding_jobs_sha": "217d0e4f5b3eddfd",
+  "target_mapping_sha": "81799ff83dc28c36",
+  "binding_jobs_total": 153,
+  "cached_ok_jobs": 50,
+  "cached_with_affinity": 50,
+  "lab_artifact_root": "/home/kirti/projects/repurposing-validation/validation_run/outputs/boltz",
+  "acquirable_jobs": 103,
+  "prior_failures_in_acquirable": 1,
+  "candidate_rows": 1497,
+  "entities": 277,
+  "entities_with_lead_construct": 73,
+  "rows_by_structure_status": {
+    "no_construct": 807,
+    "acquirable": 477,
+    "cached": 213
+  }
+}
