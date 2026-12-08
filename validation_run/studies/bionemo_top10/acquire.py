@@ -15,7 +15,9 @@ import argparse
 import hashlib
 import json
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import numpy as np
@@ -43,7 +45,12 @@ MIN_FREE_GIB = 3.0  # stop rather than wedge a volume already at 100%
 
 
 class Budget:
-    """Identical ceilings for both arms; first binding ceiling stops the arm."""
+    """Identical ceilings for both arms; first binding ceiling stops the arm.
+
+    Thread-safe: with concurrency > 1 several workers charge the same budget.
+    Concurrency never changes what a job costs - each job is still charged its
+    own measured seconds - it only overlaps wall-clock.
+    """
 
     def __init__(self, arm: str):
         self.arm = arm
@@ -52,22 +59,27 @@ class Budget:
         self.gpu_seconds = 0.0
         self.failures = 0
         self.retries = 0
+        self._lock = threading.Lock()
 
-    def can_run_structural(self) -> tuple[bool, str]:
-        if self.structural >= MAX_STRUCTURAL:
-            return False, "structural_job_ceiling"
-        if self.gpu_seconds >= GPU_SECONDS_CEILING:
-            return False, "gpu_second_ceiling"
-        free = free_gib()
-        if free < MIN_FREE_GIB:
-            return False, f"disk_floor({free:.1f}GiB)"
-        return True, ""
+    def reserve_structural(self) -> tuple[bool, str]:
+        """Claim a slot before launching, so concurrent workers cannot both
+        pass a ceiling check and then overrun it together."""
+        with self._lock:
+            if self.structural >= MAX_STRUCTURAL:
+                return False, "structural_job_ceiling"
+            if self.gpu_seconds >= GPU_SECONDS_CEILING:
+                return False, "gpu_second_ceiling"
+            free = free_gib()
+            if free < MIN_FREE_GIB:
+                return False, f"disk_floor({free:.1f}GiB)"
+            self.structural += 1
+            return True, ""
 
     def charge(self, seconds: float, ok: bool) -> None:
-        self.structural += 1
-        self.gpu_seconds += seconds
-        if not ok:
-            self.failures += 1
+        with self._lock:
+            self.gpu_seconds += seconds
+            if not ok:
+                self.failures += 1
 
     def asdict(self) -> dict:
         return {"arm": self.arm, "structural_jobs": self.structural,
@@ -86,13 +98,16 @@ def free_gib() -> float:
 
 
 class EventLog:
+    """Append-only, thread-safe: workers run concurrently on one GPU."""
+
     def __init__(self, path: Path):
         self.path = path
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._lock = threading.Lock()
 
     def write(self, **ev) -> None:
         ev["t"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
-        with open(self.path, "a") as f:
+        with self._lock, open(self.path, "a") as f:
             f.write(json.dumps(ev, default=float) + "\n")
 
 
@@ -161,10 +176,31 @@ def fixed_schedule(cand: pd.DataFrame, jobs: pd.DataFrame,
     return s
 
 
+def run_batch(specs: list[dict], jobs: pd.DataFrame, arm_out: Path, device: str,
+              budget: Budget, log: EventLog, concurrency: int) -> list[dict]:
+    """Run up to `concurrency` jobs at once on one GPU.
+
+    Two 20.4 GiB jobs fit in the 49 GiB card. Identical concurrency is used for
+    both arms, so neither is advantaged; it changes wall-clock only.
+    """
+    out: list[dict] = []
+    for i in range(0, len(specs), concurrency):
+        chunk = specs[i:i + concurrency]
+        with ThreadPoolExecutor(max_workers=len(chunk)) as ex:
+            futs = {ex.submit(run_job, s["job_id"], jobs, arm_out, device,
+                              budget, log, s["gap"], s["expected_effect"]): s
+                    for s in chunk}
+            for f in as_completed(futs):
+                out.append(f.result())
+        if any(r.get("status") == "skipped" for r in out):
+            break
+    return out
+
+
 def run_job(jid: str, jobs: pd.DataFrame, arm_out: Path, device: str,
             budget: Budget, log: EventLog, why: str, expect: str) -> dict:
     """Execute one structural job through the pinned BioNeMo skill adapter."""
-    ok_to_run, reason = budget.can_run_structural()
+    ok_to_run, reason = budget.reserve_structural()
     if not ok_to_run:
         log.write(event="ceiling_reached", reason=reason, job_id=jid)
         return {"status": "skipped", "reason": reason}
@@ -177,6 +213,8 @@ def run_job(jid: str, jobs: pd.DataFrame, arm_out: Path, device: str,
     if missing or not isinstance(j["ligand_smiles"], str) or not j["ligand_smiles"]:
         log.write(event="quarantine", job_id=jid, reason="missing_sequence_or_smiles",
                   missing=missing)
+        with budget._lock:
+            budget.structural -= 1   # never launched: release the reserved slot
         return {"status": "quarantined", "reason": "missing_sequence_or_smiles"}
 
     req = {"polymers": [{"id": chr(ord("A") + i), "molecule_type": "protein",
@@ -213,6 +251,8 @@ def main() -> None:
     ap.add_argument("--device", default="1")
     ap.add_argument("--plan-only", action="store_true")
     ap.add_argument("--max-jobs", type=int, default=MAX_STRUCTURAL)
+    ap.add_argument("--concurrency", type=int, default=2,
+                    help="jobs in flight on one GPU; identical for both arms")
     a = ap.parse_args()
 
     cand, jobs, link = load_state()
@@ -229,22 +269,23 @@ def main() -> None:
     log = EventLog(LOGS / f"arm_{a.arm}_events.jsonl")
     budget = Budget(a.arm)
     log.write(event="arm_start", arm=a.arm, device=a.device,
+              concurrency=a.concurrency,
               skill_commit=ad.SKILL_COMMIT, budget=budget.asdict(),
               free_gib=round(free_gib(), 1))
 
     results = []
     if a.arm == "fixed":
-        for _, r in sched.head(a.max_jobs).iterrows():
-            rec = run_job(r.job_id, jobs, arm_out, a.device, budget, log,
-                          why=f"preregistered queue position {r.position} "
-                              f"(group {int(r.group)}, cohort {r.primary_unit})",
-                          expect="fixed schedule; no result-dependent expectation")
-            if rec.get("status") == "skipped":
-                break
-            results.append(rec)
+        specs = [{"job_id": r.job_id,
+                  "gap": (f"preregistered queue position {r.position} "
+                          f"(group {int(r.group)}, cohort {r.primary_unit})"),
+                  "expected_effect": "fixed schedule; no result-dependent expectation"}
+                 for _, r in sched.head(a.max_jobs).iterrows()]
+        results = [r for r in run_batch(specs, jobs, arm_out, a.device, budget,
+                                        log, a.concurrency)
+                   if r.get("status") != "skipped"]
     else:
         results = run_adaptive(sched, jobs, arm_out, a.device, budget, log,
-                               a.max_jobs)
+                               a.max_jobs, a.concurrency)
 
     pd.DataFrame(results).to_csv(arm_out / "acquired_evidence.tsv",
                                  sep="\t", index=False)
@@ -253,7 +294,7 @@ def main() -> None:
     print(json.dumps(budget.asdict(), indent=2))
 
 
-def run_adaptive(sched, jobs, arm_out, device, budget, log, max_jobs):
+def run_adaptive(sched, jobs, arm_out, device, budget, log, max_jobs, concurrency):
     """Batched-adaptive policy driven by the pinned skill's own guidance.
 
     Rounds of ADAPTIVE_PER_ROUND. Between rounds the policy sees every result
@@ -278,13 +319,14 @@ def run_adaptive(sched, jobs, arm_out, device, budget, log, max_jobs):
         if not picks:
             log.write(event="agent_stop", round=rnd + 1, reason="no_candidate_worth_budget")
             break
+        recs = run_batch(picks, jobs, arm_out, device, budget, log, concurrency)
+        if any(r.get("status") == "skipped" for r in recs):
+            results.extend({**r, "round": rnd + 1} for r in recs
+                           if r.get("status") != "skipped")
+            return results
         for p in picks:
-            rec = run_job(p["job_id"], jobs, arm_out, device, budget, log,
-                          why=p["gap"], expect=p["expected_effect"])
-            if rec.get("status") == "skipped":
-                return results
             done.add(p["job_id"])
-            results.append({**rec, "round": rnd + 1})
+        results.extend({**r, "round": rnd + 1} for r in recs)
     return results
 
 
