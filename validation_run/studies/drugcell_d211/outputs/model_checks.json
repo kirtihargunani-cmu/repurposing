@@ -1,0 +1,12 @@
+{
+  "catalog_n": 684,
+  "parsed": 684,
+  "bit_exact_reconstructed": 684,
+  "forward_max_error": 5.364418029785156e-07,
+  "n_specimens": 6008,
+  "n_entities": 276,
+  "n_zero_gene_calls": 99,
+  "n_unique_patients": 6008,
+  "n_eligible_rows": 1497,
+  "n_rows_scored": 1496
+}

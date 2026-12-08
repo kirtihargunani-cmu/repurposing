@@ -1,0 +1,319 @@
+unit	parent	window	subset	method	n	k	overlap	chance	rho	p_enrichment	top10_informative	q_enrichment	q_across_both_definitions
+BLCA-basal-squamous-like	TCGA-BLCA	late	all	absolute	1	1	1	1			False		
+BLCA-basal-squamous-like	TCGA-BLCA	late	all	cohort_specific	1	1	1	1			False		
+BLCA-basal-squamous-like	TCGA-BLCA	late	catalog	absolute	0	0	0				False		
+BLCA-basal-squamous-like	TCGA-BLCA	late	catalog	cohort_specific	0	0	0				False		
+BLCA-basal-squamous-like	TCGA-BLCA	late	outside_catalog	absolute	1	1	1	1			False		
+BLCA-basal-squamous-like	TCGA-BLCA	late	outside_catalog	cohort_specific	1	1	1	1			False		
+BRCA-Basal	TCGA-BRCA	early	all	absolute	42	10	3	2.3809524	0.25808281	0.4438631	True	0.99792768	1
+BRCA-Basal	TCGA-BRCA	early	all	cohort_specific	42	10	4	2.3809524	0.13118872	0.16936879	True	0.54574387	0.75564536
+BRCA-Basal	TCGA-BRCA	early	catalog	absolute	24	10	6	4.1666667	0.13565217	0.1316126	True	1	0.91506042
+BRCA-Basal	TCGA-BRCA	early	catalog	cohort_specific	24	10	4	4.1666667	0.016521739	0.71039171	True	1	1
+BRCA-Basal	TCGA-BRCA	early	outside_catalog	absolute	18	10	7	5.5555556	0.42002064	0.18421774	True	0.57938793	0.80222944
+BRCA-Basal	TCGA-BRCA	early	outside_catalog	cohort_specific	18	10	7	5.5555556	0.38080495	0.18421774	True	1	0.80222944
+BRCA-Basal	TCGA-BRCA	late	all	absolute	62	10	2	1.6129032	0.16335524	0.51068359	True	0.99792768	1
+BRCA-Basal	TCGA-BRCA	late	all	cohort_specific	62	10	1	1.6129032	-0.16008159	0.8528629	True	1	1
+BRCA-Basal	TCGA-BRCA	late	catalog	absolute	33	10	4	3.030303	0.20755348	0.34314766	True	1	0.91506042
+BRCA-Basal	TCGA-BRCA	late	catalog	cohort_specific	33	10	4	3.030303	0.0053475936	0.34314766	True	0.73908726	0.91506042
+BRCA-Basal	TCGA-BRCA	late	outside_catalog	absolute	29	10	5	3.4482759	0.14581281	0.19312931	True	0.57938793	0.80222944
+BRCA-Basal	TCGA-BRCA	late	outside_catalog	cohort_specific	29	10	0	3.4482759	-0.23103448	1	True	1	1
+BRCA-Her2	TCGA-BRCA	early	all	absolute	56	10	0	1.7857143	0.12494874	1	True	1	1
+BRCA-Her2	TCGA-BRCA	early	all	cohort_specific	56	10	1	1.7857143	-0.068147642	0.88551845	True	1	1
+BRCA-Her2	TCGA-BRCA	early	catalog	absolute	25	10	3	4	0.029230769	0.89518105	True	1	1
+BRCA-Her2	TCGA-BRCA	early	catalog	cohort_specific	25	10	3	4	-0.12692308	0.89518105	True	1	1
+BRCA-Her2	TCGA-BRCA	early	outside_catalog	absolute	31	10	6	3.2258065	0.13870968	0.032154259	True	0.57938793	0.80222944
+BRCA-Her2	TCGA-BRCA	early	outside_catalog	cohort_specific	31	10	3	3.2258065	0.031451613	0.71931323	True	1	0.97870325
+BRCA-Her2	TCGA-BRCA	late	all	absolute	77	10	0	1.2987013	0.16168042	1	True	1	1
+BRCA-Her2	TCGA-BRCA	late	all	cohort_specific	77	10	1	1.2987013	0.071822914	0.77393239	True	1	1
+BRCA-Her2	TCGA-BRCA	late	catalog	absolute	36	10	2	2.7777778	0.24761905	0.85617968	True	1	1
+BRCA-Her2	TCGA-BRCA	late	catalog	cohort_specific	36	10	4	2.7777778	0.057915058	0.26905894	True	0.73780803	0.91506042
+BRCA-Her2	TCGA-BRCA	late	outside_catalog	absolute	41	10	4	2.4390244	0.1043554	0.18250377	True	0.57938793	0.80222944
+BRCA-Her2	TCGA-BRCA	late	outside_catalog	cohort_specific	41	10	4	2.4390244	0.15278746	0.18250377	True	1	0.80222944
+BRCA-LumA	TCGA-BRCA	early	all	absolute	47	10	1	2.1276596	0.028214616	0.93272969	True	1	1
+BRCA-LumA	TCGA-BRCA	early	all	cohort_specific	47	10	2	2.1276596	0.0033533765	0.6924786	True	1	1
+BRCA-LumA	TCGA-BRCA	early	catalog	absolute	21	10	4	4.7619048	-0.094805195	0.86508693	True	1	1
+BRCA-LumA	TCGA-BRCA	early	catalog	cohort_specific	21	10	4	4.7619048	0.024675325	0.86508693	True	1	1
+BRCA-LumA	TCGA-BRCA	early	outside_catalog	absolute	26	10	6	3.8461538	0.11931624	0.085652052	True	0.57938793	0.80222944
+BRCA-LumA	TCGA-BRCA	early	outside_catalog	cohort_specific	26	10	3	3.8461538	-0.099487179	0.867923	True	1	0.97870325
+BRCA-LumA	TCGA-BRCA	late	all	absolute	67	10	1	1.4925373	0.068521031	0.82587118	True	0.99792768	1
+BRCA-LumA	TCGA-BRCA	late	all	cohort_specific	67	10	2	1.4925373	-0.019634448	0.46310282	True	1	1
+BRCA-LumA	TCGA-BRCA	late	catalog	absolute	27	10	4	3.7037037	0.23565324	0.5625731	True	1	1
+BRCA-LumA	TCGA-BRCA	late	catalog	cohort_specific	27	10	4	3.7037037	-0.20757021	0.5625731	True	0.98450292	1
+BRCA-LumA	TCGA-BRCA	late	outside_catalog	absolute	40	10	3	2.5	0.025891182	0.48505548	True	0.72758323	0.92689129
+BRCA-LumA	TCGA-BRCA	late	outside_catalog	cohort_specific	40	10	3	2.5	0.097185741	0.48505548	True	1	0.92689129
+BRCA-LumB	TCGA-BRCA	early	all	absolute	55	10	1	1.8181818	0.019191919	0.89092873	True	1	1
+BRCA-LumB	TCGA-BRCA	early	all	cohort_specific	55	10	3	1.8181818	0.082900433	0.25631737	True	0.74332039	0.99109385
+BRCA-LumB	TCGA-BRCA	early	catalog	absolute	26	10	2	3.8461538	-0.063247863	0.97695518	True	1	1
+BRCA-LumB	TCGA-BRCA	early	catalog	cohort_specific	26	10	5	3.8461538	0.058461538	0.29287926	True	0.73780803	0.91506042
+BRCA-LumB	TCGA-BRCA	early	outside_catalog	absolute	29	10	4	3.4482759	0.14039409	0.47758848	True	0.72758323	0.92689129
+BRCA-LumB	TCGA-BRCA	early	outside_catalog	cohort_specific	29	10	3	3.4482759	0.077339901	0.77946351	True	1	0.97870325
+BRCA-LumB	TCGA-BRCA	late	all	absolute	69	10	1	1.4492754	0.17647059	0.81522835	True	0.99792768	1
+BRCA-LumB	TCGA-BRCA	late	all	cohort_specific	69	10	1	1.4492754	-0.0021191085	0.81522835	True	1	1
+BRCA-LumB	TCGA-BRCA	late	catalog	absolute	34	10	4	2.9411765	0.33842628	0.31620344	True	1	0.91506042
+BRCA-LumB	TCGA-BRCA	late	catalog	cohort_specific	34	10	4	2.9411765	0.048739496	0.31620344	True	0.73780803	0.91506042
+BRCA-LumB	TCGA-BRCA	late	outside_catalog	absolute	35	10	5	2.8571429	0.039495798	0.088980634	True	0.57938793	0.80222944
+BRCA-LumB	TCGA-BRCA	late	outside_catalog	cohort_specific	35	10	2	2.8571429	-0.017647059	0.87090866	True	1	0.97870325
+CESC-AD	TCGA-CESC	early	all	absolute	6	6	6	6	0.65714286		False		
+CESC-AD	TCGA-CESC	early	all	cohort_specific	6	6	6	6	0.77142857		False		
+CESC-AD	TCGA-CESC	early	catalog	absolute	1	1	1	1			False		
+CESC-AD	TCGA-CESC	early	catalog	cohort_specific	1	1	1	1			False		
+CESC-AD	TCGA-CESC	early	outside_catalog	absolute	5	5	5	5	0.4		False		
+CESC-AD	TCGA-CESC	early	outside_catalog	cohort_specific	5	5	5	5	0.7		False		
+CESC-AD	TCGA-CESC	late	all	absolute	36	10	3	2.7777778	0.15226205	0.57960214	True	0.99792768	1
+CESC-AD	TCGA-CESC	late	all	cohort_specific	36	10	3	2.7777778	-0.002188043	0.57960214	True	1	1
+CESC-AD	TCGA-CESC	late	catalog	absolute	11	10	9	9.0909091	0.28181818	1	True	1	1
+CESC-AD	TCGA-CESC	late	catalog	cohort_specific	11	10	9	9.0909091	0.081818182	1	True	1	1
+CESC-AD	TCGA-CESC	late	outside_catalog	absolute	25	10	4	4	-0.14271976	0.65894468	True	0.78870416	0.95474714
+CESC-AD	TCGA-CESC	late	outside_catalog	cohort_specific	25	10	4	4	0.00038468937	0.65894468	True	1	0.95474714
+CESC-SCC	TCGA-CESC	early	all	absolute	5	5	5	5	0.4		False		
+CESC-SCC	TCGA-CESC	early	all	cohort_specific	5	5	5	5	0.9		False		
+CESC-SCC	TCGA-CESC	early	catalog	absolute	0	0	0				False		
+CESC-SCC	TCGA-CESC	early	catalog	cohort_specific	0	0	0				False		
+CESC-SCC	TCGA-CESC	early	outside_catalog	absolute	5	5	5	5	0.4		False		
+CESC-SCC	TCGA-CESC	early	outside_catalog	cohort_specific	5	5	5	5	0.9		False		
+CESC-SCC	TCGA-CESC	late	all	absolute	36	10	3	2.7777778	0.058944659	0.57960214	True	0.99792768	1
+CESC-SCC	TCGA-CESC	late	all	cohort_specific	36	10	3	2.7777778	0.057400257	0.57960214	True	1	1
+CESC-SCC	TCGA-CESC	late	catalog	absolute	10	10	10	10	0.054545455		False		
+CESC-SCC	TCGA-CESC	late	catalog	cohort_specific	10	10	10	10	0.11515152		False		
+CESC-SCC	TCGA-CESC	late	outside_catalog	absolute	26	10	3	3.8461538	-0.11794872	0.867923	True	0.93735684	0.97870325
+CESC-SCC	TCGA-CESC	late	outside_catalog	cohort_specific	26	10	4	3.8461538	-0.044786325	0.60947638	True	1	0.95474714
+COAD-CIN-like	TCGA-COAD	early	all	absolute	35	10	3	2.8571429	-0.043137255	0.605787	True	0.99792768	1
+COAD-CIN-like	TCGA-COAD	early	all	cohort_specific	35	10	6	2.8571429	0.25378151	0.01604892	True	0.15513956	0.31027912
+COAD-CIN-like	TCGA-COAD	early	catalog	absolute	17	10	6	5.8823529	0.014705882	0.64613328	True	1	1
+COAD-CIN-like	TCGA-COAD	early	catalog	cohort_specific	17	10	8	5.8823529	0.40686275	0.052241876	True	0.2925545	0.58510901
+COAD-CIN-like	TCGA-COAD	early	outside_catalog	absolute	18	10	6	5.5555556	-0.24045408	0.52015631	True	0.7391695	0.92689129
+COAD-CIN-like	TCGA-COAD	early	outside_catalog	cohort_specific	18	10	5	5.5555556	-0.050567595	0.84265734	True	1	0.97870325
+COAD-CIN-like	TCGA-COAD	late	all	absolute	53	10	3	1.8867925	0.24060635	0.277816	True	0.99792768	1
+COAD-CIN-like	TCGA-COAD	late	all	cohort_specific	53	10	6	1.8867925	0.47758426	0.0014071463	True	0.025627167	0.051254335
+COAD-CIN-like	TCGA-COAD	late	catalog	absolute	26	10	5	3.8461538	0.21982906	0.29287926	True	1	0.91506042
+COAD-CIN-like	TCGA-COAD	late	catalog	cohort_specific	26	10	8	3.8461538	0.77367521	0.0010469272	True	0.02088376	0.04176752
+COAD-CIN-like	TCGA-COAD	late	outside_catalog	absolute	27	10	5	3.7037037	0.084859585	0.25450385	True	0.65897833	0.91098196
+COAD-CIN-like	TCGA-COAD	late	outside_catalog	cohort_specific	27	10	5	3.7037037	0.10561661	0.25450385	True	1	0.91098196
+COAD-MSI-like	TCGA-COAD	early	all	absolute	33	10	4	3.030303	0.22627005	0.34314766	True	0.99792768	1
+COAD-MSI-like	TCGA-COAD	early	all	cohort_specific	33	10	5	3.030303	0.37065508	0.11412182	True	0.4701904	0.71810493
+COAD-MSI-like	TCGA-COAD	early	catalog	absolute	18	10	7	5.5555556	0.26522188	0.18421774	True	1	0.91506042
+COAD-MSI-like	TCGA-COAD	early	catalog	cohort_specific	18	10	8	5.5555556	0.51496388	0.030645825	True	0.21452077	0.42904155
+COAD-MSI-like	TCGA-COAD	early	outside_catalog	absolute	15	10	7	6.6666667	0.067857143	0.56643357	True	0.76468531	0.92689129
+COAD-MSI-like	TCGA-COAD	early	outside_catalog	cohort_specific	15	10	7	6.6666667	-0.0035714286	0.56643357	True	1	0.92689129
+COAD-MSI-like	TCGA-COAD	late	all	absolute	45	10	4	2.2222222	0.21304348	0.13619231	True	0.99792768	0.71810493
+COAD-MSI-like	TCGA-COAD	late	all	cohort_specific	45	10	5	2.2222222	0.39407115	0.029344794	True	0.21274976	0.35549157
+COAD-MSI-like	TCGA-COAD	late	catalog	absolute	25	10	3	4	0.16615385	0.89518105	True	1	1
+COAD-MSI-like	TCGA-COAD	late	catalog	cohort_specific	25	10	6	4	0.27461538	0.10588908	True	0.42355633	0.84711267
+COAD-MSI-like	TCGA-COAD	late	outside_catalog	absolute	20	10	5	5	0.018045113	0.6718591	True	0.78870416	0.95474714
+COAD-MSI-like	TCGA-COAD	late	outside_catalog	cohort_specific	20	10	6	5	0.4481203	0.3281409	True	1	0.91098196
+ESCA-AD	TCGA-ESCA	early	all	absolute	4	4	4	4	0.8		False		
+ESCA-AD	TCGA-ESCA	early	all	cohort_specific	4	4	4	4	0		False		
+ESCA-AD	TCGA-ESCA	early	catalog	absolute	3	3	3	3	0.5		False		
+ESCA-AD	TCGA-ESCA	early	catalog	cohort_specific	3	3	3	3	-0.5		False		
+ESCA-AD	TCGA-ESCA	early	outside_catalog	absolute	1	1	1	1			False		
+ESCA-AD	TCGA-ESCA	early	outside_catalog	cohort_specific	1	1	1	1			False		
+ESCA-SCC	TCGA-ESCA	early	all	absolute	4	4	4	4	0.2		False		
+ESCA-SCC	TCGA-ESCA	early	all	cohort_specific	4	4	4	4	0.4		False		
+ESCA-SCC	TCGA-ESCA	early	catalog	absolute	2	2	2	2			False		
+ESCA-SCC	TCGA-ESCA	early	catalog	cohort_specific	2	2	2	2			False		
+ESCA-SCC	TCGA-ESCA	early	outside_catalog	absolute	2	2	2	2			False		
+ESCA-SCC	TCGA-ESCA	early	outside_catalog	cohort_specific	2	2	2	2			False		
+LGG-IDHmut-codel	TCGA-LGG	late	all	absolute	1	1	1	1			False		
+LGG-IDHmut-codel	TCGA-LGG	late	all	cohort_specific	1	1	1	1			False		
+LGG-IDHmut-codel	TCGA-LGG	late	catalog	absolute	0	0	0				False		
+LGG-IDHmut-codel	TCGA-LGG	late	catalog	cohort_specific	0	0	0				False		
+LGG-IDHmut-codel	TCGA-LGG	late	outside_catalog	absolute	1	1	1	1			False		
+LGG-IDHmut-codel	TCGA-LGG	late	outside_catalog	cohort_specific	1	1	1	1			False		
+LGG-IDHmut-noncodel	TCGA-LGG	late	all	absolute	1	1	1	1			False		
+LGG-IDHmut-noncodel	TCGA-LGG	late	all	cohort_specific	1	1	1	1			False		
+LGG-IDHmut-noncodel	TCGA-LGG	late	catalog	absolute	0	0	0				False		
+LGG-IDHmut-noncodel	TCGA-LGG	late	catalog	cohort_specific	0	0	0				False		
+LGG-IDHmut-noncodel	TCGA-LGG	late	outside_catalog	absolute	1	1	1	1			False		
+LGG-IDHmut-noncodel	TCGA-LGG	late	outside_catalog	cohort_specific	1	1	1	1			False		
+LGG-IDHwt	TCGA-LGG	late	all	absolute	1	1	1	1			False		
+LGG-IDHwt	TCGA-LGG	late	all	cohort_specific	1	1	1	1			False		
+LGG-IDHwt	TCGA-LGG	late	catalog	absolute	0	0	0				False		
+LGG-IDHwt	TCGA-LGG	late	catalog	cohort_specific	0	0	0				False		
+LGG-IDHwt	TCGA-LGG	late	outside_catalog	absolute	1	1	1	1			False		
+LGG-IDHwt	TCGA-LGG	late	outside_catalog	cohort_specific	1	1	1	1			False		
+LGG-noncodel-LGr2	TCGA-LGG	late	all	absolute	1	1	1	1			False		
+LGG-noncodel-LGr2	TCGA-LGG	late	all	cohort_specific	1	1	1	1			False		
+LGG-noncodel-LGr2	TCGA-LGG	late	catalog	absolute	0	0	0				False		
+LGG-noncodel-LGr2	TCGA-LGG	late	catalog	cohort_specific	0	0	0				False		
+LGG-noncodel-LGr2	TCGA-LGG	late	outside_catalog	absolute	1	1	1	1			False		
+LGG-noncodel-LGr2	TCGA-LGG	late	outside_catalog	cohort_specific	1	1	1	1			False		
+LGG-noncodel-LGr3	TCGA-LGG	late	all	absolute	1	1	1	1			False		
+LGG-noncodel-LGr3	TCGA-LGG	late	all	cohort_specific	1	1	1	1			False		
+LGG-noncodel-LGr3	TCGA-LGG	late	catalog	absolute	0	0	0				False		
+LGG-noncodel-LGr3	TCGA-LGG	late	catalog	cohort_specific	0	0	0				False		
+LGG-noncodel-LGr3	TCGA-LGG	late	outside_catalog	absolute	1	1	1	1			False		
+LGG-noncodel-LGr3	TCGA-LGG	late	outside_catalog	cohort_specific	1	1	1	1			False		
+PCPG-PGL	TCGA-PCPG	late	all	absolute	2	2	2	2			False		
+PCPG-PGL	TCGA-PCPG	late	all	cohort_specific	2	2	2	2			False		
+PCPG-PGL	TCGA-PCPG	late	catalog	absolute	2	2	2	2			False		
+PCPG-PGL	TCGA-PCPG	late	catalog	cohort_specific	2	2	2	2			False		
+PCPG-PGL	TCGA-PCPG	late	outside_catalog	absolute	0	0	0				False		
+PCPG-PGL	TCGA-PCPG	late	outside_catalog	cohort_specific	0	0	0				False		
+PCPG-PHEO	TCGA-PCPG	late	all	absolute	2	2	2	2			False		
+PCPG-PHEO	TCGA-PCPG	late	all	cohort_specific	2	2	2	2			False		
+PCPG-PHEO	TCGA-PCPG	late	catalog	absolute	2	2	2	2			False		
+PCPG-PHEO	TCGA-PCPG	late	catalog	cohort_specific	2	2	2	2			False		
+PCPG-PHEO	TCGA-PCPG	late	outside_catalog	absolute	0	0	0				False		
+PCPG-PHEO	TCGA-PCPG	late	outside_catalog	cohort_specific	0	0	0				False		
+PHEO-kinase-signaling	TCGA-PCPG	late	all	absolute	2	2	2	2			False		
+PHEO-kinase-signaling	TCGA-PCPG	late	all	cohort_specific	2	2	2	2			False		
+PHEO-kinase-signaling	TCGA-PCPG	late	catalog	absolute	2	2	2	2			False		
+PHEO-kinase-signaling	TCGA-PCPG	late	catalog	cohort_specific	2	2	2	2			False		
+PHEO-kinase-signaling	TCGA-PCPG	late	outside_catalog	absolute	0	0	0				False		
+PHEO-kinase-signaling	TCGA-PCPG	late	outside_catalog	cohort_specific	0	0	0				False		
+PHEO-pseudohypoxia-Wnt	TCGA-PCPG	late	all	absolute	2	2	2	2			False		
+PHEO-pseudohypoxia-Wnt	TCGA-PCPG	late	all	cohort_specific	2	2	2	2			False		
+PHEO-pseudohypoxia-Wnt	TCGA-PCPG	late	catalog	absolute	2	2	2	2			False		
+PHEO-pseudohypoxia-Wnt	TCGA-PCPG	late	catalog	cohort_specific	2	2	2	2			False		
+PHEO-pseudohypoxia-Wnt	TCGA-PCPG	late	outside_catalog	absolute	0	0	0				False		
+PHEO-pseudohypoxia-Wnt	TCGA-PCPG	late	outside_catalog	cohort_specific	0	0	0				False		
+TARGET-NBL	TARGET-NBL	late	all	absolute	3	3	3	3	1		False		
+TARGET-NBL	TARGET-NBL	late	all	cohort_specific	3	3	3	3	-0.5		False		
+TARGET-NBL	TARGET-NBL	late	catalog	absolute	2	2	2	2			False		
+TARGET-NBL	TARGET-NBL	late	catalog	cohort_specific	2	2	2	2			False		
+TARGET-NBL	TARGET-NBL	late	outside_catalog	absolute	1	1	1	1			False		
+TARGET-NBL	TARGET-NBL	late	outside_catalog	cohort_specific	1	1	1	1			False		
+TCGA-BLCA	TCGA-BLCA	late	all	absolute	1	1	1	1			False		
+TCGA-BLCA	TCGA-BLCA	late	all	cohort_specific	1	1	1	1			False		
+TCGA-BLCA	TCGA-BLCA	late	catalog	absolute	0	0	0				False		
+TCGA-BLCA	TCGA-BLCA	late	catalog	cohort_specific	0	0	0				False		
+TCGA-BLCA	TCGA-BLCA	late	outside_catalog	absolute	1	1	1	1			False		
+TCGA-BLCA	TCGA-BLCA	late	outside_catalog	cohort_specific	1	1	1	1			False		
+TCGA-COAD	TCGA-COAD	early	all	absolute	34	10	3	2.9411765	-0.031627196	0.63293546	True	0.99792768	1
+TCGA-COAD	TCGA-COAD	early	all	cohort_specific	34	10	5	2.9411765	0.1394958	0.10064971	True	0.4701904	0.71810493
+TCGA-COAD	TCGA-COAD	early	catalog	absolute	17	10	6	5.8823529	0.044117647	0.64613328	True	1	1
+TCGA-COAD	TCGA-COAD	early	catalog	cohort_specific	17	10	7	5.8823529	0.45588235	0.26820239	True	0.73780803	0.91506042
+TCGA-COAD	TCGA-COAD	early	outside_catalog	absolute	17	10	6	5.8823529	-0.25735294	0.64613328	True	0.78870416	0.95474714
+TCGA-COAD	TCGA-COAD	early	outside_catalog	cohort_specific	17	10	4	5.8823529	-0.42401961	0.9938297	True	1	1
+TCGA-COAD	TCGA-COAD	late	all	absolute	51	10	4	1.9607843	0.25285068	0.090444439	True	0.99792768	0.71810493
+TCGA-COAD	TCGA-COAD	late	all	cohort_specific	51	10	6	1.9607843	0.55004525	0.0017673908	True	0.025627167	0.051254335
+TCGA-COAD	TCGA-COAD	late	catalog	absolute	25	10	5	4	0.18461538	0.33740073	True	1	0.91506042
+TCGA-COAD	TCGA-COAD	late	catalog	cohort_specific	25	10	8	4	0.65769231	0.0014916972	True	0.02088376	0.04176752
+TCGA-COAD	TCGA-COAD	late	outside_catalog	absolute	26	10	5	3.8461538	0.060512821	0.29287926	True	0.65897833	0.91098196
+TCGA-COAD	TCGA-COAD	late	outside_catalog	cohort_specific	26	10	6	3.8461538	0.45846154	0.085652052	True	1	0.80222944
+TCGA-GBM	TCGA-GBM	late	all	absolute	1	1	1	1			False		
+TCGA-GBM	TCGA-GBM	late	all	cohort_specific	1	1	1	1			False		
+TCGA-GBM	TCGA-GBM	late	catalog	absolute	0	0	0				False		
+TCGA-GBM	TCGA-GBM	late	catalog	cohort_specific	0	0	0				False		
+TCGA-GBM	TCGA-GBM	late	outside_catalog	absolute	1	1	1	1			False		
+TCGA-GBM	TCGA-GBM	late	outside_catalog	cohort_specific	1	1	1	1			False		
+TCGA-LIHC	TCGA-LIHC	early	all	absolute	18	10	8	5.5555556	0.62848297	0.030645825	True	0.88872892	0.35549157
+TCGA-LIHC	TCGA-LIHC	early	all	cohort_specific	18	10	4	5.5555556	-0.40763674	0.97703277	True	1	1
+TCGA-LIHC	TCGA-LIHC	early	catalog	absolute	11	10	9	9.0909091	0.11818182	1	True	1	1
+TCGA-LIHC	TCGA-LIHC	early	catalog	cohort_specific	11	10	9	9.0909091	-0.64545455	1	True	1	1
+TCGA-LIHC	TCGA-LIHC	early	outside_catalog	absolute	7	7	7	7	0.46428571		False		
+TCGA-LIHC	TCGA-LIHC	early	outside_catalog	cohort_specific	7	7	7	7	0		False		
+TCGA-LIHC	TCGA-LIHC	late	all	absolute	15	10	7	6.6666667	-0.057142857	0.56643357	True	0.99792768	1
+TCGA-LIHC	TCGA-LIHC	late	all	cohort_specific	15	10	6	6.6666667	-0.33571429	0.91608392	True	1	1
+TCGA-LIHC	TCGA-LIHC	late	catalog	absolute	13	10	8	7.6923077	-0.32417582	0.58041958	True	1	1
+TCGA-LIHC	TCGA-LIHC	late	catalog	cohort_specific	13	10	7	7.6923077	-0.40659341	1	True	1	1
+TCGA-LIHC	TCGA-LIHC	late	outside_catalog	absolute	2	2	2	2			False		
+TCGA-LIHC	TCGA-LIHC	late	outside_catalog	cohort_specific	2	2	2	2			False		
+TCGA-LUAD	TCGA-LUAD	early	all	absolute	72	10	1	1.3888889	-0.017010877	0.79948426	True	0.99792768	1
+TCGA-LUAD	TCGA-LUAD	early	all	cohort_specific	72	10	0	1.3888889	-0.13017019	1	True	1	1
+TCGA-LUAD	TCGA-LUAD	early	catalog	absolute	26	10	4	3.8461538	0.016752137	0.60947638	True	1	1
+TCGA-LUAD	TCGA-LUAD	early	catalog	cohort_specific	26	10	4	3.8461538	-0.011965812	0.60947638	True	1	1
+TCGA-LUAD	TCGA-LUAD	early	outside_catalog	absolute	46	10	3	2.173913	0.015418298	0.37264104	True	0.71866487	0.92689129
+TCGA-LUAD	TCGA-LUAD	early	outside_catalog	cohort_specific	46	10	1	2.173913	-0.10225416	0.93764352	True	1	0.97870325
+TCGA-LUAD	TCGA-LUAD	late	all	absolute	66	10	3	1.5151515	0.11504259	0.16917	True	0.99792768	0.75564536
+TCGA-LUAD	TCGA-LUAD	late	all	cohort_specific	66	10	0	1.5151515	-0.16679018	1	True	1	1
+TCGA-LUAD	TCGA-LUAD	late	catalog	absolute	27	10	3	3.7037037	-0.013431013	0.83920671	True	1	1
+TCGA-LUAD	TCGA-LUAD	late	catalog	cohort_specific	27	10	2	3.7037037	-0.43101343	0.96887872	True	1	1
+TCGA-LUAD	TCGA-LUAD	late	outside_catalog	absolute	39	10	5	2.5641026	0.14333435	0.05563707	True	0.57938793	0.80222944
+TCGA-LUAD	TCGA-LUAD	late	outside_catalog	cohort_specific	39	10	3	2.5641026	0.015081735	0.50715084	True	1	0.92689129
+TCGA-LUSC	TCGA-LUSC	early	all	absolute	73	10	1	1.369863	0.015195107	0.79430163	True	0.99792768	1
+TCGA-LUSC	TCGA-LUSC	early	all	cohort_specific	73	10	2	1.369863	0.066071718	0.41337873	True	1	1
+TCGA-LUSC	TCGA-LUSC	early	catalog	absolute	28	10	5	3.5714286	-0.0032840722	0.22149643	True	1	0.91506042
+TCGA-LUSC	TCGA-LUSC	early	catalog	cohort_specific	28	10	4	3.5714286	0.033935413	0.51856321	True	0.96798465	1
+TCGA-LUSC	TCGA-LUSC	early	outside_catalog	absolute	45	10	1	2.2222222	0.030962812	0.94245498	True	0.94245498	0.97870325
+TCGA-LUSC	TCGA-LUSC	early	outside_catalog	cohort_specific	45	10	1	2.2222222	0.066141836	0.94245498	True	1	0.97870325
+TCGA-LUSC	TCGA-LUSC	late	all	absolute	73	10	2	1.369863	0.11482036	0.41337873	True	0.99792768	1
+TCGA-LUSC	TCGA-LUSC	late	all	cohort_specific	73	10	1	1.369863	0.19050337	0.79430163	True	1	1
+TCGA-LUSC	TCGA-LUSC	late	catalog	absolute	32	10	3	3.125	0.11217009	0.68981861	True	1	1
+TCGA-LUSC	TCGA-LUSC	late	catalog	cohort_specific	32	10	1	3.125	0.12096774	0.98997638	True	1	1
+TCGA-LUSC	TCGA-LUSC	late	outside_catalog	absolute	41	10	3	2.4390244	0.086331562	0.46396766	True	0.72758323	0.92689129
+TCGA-LUSC	TCGA-LUSC	late	outside_catalog	cohort_specific	41	10	4	2.4390244	0.26822894	0.18250377	True	1	0.80222944
+TCGA-OV	TCGA-OV	early	all	absolute	3	3	3	3	-0.5		False		
+TCGA-OV	TCGA-OV	early	all	cohort_specific	3	3	3	3	0.5		False		
+TCGA-OV	TCGA-OV	early	catalog	absolute	2	2	2	2			False		
+TCGA-OV	TCGA-OV	early	catalog	cohort_specific	2	2	2	2			False		
+TCGA-OV	TCGA-OV	early	outside_catalog	absolute	1	1	1	1			False		
+TCGA-OV	TCGA-OV	early	outside_catalog	cohort_specific	1	1	1	1			False		
+TCGA-OV	TCGA-OV	late	all	absolute	2	2	2	2			False		
+TCGA-OV	TCGA-OV	late	all	cohort_specific	2	2	2	2			False		
+TCGA-OV	TCGA-OV	late	catalog	absolute	2	2	2	2			False		
+TCGA-OV	TCGA-OV	late	catalog	cohort_specific	2	2	2	2			False		
+TCGA-OV	TCGA-OV	late	outside_catalog	absolute	0	0	0				False		
+TCGA-OV	TCGA-OV	late	outside_catalog	cohort_specific	0	0	0				False		
+TCGA-PAAD	TCGA-PAAD	early	all	absolute	4	4	4	4	-0.2		False		
+TCGA-PAAD	TCGA-PAAD	early	all	cohort_specific	4	4	4	4	0		False		
+TCGA-PAAD	TCGA-PAAD	early	catalog	absolute	4	4	4	4	-0.2		False		
+TCGA-PAAD	TCGA-PAAD	early	catalog	cohort_specific	4	4	4	4	0		False		
+TCGA-PAAD	TCGA-PAAD	early	outside_catalog	absolute	0	0	0				False		
+TCGA-PAAD	TCGA-PAAD	early	outside_catalog	cohort_specific	0	0	0				False		
+TCGA-PAAD	TCGA-PAAD	late	all	absolute	33	10	1	3.030303	-0.28241979	0.98763988	True	1	1
+TCGA-PAAD	TCGA-PAAD	late	all	cohort_specific	33	10	2	3.030303	0.015374332	0.89935327	True	1	1
+TCGA-PAAD	TCGA-PAAD	late	catalog	absolute	18	10	4	5.5555556	-0.30237358	0.97703277	True	1	1
+TCGA-PAAD	TCGA-PAAD	late	catalog	cohort_specific	18	10	5	5.5555556	-0.079463364	0.84265734	True	1	1
+TCGA-PAAD	TCGA-PAAD	late	outside_catalog	absolute	15	10	8	6.6666667	-0.20357143	0.16683317	True	0.57938793	0.80222944
+TCGA-PAAD	TCGA-PAAD	late	outside_catalog	cohort_specific	15	10	7	6.6666667	0.11071429	0.56643357	True	1	0.92689129
+TCGA-PRAD	TCGA-PRAD	early	all	absolute	49	10	2	2.0408163	0.05760351	0.66476561	True	0.99792768	1
+TCGA-PRAD	TCGA-PRAD	early	all	cohort_specific	49	10	2	2.0408163	-0.13791168	0.66476561	True	1	1
+TCGA-PRAD	TCGA-PRAD	early	catalog	absolute	14	10	7	7.1428571	-0.16923077	0.79020979	True	1	1
+TCGA-PRAD	TCGA-PRAD	early	catalog	cohort_specific	14	10	7	7.1428571	0.22197802	0.79020979	True	1	1
+TCGA-PRAD	TCGA-PRAD	early	outside_catalog	absolute	35	10	4	2.8571429	0.14917011	0.29156873	True	0.65897833	0.91098196
+TCGA-PRAD	TCGA-PRAD	early	outside_catalog	cohort_specific	35	10	2	2.8571429	-0.26962673	0.87090866	True	1	0.97870325
+TCGA-PRAD	TCGA-PRAD	late	all	absolute	67	10	1	1.4925373	0.10525686	0.82587118	True	0.99792768	1
+TCGA-PRAD	TCGA-PRAD	late	all	cohort_specific	67	10	2	1.4925373	0.051101954	0.46310282	True	1	1
+TCGA-PRAD	TCGA-PRAD	late	catalog	absolute	25	10	4	4	-0.081538462	0.65894468	True	1	1
+TCGA-PRAD	TCGA-PRAD	late	catalog	cohort_specific	25	10	4	4	0.051538462	0.65894468	True	1	1
+TCGA-PRAD	TCGA-PRAD	late	outside_catalog	absolute	42	10	2	2.3809524	0.15169564	0.76553611	True	0.86122813	0.97870325
+TCGA-PRAD	TCGA-PRAD	late	outside_catalog	cohort_specific	42	10	3	2.3809524	0.11523034	0.4438631	True	1	0.92689129
+TCGA-READ	TCGA-READ	early	all	absolute	32	10	3	3.125	-0.10043988	0.68981861	True	0.99792768	1
+TCGA-READ	TCGA-READ	early	all	cohort_specific	32	10	5	3.125	0.27895894	0.1297077	True	0.4701904	0.71810493
+TCGA-READ	TCGA-READ	early	catalog	absolute	17	10	6	5.8823529	0.0024509804	0.64613328	True	1	1
+TCGA-READ	TCGA-READ	early	catalog	cohort_specific	17	10	7	5.8823529	0.33578431	0.26820239	True	0.73780803	0.91506042
+TCGA-READ	TCGA-READ	early	outside_catalog	absolute	15	10	6	6.6666667	-0.43571429	0.91608392	True	0.94245498	0.97870325
+TCGA-READ	TCGA-READ	early	outside_catalog	cohort_specific	15	10	6	6.6666667	0.15	0.91608392	True	1	0.97870325
+TCGA-READ	TCGA-READ	late	all	absolute	50	10	3	2	0.22429772	0.3143916	True	0.99792768	1
+TCGA-READ	TCGA-READ	late	all	cohort_specific	50	10	4	2	0.33963986	0.096598904	True	0.4701904	0.71810493
+TCGA-READ	TCGA-READ	late	catalog	absolute	25	10	5	4	0.24384615	0.33740073	True	1	0.91506042
+TCGA-READ	TCGA-READ	late	catalog	cohort_specific	25	10	7	4	0.64230769	0.018195279	True	0.1698226	0.33964521
+TCGA-READ	TCGA-READ	late	outside_catalog	absolute	25	10	5	4	0.077692308	0.33740073	True	0.70075536	0.91098196
+TCGA-READ	TCGA-READ	late	outside_catalog	cohort_specific	25	10	5	4	-0.086923077	0.33740073	True	1	0.91098196
+TCGA-SKCM	TCGA-SKCM	early	all	absolute	35	10	3	2.8571429	0.18963585	0.605787	True	0.99792768	1
+TCGA-SKCM	TCGA-SKCM	early	all	cohort_specific	35	10	1	2.8571429	-0.048739496	0.9821943	True	1	1
+TCGA-SKCM	TCGA-SKCM	early	catalog	absolute	16	10	7	6.25	0.15588235	0.39160839	True	1	0.99682136
+TCGA-SKCM	TCGA-SKCM	early	catalog	cohort_specific	16	10	8	6.25	0.12058824	0.091908092	True	0.42355633	0.84711267
+TCGA-SKCM	TCGA-SKCM	early	outside_catalog	absolute	19	10	6	5.2631579	0.35789474	0.41407045	True	0.72758323	0.92689129
+TCGA-SKCM	TCGA-SKCM	early	outside_catalog	cohort_specific	19	10	5	5.2631579	-0.022807018	0.75778865	True	1	0.97870325
+TCGA-SKCM	TCGA-SKCM	late	all	absolute	57	10	3	1.754386	0.17746954	0.23684945	True	0.99792768	0.98123343
+TCGA-SKCM	TCGA-SKCM	late	all	cohort_specific	57	10	1	1.754386	0.070326679	0.88009021	True	1	1
+TCGA-SKCM	TCGA-SKCM	late	catalog	absolute	28	10	4	3.5714286	-0.0065681445	0.51856321	True	1	1
+TCGA-SKCM	TCGA-SKCM	late	catalog	cohort_specific	28	10	4	3.5714286	0.05090312	0.51856321	True	0.96798465	1
+TCGA-SKCM	TCGA-SKCM	late	outside_catalog	absolute	29	10	5	3.4482759	0.3773399	0.19312931	True	0.57938793	0.80222944
+TCGA-SKCM	TCGA-SKCM	late	outside_catalog	cohort_specific	29	10	4	3.4482759	0.21527094	0.47758848	True	1	0.92689129
+TCGA-STAD	TCGA-STAD	early	all	absolute	7	7	7	7	0.14285714		False		
+TCGA-STAD	TCGA-STAD	early	all	cohort_specific	7	7	7	7	-0.071428571		False		
+TCGA-STAD	TCGA-STAD	early	catalog	absolute	4	4	4	4	0		False		
+TCGA-STAD	TCGA-STAD	early	catalog	cohort_specific	4	4	4	4	-0.4		False		
+TCGA-STAD	TCGA-STAD	early	outside_catalog	absolute	3	3	3	3	-0.5		False		
+TCGA-STAD	TCGA-STAD	early	outside_catalog	cohort_specific	3	3	3	3	0.5		False		
+TCGA-UCS	TCGA-UCS	late	all	absolute	1	1	1	1			False		
+TCGA-UCS	TCGA-UCS	late	all	cohort_specific	1	1	1	1			False		
+TCGA-UCS	TCGA-UCS	late	catalog	absolute	1	1	1	1			False		
+TCGA-UCS	TCGA-UCS	late	catalog	cohort_specific	1	1	1	1			False		
+TCGA-UCS	TCGA-UCS	late	outside_catalog	absolute	0	0	0				False		
+TCGA-UCS	TCGA-UCS	late	outside_catalog	cohort_specific	0	0	0				False		
+UCEC-EEC	TCGA-UCEC	late	all	absolute	1	1	1	1			False		
+UCEC-EEC	TCGA-UCEC	late	all	cohort_specific	1	1	1	1			False		
+UCEC-EEC	TCGA-UCEC	late	catalog	absolute	1	1	1	1			False		
+UCEC-EEC	TCGA-UCEC	late	catalog	cohort_specific	1	1	1	1			False		
+UCEC-EEC	TCGA-UCEC	late	outside_catalog	absolute	0	0	0				False		
+UCEC-EEC	TCGA-UCEC	late	outside_catalog	cohort_specific	0	0	0				False		
+UCEC-SER	TCGA-UCEC	late	all	absolute	2	2	2	2			False		
+UCEC-SER	TCGA-UCEC	late	all	cohort_specific	2	2	2	2			False		
+UCEC-SER	TCGA-UCEC	late	catalog	absolute	1	1	1	1			False		
+UCEC-SER	TCGA-UCEC	late	catalog	cohort_specific	1	1	1	1			False		
+UCEC-SER	TCGA-UCEC	late	outside_catalog	absolute	1	1	1	1			False		
+UCEC-SER	TCGA-UCEC	late	outside_catalog	cohort_specific	1	1	1	1			False		
