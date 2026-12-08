@@ -54,11 +54,19 @@ def _guarded_open(file, *a, **k):
 
 
 def install() -> None:
-    """Patch open() and the pandas/gzip readers. Idempotent."""
+    """Patch every reader that can reach a file. Idempotent.
+
+    Patching builtins.open alone is NOT sufficient: io.open is a separate
+    binding, pathlib routes through io.open, and numpy/pandas have readers that
+    never touch builtins.open. An audit demonstrated a real PRISM read via
+    pd.read_csv(Path(...).open("rb")), so file *objects* are resolved back to
+    their .name and checked too.
+    """
     if getattr(builtins.open, "_prism_guarded", False):
         return
     _guarded_open._prism_guarded = True
     builtins.open = _guarded_open
+    io.open = _guarded_open  # pathlib and much of the stdlib route through this
 
     _real_gzip_open = gzip.open
 
@@ -68,36 +76,115 @@ def install() -> None:
 
     gzip.open = _g
 
-    try:
-        import pandas as pd
-    except ImportError:
-        return
-    for name in ("read_csv", "read_table", "read_parquet", "read_pickle", "read_feather"):
-        fn = getattr(pd, name, None)
-        if fn is None or getattr(fn, "_prism_guarded", False):
+    # pathlib: patch explicitly rather than trusting io.open interception
+    import pathlib
+
+    for meth in ("open", "read_text", "read_bytes"):
+        orig = getattr(pathlib.Path, meth, None)
+        if orig is None or getattr(orig, "_prism_guarded", False):
             continue
 
-        def wrap(_fn):
-            def inner(filepath_or_buffer, *a, **k):
-                if not isinstance(filepath_or_buffer, (io.IOBase,)):
-                    _check(filepath_or_buffer)
-                return _fn(filepath_or_buffer, *a, **k)
-
+        def wrap_path(_orig):
+            def inner(self, *a, **k):
+                _check(self)
+                return _orig(self, *a, **k)
             inner._prism_guarded = True
             return inner
 
-        setattr(pd, name, wrap(fn))
+        setattr(pathlib.Path, meth, wrap_path(orig))
+
+    try:
+        import pandas as pd
+    except ImportError:
+        pd = None
+    if pd is not None:
+        for name in ("read_csv", "read_table", "read_parquet", "read_pickle",
+                     "read_feather", "read_hdf", "read_json", "read_excel",
+                     "read_fwf", "read_stata", "read_sas"):
+            fn = getattr(pd, name, None)
+            if fn is None or getattr(fn, "_prism_guarded", False):
+                continue
+
+            def wrap(_fn):
+                def inner(filepath_or_buffer, *a, **k):
+                    _check_any(filepath_or_buffer)
+                    return _fn(filepath_or_buffer, *a, **k)
+                inner._prism_guarded = True
+                return inner
+
+            setattr(pd, name, wrap(fn))
+
+    try:
+        import numpy as np
+    except ImportError:
+        return
+    for name in ("load", "loadtxt", "genfromtxt"):
+        fn = getattr(np, name, None)
+        if fn is None or getattr(fn, "_prism_guarded", False):
+            continue
+
+        def wrapn(_fn):
+            def inner(file, *a, **k):
+                _check_any(file)
+                return _fn(file, *a, **k)
+            inner._prism_guarded = True
+            return inner
+
+        setattr(np, name, wrapn(fn))
+
+
+def _check_any(obj) -> None:
+    """Check a path, or a already-open file object via its .name."""
+    name = getattr(obj, "name", None)
+    if isinstance(name, (str, bytes)):
+        _check(name)
+    _check(obj)
 
 
 def selftest() -> None:
-    """Assert the guard actually fires. Run before any data stage."""
+    """Assert the guard fires on every vector an audit found bypassable.
+
+    Probes use a NON-EXISTENT prism path, so a FileNotFoundError (rather than
+    PrismExclusionError) proves the guard never fired and the read reached the
+    filesystem. Each vector below was a demonstrated bypass before the fix.
+    """
+    import pathlib
+
+    import numpy as np
     import pandas as pd
 
-    for probe in ("data/processed/sensitivity/prism_pri.tsv.gz", "/x/DrugCell/out.tsv"):
+    probe = "data/processed/sensitivity/prism_selftest_probe.tsv"
+    real = "data/processed/sensitivity/prism_pri.tsv.gz"
+    P = pathlib.Path(probe)
+
+    vectors = {
+        "builtins.open": lambda: open(probe),
+        "io.open": lambda: io.open(probe),
+        "gzip.open": lambda: gzip.open(probe),
+        "Path.open": lambda: P.open(),
+        "Path.read_text": lambda: P.read_text(),
+        "Path.read_bytes": lambda: P.read_bytes(),
+        "pd.read_csv": lambda: pd.read_csv(probe),
+        "pd.read_json": lambda: pd.read_json(probe),
+        "pd.read_fwf": lambda: pd.read_fwf(probe),
+        "np.load": lambda: np.load(probe),
+        "np.loadtxt": lambda: np.loadtxt(probe),
+        "np.genfromtxt": lambda: np.genfromtxt(probe),
+        "drugcell": lambda: open("/x/DrugCell/out.tsv"),
+        # the audit's decisive bypass: a real PRISM file handed over as an
+        # already-open file object
+        "read_csv(Path(real).open)": lambda: pd.read_csv(pathlib.Path(real).open("rb")),
+    }
+    leaked = []
+    for name, fn in vectors.items():
         try:
-            pd.read_csv(probe)
+            fn()
         except PrismExclusionError:
             continue
-        except Exception as exc:  # pragma: no cover
-            raise AssertionError(f"guard did not fire for {probe}: got {type(exc).__name__}") from exc
-        raise AssertionError(f"guard did not fire for {probe}")
+        except Exception:
+            leaked.append(name)  # reached the filesystem: guard never fired
+            continue
+        leaked.append(name)
+    if leaked:
+        raise AssertionError(
+            "PRISM guard did not fire for: " + ", ".join(leaked))
