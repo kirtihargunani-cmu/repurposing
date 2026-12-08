@@ -1,0 +1,140 @@
+{
+  "fixed_jobs": 24,
+  "adaptive_jobs": 8,
+  "overlap": 8,
+  "overlap_pct_of_adaptive": 100.0,
+  "only_fixed": [
+    "00bf2904db6c46d6",
+    "0122ddfa3cc1b68a",
+    "1a65d5ef2c8c8fa5",
+    "2a43f04f31103e3c",
+    "46f734b7b3262acb",
+    "4b61f0df3b9af43c",
+    "4ef2bc64faa263d5",
+    "5320cec54cb1c0ae",
+    "5f86426a283fd2e3",
+    "8e9434218383d51a",
+    "90fef59f4c911957",
+    "99f1241be16a3eac",
+    "db55037d12429f31",
+    "dde35eb001116276",
+    "e1aa84ee3a882ab0",
+    "ea6f53e49aa88ddb"
+  ],
+  "only_adaptive": [],
+  "usable_affinity": {
+    "fixed": 22,
+    "adaptive": 7
+  },
+  "differentiating_evidence": {
+    "fixed_only_usable": 14,
+    "adaptive_only_usable": 0,
+    "note": "Only evidence unique to one arm can move the paired difference; shared jobs cancel."
+  },
+  "by_round": {
+    "1": {
+      "picks": 6,
+      "also_in_fixed": 6,
+      "unique_to_adaptive": 0,
+      "cohorts": [
+        "BLCA-basal-squamous-like",
+        "BRCA-Basal",
+        "BRCA-Her2",
+        "BRCA-LumB",
+        "COAD-CIN-like",
+        "PCPG-PGL"
+      ]
+    },
+    "2": {
+      "picks": 2,
+      "also_in_fixed": 2,
+      "unique_to_adaptive": 0,
+      "cohorts": [
+        "CESC-SCC",
+        "TCGA-LUAD"
+      ]
+    }
+  },
+  "adaptive_reasons": [
+    {
+      "job": "9f795ade44",
+      "round": 1,
+      "cohort": "BRCA-LumB",
+      "gap": "no structural evidence for an original top-ten drug in BRCA-LumB",
+      "expected_effect": "could change ordering inside the top ten",
+      "also_run_by_fixed": true
+    },
+    {
+      "job": "2009b8df05",
+      "round": 1,
+      "cohort": "BRCA-Basal",
+      "gap": "no structural evidence for an original top-ten drug in BRCA-Basal",
+      "expected_effect": "could change ordering inside the top ten",
+      "also_run_by_fixed": true
+    },
+    {
+      "job": "6c1404b581",
+      "round": 1,
+      "cohort": "BRCA-Her2",
+      "gap": "no structural evidence for an original top-ten drug in BRCA-Her2",
+      "expected_effect": "could change ordering inside the top ten",
+      "also_run_by_fixed": true
+    },
+    {
+      "job": "de03ae967a",
+      "round": 1,
+      "cohort": "BLCA-basal-squamous-like",
+      "gap": "no structural evidence for an original top-ten drug in BLCA-basal-squamous-like",
+      "expected_effect": "could change ordering inside the top ten",
+      "also_run_by_fixed": true
+    },
+    {
+      "job": "0121584074",
+      "round": 1,
+      "cohort": "COAD-CIN-like",
+      "gap": "no structural evidence for an original top-ten drug in COAD-CIN-like",
+      "expected_effect": "could change ordering inside the top ten",
+      "also_run_by_fixed": true
+    },
+    {
+      "job": "006df69632",
+      "round": 1,
+      "cohort": "PCPG-PGL",
+      "gap": "no structural evidence for an original top-ten drug in PCPG-PGL",
+      "expected_effect": "could change ordering inside the top ten",
+      "also_run_by_fixed": true
+    },
+    {
+      "job": "66e68e7473",
+      "round": 2,
+      "cohort": "CESC-SCC",
+      "gap": "no structural evidence for an original top-ten drug in CESC-SCC",
+      "expected_effect": "could change ordering inside the top ten",
+      "also_run_by_fixed": true
+    },
+    {
+      "job": "00e938c292",
+      "round": 2,
+      "cohort": "TCGA-LUAD",
+      "gap": "no structural evidence for an original top-ten drug in TCGA-LUAD",
+      "expected_effect": "could change ordering inside the top ten",
+      "also_run_by_fixed": true
+    },
+    {
+      "job": "4ef2bc64fa",
+      "round": null,
+      "cohort": "TCGA-PRAD",
+      "gap": "no structural evidence for an original top-ten drug in TCGA-PRAD",
+      "expected_effect": "could change ordering inside the top ten",
+      "also_run_by_fixed": true
+    },
+    {
+      "job": "8e94342183",
+      "round": null,
+      "cohort": "CESC-AD",
+      "gap": "no structural evidence for an original top-ten drug in CESC-AD",
+      "expected_effect": "could change ordering inside the top ten",
+      "also_run_by_fixed": true
+    }
+  ]
+}
