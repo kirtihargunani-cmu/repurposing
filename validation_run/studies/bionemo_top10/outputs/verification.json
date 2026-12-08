@@ -1,0 +1,37 @@
+[
+  {
+    "check": "PRISM guard fires at file open",
+    "pass": true,
+    "detail": "selftest passed on 2 probes"
+  },
+  {
+    "check": "acquisition never references an outcome table",
+    "pass": true,
+    "detail": "no outcome identifier in acquisition modules"
+  },
+  {
+    "check": "both arms have run",
+    "pass": false,
+    "detail": "present: []"
+  },
+  {
+    "check": "row preservation (1497 rows, 277 entities)",
+    "pass": true,
+    "detail": "1497 rows, 277 entities"
+  },
+  {
+    "check": "53 nonempty cohort/windows preserved",
+    "pass": true,
+    "detail": "53 windows"
+  },
+  {
+    "check": "locked predictions unchanged since lock",
+    "pass": true,
+    "detail": "fixed:fd818d77b79258e9==fd818d77b79258e9; adaptive:fd818d77b79258e9==fd818d77b79258e9"
+  },
+  {
+    "check": "identical evidence gives identical predictions",
+    "pass": true,
+    "detail": "identical_input_tables=True"
+  }
+]
