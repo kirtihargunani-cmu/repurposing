@@ -88,6 +88,10 @@ def lock() -> None:
 
     Folds hold out a BLOCK (line-set component), not a taxonomic parent.
     """
+    # Enforce the blinding instead of asserting it: for the rest of this
+    # process, opening the GDSC2 outcome table raises.
+    prism_guard.blind("entity_labels_gdsc2", "gdsc2.tsv")
+
     cand = pd.read_csv(OUT / "candidate_table.tsv", sep="\t", low_memory=False)
 
     block_of, block_lines, bdiag = blocks.build_blocks(ROOT)
@@ -160,6 +164,14 @@ def lock() -> None:
         if not np.allclose(sr.score(models[b], sub), probe_fixed[b], equal_nan=True):
             cross_ok = False
 
+    # Top-ten per arm per cohort/window, from model_score alone. Derived with
+    # no reference to GDSC2: these are the predictions being committed to.
+    topten = {}
+    for a, P in preds.items():
+        for (u, w), d in P.groupby(["unit", "window"], sort=True):
+            top = d.nsmallest(MIN_TOPTEN, "new_rank").chemical_entity_id.tolist()
+            topten.setdefault(f"{u}|{w}", {})[a] = top
+
     lockrec = {
         "seed": SEED,
         "stage": "preliminary" if not (OUT / "arm_adaptive/budget.json").exists()
@@ -176,9 +188,29 @@ def lock() -> None:
         "scorer_is_shared": True,
         "scoring_deterministic": bool(deterministic),
         "identical_evidence_identical_scores": bool(cross_ok),
+        # Everything the comparison depends on, hashed in one record.
         "input_hashes": {
             f.name: sha(f) for f in sorted(OUT.glob("*.tsv")) if f.is_file()},
         "code_hashes": {f.name: sha(f) for f in sorted(STUDY.glob("*.py"))},
+        "fold_label_hashes": {
+            f.name: sha(f) for f in sorted(OUT.glob("folds/*.tsv"))},
+        "fold_assignment": {b: sorted(cand.parent[cand.block == b].unique())
+                            for b in bl},
+        "arm_evidence_hashes": {
+            a: sha(OUT / f"arm_{a}/acquired_evidence.tsv")
+            for a in ("fixed", "adaptive")
+            if (OUT / f"arm_{a}/acquired_evidence.tsv").exists()},
+        "arm_decision_log_hashes": {
+            a: sha(STUDY / f"logs/arm_{a}_events.jsonl")
+            for a in ("fixed", "adaptive")
+            if (STUDY / f"logs/arm_{a}_events.jsonl").exists()},
+        "arm_budget": {
+            a: json.loads((OUT / f"arm_{a}/budget.json").read_text())
+            for a in ("fixed", "adaptive")
+            if (OUT / f"arm_{a}/budget.json").exists()},
+        "top_ten": topten,
+        "top_ten_hash": hashlib.sha256(
+            json.dumps(topten, sort_keys=True).encode()).hexdigest()[:16],
     }
     (OUT / "predictions_locked.json").write_text(
         json.dumps(lockrec, indent=2, default=float))

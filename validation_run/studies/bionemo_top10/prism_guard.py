@@ -16,6 +16,7 @@ import io
 import os
 
 # Substrings that may never appear in an opened path during this study.
+BLINDED: list[str] = []
 BLOCKED = ("prism", "drugcell", "deepcdr", "chemcpa")
 
 # Paths that mention a blocked token but are legitimately inert (docs that merely
@@ -49,7 +50,7 @@ def _check(path) -> None:
     if low.endswith((".py", ".md", ".txt", ".pyc", ".so", ".rst", ".toml",
                      ".cfg", ".yaml", ".yml", ".sh", ".log", ".jsonl")):
         return
-    for tok in BLOCKED:
+    for tok in tuple(BLOCKED) + tuple(BLINDED):
         if tok in low:
             raise PrismExclusionError(
                 f"PRISM/response-predictor exclusion: refused to open {p!r} (matched {tok!r})"
@@ -196,3 +197,23 @@ def selftest() -> None:
     if leaked:
         raise AssertionError(
             "PRISM guard did not fire for: " + ", ".join(leaked))
+
+
+def blind(*tokens: str) -> None:
+    """Refuse these paths too, for the rest of the process.
+
+    Used by the lock phase to make GDSC2 blinding enforceable rather than a
+    convention: the phase that fits scorers and writes predictions physically
+    cannot open the outcome table, so "the lock never saw GDSC2" is a property
+    of the run and not a claim about it.
+    """
+    for t in tokens:
+        if t.lower() not in BLINDED:
+            BLINDED.append(t.lower())
+
+
+def unblind(token: str) -> None:
+    """Release one blinded token (the evaluate phase, after the lock)."""
+    t = token.lower()
+    if t in BLINDED:
+        BLINDED.remove(t)
