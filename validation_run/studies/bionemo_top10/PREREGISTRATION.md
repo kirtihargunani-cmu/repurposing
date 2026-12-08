@@ -117,3 +117,130 @@ TCGA-LUSC, TCGA-PRAD, TCGA-READ, TCGA-SKCM). The four COAD windows
 independent observations. With 10 parents the interval is reported as
 **descriptive**, per §4's sparse-interval clause. Leave-one-parent-out
 sensitivity and a Murcko-scaffold sensitivity analysis accompany it.
+
+---
+
+## Amendment 2 — 2026-12-08, after an independent audit
+
+Four reviews of the committed code found defects that changed what the study
+measures. All were fixed before the adaptive arm ran and before GDSC2 was
+opened. This amendment records what changed and why, so the superseded design
+stays legible.
+
+### A. Independence blocks replace taxonomic parents (supersedes Amendment 1)
+
+Amendment 1 set 10 parents from the group/stratum taxonomy. That was wrong,
+and the error was mine: I verified the taxonomy rather than the cell lines,
+even though this document had already collapsed the COAD strata on the grounds
+that their lines overlap. Measured against the Celligner weights:
+
+| pair | shared lines | fraction of smaller |
+|---|---|---|
+| every BRCA subtype pair | 68–69 | **1.00** |
+| TCGA-COAD / TCGA-READ | 83 | **1.00** |
+| TCGA-LUAD / TCGA-LUSC | 208 | **1.00** |
+
+Not correlated cohorts — the same cells under different names. Every merged
+pair is 1.00, so the collapse does not depend on the 0.50 threshold.
+
+Consequences of the superseded design: for 8 of 10 parents the training fold
+retained a sibling built from the same lines, so the fold measured
+interpolation within a shared line set rather than generalisation to a
+held-out cancer (measured leakage r = 0.73 READ→COAD, 0.56 LUSC→LUAD, 0.49
+LumA→Basal, against r = 0.18 for an unrelated control); and the bootstrap
+resampled 10 blocks that are really 5, giving an interval too narrow for a
+rule that keys off its lower bound.
+
+**Now:** blocks are connected components of the line-overlap graph
+(`blocks.py`), with the disjointness assertion §2.3 required and the original
+implementation never made. Evaluable: 10 parents → **5 blocks**. The bootstrap
+resamples blocks. With 5 blocks the interval is reported as a descriptive
+spread, not a calibrated confidence statement.
+
+### B. Fold-specific reference moments
+
+GDSC1 labels were z-scored against a reference that excluded only each unit's
+own parent lines, so a fold's training labels were centred using the held-out
+block's cells. Labels are now rebuilt per fold with the held-out block's lines
+struck from the reference (`build_fold_labels.py`, 14 fold label sets).
+
+### C. One shared scorer, fitted arm-neutrally
+
+The fit sat inside the per-arm loop on that arm's own table, so acquiring
+evidence for a training row moved mu, sd and beta and changed scores for rows
+neither arm touched (audit: 231 of 251 rows changed rank under the real
+budget). Each block's model is now fitted once on the frozen pre-acquisition
+candidate table and applied unchanged to both arms, per §3.
+
+### D. Training weights
+
+Pairs were balanced per cohort-window, giving a cohort with two timepoints
+twice the influence of one with a single timepoint — a fact about LINCS
+coverage, not biology. And obs_sel is defined per (unit, entity) with no
+window term, so a drug measured in both windows contributed the same outcome
+twice: **402 labelled rows but 271 distinct responses, 131 duplicated, 0 of
+which disagree on the label**. Pairs are now built per cohort and each row is
+downweighted by its multiplicity; early and late predictions stay separate.
+
+### E. Enforced blinding, and an honest disclosure
+
+The lock phase now calls `prism_guard.blind()`, so opening the GDSC2 outcome
+table raises for the rest of the process. The PRISM guard itself was
+bypassable — an audit read real PRISM rows through
+`pd.read_csv(Path(...).open("rb"))` — and now covers 14 vectors.
+
+**Disclosure, which no lock can repair:** per-cohort GDSC2 *measurement
+availability* (`n_measured_gdsc2` per cohort/window, and earlier a ranking of
+cohorts by measured count) was displayed to the study author at 14:57 and
+committed at 14:59, 40 minutes before the acquisition policies were authored
+at 15:38. §2.4 permits releasing only aggregate counts. No GDSC2 **response
+value** was ever displayed, no comparative metric was ever computed before the
+lock, and neither arm's code can open an outcome table (asserted across 7
+modules, and the check is verified to catch an injected read). But the author
+knew which windows were evaluable while writing both policies, and that cannot
+be undone. Weak evidence against influence: neither policy references
+measurement counts, and the fixed queue spends budget on CESC-AD, PCPG-PGL and
+TCGA-OV, which are *not* evaluable.
+
+### F. Acquisition failures and the retry rule
+
+Two jobs fail reproducibly on this hardware at 1620 and 2221 residues (peak
+~47 GiB of 49 GiB); these stand as genuine failures for both arms.
+
+Separately, 2-way concurrency on one GPU causes an intermittent failure when
+the concurrent pair is large: the structure stage finds no room, writes
+nothing, and the affinity stage then dies on a missing `pre_affinity_*.npz`,
+surfacing as a misleading `FileNotFoundError`. Observed: 526+393 = 919
+combined residues, both fine; 993+1210 = 2203 combined, the 993 died at 115 s.
+This is a consequence of the concurrency decision, not of any job.
+
+**Rule, applied identically to both arms:** a `FileNotFoundError` of this form
+is environmental and is retried once, solo, with the original attempt released
+from the structural budget and the retry counted; its GPU seconds stay
+charged. Both arms ran under identical conditions (concurrency 2); conditions
+were not changed mid-experiment.
+
+### G. Adaptive tie-break
+
+`choose_next` used an unstable sort with no tie rule. Round 1 holds three
+exact tie groups including the maximum, and the tie resolved toward the fixed
+arm's queue position 2 — leaking the preregistered ordering into the adaptive
+arm and shrinking the contrast. Now a stable sort with a frozen `job_id`
+tie-break, verified order-invariant.
+
+### H. Action space, stated rather than equalised
+
+Both arms run 24 structural jobs — identical ceilings. Fixed draws its 24 from
+its preregistered queue positions 1–24; adaptive chooses 24 from all 41. That
+asymmetry is **not** corrected, because capping adaptive's pool at the same 24
+would force it to run all 24, producing identical evidence and a paired
+difference of exactly zero by construction.
+
+The confound is therefore reported, not removed: the 17 tail jobs adaptive can
+reach serve 277 candidate rows against 200 for the head-24, and the adaptive
+score rewards `n_rows`. A win is attributable to selection skill **only**
+against a random-24-from-41 control, which is not part of this run.
+
+The known-impossible 2221-residue job is left in the pool rather than
+quarantined, since removing it after the fixed arm already spent a slot on it
+would favour the adaptive arm.
