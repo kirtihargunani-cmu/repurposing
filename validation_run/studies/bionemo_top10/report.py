@@ -164,7 +164,60 @@ def main() -> None:
             A(f"| {r.unit} | {r.window} | {r.n_entities} | {r.n_measured} |")
         A("")
 
+    # ---- acquisition divergence: decides how a null result reads -----------
+    adp = OUT / "acquisition_diff.json"
+    if adp.exists():
+        ad = json.loads(adp.read_text())
+        A("## What each arm actually acquired\n")
+        A(f"- Fixed ran **{ad['fixed_jobs']}** structural jobs, adaptive "
+          f"**{ad['adaptive_jobs']}**; **{ad['overlap']}** were the same job "
+          f"({ad['overlap_pct_of_adaptive']}% of the adaptive arm's picks).")
+        d = ad["differentiating_evidence"]
+        A(f"- Evidence unique to one arm, which is the only evidence that can "
+          f"move the paired difference: **fixed {d['fixed_only_usable']}**, "
+          f"**adaptive {d['adaptive_only_usable']}**. Shared jobs cancel "
+          f"exactly.")
+        if d["adaptive_only_usable"] == 0 and d["fixed_only_usable"] == 0:
+            A("")
+            A("> **The arms acquired identical evidence.** The paired "
+              "difference is therefore zero by construction, and this run "
+              "cannot distinguish a good adaptive policy from a bad one. Read "
+              "the result as *uninformative*, not as evidence that BioNeMo "
+              "failed to improve recovery.")
+        A("")
+        if ad.get("by_round"):
+            A("| Round | Picks | Also chosen by fixed | Unique to adaptive |")
+            A("|---|---|---|---|")
+            for r, v in sorted(ad["by_round"].items()):
+                A(f"| {r} | {v['picks']} | {v['also_in_fixed']} | "
+                  f"{v['unique_to_adaptive']} |")
+            A("")
+
     A("## Attribution and limits\n")
+    A("- **Blinding disclosure.** Per-cohort GDSC2 *measurement availability* "
+      "(`n_measured_gdsc2` per cohort/window, and earlier a ranking of cohorts "
+      "by measured count) was displayed to the study author at 14:57 and "
+      "committed at 14:59 - 40 minutes before the acquisition policies were "
+      "written at 15:38. Spec 2.4 permits releasing only aggregate counts. No "
+      "GDSC2 response **value** was ever displayed, no comparative metric was "
+      "computed before the lock, and neither arm's code can open an outcome "
+      "table. But the author knew which windows were evaluable while writing "
+      "both policies, and no later lock can undo that.")
+    A("- **Independence blocks, not taxonomic parents.** Folds and the "
+      "bootstrap use cell-line-identity blocks. The four BRCA subtypes share "
+      "all ~69 lines, LUAD and LUSC all 208, COAD and READ all 83, so the "
+      "original 10 'parents' were 5 line sets. With 5 blocks the interval is a "
+      "descriptive spread, not a calibrated confidence statement.")
+    A("- **Unequal action spaces.** Both arms run 24 jobs, but fixed draws "
+      "from its preregistered 24 while adaptive chooses from all 41, and the "
+      "17 tail jobs serve 277 candidate rows against 200 for the head-24. A "
+      "win is attributable to selection skill only against a "
+      "random-24-from-41 control, which this run does not include.")
+    A("- **Concurrency cost two jobs.** Running two predictions on one GPU "
+      "intermittently starves the structure stage, which writes nothing and "
+      "leaves the affinity stage to die on a missing file (observed: 919 "
+      "combined residues fine, 2203 combined fatal). Treated as environmental "
+      "and retried once solo, identically for both arms.")
     A("- No `NGC_API_KEY` exists on this host, and the pinned skill needs one "
       "for **both** NIM transports (hosted bearer token; local Docker for "
       "`nvcr.io` login and weight download). The adaptive arm therefore ran the "
