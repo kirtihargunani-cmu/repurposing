@@ -93,6 +93,17 @@ TARGETS = [
     # --- lab-only: bulk artifacts ---
     ("lab_only", RUN / "outputs" / "deeppk_predictions_long.tsv", False),
     ("lab_only", RUN / "outputs" / "minimol" / "molecules_tdc.tsv", False),
+    # The MiniMol arm's own inputs. These were previously unchecksummed, which left the only
+    # fully-provenanced arm the least verifiable one: minimol_features.npz is what s19 and s31
+    # read, and measured_values_from_tdc.tsv is the ground truth every metric is scored against.
+    ("lab_only", RUN / "outputs" / "minimol" / "minimol_features.npz", False),
+    ("lab_only", RUN / "outputs" / "minimol" / "measured_values_from_tdc.tsv", False),
+    ("lab_only", RUN / "outputs" / "minimol" / "molecules_compounds.tsv", False),
+    ("audit", RUN / "outputs" / "minimol" / "s9_features.json", False),
+    # Boltz clean-subset run record (s5 --clean-only / s6).
+    ("audit", RUN / "outputs" / "boltz_runs_clean.jsonl", False),
+    ("audit", RUN / "outputs" / "s5_inputs_all.json", False),
+    ("audit", RUN / "outputs" / "s5_inputs_clean.json", False),
     ("lab_only", SCRATCH / "admetai" / "tdc_test_admetai.csv", False),
 ]
 

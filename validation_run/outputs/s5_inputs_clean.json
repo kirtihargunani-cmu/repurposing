@@ -1,0 +1,335 @@
+{
+  "n": 47,
+  "dir": "inputs/boltz/clean",
+  "jobs": [
+    {
+      "job_id": "83bb802af60b99ec",
+      "file": "inputs/boltz/clean/83bb802af60b99ec.yaml",
+      "chains": "NR3C1",
+      "cmap_name": "betamethasone",
+      "total_residues": 777
+    },
+    {
+      "job_id": "0e55597ab7306207",
+      "file": "inputs/boltz/clean/0e55597ab7306207.yaml",
+      "chains": "MMP13",
+      "cmap_name": "doxycycline",
+      "total_residues": 471
+    },
+    {
+      "job_id": "7b7c89b9c3f8ffc9",
+      "file": "inputs/boltz/clean/7b7c89b9c3f8ffc9.yaml",
+      "chains": "NR3C1",
+      "cmap_name": "fluocinolone-acetonide",
+      "total_residues": 777
+    },
+    {
+      "job_id": "aaf7c2f67f2bd8bb",
+      "file": "inputs/boltz/clean/aaf7c2f67f2bd8bb.yaml",
+      "chains": "NR3C1",
+      "cmap_name": "medrysone",
+      "total_residues": 777
+    },
+    {
+      "job_id": "50695460c3fafe65",
+      "file": "inputs/boltz/clean/50695460c3fafe65.yaml",
+      "chains": "SLC6A4",
+      "cmap_name": "citalopram",
+      "total_residues": 630
+    },
+    {
+      "job_id": "a5b7b5a2f9eb5164",
+      "file": "inputs/boltz/clean/a5b7b5a2f9eb5164.yaml",
+      "chains": "PPARG",
+      "cmap_name": "pioglitazone",
+      "total_residues": 505
+    },
+    {
+      "job_id": "5c134c340dc33616",
+      "file": "inputs/boltz/clean/5c134c340dc33616.yaml",
+      "chains": "NR3C1",
+      "cmap_name": "methylprednisolone",
+      "total_residues": 777
+    },
+    {
+      "job_id": "5a891a0ce428d410",
+      "file": "inputs/boltz/clean/5a891a0ce428d410.yaml",
+      "chains": "NR3C1",
+      "cmap_name": "prednisone",
+      "total_residues": 777
+    },
+    {
+      "job_id": "d572e53bfbf690ed",
+      "file": "inputs/boltz/clean/d572e53bfbf690ed.yaml",
+      "chains": "NR3C1",
+      "cmap_name": "hydrocortisone-acetate",
+      "total_residues": 777
+    },
+    {
+      "job_id": "78164b65402bd32b",
+      "file": "inputs/boltz/clean/78164b65402bd32b.yaml",
+      "chains": "OPRD1",
+      "cmap_name": "naltrexone",
+      "total_residues": 372
+    },
+    {
+      "job_id": "c11eb201e5a52cdc",
+      "file": "inputs/boltz/clean/c11eb201e5a52cdc.yaml",
+      "chains": "OPRK1",
+      "cmap_name": "naltrexone",
+      "total_residues": 380
+    },
+    {
+      "job_id": "2fd2428e82900bf5",
+      "file": "inputs/boltz/clean/2fd2428e82900bf5.yaml",
+      "chains": "OPRM1",
+      "cmap_name": "naltrexone",
+      "total_residues": 400
+    },
+    {
+      "job_id": "f4f49749b84e4142",
+      "file": "inputs/boltz/clean/f4f49749b84e4142.yaml",
+      "chains": "DDC",
+      "cmap_name": "carbidopa",
+      "total_residues": 480
+    },
+    {
+      "job_id": "a3be42d274e51241",
+      "file": "inputs/boltz/clean/a3be42d274e51241.yaml",
+      "chains": "ATP1A1+ATP1B1",
+      "cmap_name": "digoxin",
+      "total_residues": 1326
+    },
+    {
+      "job_id": "688dffd007e89430",
+      "file": "inputs/boltz/clean/688dffd007e89430.yaml",
+      "chains": "ATP1A2+ATP1B1",
+      "cmap_name": "digoxin",
+      "total_residues": 1323
+    },
+    {
+      "job_id": "40df5a18f75e34a4",
+      "file": "inputs/boltz/clean/40df5a18f75e34a4.yaml",
+      "chains": "ATP1A3+ATP1B1",
+      "cmap_name": "digoxin",
+      "total_residues": 1316
+    },
+    {
+      "job_id": "51b9b569f9cb9d33",
+      "file": "inputs/boltz/clean/51b9b569f9cb9d33.yaml",
+      "chains": "ATP1A1+ATP1B1",
+      "cmap_name": "digitoxin",
+      "total_residues": 1326
+    },
+    {
+      "job_id": "967ccbd0c3496375",
+      "file": "inputs/boltz/clean/967ccbd0c3496375.yaml",
+      "chains": "ATP1A2+ATP1B1",
+      "cmap_name": "digitoxin",
+      "total_residues": 1323
+    },
+    {
+      "job_id": "fb92d720d836bedb",
+      "file": "inputs/boltz/clean/fb92d720d836bedb.yaml",
+      "chains": "ATP1A3+ATP1B1",
+      "cmap_name": "digitoxin",
+      "total_residues": 1316
+    },
+    {
+      "job_id": "34f90215647c9c49",
+      "file": "inputs/boltz/clean/34f90215647c9c49.yaml",
+      "chains": "ATP1A1+ATP1B1",
+      "cmap_name": "digoxin",
+      "total_residues": 1326
+    },
+    {
+      "job_id": "fb6ff6cdd51c6d72",
+      "file": "inputs/boltz/clean/fb6ff6cdd51c6d72.yaml",
+      "chains": "ATP1A2+ATP1B1",
+      "cmap_name": "digoxin",
+      "total_residues": 1323
+    },
+    {
+      "job_id": "5be0bae772c5c50a",
+      "file": "inputs/boltz/clean/5be0bae772c5c50a.yaml",
+      "chains": "ATP1A3+ATP1B1",
+      "cmap_name": "digoxin",
+      "total_residues": 1316
+    },
+    {
+      "job_id": "7c68a2059d66a98e",
+      "file": "inputs/boltz/clean/7c68a2059d66a98e.yaml",
+      "chains": "PPARG",
+      "cmap_name": "rosiglitazone",
+      "total_residues": 505
+    },
+    {
+      "job_id": "067aa63b9890c12a",
+      "file": "inputs/boltz/clean/067aa63b9890c12a.yaml",
+      "chains": "VDR",
+      "cmap_name": "calcitriol",
+      "total_residues": 427
+    },
+    {
+      "job_id": "a48a92cf659a75db",
+      "file": "inputs/boltz/clean/a48a92cf659a75db.yaml",
+      "chains": "SRD5A1",
+      "cmap_name": "dutasteride",
+      "total_residues": 259
+    },
+    {
+      "job_id": "221ef720e0c36723",
+      "file": "inputs/boltz/clean/221ef720e0c36723.yaml",
+      "chains": "SRD5A2",
+      "cmap_name": "dutasteride",
+      "total_residues": 254
+    },
+    {
+      "job_id": "d5ef52505782ba6f",
+      "file": "inputs/boltz/clean/d5ef52505782ba6f.yaml",
+      "chains": "SRD5A3",
+      "cmap_name": "dutasteride",
+      "total_residues": 318
+    },
+    {
+      "job_id": "6b41ee8b4f546a4d",
+      "file": "inputs/boltz/clean/6b41ee8b4f546a4d.yaml",
+      "chains": "NR3C1",
+      "cmap_name": "rimexolone",
+      "total_residues": 777
+    },
+    {
+      "job_id": "cb001cd152ff99ce",
+      "file": "inputs/boltz/clean/cb001cd152ff99ce.yaml",
+      "chains": "ALDH2",
+      "cmap_name": "disulfiram",
+      "total_residues": 517
+    },
+    {
+      "job_id": "a0c80efcda2b409b",
+      "file": "inputs/boltz/clean/a0c80efcda2b409b.yaml",
+      "chains": "NR3C1",
+      "cmap_name": "ciclesonide",
+      "total_residues": 777
+    },
+    {
+      "job_id": "659807780d20ebce",
+      "file": "inputs/boltz/clean/659807780d20ebce.yaml",
+      "chains": "JAK1",
+      "cmap_name": "tofacitinib",
+      "total_residues": 1154
+    },
+    {
+      "job_id": "855f8df200229767",
+      "file": "inputs/boltz/clean/855f8df200229767.yaml",
+      "chains": "JAK2",
+      "cmap_name": "tofacitinib",
+      "total_residues": 1132
+    },
+    {
+      "job_id": "afb5e56e48aa421f",
+      "file": "inputs/boltz/clean/afb5e56e48aa421f.yaml",
+      "chains": "JAK3",
+      "cmap_name": "tofacitinib",
+      "total_residues": 1124
+    },
+    {
+      "job_id": "d5f873be6946434f",
+      "file": "inputs/boltz/clean/d5f873be6946434f.yaml",
+      "chains": "TYK2",
+      "cmap_name": "tofacitinib",
+      "total_residues": 1187
+    },
+    {
+      "job_id": "5440b7fe153356b6",
+      "file": "inputs/boltz/clean/5440b7fe153356b6.yaml",
+      "chains": "MAP2K1",
+      "cmap_name": "PD-0325901",
+      "total_residues": 393
+    },
+    {
+      "job_id": "41ee172696f0db19",
+      "file": "inputs/boltz/clean/41ee172696f0db19.yaml",
+      "chains": "JAK1",
+      "cmap_name": "ruxolitinib",
+      "total_residues": 1154
+    },
+    {
+      "job_id": "39a359d3eb4c2e38",
+      "file": "inputs/boltz/clean/39a359d3eb4c2e38.yaml",
+      "chains": "NR3C1",
+      "cmap_name": "fluocinonide",
+      "total_residues": 777
+    },
+    {
+      "job_id": "d8f71ff5f238b031",
+      "file": "inputs/boltz/clean/d8f71ff5f238b031.yaml",
+      "chains": "NR3C1",
+      "cmap_name": "mometasone",
+      "total_residues": 777
+    },
+    {
+      "job_id": "ae3c7140c3c6367e",
+      "file": "inputs/boltz/clean/ae3c7140c3c6367e.yaml",
+      "chains": "XDH",
+      "cmap_name": "allopurinol",
+      "total_residues": 1333
+    },
+    {
+      "job_id": "46453483272cb74f",
+      "file": "inputs/boltz/clean/46453483272cb74f.yaml",
+      "chains": "PARP1",
+      "cmap_name": "rucaparib",
+      "total_residues": 1014
+    },
+    {
+      "job_id": "1c01c46aa01c26ac",
+      "file": "inputs/boltz/clean/1c01c46aa01c26ac.yaml",
+      "chains": "PARP2",
+      "cmap_name": "rucaparib",
+      "total_residues": 583
+    },
+    {
+      "job_id": "220c81960b533fb6",
+      "file": "inputs/boltz/clean/220c81960b533fb6.yaml",
+      "chains": "PARP3",
+      "cmap_name": "rucaparib",
+      "total_residues": 533
+    },
+    {
+      "job_id": "e25ae7afed738e83",
+      "file": "inputs/boltz/clean/e25ae7afed738e83.yaml",
+      "chains": "IMPDH1",
+      "cmap_name": "mycophenolate-mofetil",
+      "total_residues": 514
+    },
+    {
+      "job_id": "81b215869466df0b",
+      "file": "inputs/boltz/clean/81b215869466df0b.yaml",
+      "chains": "IMPDH2",
+      "cmap_name": "mycophenolate-mofetil",
+      "total_residues": 514
+    },
+    {
+      "job_id": "609a936cf7dcb9e4",
+      "file": "inputs/boltz/clean/609a936cf7dcb9e4.yaml",
+      "chains": "AKT1",
+      "cmap_name": "AZD-5363",
+      "total_residues": 480
+    },
+    {
+      "job_id": "93c8a9762bbe4704",
+      "file": "inputs/boltz/clean/93c8a9762bbe4704.yaml",
+      "chains": "AKT2",
+      "cmap_name": "AZD-5363",
+      "total_residues": 481
+    },
+    {
+      "job_id": "c42e946028f761a2",
+      "file": "inputs/boltz/clean/c42e946028f761a2.yaml",
+      "chains": "AKT3",
+      "cmap_name": "AZD-5363",
+      "total_residues": 479
+    }
+  ]
+}

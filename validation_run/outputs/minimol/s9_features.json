@@ -1,0 +1,9 @@
+{
+  "step": "s9_minimol_features",
+  "run_at": "2026-12-07T04:21:40.989489+00:00",
+  "what": "both",
+  "n_unique_molecules": 46312,
+  "feature_dim": 512,
+  "model": "minimol 1.3.5 (GINE, 512-dim)",
+  "note": "MiniMol ships no prediction heads; these are embeddings only. Heads are trained in s10 on the official TDC benchmark splits so that calibration, intervals and train-set membership can be reported."
+}

@@ -103,7 +103,15 @@ def main():
         if p.returncode != 0:
             tail = (p.stderr or p.stdout or "").strip().splitlines()[-25:]
             rec["error_tail"] = "\n".join(tail)
-            rec["oom"] = any("out of memory" in l.lower() or "OutOfMemoryError" in l for l in tail)
+            explicit = any("out of memory" in l.lower() or "OutOfMemoryError" in l for l in tail)
+            # A memory failure often surfaces downstream: the structure stage dies and the
+            # affinity stage then reports a missing pre_affinity .npz. Peak VRAM within 1.5 GB
+            # of the card is the real tell, so record it rather than trusting the last line.
+            cap = mem.get("peak_vram_mib") or 0
+            near_cap = cap >= 47500
+            rec["oom"] = bool(explicit or near_cap)
+            rec["oom_evidence"] = ("explicit" if explicit else
+                                   ("peak_vram_near_capacity" if near_cap else "none"))
         with open(log, "a") as f:
             f.write(json.dumps(rec) + "\n")
         print(f"{jid} {rec['status']} {rec['seconds']}s vram={rec['peak_vram_mib']}MiB")

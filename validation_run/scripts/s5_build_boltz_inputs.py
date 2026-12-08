@@ -44,6 +44,9 @@ def yaml_for(job, seqs):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pilot", action="store_true")
+    ap.add_argument("--clean-only", action="store_true",
+                    help="only jobs whose drug carries no liability flag in any top-five row")
+    ap.add_argument("--name", default=None, help="output subdirectory name")
     a = ap.parse_args()
 
     jobs = pd.read_csv(OUT / "binding_jobs.tsv", sep="\t").fillna("")
@@ -53,7 +56,19 @@ def main():
     ready = jobs[jobs.status == "ready"].copy()
     if a.pilot:
         ready = ready[ready.chains.isin(PILOT_CHAINS)].drop_duplicates("chains")
-    sub = INP / ("pilot" if a.pilot else "all")
+    if a.clean_only:
+        # "Clean" = the drug trips none of the four liability flags in ANY of its top-five rows.
+        # This is a RUN-ORDER convenience, not a scope change: the flagged jobs stay in
+        # binding_jobs.tsv and are still to be run. The flags are uncalibrated model scores and
+        # are not a reason to delete a registered job.
+        rows = pd.read_csv(OUT / "ranked_rows_with_admet.tsv", sep="\t")
+        rows["gr"] = pd.to_numeric(rows.gene_rank, errors="coerce")
+        t = rows[rows.gr <= 5].copy()
+        FL = {"DILI": 0.9, "AMES": 0.8, "ClinTox": 0.7, "hERG": 0.9}
+        t["liab"] = sum((t["admet_" + e] > v).astype(int) for e, v in FL.items())
+        worst = t.groupby("pert_id").liab.max()
+        ready = ready[ready.pert_id.map(worst).fillna(0) == 0]
+    sub = INP / (a.name or ("pilot" if a.pilot else "all"))
     sub.mkdir(parents=True, exist_ok=True)
     for f in sub.glob("*.yaml"):
         f.unlink()
@@ -69,7 +84,7 @@ def main():
                         "chains": j.chains, "cmap_name": j.cmap_name,
                         "total_residues": int(j.total_residues)})
 
-    (OUT / ("s5_inputs_pilot.json" if a.pilot else "s5_inputs_all.json")).write_text(
+    (OUT / f"s5_inputs_{sub.name}.json").write_text(
         json.dumps({"n": len(written), "dir": str(sub.relative_to(RUN)), "jobs": written}, indent=2))
     print(f"wrote {len(written)} yaml files to {sub}")
     for w in sorted(written, key=lambda x: x["total_residues"]):

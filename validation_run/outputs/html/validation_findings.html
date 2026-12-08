@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repurposing validation findings</title>
+<meta name="claude:search" content="A findings report on validating the external prediction models and the drug-repurposing ranking in a cancer drug-repurposing pipeline. Covers measured training-data contamination in an ADMET predictor, safety-gate sensitivity, permutation tests of the ranking, and how far the affinity and structure reference sets can grow. Reads like a lab validation memo or an internal scientific audit, with a before-and-after accuracy chart and numbered findings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column of prose at ~68ch, with tiles, the chart and tables
+   breaking out to a wider measure. Ink-on-paper neutrals biased cool, one teal accent,
+   semantic colours reserved for verdicts. */
+:root{
+  --bg:#f7f8f9; --panel:#ffffff; --ink:#15191e; --muted:#5b6670; --line:#dde2e7;
+  --accent:#0f6f74; --accent-soft:#e3f1f1;
+  --crit:#a3291f; --crit-soft:#fbe9e7; --warn:#8a5a06; --warn-soft:#fdf1dc;
+  --ok:#1f6b45; --ok-soft:#e4f2ea;
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101417; --panel:#171c21; --ink:#e7ecef; --muted:#97a3ad; --line:#2a3238;
+    --accent:#4fb3b6; --accent-soft:#17312f;
+    --crit:#e8776a; --crit-soft:#331c19; --warn:#d6a243; --warn-soft:#2e2515;
+    --ok:#5fbb8b; --ok-soft:#162a20;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101417; --panel:#171c21; --ink:#e7ecef; --muted:#97a3ad; --line:#2a3238;
+  --accent:#4fb3b6; --accent-soft:#17312f;
+  --crit:#e8776a; --crit-soft:#331c19; --warn:#d6a243; --warn-soft:#2e2515;
+  --ok:#5fbb8b; --ok-soft:#162a20;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:40px 20px 72px}
+.col{max-width:68ch}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,4.6vw,3rem);line-height:1.08;letter-spacing:-.015em}
+h2{font-size:clamp(1.35rem,2.6vw,1.75rem);line-height:1.2;margin-bottom:10px}
+h3{font-size:1.06rem;font-family:var(--body);font-weight:600;margin-bottom:6px}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+.mono{font-family:var(--mono);font-size:.92em}
+.num{font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:14px}
+.standfirst{font-family:var(--display);font-size:clamp(1.05rem,2vw,1.28rem);line-height:1.5;
+  color:var(--muted);margin-top:16px;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:.82rem;color:var(--muted);
+  font-family:var(--mono)}
+section{margin:44px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:26px 0 0}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:16px 16px 14px;
+  border-top:3px solid var(--accent)}
+.tile.crit{border-top-color:var(--crit)} .tile.warn{border-top-color:var(--warn)}
+.tile.ok{border-top-color:var(--ok)}
+.tile .k{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);
+  line-height:1.35;min-height:2.7em}
+.tile .v{font-family:var(--display);font-size:2.1rem;line-height:1;margin:10px 0 7px;
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tile.crit .v{color:var(--crit)} .tile.warn .v{color:var(--warn)} .tile.ok .v{color:var(--ok)}
+.tile .s{font-size:.8rem;color:var(--muted);line-height:1.45}
+.find{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--line);
+  border-radius:3px;padding:18px 20px;margin:18px 0}
+.find.crit{border-left-color:var(--crit)} .find.ok{border-left-color:var(--ok)}
+.find.warn{border-left-color:var(--warn)}
+.find>:last-child{margin-bottom:0}
+.flag{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.09em;
+  text-transform:uppercase;padding:3px 8px;border-radius:2px;margin-bottom:10px;
+  background:var(--accent-soft);color:var(--accent)}
+.flag.crit{background:var(--crit-soft);color:var(--crit)}
+.flag.ok{background:var(--ok-soft);color:var(--ok)}
+.flag.warn{background:var(--warn-soft);color:var(--warn)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:20px 18px 14px;
+  margin:22px 0}
+.axis{position:relative;height:18px;margin:0 0 4px}
+.axis .tick{position:absolute;transform:translateX(-50%);font-family:var(--mono);font-size:.7rem;
+  color:var(--muted)}
+.axis .tick i{display:block;width:1px;height:6px;background:var(--line);margin:0 auto 2px}
+.dbrow{display:grid;grid-template-columns:150px 1fr 46px 118px;gap:12px;align-items:center;
+  padding:5px 0;border-top:1px solid var(--line)}
+.dbrow:first-of-type{border-top:0}
+.dbname{font-size:.82rem;line-height:1.25}
+.dbname .dbn{display:block;font-family:var(--mono);font-size:.67rem;color:var(--muted)}
+.dbtrack{position:relative;height:22px}
+.dbtrack::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.dbbar{position:absolute;top:50%;height:3px;transform:translateY(-50%);border-radius:2px;
+  background:var(--muted);opacity:.5}
+.dbbar.down{background:var(--crit);opacity:.75} .dbbar.up{background:var(--ok);opacity:.7}
+.dbdot{position:absolute;top:50%;width:10px;height:10px;margin-left:-5px;transform:translateY(-50%);
+  border-radius:50%;background:var(--panel);border:2px solid var(--muted)}
+.dbdot.clean{background:var(--muted);border-color:var(--muted)}
+.dbdot.clean.down{background:var(--crit);border-color:var(--crit)}
+.dbdot.clean.up{background:var(--ok);border-color:var(--ok)}
+.dbov{text-align:right}
+.ov{font-family:var(--mono);font-size:.72rem;padding:2px 5px;border-radius:2px;
+  background:var(--accent-soft);color:var(--accent)}
+.ov.hot{background:var(--crit-soft);color:var(--crit)}
+.dbval{font-family:var(--mono);font-size:.76rem;text-align:right;color:var(--muted);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.dbval.down{color:var(--crit)} .dbval.up{color:var(--ok)}
+.dbval .arr{opacity:.55;padding:0 4px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.76rem;color:var(--muted);
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:50%;border:2px solid var(--muted);background:var(--panel)}
+.sw.f{background:var(--crit);border-color:var(--crit)}
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:460px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;
+  padding-right:0;white-space:nowrap}
+.note{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;
+  margin-top:22px}
+ul{margin:0 0 14px;padding-left:20px} li{margin-bottom:7px}
+footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-size:.8rem;
+  color:var(--muted)}
+b,strong{font-weight:600}
+@media (max-width:620px){
+  .dbrow{grid-template-columns:1fr 44px 104px;gap:8px}
+  .dbname{grid-column:1/-1}
+  .dbtrack{grid-column:1/2}
+  .wrap{padding:28px 16px 56px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Validation run &middot; December 2026</div>
+  <h1>What the validation found</h1>
+  <p class="standfirst">We lean on three outside prediction tools and on our own drug&ndash;disease
+  ranking. None had been checked against measured data. This is what the check returned &mdash;
+  including one result that retracts a conclusion we had been carrying for months.</p>
+  <div class="meta">
+    <span>3 model arms &middot; 22 measured endpoints</span>
+    <span>46,312 molecules</span>
+    <span>1,497 ranked drug&ndash;disease pairs</span>
+  </div>
+</header>
+
+<div class="tiles">
+  <div class="tile crit">
+    <div class="k">Deep-PK test molecules it had already trained on</div>
+    <div class="v num">80.9%</div>
+    <div class="s">Median across 19 endpoints. Its wins were largely a memory test.</div>
+  </div>
+  <div class="tile ok">
+    <div class="k">Disease units where the ranking beats random drug pairing</div>
+    <div class="v num">25<span style="font-size:1.2rem;color:var(--muted)">/29</span></div>
+    <div class="s">The ranking matches specific drugs to specific cancers.</div>
+  </div>
+  <div class="tile warn">
+    <div class="k">Real liver-injury cases our safety gate catches</div>
+    <div class="v num">37.5%</div>
+    <div class="s">The gate is tuned to avoid false alarms, not to catch harm.</div>
+  </div>
+  <div class="tile">
+    <div class="k">Targets ready to expand the reference sets</div>
+    <div class="v num">81<span style="font-size:1.2rem;color:var(--muted)">/106</span></div>
+    <div class="s">Against 5 affinity groups and 4 structures used today.</div>
+  </div>
+</div>
+
+<section class="col">
+  <h2>1. A tool we trusted was scoring itself on its own homework</h2>
+  <p>Deep-PK looked like the strongest of the three predictors on nearly every endpoint. It
+  publishes the molecule lists it was trained on, so we downloaded them and compared.</p>
+  <p><b>A median 80.9% of each benchmark test set was already in Deep-PK's training data</b> &mdash;
+  89.3% for Ames mutagenicity, and 4,867 of the 7,274 molecules we scored it on. Fourteen of
+  nineteen endpoints sat above 50% overlap, and not one was free of it.</p>
+  <p>So we re-scored it using only molecules it had genuinely never seen.</p>
+</section>
+
+<div class="chart">
+  <div class="axis">
+<span class="tick" style="left:11.11%"><i></i><b>0.60</b></span><span class="tick" style="left:33.33%"><i></i><b>0.70</b></span><span class="tick" style="left:55.56%"><i></i><b>0.80</b></span><span class="tick" style="left:77.78%"><i></i><b>0.90</b></span><span class="tick" style="left:100.00%"><i></i><b>1.00</b></span>
+  </div>
+      <div class="dbrow">
+        <div class="dbname">CYP2C9 substrate<span class="dbn">n=29</span></div>
+        <div class="dbtrack" role="img" aria-label="CYP2C9 substrate: AUROC 0.914 on the full test set, 0.610 on molecules Deep-PK did not train on">
+          <span class="dbbar down" style="left:13.42%;width:67.53%"></span>
+          <span class="dbdot full" style="left:80.96%"></span>
+          <span class="dbdot clean down" style="left:13.42%"></span>
+        </div>
+        <div class="dbov"><span class="ov hot">78%</span></div>
+        <div class="dbval down">0.914<span class="arr">→</span>0.610</div>
+      </div>
+      <div class="dbrow">
+        <div class="dbname">CYP3A4 substrate<span class="dbn">n=25</span></div>
+        <div class="dbtrack" role="img" aria-label="CYP3A4 substrate: AUROC 0.933 on the full test set, 0.810 on molecules Deep-PK did not train on">
+          <span class="dbbar down" style="left:57.78%;width:27.38%"></span>
+          <span class="dbdot full" style="left:85.16%"></span>
+          <span class="dbdot clean down" style="left:57.78%"></span>
+        </div>
+        <div class="dbov"><span class="ov hot">82%</span></div>
+        <div class="dbval down">0.933<span class="arr">→</span>0.810</div>
+      </div>
+      <div class="dbrow">
+        <div class="dbname">Ames mutagenicity<span class="dbn">n=154</span></div>
+        <div class="dbtrack" role="img" aria-label="Ames mutagenicity: AUROC 0.978 on the full test set, 0.909 on molecules Deep-PK did not train on">
+          <span class="dbbar down" style="left:79.71%;width:15.33%"></span>
+          <span class="dbdot full" style="left:95.04%"></span>
+          <span class="dbdot clean down" style="left:79.71%"></span>
+        </div>
+        <div class="dbov"><span class="ov hot">89%</span></div>
+        <div class="dbval down">0.978<span class="arr">→</span>0.909</div>
+      </div>
+      <div class="dbrow">
+        <div class="dbname">Liver injury (DILI)<span class="dbn">n=15</span></div>
+        <div class="dbtrack" role="img" aria-label="Liver injury (DILI): AUROC 0.832 on the full test set, 0.778 on molecules Deep-PK did not train on">
+          <span class="dbbar down" style="left:50.62%;width:12.07%"></span>
+          <span class="dbdot full" style="left:62.69%"></span>
+          <span class="dbdot clean down" style="left:50.62%"></span>
+        </div>
+        <div class="dbov"><span class="ov hot">86%</span></div>
+        <div class="dbval down">0.832<span class="arr">→</span>0.778</div>
+      </div>
+      <div class="dbrow">
+        <div class="dbname">hERG<span class="dbn">n=49</span></div>
+        <div class="dbtrack" role="img" aria-label="hERG: AUROC 0.887 on the full test set, 0.862 on molecules Deep-PK did not train on">
+          <span class="dbbar down" style="left:69.40%;width:5.60%"></span>
+          <span class="dbdot full" style="left:75.00%"></span>
+          <span class="dbdot clean down" style="left:69.40%"></span>
+        </div>
+        <div class="dbov"><span class="ov hot">56%</span></div>
+        <div class="dbval down">0.887<span class="arr">→</span>0.862</div>
+      </div>
+      <div class="dbrow">
+        <div class="dbname">Blood–brain barrier<span class="dbn">n=43</span></div>
+        <div class="dbtrack" role="img" aria-label="Blood–brain barrier: AUROC 0.924 on the full test set, 0.904 on molecules Deep-PK did not train on">
+          <span class="dbbar down" style="left:78.76%;width:4.27%"></span>
+          <span class="dbdot full" style="left:83.02%"></span>
+          <span class="dbdot clean down" style="left:78.76%"></span>
+        </div>
+        <div class="dbov"><span class="ov cool">15%</span></div>
+        <div class="dbval down">0.924<span class="arr">→</span>0.904</div>
+      </div>
+      <div class="dbrow">
+        <div class="dbname">P-gp efflux<span class="dbn">n=221</span></div>
+        <div class="dbtrack" role="img" aria-label="P-gp efflux: AUROC 0.989 on the full test set, 0.988 on molecules Deep-PK did not train on">
+          <span class="dbbar flat" style="left:97.33%;width:0.16%"></span>
+          <span class="dbdot full" style="left:97.49%"></span>
+          <span class="dbdot clean flat" style="left:97.33%"></span>
+        </div>
+        <div class="dbov"><span class="ov cool">16%</span></div>
+        <div class="dbval flat">0.989<span class="arr">→</span>0.988</div>
+      </div>
+      <div class="dbrow">
+        <div class="dbname">Intestinal absorption<span class="dbn">n=18</span></div>
+        <div class="dbtrack" role="img" aria-label="Intestinal absorption: AUROC 1.000 on the full test set, 1.000 on molecules Deep-PK did not train on">
+          <span class="dbbar flat" style="left:100.00%;width:0.00%"></span>
+          <span class="dbdot full" style="left:100.00%"></span>
+          <span class="dbdot clean flat" style="left:100.00%"></span>
+        </div>
+        <div class="dbov"><span class="ov hot">82%</span></div>
+        <div class="dbval flat">1.000<span class="arr">→</span>1.000</div>
+      </div>
+      <div class="dbrow">
+        <div class="dbname">Bioavailability<span class="dbn">n=51</span></div>
+        <div class="dbtrack" role="img" aria-label="Bioavailability: AUROC 0.796 on the full test set, 0.819 on molecules Deep-PK did not train on">
+          <span class="dbbar up" style="left:54.69%;width:5.13%"></span>
+          <span class="dbdot full" style="left:54.69%"></span>
+          <span class="dbdot clean up" style="left:59.82%"></span>
+        </div>
+        <div class="dbov"><span class="ov hot">67%</span></div>
+        <div class="dbval up">0.796<span class="arr">→</span>0.819</div>
+      </div>
+      <div class="dbrow">
+        <div class="dbname">CYP2D6 substrate<span class="dbn">n=19</span></div>
+        <div class="dbtrack" role="img" aria-label="CYP2D6 substrate: AUROC 0.801 on the full test set, 0.967 on molecules Deep-PK did not train on">
+          <span class="dbbar up" style="left:55.89%;width:36.71%"></span>
+          <span class="dbdot full" style="left:55.89%"></span>
+          <span class="dbdot clean up" style="left:92.60%"></span>
+        </div>
+        <div class="dbov"><span class="ov hot">81%</span></div>
+        <div class="dbval up">0.801<span class="arr">→</span>0.967</div>
+      </div>
+  <div class="legend">
+    <span><i class="sw"></i> AUROC on the full test set</span>
+    <span><i class="sw f"></i> AUROC on molecules it never trained on &mdash; red where accuracy
+      fell, green where it rose, grey where it held</span>
+    <span>Badge: share of that test set inside its training data</span>
+  </div>
+</div>
+<section class="col">
+  <div class="find crit">
+    <span class="flag crit">Conclusion retracted</span>
+    <h3>Deep-PK's Ames lead is not real</h3>
+    <p>It falls from <span class="mono num">0.978</span> to <span class="mono num">0.909</span> on
+    the 154 molecules it never trained on, behind ADMET-AI. Seven of sixteen endpoints change
+    winner. The honest claim is narrow: <b>Deep-PK's lead is not real</b> &mdash; not that
+    ADMET-AI's is, since that remaining gap is within sampling noise.</p>
+  </div>
+  <div class="find ok">
+    <span class="flag ok">Survives</span>
+    <h3>One win holds, and it is the one with little overlap</h3>
+    <p>P-glycoprotein efflux is the only endpoint where Deep-PK had seen just 15.5% of the test set,
+    and its score barely moves &mdash; <span class="mono num">0.9887</span> to
+    <span class="mono num">0.9880</span> across 221 clean molecules. That result is credible and is
+    the single Deep-PK output worth carrying forward.</p>
+  </div>
+  <p>Only two of the seven reversals are individually resolved by a bootstrap. That is itself the
+  finding: once the memorised molecules come out, there is often not enough test set left to settle
+  anything. We report those as directional, not proven.</p>
+  <div class="find crit">
+    <span class="flag crit">Do not use</span>
+    <h3>Its half-life prediction runs backwards</h3>
+    <p>On measured terminal half-life it scores <span class="mono num">0.319</span> &mdash; well
+    below chance. Drugs that persist in the body are ranked as short-lived. A model wrong in a
+    consistent direction is worse than no model, because it reads as information.</p>
+  </div>
+</section>
+
+<section class="col">
+  <h2>2. The contamination we expected to find was somewhere else</h2>
+  <p>We began suspicious of ADMET-AI, because its authors trained it on the same public benchmark we
+  were scoring it against. To test that, we built a memorisation probe and calibrated it on a model
+  we deliberately let memorise the answers.</p>
+  <p>The deliberately-cheating model showed a large, obvious signature
+  (<span class="mono num">+0.125</span>). <b>ADMET-AI showed none</b>
+  (<span class="mono num">&minus;0.010</span>). Its accuracy is real, and the worry we started with
+  was not supported.</p>
+  <p>The same probe read clean for Deep-PK too &mdash; and that is exactly the trap. A model trained
+  on <i>both</i> halves of a dataset has no held-out half to be worse on, so it shows no gap either.
+  The probe could not tell honesty from saturation, which is why the overlap had to be measured
+  directly rather than inferred.</p>
+</section>
+
+<section class="col">
+  <h2>3. Our safety gate misses most of what it is for</h2>
+  <p>A drug is rejected only when the model is very confident &mdash; above 0.9 for liver injury.
+  Measured against real laboratory outcomes, that threshold is far too strict.</p>
+</section>
+<div class="tablewrap col">
+  <table>
+    <thead><tr><th>Gate</th><th class="n">Threshold</th><th class="n">Real cases caught</th>
+      <th class="n">False alarms</th><th class="n">Best threshold</th></tr></thead>
+    <tbody>
+      <tr><td>Liver injury</td><td class="n">0.90</td><td class="n">37.5%</td><td class="n">0%</td><td class="n">0.60</td></tr>
+      <tr><td>hERG / cardiac</td><td class="n">0.90</td><td class="n">57.3%</td><td class="n">6.3%</td><td class="n">0.65</td></tr>
+      <tr><td>Mutagenicity</td><td class="n">0.80</td><td class="n">70.7%</td><td class="n">6.2%</td><td class="n">0.50</td></tr>
+    </tbody>
+  </table>
+</div>
+<section class="col">
+  <div class="find warn">
+    <span class="flag warn">Needs your decision</span>
+    <h3>Loosening the gate roughly doubles the compounds it flags</h3>
+    <p>Moving to the statistically optimal thresholds takes flagged compounds from 65 to 129 for
+    liver injury and 13 to 66 for mutagenicity, out of 278 candidates. That is a real cost in
+    candidates weighed against liabilities we currently wave through. We have written the finding
+    down and left the gate unchanged, because that trade is a scope call rather than a technical
+    one.</p>
+  </div>
+  <p>Separately, recalibrating the model outputs is worth adopting on its own: it improves 33 of 39
+  model&ndash;endpoint pairs. Calibrated, a liver-injury score above 0.9 means a 94.9% observed rate
+  of real liability &mdash; which is what makes the number readable as a probability rather than as
+  a rank.</p>
+</section>
+<section class="col">
+  <h2>4. Does the ranking actually know anything?</h2>
+  <p>The strongest test available: take the drugs we ranked highest for one cancer and ask whether
+  they would score just as well for a different cancer. If the ranking only found generally active
+  compounds, the disease label would not matter.</p>
+  <div class="find ok">
+    <span class="flag ok">Holds up</span>
+    <h3>It matters in 25 of 29 cancers we could test</h3>
+    <p>The real drug&ndash;disease pairing scores above shuffled pairings, across 10,000
+    permutations. The ranking is matching particular drugs to particular cancers, not surfacing
+    broadly active compounds.</p>
+  </div>
+  <p>Two qualifications we would rather state than bury. About a quarter of our top-5 picks
+  (43 of 158) are drugs that reverse <i>many</i> disease signatures rather than the one in front of
+  them; they are listed by name so they can be discounted. And the two scoring axes turn out to be
+  nearly independent, which argues against collapsing them into a single number.</p>
+  <div class="find crit">
+    <span class="flag crit">Did not survive</span>
+    <h3>A check we had been relying on was measuring drug popularity</h3>
+    <p>&ldquo;Does the ranking rediscover drugs already approved for this cancer?&rdquo; looked
+    positive &mdash; until we accounted for the fact that some drugs are approved for very many
+    conditions and are therefore easy to hit by chance. Against a null that holds each drug's
+    indication count fixed, the signal disappears
+    (<span class="mono">p 0.007 &rarr; 0.298</span>).</p>
+    <p>We are reporting that instead of the flattering version. It matters less than it might:
+    finding drugs <i>not</i> already used is the whole point, so rediscovering known ones was never
+    the objective.</p>
+  </div>
+  <p>We also added an independent check from network biology &mdash; is a drug's target physically
+  close, in the map of protein interactions, to the genes disrupted in that cancer? About 11% of
+  ranked pairs are close by that standard. Usefully, this has <b>almost nothing to do with our own
+  ranking</b> (rank-vs-proximity correlation <span class="mono num">&minus;0.001</span>). That makes
+  it real corroboration rather than the same evidence restated, and a pair scoring well on both has
+  two genuinely separate reasons behind it.</p>
+</section>
+
+<section class="col">
+  <h2>5. The two weakest results are weak for a fixable reason</h2>
+  <p>Our binding-affinity check rests on about 11 target groups, and our structure check on 3
+  structures. Three successes cannot support a success <i>rate</i>, which is why we never report
+  one.</p>
+  <p>Surveying the 106 targets we had already resolved: <b>81 have both a usable measured assay
+  series and a ligand-bound structure, and 77 of those are in neither reference set today.</b>
+  The median target offers 181 distinct measured ligands, against the 12 in our largest current
+  group, across 3,618 ligand-bound structures.</p>
+  <p>So those results are limited by how much reference data we curated, not by what exists. Going
+  to roughly 30 structures turns &ldquo;3 of 3 passed&rdquo; into a real success rate with an
+  interval; going to roughly 80 affinity groups would make the binding result either conclusive or
+  overturn it.</p>
+  <p class="note">The 16 targets that are not ready fail for explainable reasons rather than missing
+  data: most are obligate multi-subunit complexes that have no assay series of their own, or minor
+  kinases that have been screened but never crystallised with a ligand.</p>
+</section>
+
+<section class="col">
+  <h2>What this does not establish</h2>
+  <ul>
+    <li><b>These accuracies may not transfer to our drugs.</b> They were measured on benchmark
+    molecules, and only about a fifth of our 278 candidates are chemically similar enough for the
+    figures to carry over confidently.</li>
+    <li><b>One of our four safety filters has never been checked at all.</b> ClinTox has no measured
+    counterpart in the benchmark.</li>
+    <li><b>81 means &ldquo;worth curating&rdquo;, not 81 usable groups.</b> Both the structure and
+    ligand counts are upper bounds that skip the hand checks real curation applies.</li>
+    <li><b>The permutation tests check how pairs are selected, not how the score is built.</b> A
+    score mis-specified identically for every pair would pass all of them.</li>
+    <li><b>Known use remains weak validation</b> and is reported, not weighted.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Every figure here is read from the run's output tables; 151 artifacts are checksummed in the
+  run manifest. Full method and limitations in <span class="mono">VALIDATION_RESULTS.md</span>,
+  decisions D214&ndash;D217.</p>
+  <p>All affinity and property values are <b>model predictions</b> except where described as
+  measured.</p>
+</footer>
+</div>
+</body>
+</html>
