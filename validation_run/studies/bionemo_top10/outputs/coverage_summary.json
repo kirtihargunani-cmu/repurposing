@@ -1,0 +1,25 @@
+{
+  "min_lines": 2,
+  "min_wcov": 0.25,
+  "candidate_rows": 1497,
+  "entities": 277,
+  "nonempty_cohort_windows": 53,
+  "gdsc2_measured_entities": 46,
+  "gdsc1_measured_entities": 53,
+  "topten_evaluable_windows": 20,
+  "topten_evaluable_parents": 10,
+  "ordering_only_windows": 10,
+  "unevaluable_windows": 23,
+  "evaluable_parents": [
+    "BRCA-Basal",
+    "BRCA-Her2",
+    "BRCA-LumA",
+    "BRCA-LumB",
+    "TCGA-COAD",
+    "TCGA-LUAD",
+    "TCGA-LUSC",
+    "TCGA-PRAD",
+    "TCGA-READ",
+    "TCGA-SKCM"
+  ]
+}
