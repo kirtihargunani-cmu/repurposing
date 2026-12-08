@@ -58,26 +58,25 @@ Built by `build_outcomes.py`; frozen here before unblinding.
 Evaluable parents: BRCA-Basal, BRCA-Her2, BRCA-LumA, BRCA-LumB, TCGA-COAD,
 TCGA-LUAD, TCGA-LUSC, TCGA-PRAD, TCGA-READ, TCGA-SKCM.
 
-### Reconciliation against the "prior audit's 16"
+### The "prior audit's 16" — closed, not reconciled
 
-**The prior audit could not be located.** No file in this repository states 16
-evaluable cohort/windows. Searched: all markdown under `docs/` and
-`validation_run/`, `docs/validation/lab_gpu_handoff/cohort_window_coverage.tsv`
-(which reports 53 `available` / 57 `no_ranked_output`, a different quantity —
-presence of ranked output, not GDSC2 measurement), `results/lincs/
-sensitivity_validation/overlap.tsv` and `t1_per_unit.tsv` (68 gdsc2 unit rows).
-The nearest "16" in the corpus is
-`docs/AUDIT_SPEC_Perturbation_Mechanistic_Incremental_Value.md:68`, a
+**No reconciliation was performed; the user directed on 2026-12-08 that the
+prior 16-window audit be ignored.** It could not be located in any case: no file
+in this repository states 16 evaluable cohort/windows. Searched: all markdown
+under `docs/` and `validation_run/`,
+`docs/validation/lab_gpu_handoff/cohort_window_coverage.tsv` (which reports 53
+`available` / 57 `no_ranked_output`, a different quantity — presence of ranked
+output, not GDSC2 measurement), and `results/lincs/sensitivity_validation/`
+(`overlap.tsv`, `t1_per_unit.tsv`, 68 gdsc2 unit rows). The nearest "16" in the
+corpus is `docs/AUDIT_SPEC_Perturbation_Mechanistic_Incremental_Value.md:68`, a
 units/drugs/median table unrelated to window evaluability.
 
-The count of 20 is retained, derived under the stricter rule the user specified:
+**20 is the frozen count**, derived under the stricter rule the user specified:
 exact chemical identity at entity level, duplicate entities collapsed, ≥2
 measured in-tissue lines, ≥25% of cohort weight, and a verified outside-parent
 reference set of ≥20 screened lines per unit. Applying the coverage rule changed
 individual window counts versus a naive `pert_id` overlap (e.g. BRCA-Basal early
 14 → 13, BRCA-Her2 late 24 → 23) but did not change how many windows clear ten.
-**If the 16-window audit is pointed to, this count will be re-reconciled before
-unblinding.**
 
 ### Correction to parent structure
 
@@ -110,6 +109,11 @@ Better top-ten recovery requires a positive parent-balanced paired mean
 difference with a 95% lower bound above zero and compliance with matched
 ceilings. Upper bound below zero supports worse recovery. An interval spanning
 zero is inconclusive. Bootstrap: 10,000 parent-block resamples paired across
-arms, seed `20261208`. With 10 parents the interval is reported as
+arms, seed `20261208`, over the **10 parent cancers** confirmed by the user on
+2026-12-08 (BRCA-Basal, BRCA-Her2, BRCA-LumA, BRCA-LumB, TCGA-COAD, TCGA-LUAD,
+TCGA-LUSC, TCGA-PRAD, TCGA-READ, TCGA-SKCM). The four COAD windows
+(`COAD-CIN-like`, `COAD-MSI-like`, `TCGA-COAD`) average within parent
+`TCGA-COAD` before weighting, since their lines overlap and they are not
+independent observations. With 10 parents the interval is reported as
 **descriptive**, per §4's sparse-interval clause. Leave-one-parent-out
 sensitivity and a Murcko-scaffold sensitivity analysis accompany it.
