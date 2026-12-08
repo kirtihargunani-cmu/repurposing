@@ -139,8 +139,19 @@ def choose_next(sched: pd.DataFrame, jobs: pd.DataFrame, results: list,
         if remaining.empty:
             break
         sc = remaining.apply(score, axis=1)
-        best = remaining.loc[sc.sort_values(ascending=False).index[0]].copy()
-        best["score"] = float(sc.max())
+        # Stable sort + frozen tie-break on job_id. Series.sort_values defaults
+        # to an unstable quicksort with no tie rule, and round 1 holds three
+        # exact tie groups INCLUDING the maximum, so the first pick of the
+        # first round turned on row order. It happened to resolve toward a job
+        # the fixed arm also runs, pulling the adaptive arm toward the fixed
+        # queue and shrinking the very contrast being measured; the arm is
+        # path-dependent, so that one choice propagated through all 4 rounds.
+        order = pd.DataFrame({"s": sc.to_numpy(),
+                              "job_id": remaining.job_id.to_numpy()},
+                             index=remaining.index).sort_values(
+            ["s", "job_id"], ascending=[False, True], kind="mergesort")
+        best = remaining.loc[order.index[0]].copy()
+        best["score"] = float(order.s.iloc[0])
         chosen.append(best)
         covered.add(best.primary_unit)
 
