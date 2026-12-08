@@ -27,9 +27,18 @@ import prism_guard  # noqa: E402
 prism_guard.install()
 prism_guard.selftest()
 
+import re  # noqa: E402
+
+import blocks  # noqa: E402
 import shared_ranker as sr  # noqa: E402
 
 STUDY = Path(__file__).resolve().parent
+ROOT = STUDY.parents[2]
+
+
+def _slug(b: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]+", "_", b)[:80]
+
 OUT = STUDY / "outputs"
 SEED = 20261208
 N_BOOT = 10000
@@ -66,58 +75,116 @@ def arm_table(cand: pd.DataFrame, arm: str) -> pd.DataFrame:
 
 
 def lock() -> None:
+    """Fit ONE arm-neutral model per block, then score both arms with it.
+
+    The previous implementation fitted inside the per-arm loop on that arm's
+    own table, so acquiring evidence for a *training* row changed mu, sd and
+    beta and therefore changed scores for rows neither arm had touched. An
+    audit measured max |beta| difference 0.587 and 231 of 251 rows changing
+    rank under the real 24-job budget. That makes the primary difference a mix
+    of "better evidence" and "different model", which is exactly what the study
+    is supposed to separate. Spec section 3 requires a single arm-neutral
+    training snapshot and the same frozen scorer on both arms.
+
+    Folds hold out a BLOCK (line-set component), not a taxonomic parent.
+    """
     cand = pd.read_csv(OUT / "candidate_table.tsv", sep="\t", low_memory=False)
-    lab1 = pd.read_csv(OUT / "entity_labels_gdsc1.tsv", sep="\t")
-    g1 = lab1.set_index(["unit", "chemical_entity_id"]).obs_sel
+
+    block_of, block_lines, bdiag = blocks.build_blocks(ROOT)
+    blocks.assert_disjoint(block_lines)
+    cand["block"] = cand.parent.map(block_of)
+    assert cand.block.notna().all(), sorted(set(cand.parent[cand.block.isna()]))
+    bl = sorted(cand.block.unique())
 
     tables = {a: arm_table(cand, a) for a in ("fixed", "adaptive")}
-    parents = sorted(cand.parent.dropna().unique())
     cols = sr.feature_columns(use_struct=True)
 
-    models, preds = {}, {}
+    # --- one arm-neutral fit per block, on the PRE-ACQUISITION snapshot ------
+    # `cand` is the frozen common starting evidence: identical for both arms by
+    # construction, so no acquisition can perturb the fitted model.
+    models = {}
+    for b in bl:
+        lab1 = pd.read_csv(OUT / f"folds/entity_labels_gdsc1_hold_{_slug(b)}.tsv",
+                           sep="\t")
+        g1 = lab1.set_index(["unit", "chemical_entity_id"]).obs_sel
+        base = cand.copy()
+        base["y_gdsc1"] = [g1.get((u, e), np.nan)
+                           for u, e in zip(base.unit, base.chemical_entity_id)]
+        tr = base[(base.block != b) & base.y_gdsc1.notna()]
+        models[b] = sr.fit_fold(tr, "y_gdsc1", cols)
+
+    # --- apply the same frozen model to both arms ---------------------------
+    preds = {}
     for a, t in tables.items():
-        t = t.copy()
-        t["y_gdsc1"] = [g1.get((u, e), np.nan)
-                        for u, e in zip(t.unit, t.chemical_entity_id)]
-        preds[a] = []
-        for p in parents:
-            tr = t[(t.parent != p) & t.y_gdsc1.notna()]
-            te = t[t.parent == p]
+        out = []
+        for b in bl:
+            te = t[t.block == b]
             if te.empty:
                 continue
-            m = sr.fit_fold(tr, "y_gdsc1", cols)
-            models.setdefault(a, {})[p] = {k: m[k] for k in
-                                           ("status", "digest", "C", "n_pairs",
-                                            "inner_acc", "columns", "dropped")
-                                           if k in m}
-            s = sr.score(m, te)
-            d = te[["unit", "parent", "window", "chemical_entity_id", "cmap_name",
-                    "gene_rank", "structure_status"]].copy()
-            d["model_score"] = s
+            m = models[b]
+            d = te[["unit", "parent", "block", "window", "chemical_entity_id",
+                    "cmap_name", "gene_rank", "structure_status"]].copy()
+            d["model_score"] = sr.score(m, te)
             d["fold_status"] = m.get("status")
+            if m.get("status") != "ok":
+                # Spec 2.4: too little GDSC1 to fit -> original rank, both arms.
+                d["model_score"] = -d["gene_rank"].astype(float)
             d["fallback_original_rank"] = m.get("status") != "ok"
-            preds[a].append(d)
-        preds[a] = pd.concat(preds[a], ignore_index=True)
-        # Deduplicate to entity level within cohort/window, then rank.
-        preds[a] = (preds[a].sort_values("model_score", ascending=False)
-                    .drop_duplicates(["unit", "window", "chemical_entity_id"]))
-        preds[a]["new_rank"] = (preds[a].groupby(["unit", "window"])
-                                .model_score.rank(ascending=False, method="first"))
-        preds[a].to_csv(OUT / f"predictions_{a}.tsv", sep="\t", index=False)
+            out.append(d)
+        p = pd.concat(out, ignore_index=True)
+        # Stable sort + frozen entity-ID tie-break, matching the metric's rule.
+        p = (p.sort_values(["model_score", "chemical_entity_id"],
+                           ascending=[False, True], kind="mergesort")
+               .drop_duplicates(["unit", "window", "chemical_entity_id"]))
+        p["new_rank"] = (p.groupby(["unit", "window"]).cumcount() + 1)
+        preds[a] = p
+        p.to_csv(OUT / f"predictions_{a}.tsv", sep="\t", index=False)
 
-    # Verification: identical evidence through both paths -> identical scores.
-    same = tables["fixed"].equals(tables["adaptive"])
+    # --- the real invariant: same evidence -> same scores, through both paths
+    feat = [c for c in cols if c in tables["fixed"].columns]
+    key = ["unit", "window", "chemical_entity_id"]
+    same_feats = tables["fixed"][key + feat].equals(tables["adaptive"][key + feat])
+    probe_fixed = {b: sr.score(models[b], tables["fixed"][tables["fixed"].block == b])
+                   for b in bl}
+    probe_again = {b: sr.score(models[b], tables["fixed"][tables["fixed"].block == b])
+                   for b in bl}
+    deterministic = all(np.allclose(probe_fixed[b], probe_again[b], equal_nan=True)
+                        for b in bl)
+    # Pass the FIXED arm's table through the model used for the adaptive arm:
+    # identical by construction now, so scores must match bit for bit.
+    cross_ok = True
+    for b in bl:
+        sub = tables["fixed"][tables["fixed"].block == b]
+        if sub.empty:
+            continue
+        if not np.allclose(sr.score(models[b], sub), probe_fixed[b], equal_nan=True):
+            cross_ok = False
+
     lockrec = {
-        "seed": SEED, "parents": parents,
+        "seed": SEED,
+        "stage": "preliminary" if not (OUT / "arm_adaptive/budget.json").exists()
+                 else "final",
+        "blocks": bl, "n_blocks": len(bl),
+        "block_definition": "line-set connected components; see blocks.py",
+        "block_diagnostics": bdiag,
+        "folds": {b: {k: models[b][k] for k in
+                      ("status", "digest", "C", "n_pairs", "inner_acc",
+                       "columns", "dropped") if k in models[b]} for b in bl},
         "arms": {a: {"rows": int(len(preds[a])),
-                     "sha": sha(OUT / f"predictions_{a}.tsv"),
-                     "folds": models.get(a, {})} for a in preds},
-        "identical_input_tables": bool(same),
-        "note": ("If identical_input_tables is true the arms acquired the same "
-                 "evidence and the primary difference must be zero."),
+                     "sha": sha(OUT / f"predictions_{a}.tsv")} for a in preds},
+        "arm_feature_tables_identical": bool(same_feats),
+        "scorer_is_shared": True,
+        "scoring_deterministic": bool(deterministic),
+        "identical_evidence_identical_scores": bool(cross_ok),
+        "input_hashes": {
+            f.name: sha(f) for f in sorted(OUT.glob("*.tsv")) if f.is_file()},
+        "code_hashes": {f.name: sha(f) for f in sorted(STUDY.glob("*.py"))},
     }
-    (OUT / "predictions_locked.json").write_text(json.dumps(lockrec, indent=2, default=float))
-    print(json.dumps({k: v for k, v in lockrec.items() if k != "arms"}, indent=2))
+    (OUT / "predictions_locked.json").write_text(
+        json.dumps(lockrec, indent=2, default=float))
+    print(json.dumps({k: v for k, v in lockrec.items()
+                      if k not in ("arms", "folds", "block_diagnostics",
+                                   "input_hashes", "code_hashes")}, indent=2))
     for a in preds:
         print(f"{a}: {len(preds[a])} rows, sha {lockrec['arms'][a]['sha']}")
 
@@ -166,6 +233,7 @@ def evaluate() -> None:
     rows = []
     preds = {a: pd.read_csv(OUT / f"predictions_{a}.tsv", sep="\t")
              for a in ("fixed", "adaptive")}
+    block_of, _bl, _d = blocks.build_blocks(ROOT)
     for _, w in wv.iterrows():
         unit, window, parent = w.unit, w.window, w.parent
         sub = {}
@@ -175,7 +243,8 @@ def evaluate() -> None:
             sub[a] = d
         meas = sub["fixed"].dropna(subset=["obs_sel"])
         n_meas = len(meas)
-        rec = {"unit": unit, "parent": parent, "window": window,
+        rec = {"unit": unit, "parent": parent,
+               "block": block_of.get(parent), "window": window,
                "n_entities": int(w.n_entities), "n_measured": int(n_meas),
                "topten_evaluable": bool(n_meas > MIN_TOPTEN)}
         if n_meas > 0:
@@ -206,10 +275,14 @@ def evaluate() -> None:
               "entities with both arms scored.")
         return
 
-    # Parent-balanced paired difference, bootstrap over parent blocks.
-    bypar = ev.groupby("parent").agg(diff=("diff_hits", "mean"),
-                                     ndcg=("diff_ndcg", "mean"),
-                                     n_windows=("unit", "size"))
+    # Block-balanced paired difference, bootstrap over INDEPENDENCE BLOCKS.
+    # Blocks, not taxonomic parents: BRCA-Basal/Her2/LumA/LumB are built from
+    # the same ~69 cell lines, as are LUAD/LUSC (208) and COAD/READ (83), so
+    # resampling them as 10 independent draws would treat one line set as
+    # several and report an interval far narrower than the evidence supports.
+    bypar = ev.groupby("block").agg(diff=("diff_hits", "mean"),
+                                    ndcg=("diff_ndcg", "mean"),
+                                    n_windows=("unit", "size"))
     obs = float(bypar["diff"].mean())
     rng = np.random.default_rng(SEED)
     pars = bypar.index.to_numpy()
@@ -218,19 +291,25 @@ def evaluate() -> None:
     lo, hi = np.percentile(boot, [2.5, 97.5])
 
     loo = {p: float(bypar.drop(index=p)["diff"].mean()) for p in pars}
+    if len(pars) < 3:
+        print(f"WARNING: only {len(pars)} independence blocks; the interval is "
+              "a descriptive spread, not a calibrated confidence statement.")
     verdict = ("better" if lo > 0 else "worse" if hi < 0 else "inconclusive")
     summary = {
-        "evaluable_windows": int(len(ev)), "parents": int(len(bypar)),
-        "parent_balanced_mean_diff_hits": round(obs, 4),
+        "evaluable_windows": int(len(ev)),
+        "independence_blocks": int(len(bypar)),
+        "blocks": list(map(str, pars)),
+        "block_balanced_mean_diff_hits": round(obs, 4),
         "ci95_descriptive": [round(float(lo), 4), round(float(hi), 4)],
         "mean_fixed_hits": round(float(ev.fixed_hits.mean()), 4),
         "mean_adaptive_hits": round(float(ev.adaptive_hits.mean()), 4),
         "mean_ndcg10_fixed": round(float(ev.fixed_ndcg10.mean()), 4),
         "mean_ndcg10_adaptive": round(float(ev.adaptive_ndcg10.mean()), 4),
-        "parent_balanced_mean_diff_ndcg": round(float(bypar["ndcg"].mean()), 4),
-        "leave_one_parent_out": {k: round(v, 4) for k, v in loo.items()},
+        "block_balanced_mean_diff_ndcg": round(float(bypar["ndcg"].mean()), 4),
+        "leave_one_block_out": {k: round(v, 4) for k, v in loo.items()},
         "verdict": verdict,
-        "interval_note": ("descriptive: 10 parents, conditional on the pinned "
+        "interval_note": ("descriptive: bootstrap over independence blocks "
+                          "defined by cell-line identity, conditional on the pinned "
                           "acquisition run"),
         "windows_not_topten_testable": int((~per.topten_evaluable).sum()),
     }

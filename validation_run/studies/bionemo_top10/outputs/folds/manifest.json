@@ -1,0 +1,404 @@
+{
+  "blocks": {
+    "BRCA-Basal+BRCA-Her2+BRCA-LumA+BRCA-LumB": {
+      "file": "entity_labels_gdsc1_hold_BRCA_Basal_BRCA_Her2_BRCA_LumA_BRCA_LumB.tsv",
+      "held_out_lines": 69,
+      "training_units": 32,
+      "labelled_rows": 1464
+    },
+    "CESC-AD+CESC-SCC": {
+      "file": "entity_labels_gdsc1_hold_CESC_AD_CESC_SCC.tsv",
+      "held_out_lines": 20,
+      "training_units": 34,
+      "labelled_rows": 1564
+    },
+    "ESCA-AD+ESCA-SCC+TCGA-STAD": {
+      "file": "entity_labels_gdsc1_hold_ESCA_AD_ESCA_SCC_TCGA_STAD.tsv",
+      "held_out_lines": 77,
+      "training_units": 33,
+      "labelled_rows": 1515
+    },
+    "LGG-IDHmut-codel+LGG-IDHmut-noncodel+LGG-IDHwt+TCGA-GBM": {
+      "file": "entity_labels_gdsc1_hold_LGG_IDHmut_codel_LGG_IDHmut_noncodel_LGG_IDHwt_TCGA_GBM.tsv",
+      "held_out_lines": 94,
+      "training_units": 30,
+      "labelled_rows": 1328
+    },
+    "PCPG-PGL+PCPG-PHEO+TARGET-NBL": {
+      "file": "entity_labels_gdsc1_hold_PCPG_PGL_PCPG_PHEO_TARGET_NBL.tsv",
+      "held_out_lines": 45,
+      "training_units": 31,
+      "labelled_rows": 1381
+    },
+    "TCGA-BLCA": {
+      "file": "entity_labels_gdsc1_hold_TCGA_BLCA.tsv",
+      "held_out_lines": 37,
+      "training_units": 34,
+      "labelled_rows": 1564
+    },
+    "TCGA-COAD+TCGA-READ": {
+      "file": "entity_labels_gdsc1_hold_TCGA_COAD_TCGA_READ.tsv",
+      "held_out_lines": 86,
+      "training_units": 32,
+      "labelled_rows": 1482
+    },
+    "TCGA-LIHC": {
+      "file": "entity_labels_gdsc1_hold_TCGA_LIHC.tsv",
+      "held_out_lines": 26,
+      "training_units": 35,
+      "labelled_rows": 1605
+    },
+    "TCGA-LUAD+TCGA-LUSC": {
+      "file": "entity_labels_gdsc1_hold_TCGA_LUAD_TCGA_LUSC.tsv",
+      "held_out_lines": 208,
+      "training_units": 34,
+      "labelled_rows": 1564
+    },
+    "TCGA-OV": {
+      "file": "entity_labels_gdsc1_hold_TCGA_OV.tsv",
+      "held_out_lines": 65,
+      "training_units": 35,
+      "labelled_rows": 1605
+    },
+    "TCGA-PAAD": {
+      "file": "entity_labels_gdsc1_hold_TCGA_PAAD.tsv",
+      "held_out_lines": 54,
+      "training_units": 35,
+      "labelled_rows": 1605
+    },
+    "TCGA-PRAD": {
+      "file": "entity_labels_gdsc1_hold_TCGA_PRAD.tsv",
+      "held_out_lines": 7,
+      "training_units": 35,
+      "labelled_rows": 1593
+    },
+    "TCGA-SKCM": {
+      "file": "entity_labels_gdsc1_hold_TCGA_SKCM.tsv",
+      "held_out_lines": 119,
+      "training_units": 35,
+      "labelled_rows": 1605
+    },
+    "TCGA-UCS+UCEC-EEC+UCEC-SER": {
+      "file": "entity_labels_gdsc1_hold_TCGA_UCS_UCEC_EEC_UCEC_SER.tsv",
+      "held_out_lines": 43,
+      "training_units": 33,
+      "labelled_rows": 1523
+    }
+  },
+  "block_diagnostics": {
+    "overlap_threshold": 0.5,
+    "n_parents": 41,
+    "n_blocks": 20,
+    "merged_edges": [
+      {
+        "a": "BRCA-Basal",
+        "b": "BRCA-Her2",
+        "shared": 68,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "BRCA-Basal",
+        "b": "BRCA-LumA",
+        "shared": 69,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "BRCA-Basal",
+        "b": "BRCA-LumB",
+        "shared": 68,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "BRCA-Her2",
+        "b": "BRCA-LumA",
+        "shared": 68,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "BRCA-Her2",
+        "b": "BRCA-LumB",
+        "shared": 68,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "BRCA-LumA",
+        "b": "BRCA-LumB",
+        "shared": 68,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "CESC-AD",
+        "b": "CESC-SCC",
+        "shared": 20,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "ESCA-AD",
+        "b": "ESCA-SCC",
+        "shared": 64,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "ESCA-AD",
+        "b": "TCGA-STAD",
+        "shared": 77,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "ESCA-SCC",
+        "b": "TCGA-STAD",
+        "shared": 64,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "LGG-IDHmut-codel",
+        "b": "LGG-IDHmut-noncodel",
+        "shared": 91,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "LGG-IDHmut-codel",
+        "b": "LGG-IDHwt",
+        "shared": 91,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "LGG-IDHmut-codel",
+        "b": "TCGA-GBM",
+        "shared": 91,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "LGG-IDHmut-noncodel",
+        "b": "LGG-IDHwt",
+        "shared": 93,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "LGG-IDHmut-noncodel",
+        "b": "TCGA-GBM",
+        "shared": 93,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "LGG-IDHwt",
+        "b": "TCGA-GBM",
+        "shared": 94,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "PCPG-PGL",
+        "b": "PCPG-PHEO",
+        "shared": 35,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "PCPG-PGL",
+        "b": "TARGET-NBL",
+        "shared": 35,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "PCPG-PHEO",
+        "b": "TARGET-NBL",
+        "shared": 36,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "SARC-DDLPS",
+        "b": "SARC-LMS",
+        "shared": 76,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "SARC-DDLPS",
+        "b": "SARC-UPS",
+        "shared": 76,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "SARC-LMS",
+        "b": "SARC-UPS",
+        "shared": 76,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TARGET-WT",
+        "b": "TCGA-KICH",
+        "shared": 29,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TARGET-WT",
+        "b": "TCGA-KIRC",
+        "shared": 29,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TARGET-WT",
+        "b": "TCGA-KIRP",
+        "shared": 29,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TCGA-COAD",
+        "b": "TCGA-READ",
+        "shared": 83,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TCGA-KICH",
+        "b": "TCGA-KIRC",
+        "shared": 49,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TCGA-KICH",
+        "b": "TCGA-KIRP",
+        "shared": 49,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TCGA-KIRC",
+        "b": "TCGA-KIRP",
+        "shared": 49,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TCGA-LUAD",
+        "b": "TCGA-LUSC",
+        "shared": 208,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TCGA-UCS",
+        "b": "UCEC-EEC",
+        "shared": 43,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TCGA-UCS",
+        "b": "UCEC-SER",
+        "shared": 43,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TGCT-NSGCT",
+        "b": "TGCT-SEM",
+        "shared": 10,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "UCEC-EEC",
+        "b": "UCEC-SER",
+        "shared": 43,
+        "frac_of_smaller": 1.0
+      }
+    ],
+    "blocks": {
+      "BRCA-Basal+BRCA-Her2+BRCA-LumA+BRCA-LumB": [
+        "BRCA-Basal",
+        "BRCA-Her2",
+        "BRCA-LumA",
+        "BRCA-LumB"
+      ],
+      "CESC-AD+CESC-SCC": [
+        "CESC-AD",
+        "CESC-SCC"
+      ],
+      "ESCA-AD+ESCA-SCC+TCGA-STAD": [
+        "ESCA-AD",
+        "ESCA-SCC",
+        "TCGA-STAD"
+      ],
+      "LGG-IDHmut-codel+LGG-IDHmut-noncodel+LGG-IDHwt+TCGA-GBM": [
+        "LGG-IDHmut-codel",
+        "LGG-IDHmut-noncodel",
+        "LGG-IDHwt",
+        "TCGA-GBM"
+      ],
+      "PCPG-PGL+PCPG-PHEO+TARGET-NBL": [
+        "PCPG-PGL",
+        "PCPG-PHEO",
+        "TARGET-NBL"
+      ],
+      "SARC-DDLPS+SARC-LMS+SARC-UPS": [
+        "SARC-DDLPS",
+        "SARC-LMS",
+        "SARC-UPS"
+      ],
+      "TARGET-WT+TCGA-KICH+TCGA-KIRC+TCGA-KIRP": [
+        "TARGET-WT",
+        "TCGA-KICH",
+        "TCGA-KIRC",
+        "TCGA-KIRP"
+      ],
+      "TCGA-ACC": [
+        "TCGA-ACC"
+      ],
+      "TCGA-BLCA": [
+        "TCGA-BLCA"
+      ],
+      "TCGA-COAD+TCGA-READ": [
+        "TCGA-COAD",
+        "TCGA-READ"
+      ],
+      "TCGA-HNSC": [
+        "TCGA-HNSC"
+      ],
+      "TCGA-LIHC": [
+        "TCGA-LIHC"
+      ],
+      "TCGA-LUAD+TCGA-LUSC": [
+        "TCGA-LUAD",
+        "TCGA-LUSC"
+      ],
+      "TCGA-OV": [
+        "TCGA-OV"
+      ],
+      "TCGA-PAAD": [
+        "TCGA-PAAD"
+      ],
+      "TCGA-PRAD": [
+        "TCGA-PRAD"
+      ],
+      "TCGA-SKCM": [
+        "TCGA-SKCM"
+      ],
+      "TCGA-THCA": [
+        "TCGA-THCA"
+      ],
+      "TCGA-UCS+UCEC-EEC+UCEC-SER": [
+        "TCGA-UCS",
+        "UCEC-EEC",
+        "UCEC-SER"
+      ],
+      "TGCT-NSGCT+TGCT-SEM": [
+        "TGCT-NSGCT",
+        "TGCT-SEM"
+      ]
+    },
+    "block_line_counts": {
+      "BRCA-Basal+BRCA-Her2+BRCA-LumA+BRCA-LumB": 69,
+      "CESC-AD+CESC-SCC": 20,
+      "ESCA-AD+ESCA-SCC+TCGA-STAD": 77,
+      "LGG-IDHmut-codel+LGG-IDHmut-noncodel+LGG-IDHwt+TCGA-GBM": 94,
+      "PCPG-PGL+PCPG-PHEO+TARGET-NBL": 45,
+      "SARC-DDLPS+SARC-LMS+SARC-UPS": 76,
+      "TARGET-WT+TCGA-KICH+TCGA-KIRC+TCGA-KIRP": 49,
+      "TCGA-ACC": 2,
+      "TCGA-BLCA": 37,
+      "TCGA-COAD+TCGA-READ": 86,
+      "TCGA-HNSC": 74,
+      "TCGA-LIHC": 26,
+      "TCGA-LUAD+TCGA-LUSC": 208,
+      "TCGA-OV": 65,
+      "TCGA-PAAD": 54,
+      "TCGA-PRAD": 7,
+      "TCGA-SKCM": 119,
+      "TCGA-THCA": 21,
+      "TCGA-UCS+UCEC-EEC+UCEC-SER": 43,
+      "TGCT-NSGCT+TGCT-SEM": 10
+    }
+  }
+}

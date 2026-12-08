@@ -70,8 +70,18 @@ def load_weights():
     return W
 
 
-def build(ds: str, rows: pd.DataFrame, W: dict) -> pd.DataFrame:
-    """Per unit x entity labels for one screen, with LOPO reference moments."""
+def build(ds: str, rows: pd.DataFrame, W: dict,
+          hold_lines: frozenset = frozenset(),
+          keep_units: set | None = None) -> pd.DataFrame:
+    """Per unit x entity labels for one screen, with LOPO reference moments.
+
+    hold_lines: cell lines of the held-out block, removed from the reference
+    mean and SD so a fold's TRAINING labels carry no information from the
+    lines it will be scored on. Without this the z-scores that define every
+    training label were centred using the held-out block's own cells, which
+    leaks the test block into training through mu and sd even when no test row
+    is in the training set.
+    """
     X = pd.read_csv(SENS / f"{ds}.tsv.gz", sep="\t", index_col=0)
     X = X[~X.index.duplicated(keep="first")]  # collapse technical duplicates
     ent = (rows.drop_duplicates("pert_id").set_index("pert_id").chemical_entity_id)
@@ -88,11 +98,14 @@ def build(ds: str, rows: pd.DataFrame, W: dict) -> pd.DataFrame:
     for u, p in parent_units.items():
         if u not in W:
             continue
+        if keep_units is not None and u not in keep_units:
+            continue
         w = W[u].reindex(X.columns).fillna(0.0)
         if w.sum() <= 0:
             continue
         # Reference set: screened lines outside this parent's evaluation lines.
-        ref = [c for c in X.columns if c not in parent_lines.get(p, set())]
+        excl = set(parent_lines.get(p, set())) | set(hold_lines)
+        ref = [c for c in X.columns if c not in excl]
         if len(ref) < 20:
             continue
         mu = X[ref].mean(1)

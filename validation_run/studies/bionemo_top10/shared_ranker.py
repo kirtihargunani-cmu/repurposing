@@ -71,29 +71,53 @@ def _design(df: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
 
 
 def _pairs(df: pd.DataFrame, label: str, rng: np.random.Generator):
-    """Within cohort/window pairs with unequal labels; cohorts balanced."""
+    """Pairs within a COHORT, with each drug-cohort response counted once.
+
+    Two corrections over the first implementation:
+
+    1. Balance by cohort, not cohort/window. Grouping by ["unit", "window"]
+       gave a cohort measured in both the early and late windows twice the
+       influence of one measured in a single window, which is a property of
+       LINCS timepoint coverage and not of the biology being ranked.
+
+    2. Count each repeated drug-cohort response once. obs_sel is defined per
+       (unit, entity) and carries no window term, so a drug present in both
+       windows contributes the SAME measured outcome twice. Both rows are kept
+       - their feature vectors genuinely differ, and early and late predictions
+       stay separate downstream - but each row is downweighted by its
+       multiplicity so the aggregate training weight of a drug-cohort response
+       equals that of a drug seen once.
+
+    Cohort weights then sum to 1 each, so no cohort dominates.
+    """
     out_i, out_j, out_w = [], [], []
-    for (_u, _w), d in df.groupby(["unit", "window"], sort=True):
+    for _u, d in df.groupby("unit", sort=True):
         d = d.dropna(subset=[label])
         if len(d) < 2:
             continue
+        mult = d.groupby("chemical_entity_id")["chemical_entity_id"].transform("size")
+        rw = (1.0 / mult).to_numpy()
         idx = d.index.to_numpy()
         y = d[label].to_numpy()
+        ent = d["chemical_entity_id"].to_numpy()
         ii, jj = np.triu_indices(len(idx), k=1)
-        keep = y[ii] != y[jj]
+        # drop pairs of unequal label AND distinct entity: the same drug in two
+        # windows is one response, never a training comparison against itself
+        keep = (y[ii] != y[jj]) & (ent[ii] != ent[jj])
         if not keep.any():
             continue
         a, b = idx[ii[keep]], idx[jj[keep]]
         ya, yb = y[ii[keep]], y[jj[keep]]
-        # orient so the first element is the better (more selective) responder
+        pw = rw[ii[keep]] * rw[jj[keep]]
         swap = yb > ya
         a2 = np.where(swap, b, a)
         b2 = np.where(swap, a, b)
-        # balance cohorts: each cohort/window contributes total weight 1
-        w = np.full(len(a2), 1.0 / len(a2))
+        tot = pw.sum()
+        if tot <= 0:
+            continue
         out_i.append(a2)
         out_j.append(b2)
-        out_w.append(w)
+        out_w.append(pw / tot)   # each cohort contributes total weight 1
     if not out_i:
         return np.array([]), np.array([]), np.array([])
     return np.concatenate(out_i), np.concatenate(out_j), np.concatenate(out_w)
