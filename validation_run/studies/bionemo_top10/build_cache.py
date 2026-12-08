@@ -92,6 +92,17 @@ def main() -> None:
     jobs = pd.read_csv(VOUT / "binding_jobs.tsv", sep="\t")
     rows = pd.read_csv(VOUT / "ranked_rows_with_admet.tsv", sep="\t", low_memory=False)
 
+    # Parent cancer per unit, identical to build_outcomes.py: groups are their
+    # own parent, strata take parent_group. Needed for the LOPO folds.
+    g = pd.read_csv(ROOT / "results/lincs/drug_reversal_split_v2_tf.tsv", sep="\t",
+                    low_memory=False, usecols=["group_id"])
+    s = pd.read_csv(ROOT / "results/lincs/stratum_reversal_split_v2_tf.tsv", sep="\t",
+                    low_memory=False, usecols=["stratum", "parent_group"])
+    pm = {x: x for x in g.group_id.unique()}
+    pm.update(dict(s.drop_duplicates("stratum")[["stratum", "parent_group"]].values))
+    rows["parent"] = rows.unit.map(pm)
+    assert rows.parent.notna().all(), sorted(set(rows.unit[rows.parent.isna()]))
+
     # --- cached Boltz-2 artifacts: the common starting evidence ---------------
     ok, failed = {}, {}
     for f in RUN_LOGS:
