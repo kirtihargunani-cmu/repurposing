@@ -262,7 +262,11 @@ def resume_state(arm: str) -> tuple[list[dict], Budget]:
     p = LOGS / f"arm_{arm}_events.jsonl"
     if not p.exists():
         return done, b
-    seen = set()
+    # LAST result per job wins, so a successful retry supersedes the failed
+    # attempt it replaced. Keeping the first would have recorded a job that
+    # succeeded on retry as a permanent failure.
+    latest: dict[str, dict] = {}
+    retries = 0
     for line in p.read_text().splitlines():
         if not line.strip():
             continue
@@ -270,10 +274,17 @@ def resume_state(arm: str) -> tuple[list[dict], Budget]:
             d = json.loads(line)
         except json.JSONDecodeError:
             continue
-        if d.get("event") != "result" or d.get("job_id") in seen:
+        if d.get("event") == "retry":
+            retries += 1
             continue
-        seen.add(d["job_id"])
+        if d.get("event") != "result":
+            continue
+        latest[d["job_id"]] = d
+    b.retries = retries
+    for jid, d in latest.items():
         b.structural += 1
+        # Every attempt's GPU time is charged, superseded ones included: the
+        # hardware was occupied either way.
         b.gpu_seconds += d.get("seconds") or 0.0
         if d.get("status") != "ok":
             b.failures += 1
