@@ -130,11 +130,22 @@ def choose_next(sched: pd.DataFrame, jobs: pd.DataFrame, results: list,
         s -= float(r.residues) / 4000.0
         return s
 
-    pool["score"] = pool.apply(score, axis=1)
-    pool = pool.sort_values(["score", "job_id"], ascending=[False, True])
+    # Select greedily, re-scoring after every pick so that cohorts chosen
+    # earlier in THIS round are penalised too. Without this the first round
+    # spends its whole batch on one cohort, because `covered` is empty.
+    chosen = []
+    for _ in range(k):
+        remaining = pool[~pool.job_id.isin([c.job_id for c in chosen])]
+        if remaining.empty:
+            break
+        sc = remaining.apply(score, axis=1)
+        best = remaining.loc[sc.sort_values(ascending=False).index[0]].copy()
+        best["score"] = float(sc.max())
+        chosen.append(best)
+        covered.add(best.primary_unit)
 
     picks = []
-    for _, r in pool.head(k).iterrows():
+    for r in chosen:
         if r.entity in weak_entities:
             gap, eff = ("re-entry of a drug whose earlier construct resolved poorly",
                         "low; only if no better candidate remains")
