@@ -42,6 +42,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -102,6 +103,14 @@ def predict(req: dict[str, Any], out_root: Path, device: str = "0",
     """Execute one skill request locally; return the skill's response schema."""
     jid = job_id(req)
     jd = Path(out_root) / jid
+    # Clear any partial tree from an interrupted earlier attempt. --override
+    # re-runs the structure stage but leaves a half-written results directory
+    # in place, and the affinity stage then dies looking for a
+    # pre_affinity_*.npz the killed run never wrote. One fixed-arm job failed
+    # exactly this way after its session was killed mid-prediction.
+    stale = jd / f"boltz_results_{jid}"
+    if stale.exists():
+        shutil.rmtree(stale, ignore_errors=True)
     jd.mkdir(parents=True, exist_ok=True)
     y = jd / f"{jid}.yaml"
     y.write_text(_yaml(req))
