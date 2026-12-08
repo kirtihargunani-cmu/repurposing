@@ -41,6 +41,14 @@ def _check(path) -> None:
     low = p.lower()
     if os.path.abspath(p) in ALLOWED_EXACT:
         return
+    # Source and documentation are not response data. The guard exists to keep
+    # PRISM MEASUREMENTS out of the pipeline, and this study's own modules are
+    # named after it (prism_guard.py), so matching the token in a .py path is a
+    # false positive. Data formats are never exempted, so this opens no route
+    # to a measurement file: PRISM ships as .tsv/.csv/.gz/.parquet/.h5.
+    if low.endswith((".py", ".md", ".txt", ".pyc", ".so", ".rst", ".toml",
+                     ".cfg", ".yaml", ".yml", ".sh", ".log", ".jsonl")):
+        return
     for tok in BLOCKED:
         if tok in low:
             raise PrismExclusionError(

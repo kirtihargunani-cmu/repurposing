@@ -2,17 +2,17 @@
   {
     "check": "PRISM guard fires at file open",
     "pass": true,
-    "detail": "selftest passed on 2 probes"
+    "detail": "selftest passed on all 14 bypass vectors (builtins/io/gzip/pathlib/pandas/numpy + open file object)"
   },
   {
     "check": "acquisition never references an outcome table",
     "pass": true,
-    "detail": "no outcome identifier in acquisition modules"
+    "detail": "no outcome identifier in 7 acquisition modules"
   },
   {
     "check": "both arms have run",
     "pass": false,
-    "detail": "present: []"
+    "detail": "present: ['fixed']"
   },
   {
     "check": "row preservation (1497 rows, 277 entities)",
@@ -30,8 +30,28 @@
     "detail": "fixed:fd818d77b79258e9==fd818d77b79258e9; adaptive:fd818d77b79258e9==fd818d77b79258e9"
   },
   {
-    "check": "identical evidence gives identical predictions",
-    "pass": true,
-    "detail": "identical_input_tables=True"
+    "check": "one shared scorer, not one per arm",
+    "pass": false,
+    "detail": "scorer_is_shared=None"
+  },
+  {
+    "check": "identical evidence gives identical scores and ranks",
+    "pass": false,
+    "detail": "identical_evidence_identical_scores=None"
+  },
+  {
+    "check": "scoring is deterministic on repeat",
+    "pass": false,
+    "detail": "scoring_deterministic=None"
+  },
+  {
+    "check": "folds hold out independence blocks, not taxonomic parents",
+    "pass": false,
+    "detail": "None blocks: None"
+  },
+  {
+    "check": "lock is final, taken after both arms ran",
+    "pass": false,
+    "detail": "stage=None"
   }
 ]

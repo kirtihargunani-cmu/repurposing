@@ -14,6 +14,7 @@ Checks, each PASS/FAIL with the evidence printed:
 """
 from __future__ import annotations
 
+import ast
 import json
 import sys
 from pathlib import Path
@@ -39,16 +40,50 @@ def main() -> None:
     # 1 PRISM guard fires
     try:
         prism_guard.selftest()
-        check("PRISM guard fires at file open", True, "selftest passed on 2 probes")
+        check("PRISM guard fires at file open", True,
+              "selftest passed on all 14 bypass vectors "
+              "(builtins/io/gzip/pathlib/pandas/numpy + open file object)")
     except AssertionError as e:
         check("PRISM guard fires at file open", False, str(e))
 
     # 2 acquisition modules never reference an outcome table
-    acq_src = (STUDY / "acquire.py").read_text() + (STUDY / "adaptive_policy.py").read_text()
-    leaked = [t for t in ("entity_labels_gdsc2", "obs_sel", "gdsc2.tsv")
-              if t in acq_src]
+    # Every module reachable during acquisition, not just two of them.
+    acq_mods = ["acquire.py", "adaptive_policy.py", "bionemo_boltz2_adapter.py",
+                "build_cache.py", "prism_guard.py", "shared_ranker.py",
+                "blocks.py"]
+    def executable_source(path) -> str:
+        """Source with docstrings and comments removed, string literals kept.
+
+        A plain substring grep flags prose: shared_ranker's docstring explains
+        that obs_sel carries no window term, which is commentary, not a read.
+        Dropping all string literals would be worse - it would hide a genuine
+        "entity_labels_gdsc2.tsv" reference - so docstrings are removed by AST
+        and comments vanish through unparse, while literals survive.
+        """
+        tree = ast.parse(path.read_text())
+        for node in ast.walk(tree):
+            if not isinstance(node, (ast.Module, ast.FunctionDef,
+                                     ast.AsyncFunctionDef, ast.ClassDef)):
+                continue
+            body = getattr(node, "body", [])
+            if (body and isinstance(body[0], ast.Expr)
+                    and isinstance(body[0].value, ast.Constant)
+                    and isinstance(body[0].value.value, str)):
+                node.body = body[1:] or [ast.Pass()]
+        return ast.unparse(tree)
+
+    leaked = []
+    for m in acq_mods:
+        f = STUDY / m
+        if not f.exists():
+            continue
+        src = executable_source(f)
+        for t in ("entity_labels_gdsc2", "gdsc2.tsv", "obs_sel"):
+            if t in src:
+                leaked.append(f"{m}:{t}")
     check("acquisition never references an outcome table", not leaked,
-          f"found {leaked}" if leaked else "no outcome identifier in acquisition modules")
+          f"found {leaked}" if leaked else
+          f"no outcome identifier in {len(acq_mods)} acquisition modules")
 
     # 3/4 arms independent
     arms = {a: OUT / f"arm_{a}" for a in ("fixed", "adaptive")}
@@ -113,10 +148,25 @@ def main() -> None:
             detail.append(f"{a}:{cur}{'==' if cur==rec['sha'] else '!='}{rec['sha']}")
         check("locked predictions unchanged since lock", ok, "; ".join(detail))
 
-        # 3 common starting scores / 9 determinism
-        check("identical evidence gives identical predictions",
-              "identical_input_tables" in lock,
-              f"identical_input_tables={lock.get('identical_input_tables')}")
+        # 3 common starting scores / 9 determinism.
+        # These asserted only that a key EXISTED, so they passed unconditionally
+        # - including on a lock taken before either arm had run. Assert values.
+        check("one shared scorer, not one per arm",
+              lock.get("scorer_is_shared") is True,
+              f"scorer_is_shared={lock.get('scorer_is_shared')}")
+        check("identical evidence gives identical scores and ranks",
+              lock.get("identical_evidence_identical_scores") is True,
+              f"identical_evidence_identical_scores="
+              f"{lock.get('identical_evidence_identical_scores')}")
+        check("scoring is deterministic on repeat",
+              lock.get("scoring_deterministic") is True,
+              f"scoring_deterministic={lock.get('scoring_deterministic')}")
+        check("folds hold out independence blocks, not taxonomic parents",
+              lock.get("block_definition", "").startswith("line-set"),
+              f"{lock.get('n_blocks')} blocks: {lock.get('block_definition')}")
+        check("lock is final, taken after both arms ran",
+              lock.get("stage") == "final",
+              f"stage={lock.get('stage')}")
     else:
         check("predictions locked before evaluation", False, "no predictions_locked.json")
 
