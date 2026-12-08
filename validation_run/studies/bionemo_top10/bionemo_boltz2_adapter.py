@@ -136,7 +136,10 @@ def predict(req: dict[str, Any], out_root: Path, device: str = "0",
     pred = list(jd.glob(f"boltz_results_{jid}/predictions/{jid}"))
     if rc != 0 or not pred:
         resp["status"] = "failed"
-        resp["error_tail"] = "\n".join(err.strip().splitlines()[-20:])
+        resp["error_tail"] = "\n".join(err.strip().splitlines()[-60:])
+        low = err.lower()
+        resp["oom"] = ("out of memory" in low or "outofmemory" in low
+                       or "cuda error" in low)
         return resp
     d = pred[0]
 

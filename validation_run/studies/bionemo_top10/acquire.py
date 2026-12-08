@@ -241,8 +241,47 @@ def run_job(jid: str, jobs: pd.DataFrame, arm_out: Path, device: str,
            "ligand_iptm": (resp.get("structures") or [{}])[0].get("ligand_iptm"),
            "iptm": (resp.get("structures") or [{}])[0].get("iptm"),
            "ptm": (resp.get("structures") or [{}])[0].get("ptm")}
-    log.write(event="result", **rec, error=resp.get("error_tail", "")[:400])
+    # Full tail retained: a 400-char truncation hid the root cause of two
+    # size-threshold failures and made OOM indistinguishable from a crash.
+    log.write(event="result", **rec, residues=int(j["total_residues"]),
+              error=resp.get("error_tail", ""))
     return rec
+
+
+def resume_state(arm: str) -> tuple[list[dict], Budget]:
+    """Recover a part-finished arm from its append-only event log.
+
+    A session ending mid-arm leaves results in the log but no
+    acquired_evidence.tsv or budget.json. Restarting from zero would re-spend
+    GPU seconds already charged and would silently give that arm a larger
+    effective budget than the other, so completed jobs are replayed into the
+    budget and never re-run.
+    """
+    b = Budget(arm)
+    done: list[dict] = []
+    p = LOGS / f"arm_{arm}_events.jsonl"
+    if not p.exists():
+        return done, b
+    seen = set()
+    for line in p.read_text().splitlines():
+        if not line.strip():
+            continue
+        try:
+            d = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if d.get("event") != "result" or d.get("job_id") in seen:
+            continue
+        seen.add(d["job_id"])
+        b.structural += 1
+        b.gpu_seconds += d.get("seconds") or 0.0
+        if d.get("status") != "ok":
+            b.failures += 1
+        done.append({k: d.get(k) for k in
+                     ("job_id", "status", "seconds", "affinity_pred_value",
+                      "affinity_probability_binary", "affinity_pic50",
+                      "confidence_score", "ligand_iptm", "iptm", "ptm", "round")})
+    return done, b
 
 
 def main() -> None:
@@ -253,11 +292,23 @@ def main() -> None:
     ap.add_argument("--max-jobs", type=int, default=MAX_STRUCTURAL)
     ap.add_argument("--concurrency", type=int, default=2,
                     help="jobs in flight on one GPU; identical for both arms")
+    ap.add_argument("--resume", action="store_true",
+                    help="continue a part-finished arm from its event log")
     a = ap.parse_args()
 
     cand, jobs, link = load_state()
     sched = fixed_schedule(cand, jobs, link)
-    sched.to_csv(OUT / "fixed_schedule.tsv", sep="\t", index=False)
+    # Never overwrite a schedule an arm has already run against: it is the
+    # artifact proving both arms drew from the same queue.
+    sp = OUT / "fixed_schedule.tsv"
+    if not sp.exists():
+        sched.to_csv(sp, sep="\t", index=False)
+    else:
+        prior = pd.read_csv(sp, sep="\t")
+        if not prior.job_id.tolist() == sched.job_id.tolist():
+            raise SystemExit("fixed_schedule.tsv on disk differs from the "
+                             "regenerated schedule; refusing to overwrite")
+        sched = prior
     print(f"schedule: {len(sched)} acquirable jobs serving "
           f"{sched.primary_unit.nunique()} cohorts")
     if a.plan_only:
@@ -267,8 +318,15 @@ def main() -> None:
     arm_out = OUT / f"arm_{a.arm}"
     arm_out.mkdir(parents=True, exist_ok=True)
     log = EventLog(LOGS / f"arm_{a.arm}_events.jsonl")
-    budget = Budget(a.arm)
-    log.write(event="arm_start", arm=a.arm, device=a.device,
+    prior_results, budget = (resume_state(a.arm) if a.resume
+                             else ([], Budget(a.arm)))
+    if a.resume:
+        print(f"resuming {a.arm}: {budget.structural} jobs already charged "
+              f"({budget.gpu_hours if hasattr(budget,'gpu_hours') else round(budget.gpu_seconds/3600,2)} GPU-h), "
+              f"{budget.failures} failures")
+    done_ids = {r["job_id"] for r in prior_results}
+    log.write(event="arm_start", arm=a.arm, device=a.device, resumed=bool(a.resume),
+              prior_jobs=len(prior_results),
               concurrency=a.concurrency,
               skill_commit=ad.SKILL_COMMIT, budget=budget.asdict(),
               free_gib=round(free_gib(), 1))
@@ -279,13 +337,16 @@ def main() -> None:
                   "gap": (f"preregistered queue position {r.position} "
                           f"(group {int(r.group)}, cohort {r.primary_unit})"),
                   "expected_effect": "fixed schedule; no result-dependent expectation"}
-                 for _, r in sched.head(a.max_jobs).iterrows()]
-        results = [r for r in run_batch(specs, jobs, arm_out, a.device, budget,
-                                        log, a.concurrency)
-                   if r.get("status") != "skipped"]
+                 for _, r in sched.head(a.max_jobs).iterrows()
+                 if r.job_id not in done_ids]
+        results = prior_results + [
+            r for r in run_batch(specs, jobs, arm_out, a.device, budget,
+                                 log, a.concurrency)
+            if r.get("status") != "skipped"]
     else:
-        results = run_adaptive(sched, jobs, arm_out, a.device, budget, log,
-                               a.max_jobs, a.concurrency)
+        results = prior_results + run_adaptive(
+            sched, jobs, arm_out, a.device, budget, log,
+            a.max_jobs - len(prior_results), a.concurrency, done_ids)
 
     pd.DataFrame(results).to_csv(arm_out / "acquired_evidence.tsv",
                                  sep="\t", index=False)
@@ -294,7 +355,8 @@ def main() -> None:
     print(json.dumps(budget.asdict(), indent=2))
 
 
-def run_adaptive(sched, jobs, arm_out, device, budget, log, max_jobs, concurrency):
+def run_adaptive(sched, jobs, arm_out, device, budget, log, max_jobs,
+                 concurrency, done_ids=None):
     """Batched-adaptive policy driven by the pinned skill's own guidance.
 
     Rounds of ADAPTIVE_PER_ROUND. Between rounds the policy sees every result
@@ -306,7 +368,7 @@ def run_adaptive(sched, jobs, arm_out, device, budget, log, max_jobs, concurrenc
     """
     from adaptive_policy import choose_next  # separate module, hashed in manifest
 
-    done, results = set(), []
+    done, results = set(done_ids or ()), []
     for rnd in range(ADAPTIVE_ROUNDS):
         remaining = max_jobs - len(done)
         if remaining <= 0:
