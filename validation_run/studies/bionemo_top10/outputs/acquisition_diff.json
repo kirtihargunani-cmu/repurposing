@@ -1,8 +1,8 @@
 {
   "fixed_jobs": 24,
-  "adaptive_jobs": 14,
-  "overlap": 12,
-  "overlap_pct_of_adaptive": 85.7,
+  "adaptive_jobs": 24,
+  "overlap": 15,
+  "overlap_pct_of_adaptive": 62.5,
   "only_fixed": [
     "00bf2904db6c46d6",
     "1a65d5ef2c8c8fa5",
@@ -10,70 +10,83 @@
     "4b61f0df3b9af43c",
     "5320cec54cb1c0ae",
     "5f86426a283fd2e3",
-    "90fef59f4c911957",
     "99f1241be16a3eac",
-    "db55037d12429f31",
     "dde35eb001116276",
-    "e1aa84ee3a882ab0",
     "ea6f53e49aa88ddb"
   ],
   "only_adaptive": [
     "0092872effca87cb",
-    "a665c51f68fcfc6b"
+    "0bf1e717e7cac0d9",
+    "23754a4538c68b3a",
+    "5649a28848f27424",
+    "83b9df39b2ea35e9",
+    "84fbb80396018958",
+    "a665c51f68fcfc6b",
+    "cf32d4df39971b3a",
+    "e7a3b62f3b39849e"
   ],
   "usable_affinity": {
-    "fixed": 22,
-    "adaptive": 12
+    "fixed": 23,
+    "adaptive": 23
   },
   "differentiating_evidence": {
-    "fixed_only_usable": 11,
-    "adaptive_only_usable": 2,
+    "fixed_only_usable": 9,
+    "adaptive_only_usable": 9,
     "note": "Only evidence unique to one arm can move the paired difference; shared jobs cancel."
   },
   "differentiating_by_block": {
     "fixed_only": {
-      "BRCA-Basal+BRCA-Her2+BRCA-LumA+BRCA-LumB": 9,
+      "BRCA-Basal+BRCA-Her2+BRCA-LumA+BRCA-LumB": 6,
+      "TCGA-LUAD+TCGA-LUSC": 1,
       "CESC-AD+CESC-SCC": 1,
       "TCGA-COAD+TCGA-READ": 1
     },
     "adaptive_only": {
-      "BRCA-Basal+BRCA-Her2+BRCA-LumA+BRCA-LumB": 2
+      "BRCA-Basal+BRCA-Her2+BRCA-LumA+BRCA-LumB": 9
     },
     "note": "The primary mean is balanced over independence blocks, so evidence concentrated in one block moves only 1/n_blocks of it."
   },
   "by_round": {
     "1": {
-      "picks": 6,
-      "also_in_fixed": 6,
+      "picks": 5,
+      "also_in_fixed": 5,
       "unique_to_adaptive": 0,
       "cohorts": [
         "BLCA-basal-squamous-like",
         "BRCA-Basal",
-        "BRCA-Her2",
         "BRCA-LumB",
         "COAD-CIN-like",
         "PCPG-PGL"
       ]
     },
     "2": {
-      "picks": 6,
-      "also_in_fixed": 6,
+      "picks": 5,
+      "also_in_fixed": 5,
       "unique_to_adaptive": 0,
       "cohorts": [
         "CESC-AD",
         "CESC-SCC",
         "TCGA-LUAD",
         "TCGA-LUSC",
-        "TCGA-OV",
         "TCGA-PRAD"
       ]
     },
     "3": {
-      "picks": 2,
+      "picks": 5,
       "also_in_fixed": 0,
-      "unique_to_adaptive": 2,
+      "unique_to_adaptive": 5,
       "cohorts": [
         "BRCA-Basal"
+      ]
+    },
+    "4": {
+      "picks": 9,
+      "also_in_fixed": 5,
+      "unique_to_adaptive": 4,
+      "cohorts": [
+        "BRCA-Basal",
+        "BRCA-Her2",
+        "TCGA-OV"
       ]
     }
   },
@@ -96,10 +109,10 @@
     },
     {
       "job": "6c1404b581",
-      "round": 1,
+      "round": 4,
       "cohort": "BRCA-Her2",
-      "gap": "no structural evidence for an original top-ten drug in BRCA-Her2",
-      "expected_effect": "could change ordering inside the top ten",
+      "gap": "solo retry of an environmental failure",
+      "expected_effect": "same job, no concurrent GPU tenant",
       "also_run_by_fixed": true
     },
     {
@@ -168,10 +181,10 @@
     },
     {
       "job": "0122ddfa3c",
-      "round": 2,
+      "round": 4,
       "cohort": "TCGA-OV",
-      "gap": "no structural evidence for an original top-ten drug in TCGA-OV",
-      "expected_effect": "could change ordering inside the top ten",
+      "gap": "solo retry of an environmental failure",
+      "expected_effect": "same job, no concurrent GPU tenant",
       "also_run_by_fixed": true
     },
     {
@@ -192,7 +205,7 @@
     },
     {
       "job": "83b9df39b2",
-      "round": null,
+      "round": 3,
       "cohort": "BRCA-Basal",
       "gap": "no structural evidence for an original top-ten drug in BRCA-Basal",
       "expected_effect": "could change ordering inside the top ten",
@@ -200,7 +213,71 @@
     },
     {
       "job": "0bf1e717e7",
-      "round": null,
+      "round": 3,
+      "cohort": "BRCA-Basal",
+      "gap": "no structural evidence for an original top-ten drug in BRCA-Basal",
+      "expected_effect": "could change ordering inside the top ten",
+      "also_run_by_fixed": false
+    },
+    {
+      "job": "cf32d4df39",
+      "round": 4,
+      "cohort": "BRCA-Basal",
+      "gap": "solo retry of an environmental failure",
+      "expected_effect": "same job, no concurrent GPU tenant",
+      "also_run_by_fixed": false
+    },
+    {
+      "job": "23754a4538",
+      "round": 3,
+      "cohort": "BRCA-Basal",
+      "gap": "no structural evidence for an original top-ten drug in BRCA-Basal",
+      "expected_effect": "could change ordering inside the top ten",
+      "also_run_by_fixed": false
+    },
+    {
+      "job": "db55037d12",
+      "round": 4,
+      "cohort": "BRCA-Basal",
+      "gap": "no structural evidence for an original top-ten drug in BRCA-Basal",
+      "expected_effect": "could change ordering inside the top ten",
+      "also_run_by_fixed": true
+    },
+    {
+      "job": "84fbb80396",
+      "round": 4,
+      "cohort": "BRCA-Basal",
+      "gap": "no structural evidence for an original top-ten drug in BRCA-Basal",
+      "expected_effect": "could change ordering inside the top ten",
+      "also_run_by_fixed": false
+    },
+    {
+      "job": "5649a28848",
+      "round": 4,
+      "cohort": "BRCA-Basal",
+      "gap": "no structural evidence for an original top-ten drug in BRCA-Basal",
+      "expected_effect": "could change ordering inside the top ten",
+      "also_run_by_fixed": false
+    },
+    {
+      "job": "90fef59f4c",
+      "round": 4,
+      "cohort": "BRCA-Basal",
+      "gap": "no structural evidence for an original top-ten drug in BRCA-Basal",
+      "expected_effect": "could change ordering inside the top ten",
+      "also_run_by_fixed": true
+    },
+    {
+      "job": "e1aa84ee3a",
+      "round": 4,
+      "cohort": "BRCA-Basal",
+      "gap": "no structural evidence for an original top-ten drug in BRCA-Basal",
+      "expected_effect": "could change ordering inside the top ten",
+      "also_run_by_fixed": true
+    },
+    {
+      "job": "e7a3b62f3b",
+      "round": 4,
       "cohort": "BRCA-Basal",
       "gap": "no structural evidence for an original top-ten drug in BRCA-Basal",
       "expected_effect": "could change ordering inside the top ten",

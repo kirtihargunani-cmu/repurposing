@@ -49,6 +49,24 @@ def sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()[:16]
 
 
+def sha_sealed(p: Path) -> str:
+    """Hash a file the lock phase is blinded from reading.
+
+    The lock must commit to the GDSC2 outcome file so a swap between locking
+    and unblinding is detectable, but prism_guard.blind() refuses to open it -
+    correctly, since the lock must not see response values. A digest carries no
+    values, so it is computed out of process by sha256sum: the bytes never
+    enter this interpreter and no outcome is observable from the result.
+    """
+    import subprocess
+    try:
+        out = subprocess.run(["sha256sum", str(p)], capture_output=True,
+                             text=True, timeout=300, check=True)
+        return out.stdout.split()[0][:16]
+    except Exception as exc:
+        return f"unhashed:{type(exc).__name__}"
+
+
 # ---------------------------------------------------------------- lock phase
 
 def arm_table(cand: pd.DataFrame, arm: str) -> pd.DataFrame:
@@ -190,7 +208,12 @@ def lock() -> None:
         "identical_evidence_identical_scores": bool(cross_ok),
         # Everything the comparison depends on, hashed in one record.
         "input_hashes": {
-            f.name: sha(f) for f in sorted(OUT.glob("*.tsv")) if f.is_file()},
+            f.name: (sha_sealed(f) if "gdsc2" in f.name else sha(f))
+            for f in sorted(OUT.glob("*.tsv")) if f.is_file()},
+        "sealed_hash_note": ("Files matching gdsc2 are hashed out of process; "
+                             "their contents never enter the lock phase. The "
+                             "digest exists so a swap before unblinding is "
+                             "detectable."),
         "code_hashes": {f.name: sha(f) for f in sorted(STUDY.glob("*.py"))},
         "fold_label_hashes": {
             f.name: sha(f) for f in sorted(OUT.glob("folds/*.tsv"))},

@@ -1,1500 +1,1859 @@
 {
   "seed": 20261208,
-  "parents": [
-    "BRCA-Basal",
-    "BRCA-Her2",
-    "BRCA-LumA",
-    "BRCA-LumB",
-    "CESC-AD",
-    "CESC-SCC",
-    "ESCA-AD",
-    "ESCA-SCC",
-    "LGG-IDHmut-codel",
-    "LGG-IDHmut-noncodel",
-    "LGG-IDHwt",
-    "PCPG-PGL",
-    "PCPG-PHEO",
-    "TARGET-NBL",
+  "stage": "final",
+  "blocks": [
+    "BRCA-Basal+BRCA-Her2+BRCA-LumA+BRCA-LumB",
+    "CESC-AD+CESC-SCC",
+    "ESCA-AD+ESCA-SCC+TCGA-STAD",
+    "LGG-IDHmut-codel+LGG-IDHmut-noncodel+LGG-IDHwt+TCGA-GBM",
+    "PCPG-PGL+PCPG-PHEO+TARGET-NBL",
     "TCGA-BLCA",
-    "TCGA-COAD",
-    "TCGA-GBM",
+    "TCGA-COAD+TCGA-READ",
     "TCGA-LIHC",
-    "TCGA-LUAD",
-    "TCGA-LUSC",
+    "TCGA-LUAD+TCGA-LUSC",
     "TCGA-OV",
     "TCGA-PAAD",
     "TCGA-PRAD",
-    "TCGA-READ",
     "TCGA-SKCM",
-    "TCGA-STAD",
-    "TCGA-UCS",
-    "UCEC-EEC",
-    "UCEC-SER"
+    "TCGA-UCS+UCEC-EEC+UCEC-SER"
   ],
+  "n_blocks": 14,
+  "block_definition": "line-set connected components; see blocks.py",
+  "block_diagnostics": {
+    "overlap_threshold": 0.5,
+    "n_parents": 41,
+    "n_blocks": 20,
+    "merged_edges": [
+      {
+        "a": "BRCA-Basal",
+        "b": "BRCA-Her2",
+        "shared": 68,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "BRCA-Basal",
+        "b": "BRCA-LumA",
+        "shared": 69,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "BRCA-Basal",
+        "b": "BRCA-LumB",
+        "shared": 68,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "BRCA-Her2",
+        "b": "BRCA-LumA",
+        "shared": 68,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "BRCA-Her2",
+        "b": "BRCA-LumB",
+        "shared": 68,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "BRCA-LumA",
+        "b": "BRCA-LumB",
+        "shared": 68,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "CESC-AD",
+        "b": "CESC-SCC",
+        "shared": 20,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "ESCA-AD",
+        "b": "ESCA-SCC",
+        "shared": 64,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "ESCA-AD",
+        "b": "TCGA-STAD",
+        "shared": 77,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "ESCA-SCC",
+        "b": "TCGA-STAD",
+        "shared": 64,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "LGG-IDHmut-codel",
+        "b": "LGG-IDHmut-noncodel",
+        "shared": 91,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "LGG-IDHmut-codel",
+        "b": "LGG-IDHwt",
+        "shared": 91,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "LGG-IDHmut-codel",
+        "b": "TCGA-GBM",
+        "shared": 91,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "LGG-IDHmut-noncodel",
+        "b": "LGG-IDHwt",
+        "shared": 93,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "LGG-IDHmut-noncodel",
+        "b": "TCGA-GBM",
+        "shared": 93,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "LGG-IDHwt",
+        "b": "TCGA-GBM",
+        "shared": 94,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "PCPG-PGL",
+        "b": "PCPG-PHEO",
+        "shared": 35,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "PCPG-PGL",
+        "b": "TARGET-NBL",
+        "shared": 35,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "PCPG-PHEO",
+        "b": "TARGET-NBL",
+        "shared": 36,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "SARC-DDLPS",
+        "b": "SARC-LMS",
+        "shared": 76,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "SARC-DDLPS",
+        "b": "SARC-UPS",
+        "shared": 76,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "SARC-LMS",
+        "b": "SARC-UPS",
+        "shared": 76,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TARGET-WT",
+        "b": "TCGA-KICH",
+        "shared": 29,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TARGET-WT",
+        "b": "TCGA-KIRC",
+        "shared": 29,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TARGET-WT",
+        "b": "TCGA-KIRP",
+        "shared": 29,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TCGA-COAD",
+        "b": "TCGA-READ",
+        "shared": 83,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TCGA-KICH",
+        "b": "TCGA-KIRC",
+        "shared": 49,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TCGA-KICH",
+        "b": "TCGA-KIRP",
+        "shared": 49,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TCGA-KIRC",
+        "b": "TCGA-KIRP",
+        "shared": 49,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TCGA-LUAD",
+        "b": "TCGA-LUSC",
+        "shared": 208,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TCGA-UCS",
+        "b": "UCEC-EEC",
+        "shared": 43,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TCGA-UCS",
+        "b": "UCEC-SER",
+        "shared": 43,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "TGCT-NSGCT",
+        "b": "TGCT-SEM",
+        "shared": 10,
+        "frac_of_smaller": 1.0
+      },
+      {
+        "a": "UCEC-EEC",
+        "b": "UCEC-SER",
+        "shared": 43,
+        "frac_of_smaller": 1.0
+      }
+    ],
+    "blocks": {
+      "BRCA-Basal+BRCA-Her2+BRCA-LumA+BRCA-LumB": [
+        "BRCA-Basal",
+        "BRCA-Her2",
+        "BRCA-LumA",
+        "BRCA-LumB"
+      ],
+      "CESC-AD+CESC-SCC": [
+        "CESC-AD",
+        "CESC-SCC"
+      ],
+      "ESCA-AD+ESCA-SCC+TCGA-STAD": [
+        "ESCA-AD",
+        "ESCA-SCC",
+        "TCGA-STAD"
+      ],
+      "LGG-IDHmut-codel+LGG-IDHmut-noncodel+LGG-IDHwt+TCGA-GBM": [
+        "LGG-IDHmut-codel",
+        "LGG-IDHmut-noncodel",
+        "LGG-IDHwt",
+        "TCGA-GBM"
+      ],
+      "PCPG-PGL+PCPG-PHEO+TARGET-NBL": [
+        "PCPG-PGL",
+        "PCPG-PHEO",
+        "TARGET-NBL"
+      ],
+      "SARC-DDLPS+SARC-LMS+SARC-UPS": [
+        "SARC-DDLPS",
+        "SARC-LMS",
+        "SARC-UPS"
+      ],
+      "TARGET-WT+TCGA-KICH+TCGA-KIRC+TCGA-KIRP": [
+        "TARGET-WT",
+        "TCGA-KICH",
+        "TCGA-KIRC",
+        "TCGA-KIRP"
+      ],
+      "TCGA-ACC": [
+        "TCGA-ACC"
+      ],
+      "TCGA-BLCA": [
+        "TCGA-BLCA"
+      ],
+      "TCGA-COAD+TCGA-READ": [
+        "TCGA-COAD",
+        "TCGA-READ"
+      ],
+      "TCGA-HNSC": [
+        "TCGA-HNSC"
+      ],
+      "TCGA-LIHC": [
+        "TCGA-LIHC"
+      ],
+      "TCGA-LUAD+TCGA-LUSC": [
+        "TCGA-LUAD",
+        "TCGA-LUSC"
+      ],
+      "TCGA-OV": [
+        "TCGA-OV"
+      ],
+      "TCGA-PAAD": [
+        "TCGA-PAAD"
+      ],
+      "TCGA-PRAD": [
+        "TCGA-PRAD"
+      ],
+      "TCGA-SKCM": [
+        "TCGA-SKCM"
+      ],
+      "TCGA-THCA": [
+        "TCGA-THCA"
+      ],
+      "TCGA-UCS+UCEC-EEC+UCEC-SER": [
+        "TCGA-UCS",
+        "UCEC-EEC",
+        "UCEC-SER"
+      ],
+      "TGCT-NSGCT+TGCT-SEM": [
+        "TGCT-NSGCT",
+        "TGCT-SEM"
+      ]
+    },
+    "block_line_counts": {
+      "BRCA-Basal+BRCA-Her2+BRCA-LumA+BRCA-LumB": 69,
+      "CESC-AD+CESC-SCC": 20,
+      "ESCA-AD+ESCA-SCC+TCGA-STAD": 77,
+      "LGG-IDHmut-codel+LGG-IDHmut-noncodel+LGG-IDHwt+TCGA-GBM": 94,
+      "PCPG-PGL+PCPG-PHEO+TARGET-NBL": 45,
+      "SARC-DDLPS+SARC-LMS+SARC-UPS": 76,
+      "TARGET-WT+TCGA-KICH+TCGA-KIRC+TCGA-KIRP": 49,
+      "TCGA-ACC": 2,
+      "TCGA-BLCA": 37,
+      "TCGA-COAD+TCGA-READ": 86,
+      "TCGA-HNSC": 74,
+      "TCGA-LIHC": 26,
+      "TCGA-LUAD+TCGA-LUSC": 208,
+      "TCGA-OV": 65,
+      "TCGA-PAAD": 54,
+      "TCGA-PRAD": 7,
+      "TCGA-SKCM": 119,
+      "TCGA-THCA": 21,
+      "TCGA-UCS+UCEC-EEC+UCEC-SER": 43,
+      "TGCT-NSGCT+TGCT-SEM": 10
+    }
+  },
+  "folds": {
+    "BRCA-Basal+BRCA-Her2+BRCA-LumA+BRCA-LumB": {
+      "status": "ok",
+      "digest": "31375f95fb82d3bb",
+      "C": 3.0,
+      "n_pairs": 2649,
+      "inner_acc": 0.6049142313187348,
+      "columns": [
+        "layered_T",
+        "layered_D",
+        "layered_A",
+        "layered_O",
+        "layered_n_axes",
+        "layered_pct",
+        "gene_pct",
+        "n_lines",
+        "n_conditions",
+        "admet_Solubility_AqSolDB",
+        "admet_Pgp_Broccatelli",
+        "admet_Lipophilicity_AstraZeneca",
+        "boltz_affinity_pred_value",
+        "boltz_affinity_probability_binary",
+        "boltz_ligand_iptm"
+      ],
+      "dropped": []
+    },
+    "CESC-AD+CESC-SCC": {
+      "status": "ok",
+      "digest": "1bb06f16ac67388d",
+      "C": 3.0,
+      "n_pairs": 5261,
+      "inner_acc": 0.5484961039189048,
+      "columns": [
+        "layered_T",
+        "layered_D",
+        "layered_A",
+        "layered_O",
+        "layered_n_axes",
+        "layered_pct",
+        "gene_pct",
+        "n_lines",
+        "n_conditions",
+        "admet_Solubility_AqSolDB",
+        "admet_Pgp_Broccatelli",
+        "admet_Lipophilicity_AstraZeneca",
+        "boltz_affinity_pred_value",
+        "boltz_affinity_probability_binary",
+        "boltz_ligand_iptm"
+      ],
+      "dropped": []
+    },
+    "ESCA-AD+ESCA-SCC+TCGA-STAD": {
+      "status": "ok",
+      "digest": "55bd91d4bf7f5307",
+      "C": 3.0,
+      "n_pairs": 5285,
+      "inner_acc": 0.5547174800320501,
+      "columns": [
+        "layered_T",
+        "layered_D",
+        "layered_A",
+        "layered_O",
+        "layered_n_axes",
+        "layered_pct",
+        "gene_pct",
+        "n_lines",
+        "n_conditions",
+        "admet_Solubility_AqSolDB",
+        "admet_Pgp_Broccatelli",
+        "admet_Lipophilicity_AstraZeneca",
+        "boltz_affinity_pred_value",
+        "boltz_affinity_probability_binary",
+        "boltz_ligand_iptm"
+      ],
+      "dropped": []
+    },
+    "LGG-IDHmut-codel+LGG-IDHmut-noncodel+LGG-IDHwt+TCGA-GBM": {
+      "status": "ok",
+      "digest": "725f62edadc3158e",
+      "C": 3.0,
+      "n_pairs": 5286,
+      "inner_acc": 0.5556679172494495,
+      "columns": [
+        "layered_T",
+        "layered_D",
+        "layered_A",
+        "layered_O",
+        "layered_n_axes",
+        "layered_pct",
+        "gene_pct",
+        "n_lines",
+        "n_conditions",
+        "admet_Solubility_AqSolDB",
+        "admet_Pgp_Broccatelli",
+        "admet_Lipophilicity_AstraZeneca",
+        "boltz_affinity_pred_value",
+        "boltz_affinity_probability_binary",
+        "boltz_ligand_iptm"
+      ],
+      "dropped": []
+    },
+    "PCPG-PGL+PCPG-PHEO+TARGET-NBL": {
+      "status": "ok",
+      "digest": "84484560f5661fec",
+      "C": 1.0,
+      "n_pairs": 5282,
+      "inner_acc": 0.6189612592330551,
+      "columns": [
+        "layered_T",
+        "layered_D",
+        "layered_A",
+        "layered_O",
+        "layered_n_axes",
+        "layered_pct",
+        "gene_pct",
+        "n_lines",
+        "n_conditions",
+        "admet_Solubility_AqSolDB",
+        "admet_Pgp_Broccatelli",
+        "admet_Lipophilicity_AstraZeneca",
+        "boltz_affinity_pred_value",
+        "boltz_affinity_probability_binary",
+        "boltz_ligand_iptm"
+      ],
+      "dropped": []
+    },
+    "TCGA-BLCA": {
+      "status": "ok",
+      "digest": "d6a2a394b009a19d",
+      "C": 3.0,
+      "n_pairs": 5286,
+      "inner_acc": 0.5563327294596901,
+      "columns": [
+        "layered_T",
+        "layered_D",
+        "layered_A",
+        "layered_O",
+        "layered_n_axes",
+        "layered_pct",
+        "gene_pct",
+        "n_lines",
+        "n_conditions",
+        "admet_Solubility_AqSolDB",
+        "admet_Pgp_Broccatelli",
+        "admet_Lipophilicity_AstraZeneca",
+        "boltz_affinity_pred_value",
+        "boltz_affinity_probability_binary",
+        "boltz_ligand_iptm"
+      ],
+      "dropped": []
+    },
+    "TCGA-COAD+TCGA-READ": {
+      "status": "ok",
+      "digest": "e486dc5f28f0fc08",
+      "C": 1.0,
+      "n_pairs": 4552,
+      "inner_acc": 0.5598065356912604,
+      "columns": [
+        "layered_T",
+        "layered_D",
+        "layered_A",
+        "layered_O",
+        "layered_n_axes",
+        "layered_pct",
+        "gene_pct",
+        "n_lines",
+        "n_conditions",
+        "admet_Solubility_AqSolDB",
+        "admet_Pgp_Broccatelli",
+        "admet_Lipophilicity_AstraZeneca",
+        "boltz_affinity_pred_value",
+        "boltz_affinity_probability_binary",
+        "boltz_ligand_iptm"
+      ],
+      "dropped": []
+    },
+    "TCGA-LIHC": {
+      "status": "ok",
+      "digest": "30b5ca7574d38b7f",
+      "C": 1.0,
+      "n_pairs": 5222,
+      "inner_acc": 0.5654205187645843,
+      "columns": [
+        "layered_T",
+        "layered_D",
+        "layered_A",
+        "layered_O",
+        "layered_n_axes",
+        "layered_pct",
+        "gene_pct",
+        "n_lines",
+        "n_conditions",
+        "admet_Solubility_AqSolDB",
+        "admet_Pgp_Broccatelli",
+        "admet_Lipophilicity_AstraZeneca",
+        "boltz_affinity_pred_value",
+        "boltz_affinity_probability_binary",
+        "boltz_ligand_iptm"
+      ],
+      "dropped": []
+    },
+    "TCGA-LUAD+TCGA-LUSC": {
+      "status": "ok",
+      "digest": "8bd9c1fa215dd89f",
+      "C": 1.0,
+      "n_pairs": 4311,
+      "inner_acc": 0.5482155410878693,
+      "columns": [
+        "layered_T",
+        "layered_D",
+        "layered_A",
+        "layered_O",
+        "layered_n_axes",
+        "layered_pct",
+        "gene_pct",
+        "n_lines",
+        "n_conditions",
+        "admet_Solubility_AqSolDB",
+        "admet_Pgp_Broccatelli",
+        "admet_Lipophilicity_AstraZeneca",
+        "boltz_affinity_pred_value",
+        "boltz_affinity_probability_binary",
+        "boltz_ligand_iptm"
+      ],
+      "dropped": []
+    },
+    "TCGA-OV": {
+      "status": "ok",
+      "digest": "b4e11760ec201880",
+      "C": 3.0,
+      "n_pairs": 5285,
+      "inner_acc": 0.5823405545885484,
+      "columns": [
+        "layered_T",
+        "layered_D",
+        "layered_A",
+        "layered_O",
+        "layered_n_axes",
+        "layered_pct",
+        "gene_pct",
+        "n_lines",
+        "n_conditions",
+        "admet_Solubility_AqSolDB",
+        "admet_Pgp_Broccatelli",
+        "admet_Lipophilicity_AstraZeneca",
+        "boltz_affinity_pred_value",
+        "boltz_affinity_probability_binary",
+        "boltz_ligand_iptm"
+      ],
+      "dropped": []
+    },
+    "TCGA-PAAD": {
+      "status": "ok",
+      "digest": "d99d85ea5c871b8d",
+      "C": 3.0,
+      "n_pairs": 5235,
+      "inner_acc": 0.5262418569383007,
+      "columns": [
+        "layered_T",
+        "layered_D",
+        "layered_A",
+        "layered_O",
+        "layered_n_axes",
+        "layered_pct",
+        "gene_pct",
+        "n_lines",
+        "n_conditions",
+        "admet_Solubility_AqSolDB",
+        "admet_Pgp_Broccatelli",
+        "admet_Lipophilicity_AstraZeneca",
+        "boltz_affinity_pred_value",
+        "boltz_affinity_probability_binary",
+        "boltz_ligand_iptm"
+      ],
+      "dropped": []
+    },
+    "TCGA-PRAD": {
+      "status": "ok",
+      "digest": "0653c0c998fb1622",
+      "C": 3.0,
+      "n_pairs": 4889,
+      "inner_acc": 0.5600266352084557,
+      "columns": [
+        "layered_T",
+        "layered_D",
+        "layered_A",
+        "layered_O",
+        "layered_n_axes",
+        "layered_pct",
+        "gene_pct",
+        "n_lines",
+        "n_conditions",
+        "admet_Solubility_AqSolDB",
+        "admet_Pgp_Broccatelli",
+        "admet_Lipophilicity_AstraZeneca",
+        "boltz_affinity_pred_value",
+        "boltz_affinity_probability_binary",
+        "boltz_ligand_iptm"
+      ],
+      "dropped": []
+    },
+    "TCGA-SKCM": {
+      "status": "ok",
+      "digest": "cf46f5dbdf515750",
+      "C": 1.0,
+      "n_pairs": 4889,
+      "inner_acc": 0.5575160100887404,
+      "columns": [
+        "layered_T",
+        "layered_D",
+        "layered_A",
+        "layered_O",
+        "layered_n_axes",
+        "layered_pct",
+        "gene_pct",
+        "n_lines",
+        "n_conditions",
+        "admet_Solubility_AqSolDB",
+        "admet_Pgp_Broccatelli",
+        "admet_Lipophilicity_AstraZeneca",
+        "boltz_affinity_pred_value",
+        "boltz_affinity_probability_binary",
+        "boltz_ligand_iptm"
+      ],
+      "dropped": []
+    },
+    "TCGA-UCS+UCEC-EEC+UCEC-SER": {
+      "status": "ok",
+      "digest": "4355610bb18843b3",
+      "C": 3.0,
+      "n_pairs": 5286,
+      "inner_acc": 0.5566496114715463,
+      "columns": [
+        "layered_T",
+        "layered_D",
+        "layered_A",
+        "layered_O",
+        "layered_n_axes",
+        "layered_pct",
+        "gene_pct",
+        "n_lines",
+        "n_conditions",
+        "admet_Solubility_AqSolDB",
+        "admet_Pgp_Broccatelli",
+        "admet_Lipophilicity_AstraZeneca",
+        "boltz_affinity_pred_value",
+        "boltz_affinity_probability_binary",
+        "boltz_ligand_iptm"
+      ],
+      "dropped": []
+    }
+  },
   "arms": {
     "fixed": {
       "rows": 1497,
-      "sha": "fd818d77b79258e9",
-      "folds": {
-        "BRCA-Basal": {
-          "status": "ok",
-          "digest": "a73f03b5689e00c3",
-          "C": 1.0,
-          "n_pairs": 2323,
-          "inner_acc": 0.6456755967740727,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "BRCA-Her2": {
-          "status": "ok",
-          "digest": "dec718ae64a4ae73",
-          "C": 1.0,
-          "n_pairs": 2340,
-          "inner_acc": 0.6347507190356677,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "BRCA-LumA": {
-          "status": "ok",
-          "digest": "ef59d71d79f0619a",
-          "C": 3.0,
-          "n_pairs": 2379,
-          "inner_acc": 0.6112071936821878,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "BRCA-LumB": {
-          "status": "ok",
-          "digest": "d1b87ea06129e18b",
-          "C": 3.0,
-          "n_pairs": 2379,
-          "inner_acc": 0.6139199158519235,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "CESC-AD": {
-          "status": "ok",
-          "digest": "11c62c4f8209e945",
-          "C": 3.0,
-          "n_pairs": 2671,
-          "inner_acc": 0.6127165733589882,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "CESC-SCC": {
-          "status": "ok",
-          "digest": "4aa2c1c3f030c3ed",
-          "C": 3.0,
-          "n_pairs": 2676,
-          "inner_acc": 0.6200245045059287,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "ESCA-AD": {
-          "status": "ok",
-          "digest": "ceb08ed62d5b7c95",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "ESCA-SCC": {
-          "status": "ok",
-          "digest": "f18e41a5f916bea2",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "LGG-IDHmut-codel": {
-          "status": "ok",
-          "digest": "f18e41a5f916bea2",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "LGG-IDHmut-noncodel": {
-          "status": "ok",
-          "digest": "f18e41a5f916bea2",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "LGG-IDHwt": {
-          "status": "ok",
-          "digest": "f18e41a5f916bea2",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "PCPG-PGL": {
-          "status": "ok",
-          "digest": "ddf44fd70967d9f8",
-          "C": 3.0,
-          "n_pairs": 2685,
-          "inner_acc": 0.6036428291514537,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "PCPG-PHEO": {
-          "status": "ok",
-          "digest": "e7438a5985377b3f",
-          "C": 0.3,
-          "n_pairs": 2683,
-          "inner_acc": 0.6326768024716942,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TARGET-NBL": {
-          "status": "ok",
-          "digest": "a9051abaff24c7a8",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-BLCA": {
-          "status": "ok",
-          "digest": "f18e41a5f916bea2",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-COAD": {
-          "status": "ok",
-          "digest": "a881518cd7316a8a",
-          "C": 3.0,
-          "n_pairs": 2404,
-          "inner_acc": 0.615377566851132,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-GBM": {
-          "status": "ok",
-          "digest": "f18e41a5f916bea2",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-LIHC": {
-          "status": "ok",
-          "digest": "b6d5d8a5fc50f212",
-          "C": 3.0,
-          "n_pairs": 2652,
-          "inner_acc": 0.6140874576633091,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-LUAD": {
-          "status": "ok",
-          "digest": "06001610ef5010e8",
-          "C": 1.0,
-          "n_pairs": 2490,
-          "inner_acc": 0.611523325029517,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-LUSC": {
-          "status": "ok",
-          "digest": "711c922eabf52c25",
-          "C": 3.0,
-          "n_pairs": 2397,
-          "inner_acc": 0.6225685125869694,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-OV": {
-          "status": "ok",
-          "digest": "3ff46022793dd324",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-PAAD": {
-          "status": "ok",
-          "digest": "4be30d5a2c05676b",
-          "C": 3.0,
-          "n_pairs": 2659,
-          "inner_acc": 0.5982521572215547,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-PRAD": {
-          "status": "ok",
-          "digest": "0e8dde0131f768ad",
-          "C": 3.0,
-          "n_pairs": 2470,
-          "inner_acc": 0.6284014269933537,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-READ": {
-          "status": "ok",
-          "digest": "65b396cc18a2d52a",
-          "C": 3.0,
-          "n_pairs": 2605,
-          "inner_acc": 0.6215356832974123,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-SKCM": {
-          "status": "ok",
-          "digest": "5c614a1301fddfc2",
-          "C": 3.0,
-          "n_pairs": 2478,
-          "inner_acc": 0.6096167562558371,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-STAD": {
-          "status": "ok",
-          "digest": "5d21640e882f6447",
-          "C": 3.0,
-          "n_pairs": 2685,
-          "inner_acc": 0.6041940513579169,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-UCS": {
-          "status": "ok",
-          "digest": "0bb6e935384949ca",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "UCEC-EEC": {
-          "status": "ok",
-          "digest": "0f8f17da4e776ec7",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "UCEC-SER": {
-          "status": "ok",
-          "digest": "ee23fb8854c74f86",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        }
-      }
+      "sha": "796bbf8521d8c49f"
     },
     "adaptive": {
       "rows": 1497,
-      "sha": "fd818d77b79258e9",
-      "folds": {
-        "BRCA-Basal": {
-          "status": "ok",
-          "digest": "a73f03b5689e00c3",
-          "C": 1.0,
-          "n_pairs": 2323,
-          "inner_acc": 0.6456755967740727,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "BRCA-Her2": {
-          "status": "ok",
-          "digest": "dec718ae64a4ae73",
-          "C": 1.0,
-          "n_pairs": 2340,
-          "inner_acc": 0.6347507190356677,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "BRCA-LumA": {
-          "status": "ok",
-          "digest": "ef59d71d79f0619a",
-          "C": 3.0,
-          "n_pairs": 2379,
-          "inner_acc": 0.6112071936821878,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "BRCA-LumB": {
-          "status": "ok",
-          "digest": "d1b87ea06129e18b",
-          "C": 3.0,
-          "n_pairs": 2379,
-          "inner_acc": 0.6139199158519235,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "CESC-AD": {
-          "status": "ok",
-          "digest": "11c62c4f8209e945",
-          "C": 3.0,
-          "n_pairs": 2671,
-          "inner_acc": 0.6127165733589882,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "CESC-SCC": {
-          "status": "ok",
-          "digest": "4aa2c1c3f030c3ed",
-          "C": 3.0,
-          "n_pairs": 2676,
-          "inner_acc": 0.6200245045059287,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "ESCA-AD": {
-          "status": "ok",
-          "digest": "ceb08ed62d5b7c95",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "ESCA-SCC": {
-          "status": "ok",
-          "digest": "f18e41a5f916bea2",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "LGG-IDHmut-codel": {
-          "status": "ok",
-          "digest": "f18e41a5f916bea2",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "LGG-IDHmut-noncodel": {
-          "status": "ok",
-          "digest": "f18e41a5f916bea2",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "LGG-IDHwt": {
-          "status": "ok",
-          "digest": "f18e41a5f916bea2",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "PCPG-PGL": {
-          "status": "ok",
-          "digest": "ddf44fd70967d9f8",
-          "C": 3.0,
-          "n_pairs": 2685,
-          "inner_acc": 0.6036428291514537,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "PCPG-PHEO": {
-          "status": "ok",
-          "digest": "e7438a5985377b3f",
-          "C": 0.3,
-          "n_pairs": 2683,
-          "inner_acc": 0.6326768024716942,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TARGET-NBL": {
-          "status": "ok",
-          "digest": "a9051abaff24c7a8",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-BLCA": {
-          "status": "ok",
-          "digest": "f18e41a5f916bea2",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-COAD": {
-          "status": "ok",
-          "digest": "a881518cd7316a8a",
-          "C": 3.0,
-          "n_pairs": 2404,
-          "inner_acc": 0.615377566851132,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-GBM": {
-          "status": "ok",
-          "digest": "f18e41a5f916bea2",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-LIHC": {
-          "status": "ok",
-          "digest": "b6d5d8a5fc50f212",
-          "C": 3.0,
-          "n_pairs": 2652,
-          "inner_acc": 0.6140874576633091,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-LUAD": {
-          "status": "ok",
-          "digest": "06001610ef5010e8",
-          "C": 1.0,
-          "n_pairs": 2490,
-          "inner_acc": 0.611523325029517,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-LUSC": {
-          "status": "ok",
-          "digest": "711c922eabf52c25",
-          "C": 3.0,
-          "n_pairs": 2397,
-          "inner_acc": 0.6225685125869694,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-OV": {
-          "status": "ok",
-          "digest": "3ff46022793dd324",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-PAAD": {
-          "status": "ok",
-          "digest": "4be30d5a2c05676b",
-          "C": 3.0,
-          "n_pairs": 2659,
-          "inner_acc": 0.5982521572215547,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-PRAD": {
-          "status": "ok",
-          "digest": "0e8dde0131f768ad",
-          "C": 3.0,
-          "n_pairs": 2470,
-          "inner_acc": 0.6284014269933537,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-READ": {
-          "status": "ok",
-          "digest": "65b396cc18a2d52a",
-          "C": 3.0,
-          "n_pairs": 2605,
-          "inner_acc": 0.6215356832974123,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-SKCM": {
-          "status": "ok",
-          "digest": "5c614a1301fddfc2",
-          "C": 3.0,
-          "n_pairs": 2478,
-          "inner_acc": 0.6096167562558371,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-STAD": {
-          "status": "ok",
-          "digest": "5d21640e882f6447",
-          "C": 3.0,
-          "n_pairs": 2685,
-          "inner_acc": 0.6041940513579169,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "TCGA-UCS": {
-          "status": "ok",
-          "digest": "0bb6e935384949ca",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "UCEC-EEC": {
-          "status": "ok",
-          "digest": "0f8f17da4e776ec7",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        },
-        "UCEC-SER": {
-          "status": "ok",
-          "digest": "ee23fb8854c74f86",
-          "C": 3.0,
-          "n_pairs": 2686,
-          "inner_acc": 0.6205700975437818,
-          "columns": [
-            "layered_T",
-            "layered_D",
-            "layered_A",
-            "layered_O",
-            "layered_n_axes",
-            "layered_pct",
-            "gene_pct",
-            "n_lines",
-            "n_conditions",
-            "admet_Solubility_AqSolDB",
-            "admet_Pgp_Broccatelli",
-            "admet_Lipophilicity_AstraZeneca",
-            "boltz_affinity_pred_value",
-            "boltz_affinity_probability_binary",
-            "boltz_ligand_iptm"
-          ],
-          "dropped": []
-        }
-      }
+      "sha": "e1fc2ce9fe0431cc"
     }
   },
-  "identical_input_tables": true,
-  "note": "If identical_input_tables is true the arms acquired the same evidence and the primary difference must be zero."
+  "arm_feature_tables_identical": false,
+  "scorer_is_shared": true,
+  "scoring_deterministic": true,
+  "identical_evidence_identical_scores": true,
+  "input_hashes": {
+    "acquirable_jobs.tsv": "257b5ab683f785c6",
+    "candidate_table.tsv": "e352dc9cf38aaa54",
+    "entity_labels_gdsc1.tsv": "e4c57687d02b014e",
+    "entity_labels_gdsc2.tsv": "c2d845eba1d863e9",
+    "fixed_schedule.tsv": "1c09a3d795d8cd8d",
+    "predictions_adaptive.tsv": "e1fc2ce9fe0431cc",
+    "predictions_fixed.tsv": "796bbf8521d8c49f",
+    "shared_cache.tsv": "ce0d5c7590bce0f9",
+    "window_evaluability.tsv": "c876f1cc19f86a83"
+  },
+  "sealed_hash_note": "Files matching gdsc2 are hashed out of process; their contents never enter the lock phase. The digest exists so a swap before unblinding is detectable.",
+  "code_hashes": {
+    "acquire.py": "834691cecf35a4d0",
+    "acquisition_diff.py": "53839f4f388c6cd2",
+    "adaptive_policy.py": "551dedd30a10e5de",
+    "bionemo_boltz2_adapter.py": "e55b634392b2d145",
+    "blocks.py": "a028a85e4aeda9d7",
+    "build_cache.py": "a31086d0de2a87c1",
+    "build_fold_labels.py": "d35027077e00a567",
+    "build_outcomes.py": "5ccfcaa7cbd24981",
+    "evaluate.py": "b9791ebebc233497",
+    "prism_guard.py": "15c4ebb598d67de5",
+    "report.py": "ff3b4bbe9143bfe3",
+    "retry_environmental.py": "70d1fb1564c34a42",
+    "shared_ranker.py": "06d8ab9ab96111ad",
+    "smoke_test_bionemo.py": "b245fa8ca7b3d234",
+    "verify.py": "926f3af4c96fc6f2"
+  },
+  "fold_label_hashes": {
+    "entity_labels_gdsc1_hold_BRCA_Basal_BRCA_Her2_BRCA_LumA_BRCA_LumB.tsv": "d1d199cd9ea8de54",
+    "entity_labels_gdsc1_hold_CESC_AD_CESC_SCC.tsv": "67c8d06ddf56cbc1",
+    "entity_labels_gdsc1_hold_ESCA_AD_ESCA_SCC_TCGA_STAD.tsv": "a1f81e1d6be8af98",
+    "entity_labels_gdsc1_hold_LGG_IDHmut_codel_LGG_IDHmut_noncodel_LGG_IDHwt_TCGA_GBM.tsv": "d34f1b2da3afccd5",
+    "entity_labels_gdsc1_hold_PCPG_PGL_PCPG_PHEO_TARGET_NBL.tsv": "2e83219934a19c47",
+    "entity_labels_gdsc1_hold_TCGA_BLCA.tsv": "d28b3ee8f113e9a1",
+    "entity_labels_gdsc1_hold_TCGA_COAD_TCGA_READ.tsv": "0400df0ae00a793f",
+    "entity_labels_gdsc1_hold_TCGA_LIHC.tsv": "0f6f9316614fab5c",
+    "entity_labels_gdsc1_hold_TCGA_LUAD_TCGA_LUSC.tsv": "a6239eb8c9c11a75",
+    "entity_labels_gdsc1_hold_TCGA_OV.tsv": "7c760eb18089bd40",
+    "entity_labels_gdsc1_hold_TCGA_PAAD.tsv": "cf2c5fdbf17c88bb",
+    "entity_labels_gdsc1_hold_TCGA_PRAD.tsv": "6c8e96cab93d68fe",
+    "entity_labels_gdsc1_hold_TCGA_SKCM.tsv": "47a923dd1aa7ebce",
+    "entity_labels_gdsc1_hold_TCGA_UCS_UCEC_EEC_UCEC_SER.tsv": "5028b9c9ff28f043"
+  },
+  "fold_assignment": {
+    "BRCA-Basal+BRCA-Her2+BRCA-LumA+BRCA-LumB": [
+      "BRCA-Basal",
+      "BRCA-Her2",
+      "BRCA-LumA",
+      "BRCA-LumB"
+    ],
+    "CESC-AD+CESC-SCC": [
+      "CESC-AD",
+      "CESC-SCC"
+    ],
+    "ESCA-AD+ESCA-SCC+TCGA-STAD": [
+      "ESCA-AD",
+      "ESCA-SCC",
+      "TCGA-STAD"
+    ],
+    "LGG-IDHmut-codel+LGG-IDHmut-noncodel+LGG-IDHwt+TCGA-GBM": [
+      "LGG-IDHmut-codel",
+      "LGG-IDHmut-noncodel",
+      "LGG-IDHwt",
+      "TCGA-GBM"
+    ],
+    "PCPG-PGL+PCPG-PHEO+TARGET-NBL": [
+      "PCPG-PGL",
+      "PCPG-PHEO",
+      "TARGET-NBL"
+    ],
+    "TCGA-BLCA": [
+      "TCGA-BLCA"
+    ],
+    "TCGA-COAD+TCGA-READ": [
+      "TCGA-COAD",
+      "TCGA-READ"
+    ],
+    "TCGA-LIHC": [
+      "TCGA-LIHC"
+    ],
+    "TCGA-LUAD+TCGA-LUSC": [
+      "TCGA-LUAD",
+      "TCGA-LUSC"
+    ],
+    "TCGA-OV": [
+      "TCGA-OV"
+    ],
+    "TCGA-PAAD": [
+      "TCGA-PAAD"
+    ],
+    "TCGA-PRAD": [
+      "TCGA-PRAD"
+    ],
+    "TCGA-SKCM": [
+      "TCGA-SKCM"
+    ],
+    "TCGA-UCS+UCEC-EEC+UCEC-SER": [
+      "TCGA-UCS",
+      "UCEC-EEC",
+      "UCEC-SER"
+    ]
+  },
+  "arm_evidence_hashes": {
+    "fixed": "afcb4e4436897c08",
+    "adaptive": "54dd013c8e72b39d"
+  },
+  "arm_decision_log_hashes": {
+    "fixed": "cb77770b40d3e049",
+    "adaptive": "767300a44834ed7a"
+  },
+  "arm_budget": {
+    "fixed": {
+      "arm": "fixed",
+      "structural_jobs": 24,
+      "evidence_requests": 0,
+      "gpu_seconds": 9602.3,
+      "gpu_hours": 2.667,
+      "failures": 1,
+      "retries": 3,
+      "structural_ceiling": 24,
+      "evidence_ceiling": 48,
+      "gpu_second_ceiling": 14400
+    },
+    "adaptive": {
+      "arm": "adaptive",
+      "structural_jobs": 24,
+      "evidence_requests": 0,
+      "gpu_seconds": 10713.9,
+      "gpu_hours": 2.976,
+      "failures": 1,
+      "retries": 3,
+      "structural_ceiling": 24,
+      "evidence_ceiling": 48,
+      "gpu_second_ceiling": 14400
+    }
+  },
+  "top_ten": {
+    "BLCA-basal-squamous-like|late": {
+      "fixed": [
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ]
+    },
+    "BRCA-Basal|early": {
+      "fixed": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "HCZKYJDFEPMADG-UHFFFAOYSA-N",
+        "XYFPWWZEPKGCCK-UHFFFAOYSA-N",
+        "NHHQJBCNYHBUSI-UHFFFAOYSA-N",
+        "VZZJRYRQSPEMTK-CALCHBBNSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "POZRVZJJTULAOH-LHZXLZLDSA-N",
+        "DOXHGVQIEQIIIV-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "HCZKYJDFEPMADG-UHFFFAOYSA-N",
+        "XYFPWWZEPKGCCK-UHFFFAOYSA-N",
+        "VZZJRYRQSPEMTK-CALCHBBNSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "POZRVZJJTULAOH-LHZXLZLDSA-N",
+        "NHHQJBCNYHBUSI-UHFFFAOYSA-N",
+        "DOXHGVQIEQIIIV-UHFFFAOYSA-N"
+      ]
+    },
+    "BRCA-Basal|late": {
+      "fixed": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "ZAHQBPYQBHTECE-UHFFFAOYSA-N",
+        "DQCKKXVULJGBQN-PODIIYFMSA-N",
+        "ODKNJVUHOIMIIZ-RRKCRQDMSA-N",
+        "GHASVSINZRGABV-UHFFFAOYSA-N",
+        "MNSCVRXKDINXEY-UHFFFAOYSA-N",
+        "FWLMVFUGMHIOAA-UHFFFAOYSA-N",
+        "PJVWKTKQMONHTI-UHFFFAOYSA-N",
+        "IAVUPMFITXYVAF-POYBYMJQSA-N"
+      ],
+      "adaptive": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "ZAHQBPYQBHTECE-UHFFFAOYSA-N",
+        "DQCKKXVULJGBQN-PODIIYFMSA-N",
+        "ODKNJVUHOIMIIZ-RRKCRQDMSA-N",
+        "GHASVSINZRGABV-UHFFFAOYSA-N",
+        "MNSCVRXKDINXEY-UHFFFAOYSA-N",
+        "FWLMVFUGMHIOAA-UHFFFAOYSA-N",
+        "PJVWKTKQMONHTI-UHFFFAOYSA-N",
+        "IAVUPMFITXYVAF-POYBYMJQSA-N"
+      ]
+    },
+    "BRCA-Her2|early": {
+      "fixed": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "HCZKYJDFEPMADG-UHFFFAOYSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "DOXHGVQIEQIIIV-UHFFFAOYSA-N",
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "NHHQJBCNYHBUSI-UHFFFAOYSA-N",
+        "RTHCYVBBDHJXIQ-UHFFFAOYSA-N",
+        "XYFPWWZEPKGCCK-UHFFFAOYSA-N",
+        "JJCFRYNCJDLXIK-UHFFFAOYSA-N",
+        "YNNUSGIPVFPVBX-NHCUHLMSSA-N"
+      ],
+      "adaptive": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "HCZKYJDFEPMADG-UHFFFAOYSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "DOXHGVQIEQIIIV-UHFFFAOYSA-N",
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "JOOXLOJCABQBSG-UHFFFAOYSA-N",
+        "RTHCYVBBDHJXIQ-UHFFFAOYSA-N",
+        "XYFPWWZEPKGCCK-UHFFFAOYSA-N",
+        "JJCFRYNCJDLXIK-UHFFFAOYSA-N",
+        "YNNUSGIPVFPVBX-NHCUHLMSSA-N"
+      ]
+    },
+    "BRCA-Her2|late": {
+      "fixed": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "OFCNXPDARWKPPY-UHFFFAOYSA-N",
+        "HWGQMRYQVZSGDQ-HZPDHXFCSA-N",
+        "ODKNJVUHOIMIIZ-RRKCRQDMSA-N",
+        "GHASVSINZRGABV-UHFFFAOYSA-N",
+        "VJJPUSNTGOMMGY-MRVIYFEKSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "FWLMVFUGMHIOAA-UHFFFAOYSA-N",
+        "IAVUPMFITXYVAF-POYBYMJQSA-N",
+        "XYFPWWZEPKGCCK-GOSISDBHSA-N"
+      ],
+      "adaptive": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "OFCNXPDARWKPPY-UHFFFAOYSA-N",
+        "HWGQMRYQVZSGDQ-HZPDHXFCSA-N",
+        "ODKNJVUHOIMIIZ-RRKCRQDMSA-N",
+        "GHASVSINZRGABV-UHFFFAOYSA-N",
+        "VJJPUSNTGOMMGY-MRVIYFEKSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "FWLMVFUGMHIOAA-UHFFFAOYSA-N",
+        "IAVUPMFITXYVAF-POYBYMJQSA-N",
+        "XYFPWWZEPKGCCK-GOSISDBHSA-N"
+      ]
+    },
+    "BRCA-LumA|early": {
+      "fixed": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "HCZKYJDFEPMADG-UHFFFAOYSA-N",
+        "GKIRPKYJQBWNGO-QPLCGJKRSA-N",
+        "RTHCYVBBDHJXIQ-UHFFFAOYSA-N",
+        "VWUXBMIQPBEWFH-UHFFFAOYSA-N",
+        "AHOUBRCZNHFOSL-YOEHRIQHSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "JOOXLOJCABQBSG-UHFFFAOYSA-N",
+        "GZUITABIAKMVPG-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "HCZKYJDFEPMADG-UHFFFAOYSA-N",
+        "RTHCYVBBDHJXIQ-UHFFFAOYSA-N",
+        "VWUXBMIQPBEWFH-UHFFFAOYSA-N",
+        "JOOXLOJCABQBSG-UHFFFAOYSA-N",
+        "AHOUBRCZNHFOSL-YOEHRIQHSA-N",
+        "GKIRPKYJQBWNGO-QPLCGJKRSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "WINHZLLDWRZWRT-ATVHPVEESA-N"
+      ]
+    },
+    "BRCA-LumA|late": {
+      "fixed": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "RTGDFNSFWBGLEC-SYZQJQIISA-N",
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "VWUXBMIQPBEWFH-WCCTWKNTSA-N",
+        "HWGQMRYQVZSGDQ-HZPDHXFCSA-N",
+        "ODKNJVUHOIMIIZ-RRKCRQDMSA-N",
+        "VGKDLMBJGBXTGI-YVEFUNNKSA-N",
+        "GKIRPKYJQBWNGO-OCEACIFDSA-N",
+        "GHASVSINZRGABV-UHFFFAOYSA-N",
+        "AHOUBRCZNHFOSL-YOEHRIQHSA-N"
+      ],
+      "adaptive": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "RTGDFNSFWBGLEC-SYZQJQIISA-N",
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "VWUXBMIQPBEWFH-WCCTWKNTSA-N",
+        "VGKDLMBJGBXTGI-YVEFUNNKSA-N",
+        "HWGQMRYQVZSGDQ-HZPDHXFCSA-N",
+        "ODKNJVUHOIMIIZ-RRKCRQDMSA-N",
+        "GKIRPKYJQBWNGO-OCEACIFDSA-N",
+        "GHASVSINZRGABV-UHFFFAOYSA-N",
+        "AHOUBRCZNHFOSL-YOEHRIQHSA-N"
+      ]
+    },
+    "BRCA-LumB|early": {
+      "fixed": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "HCZKYJDFEPMADG-UHFFFAOYSA-N",
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "GKIRPKYJQBWNGO-QPLCGJKRSA-N",
+        "RTHCYVBBDHJXIQ-UHFFFAOYSA-N",
+        "VWUXBMIQPBEWFH-UHFFFAOYSA-N",
+        "AHOUBRCZNHFOSL-YOEHRIQHSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "XYFPWWZEPKGCCK-UHFFFAOYSA-N",
+        "DOXHGVQIEQIIIV-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "HCZKYJDFEPMADG-UHFFFAOYSA-N",
+        "RTHCYVBBDHJXIQ-UHFFFAOYSA-N",
+        "VWUXBMIQPBEWFH-UHFFFAOYSA-N",
+        "AHOUBRCZNHFOSL-YOEHRIQHSA-N",
+        "JOOXLOJCABQBSG-UHFFFAOYSA-N",
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "GKIRPKYJQBWNGO-QPLCGJKRSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "XYFPWWZEPKGCCK-UHFFFAOYSA-N"
+      ]
+    },
+    "BRCA-LumB|late": {
+      "fixed": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "HWGQMRYQVZSGDQ-HZPDHXFCSA-N",
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "FWLMVFUGMHIOAA-UHFFFAOYSA-N",
+        "VWUXBMIQPBEWFH-WCCTWKNTSA-N",
+        "ODKNJVUHOIMIIZ-RRKCRQDMSA-N",
+        "GHASVSINZRGABV-UHFFFAOYSA-N",
+        "VGKDLMBJGBXTGI-YVEFUNNKSA-N",
+        "AHOUBRCZNHFOSL-YOEHRIQHSA-N",
+        "IAVUPMFITXYVAF-POYBYMJQSA-N"
+      ],
+      "adaptive": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "HWGQMRYQVZSGDQ-HZPDHXFCSA-N",
+        "FWLMVFUGMHIOAA-UHFFFAOYSA-N",
+        "VWUXBMIQPBEWFH-WCCTWKNTSA-N",
+        "VGKDLMBJGBXTGI-YVEFUNNKSA-N",
+        "ODKNJVUHOIMIIZ-RRKCRQDMSA-N",
+        "GHASVSINZRGABV-UHFFFAOYSA-N",
+        "AHOUBRCZNHFOSL-YOEHRIQHSA-N",
+        "IAVUPMFITXYVAF-POYBYMJQSA-N",
+        "GKIRPKYJQBWNGO-OCEACIFDSA-N"
+      ]
+    },
+    "CESC-AD|early": {
+      "fixed": [
+        "UJLAWZDWDVHWOW-AAEUAGOBSA-N",
+        "JWJOTENAMICLJG-UUJLXMGASA-N",
+        "WIKYUJGCLQQFNW-UHFFFAOYSA-N",
+        "QTTRZHGPGKRAFB-OOKHYKNYSA-N",
+        "GZENKSODFLBBHQ-IENIWFQZSA-N",
+        "LUKZNWIVRBCLON-GXOBDPJESA-N"
+      ],
+      "adaptive": [
+        "UJLAWZDWDVHWOW-AAEUAGOBSA-N",
+        "JWJOTENAMICLJG-UUJLXMGASA-N",
+        "WIKYUJGCLQQFNW-UHFFFAOYSA-N",
+        "QTTRZHGPGKRAFB-OOKHYKNYSA-N",
+        "GZENKSODFLBBHQ-IENIWFQZSA-N",
+        "LUKZNWIVRBCLON-GXOBDPJESA-N"
+      ]
+    },
+    "CESC-AD|late": {
+      "fixed": [
+        "UJLAWZDWDVHWOW-AAEUAGOBSA-N",
+        "GSNHKUDZZFZSJB-ILVMPNSOSA-N",
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "ODKNJVUHOIMIIZ-XVMARJQXSA-N",
+        "KTEIFNKAUNYNJU-GFCCVEGCSA-N",
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N",
+        "FRPJXPJMRWBBIH-ZZSVNSIZSA-N",
+        "ONIQOQHATWINJY-UHFFFAOYSA-N",
+        "WWYNJERNGUHSAO-XUDSTZEESA-N"
+      ],
+      "adaptive": [
+        "UJLAWZDWDVHWOW-AAEUAGOBSA-N",
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+        "GSNHKUDZZFZSJB-ILVMPNSOSA-N",
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "ODKNJVUHOIMIIZ-XVMARJQXSA-N",
+        "KTEIFNKAUNYNJU-GFCCVEGCSA-N",
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N",
+        "FRPJXPJMRWBBIH-ZZSVNSIZSA-N",
+        "ONIQOQHATWINJY-UHFFFAOYSA-N",
+        "WWYNJERNGUHSAO-XUDSTZEESA-N"
+      ]
+    },
+    "CESC-SCC|early": {
+      "fixed": [
+        "UJLAWZDWDVHWOW-AAEUAGOBSA-N",
+        "JWJOTENAMICLJG-UUJLXMGASA-N",
+        "QTTRZHGPGKRAFB-OOKHYKNYSA-N",
+        "GZENKSODFLBBHQ-IENIWFQZSA-N",
+        "LUKZNWIVRBCLON-GXOBDPJESA-N"
+      ],
+      "adaptive": [
+        "UJLAWZDWDVHWOW-AAEUAGOBSA-N",
+        "JWJOTENAMICLJG-UUJLXMGASA-N",
+        "QTTRZHGPGKRAFB-OOKHYKNYSA-N",
+        "GZENKSODFLBBHQ-IENIWFQZSA-N",
+        "LUKZNWIVRBCLON-GXOBDPJESA-N"
+      ]
+    },
+    "CESC-SCC|late": {
+      "fixed": [
+        "LTMHDMANZUZIPE-QVYPYPLASA-N",
+        "UJLAWZDWDVHWOW-AAEUAGOBSA-N",
+        "MIQPIUSUKVNLNT-UHFFFAOYSA-N",
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N",
+        "GSNHKUDZZFZSJB-ILVMPNSOSA-N",
+        "CBGUOGMQLZIXBE-BHPVMOEKSA-N",
+        "AAKJLRGGTJKAMG-UHFFFAOYSA-N",
+        "SOYKEARSMXGVTM-UHFFFAOYSA-N",
+        "QVYRGXJJSLMXQH-UHFFFAOYSA-N",
+        "KTEIFNKAUNYNJU-GFCCVEGCSA-N"
+      ],
+      "adaptive": [
+        "LTMHDMANZUZIPE-QVYPYPLASA-N",
+        "UJLAWZDWDVHWOW-AAEUAGOBSA-N",
+        "MIQPIUSUKVNLNT-UHFFFAOYSA-N",
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N",
+        "GSNHKUDZZFZSJB-ILVMPNSOSA-N",
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+        "CBGUOGMQLZIXBE-BHPVMOEKSA-N",
+        "AAKJLRGGTJKAMG-UHFFFAOYSA-N",
+        "SOYKEARSMXGVTM-UHFFFAOYSA-N",
+        "KTEIFNKAUNYNJU-GFCCVEGCSA-N"
+      ]
+    },
+    "COAD-CIN-like|early": {
+      "fixed": [
+        "RTGDFNSFWBGLEC-SYZQJQIISA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "AHOUBRCZNHFOSL-YOEHRIQHSA-N",
+        "ZBNZXTGUTAYRHI-UHFFFAOYSA-N",
+        "RGCVKNLCSQQDEP-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "MKUXAQIIEYXACX-UHFFFAOYSA-N",
+        "ALEXXDVDDISNDU-KPYZGQEZSA-N",
+        "PWWVAXIEGOYWEE-UHFFFAOYSA-N",
+        "VZZJRYRQSPEMTK-CALCHBBNSA-N"
+      ],
+      "adaptive": [
+        "RTGDFNSFWBGLEC-SYZQJQIISA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "AHOUBRCZNHFOSL-YOEHRIQHSA-N",
+        "ZBNZXTGUTAYRHI-UHFFFAOYSA-N",
+        "WINHZLLDWRZWRT-ATVHPVEESA-N",
+        "RGCVKNLCSQQDEP-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+        "MKUXAQIIEYXACX-UHFFFAOYSA-N",
+        "ALEXXDVDDISNDU-KPYZGQEZSA-N"
+      ]
+    },
+    "COAD-CIN-like|late": {
+      "fixed": [
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "VGKDLMBJGBXTGI-YVEFUNNKSA-N",
+        "ZBGXUVOIWDMMJE-QHNZEKIYSA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "ZGUGWUXLJSTTMA-UHFFFAOYSA-N",
+        "ZAHQBPYQBHTECE-UHFFFAOYSA-N",
+        "CYOHGALHFOKKQC-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "MOTJMGVDPWRKOC-QPVYNBJUSA-N",
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "ZBGXUVOIWDMMJE-QHNZEKIYSA-N",
+        "VGKDLMBJGBXTGI-YVEFUNNKSA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "ZAHQBPYQBHTECE-UHFFFAOYSA-N",
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "MOTJMGVDPWRKOC-QPVYNBJUSA-N",
+        "CYOHGALHFOKKQC-UHFFFAOYSA-N",
+        "IZEKFCXSFNUWAM-UHFFFAOYSA-N"
+      ]
+    },
+    "COAD-MSI-like|early": {
+      "fixed": [
+        "RTGDFNSFWBGLEC-SYZQJQIISA-N",
+        "HFNKQEVNSGCOJV-OAHLLOKOSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "ZBNZXTGUTAYRHI-UHFFFAOYSA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "MKUXAQIIEYXACX-UHFFFAOYSA-N",
+        "JJCFRYNCJDLXIK-UHFFFAOYSA-N",
+        "PWWVAXIEGOYWEE-UHFFFAOYSA-N",
+        "CYOHGALHFOKKQC-UHFFFAOYSA-N",
+        "KTEIFNKAUNYNJU-GFCCVEGCSA-N"
+      ],
+      "adaptive": [
+        "RTGDFNSFWBGLEC-SYZQJQIISA-N",
+        "HFNKQEVNSGCOJV-OAHLLOKOSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "UBPYILGKFZZVDX-UHFFFAOYSA-N",
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+        "ZBNZXTGUTAYRHI-UHFFFAOYSA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "MKUXAQIIEYXACX-UHFFFAOYSA-N",
+        "JJCFRYNCJDLXIK-UHFFFAOYSA-N",
+        "PWWVAXIEGOYWEE-UHFFFAOYSA-N"
+      ]
+    },
+    "COAD-MSI-like|late": {
+      "fixed": [
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "HFNKQEVNSGCOJV-OAHLLOKOSA-N",
+        "ZBGXUVOIWDMMJE-QHNZEKIYSA-N",
+        "CYOHGALHFOKKQC-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "ACWZRVQXLIRSDF-UHFFFAOYSA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "ZAHQBPYQBHTECE-UHFFFAOYSA-N",
+        "ZBNZXTGUTAYRHI-UHFFFAOYSA-N",
+        "ODKNJVUHOIMIIZ-XVMARJQXSA-N"
+      ],
+      "adaptive": [
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "HFNKQEVNSGCOJV-OAHLLOKOSA-N",
+        "ZBGXUVOIWDMMJE-QHNZEKIYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "CYOHGALHFOKKQC-UHFFFAOYSA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "ZAHQBPYQBHTECE-UHFFFAOYSA-N",
+        "ZBNZXTGUTAYRHI-UHFFFAOYSA-N",
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N",
+        "GPXBXXGIAQBQNI-UHFFFAOYSA-N"
+      ]
+    },
+    "ESCA-AD|early": {
+      "fixed": [
+        "SPMVMDHWKHCIDT-UHFFFAOYSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "JWNPDZNEKVCWMY-VQHVLOKHSA-N",
+        "RBTBFTRPCNLSDE-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "SPMVMDHWKHCIDT-UHFFFAOYSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "JWNPDZNEKVCWMY-VQHVLOKHSA-N",
+        "RBTBFTRPCNLSDE-UHFFFAOYSA-N"
+      ]
+    },
+    "ESCA-SCC|early": {
+      "fixed": [
+        "ZGUGWUXLJSTTMA-UHFFFAOYSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "JWNPDZNEKVCWMY-VQHVLOKHSA-N",
+        "RBTBFTRPCNLSDE-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "JWNPDZNEKVCWMY-VQHVLOKHSA-N",
+        "ZGUGWUXLJSTTMA-UHFFFAOYSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "RBTBFTRPCNLSDE-UHFFFAOYSA-N"
+      ]
+    },
+    "LGG-IDHmut-codel|late": {
+      "fixed": [
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ]
+    },
+    "LGG-IDHmut-noncodel|late": {
+      "fixed": [
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ]
+    },
+    "LGG-IDHwt|late": {
+      "fixed": [
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ]
+    },
+    "LGG-noncodel-LGr2|late": {
+      "fixed": [
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ]
+    },
+    "LGG-noncodel-LGr3|late": {
+      "fixed": [
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ]
+    },
+    "PCPG-PGL|late": {
+      "fixed": [
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "NCNRHFGMJRPRSK-MDZDMXLPSA-N"
+      ],
+      "adaptive": [
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "NCNRHFGMJRPRSK-MDZDMXLPSA-N"
+      ]
+    },
+    "PCPG-PHEO|late": {
+      "fixed": [
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "NCNRHFGMJRPRSK-MDZDMXLPSA-N"
+      ],
+      "adaptive": [
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "NCNRHFGMJRPRSK-MDZDMXLPSA-N"
+      ]
+    },
+    "PHEO-kinase-signaling|late": {
+      "fixed": [
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "NCNRHFGMJRPRSK-MDZDMXLPSA-N"
+      ],
+      "adaptive": [
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "NCNRHFGMJRPRSK-MDZDMXLPSA-N"
+      ]
+    },
+    "PHEO-pseudohypoxia-Wnt|late": {
+      "fixed": [
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "NCNRHFGMJRPRSK-MDZDMXLPSA-N"
+      ],
+      "adaptive": [
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "NCNRHFGMJRPRSK-MDZDMXLPSA-N"
+      ]
+    },
+    "TARGET-NBL|late": {
+      "fixed": [
+        "AUZONCFQVSMFAP-UHFFFAOYSA-N",
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "NMUSYJAQQFHJEW-KVTDHHQDSA-N"
+      ],
+      "adaptive": [
+        "AUZONCFQVSMFAP-UHFFFAOYSA-N",
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "NMUSYJAQQFHJEW-KVTDHHQDSA-N"
+      ]
+    },
+    "TCGA-BLCA|late": {
+      "fixed": [
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ]
+    },
+    "TCGA-COAD|early": {
+      "fixed": [
+        "RTGDFNSFWBGLEC-SYZQJQIISA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "ZBNZXTGUTAYRHI-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "MKUXAQIIEYXACX-UHFFFAOYSA-N",
+        "RGCVKNLCSQQDEP-UHFFFAOYSA-N",
+        "ALEXXDVDDISNDU-KPYZGQEZSA-N",
+        "PWWVAXIEGOYWEE-UHFFFAOYSA-N",
+        "JJCFRYNCJDLXIK-UHFFFAOYSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N"
+      ],
+      "adaptive": [
+        "RTGDFNSFWBGLEC-SYZQJQIISA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "ZBNZXTGUTAYRHI-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "WINHZLLDWRZWRT-ATVHPVEESA-N",
+        "MKUXAQIIEYXACX-UHFFFAOYSA-N",
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+        "RGCVKNLCSQQDEP-UHFFFAOYSA-N",
+        "ALEXXDVDDISNDU-KPYZGQEZSA-N",
+        "PWWVAXIEGOYWEE-UHFFFAOYSA-N"
+      ]
+    },
+    "TCGA-COAD|late": {
+      "fixed": [
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "ZBGXUVOIWDMMJE-QHNZEKIYSA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "CYOHGALHFOKKQC-UHFFFAOYSA-N",
+        "ZBNZXTGUTAYRHI-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "ZAHQBPYQBHTECE-UHFFFAOYSA-N",
+        "BFSMGDJOXZAERB-UHFFFAOYSA-N",
+        "GPXBXXGIAQBQNI-UHFFFAOYSA-N",
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "ZBGXUVOIWDMMJE-QHNZEKIYSA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "ZAHQBPYQBHTECE-UHFFFAOYSA-N",
+        "GPXBXXGIAQBQNI-UHFFFAOYSA-N",
+        "CYOHGALHFOKKQC-UHFFFAOYSA-N",
+        "ZBNZXTGUTAYRHI-UHFFFAOYSA-N",
+        "BFSMGDJOXZAERB-UHFFFAOYSA-N",
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ]
+    },
+    "TCGA-GBM|late": {
+      "fixed": [
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ]
+    },
+    "TCGA-LIHC|early": {
+      "fixed": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "LTMHDMANZUZIPE-QVYPYPLASA-N",
+        "JFJZZMVDLULRGK-URLMMPGGSA-O",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "SPMVMDHWKHCIDT-UHFFFAOYSA-N",
+        "KTEIFNKAUNYNJU-GFCCVEGCSA-N",
+        "WINHZLLDWRZWRT-ATVHPVEESA-N",
+        "DCOPUUMXTXDBNB-UHFFFAOYSA-N",
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N"
+      ],
+      "adaptive": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "LTMHDMANZUZIPE-QVYPYPLASA-N",
+        "WINHZLLDWRZWRT-ATVHPVEESA-N",
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+        "JFJZZMVDLULRGK-URLMMPGGSA-O",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "KTEIFNKAUNYNJU-GFCCVEGCSA-N",
+        "SPMVMDHWKHCIDT-UHFFFAOYSA-N",
+        "JWNPDZNEKVCWMY-VQHVLOKHSA-N",
+        "DCOPUUMXTXDBNB-UHFFFAOYSA-N"
+      ]
+    },
+    "TCGA-LIHC|late": {
+      "fixed": [
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "CYOHGALHFOKKQC-UHFFFAOYSA-N",
+        "GHASVSINZRGABV-UHFFFAOYSA-N",
+        "WINHZLLDWRZWRT-ATVHPVEESA-N",
+        "VJJPUSNTGOMMGY-MRVIYFEKSA-N",
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+        "BFSMGDJOXZAERB-UHFFFAOYSA-N",
+        "LIRYPHYGHXZJBZ-UHFFFAOYSA-N",
+        "CUIHSIWYWATEQL-UHFFFAOYSA-N",
+        "GPXBXXGIAQBQNI-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "WINHZLLDWRZWRT-ATVHPVEESA-N",
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "GHASVSINZRGABV-UHFFFAOYSA-N",
+        "CYOHGALHFOKKQC-UHFFFAOYSA-N",
+        "JWNPDZNEKVCWMY-VQHVLOKHSA-N",
+        "CUIHSIWYWATEQL-UHFFFAOYSA-N",
+        "VJJPUSNTGOMMGY-MRVIYFEKSA-N",
+        "BFSMGDJOXZAERB-UHFFFAOYSA-N",
+        "GPXBXXGIAQBQNI-UHFFFAOYSA-N"
+      ]
+    },
+    "TCGA-LUAD|early": {
+      "fixed": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "LTMHDMANZUZIPE-QVYPYPLASA-N",
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "JIVPVXMEBJLZRO-UHFFFAOYSA-N",
+        "MFFMDFFZMYYVKS-SECBINFHSA-N",
+        "GKIRPKYJQBWNGO-QPLCGJKRSA-N",
+        "JJCFRYNCJDLXIK-UHFFFAOYSA-N",
+        "VZZJRYRQSPEMTK-CALCHBBNSA-N",
+        "ONIQOQHATWINJY-UHFFFAOYSA-N",
+        "SYKHAYBRYKMZLP-LTGYLHEKSA-N"
+      ],
+      "adaptive": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "LTMHDMANZUZIPE-QVYPYPLASA-N",
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "JIVPVXMEBJLZRO-UHFFFAOYSA-N",
+        "MFFMDFFZMYYVKS-SECBINFHSA-N",
+        "JJCFRYNCJDLXIK-UHFFFAOYSA-N",
+        "VZZJRYRQSPEMTK-CALCHBBNSA-N",
+        "ONIQOQHATWINJY-UHFFFAOYSA-N",
+        "SYKHAYBRYKMZLP-LTGYLHEKSA-N",
+        "GKIRPKYJQBWNGO-QPLCGJKRSA-N"
+      ]
+    },
+    "TCGA-LUAD|late": {
+      "fixed": [
+        "RTGDFNSFWBGLEC-SYZQJQIISA-N",
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "ZDIGNSYAACHWNL-UHFFFAOYSA-N",
+        "HWGQMRYQVZSGDQ-HZPDHXFCSA-N",
+        "GHASVSINZRGABV-UHFFFAOYSA-N",
+        "ODKNJVUHOIMIIZ-XVMARJQXSA-N",
+        "KTEIFNKAUNYNJU-GFCCVEGCSA-N",
+        "ONIQOQHATWINJY-UHFFFAOYSA-N",
+        "HFNKQEVNSGCOJV-OAHLLOKOSA-N",
+        "HUNGUWOZPQBXGX-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "RTGDFNSFWBGLEC-SYZQJQIISA-N",
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "ZDIGNSYAACHWNL-UHFFFAOYSA-N",
+        "HWGQMRYQVZSGDQ-HZPDHXFCSA-N",
+        "GHASVSINZRGABV-UHFFFAOYSA-N",
+        "ODKNJVUHOIMIIZ-XVMARJQXSA-N",
+        "KTEIFNKAUNYNJU-GFCCVEGCSA-N",
+        "ONIQOQHATWINJY-UHFFFAOYSA-N",
+        "HFNKQEVNSGCOJV-OAHLLOKOSA-N",
+        "HUNGUWOZPQBXGX-UHFFFAOYSA-N"
+      ]
+    },
+    "TCGA-LUSC|early": {
+      "fixed": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "LTMHDMANZUZIPE-QVYPYPLASA-N",
+        "JIVPVXMEBJLZRO-UHFFFAOYSA-N",
+        "HCYAFALTSJYZDH-UHFFFAOYSA-N",
+        "ZAFYATHCZYHLPB-UHFFFAOYSA-N",
+        "VERWOWGGCGHDQE-UHFFFAOYSA-N",
+        "HFNKQEVNSGCOJV-OAHLLOKOSA-N",
+        "SYKHAYBRYKMZLP-LTGYLHEKSA-N",
+        "NMUSYJAQQFHJEW-KVTDHHQDSA-N"
+      ],
+      "adaptive": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "LTMHDMANZUZIPE-QVYPYPLASA-N",
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "JIVPVXMEBJLZRO-UHFFFAOYSA-N",
+        "HCYAFALTSJYZDH-UHFFFAOYSA-N",
+        "ZAFYATHCZYHLPB-UHFFFAOYSA-N",
+        "HFNKQEVNSGCOJV-OAHLLOKOSA-N",
+        "SYKHAYBRYKMZLP-LTGYLHEKSA-N",
+        "VERWOWGGCGHDQE-UHFFFAOYSA-N",
+        "NMUSYJAQQFHJEW-KVTDHHQDSA-N"
+      ]
+    },
+    "TCGA-LUSC|late": {
+      "fixed": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "RTGDFNSFWBGLEC-SYZQJQIISA-N",
+        "GHASVSINZRGABV-UHFFFAOYSA-N",
+        "ODKNJVUHOIMIIZ-XVMARJQXSA-N",
+        "QSLMDECMDJKHMQ-UHFFFAOYSA-N",
+        "RGCVKNLCSQQDEP-UHFFFAOYSA-N",
+        "HWGQMRYQVZSGDQ-HZPDHXFCSA-N",
+        "ZSCDBOWYZJWBIY-UHFFFAOYSA-N",
+        "HFNKQEVNSGCOJV-OAHLLOKOSA-N",
+        "VERWOWGGCGHDQE-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "RTGDFNSFWBGLEC-SYZQJQIISA-N",
+        "GHASVSINZRGABV-UHFFFAOYSA-N",
+        "ODKNJVUHOIMIIZ-XVMARJQXSA-N",
+        "QSLMDECMDJKHMQ-UHFFFAOYSA-N",
+        "RGCVKNLCSQQDEP-UHFFFAOYSA-N",
+        "HWGQMRYQVZSGDQ-HZPDHXFCSA-N",
+        "ZSCDBOWYZJWBIY-UHFFFAOYSA-N",
+        "HFNKQEVNSGCOJV-OAHLLOKOSA-N",
+        "ZDIGNSYAACHWNL-UHFFFAOYSA-N"
+      ]
+    },
+    "TCGA-OV|early": {
+      "fixed": [
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "ZBBHBTPTTSWHBA-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "ZBBHBTPTTSWHBA-UHFFFAOYSA-N"
+      ]
+    },
+    "TCGA-OV|late": {
+      "fixed": [
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+        "BCFGMOOMADDAQU-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+        "BCFGMOOMADDAQU-UHFFFAOYSA-N"
+      ]
+    },
+    "TCGA-PAAD|early": {
+      "fixed": [
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "CYOHGALHFOKKQC-UHFFFAOYSA-N",
+        "CUIHSIWYWATEQL-UHFFFAOYSA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "CYOHGALHFOKKQC-UHFFFAOYSA-N",
+        "CUIHSIWYWATEQL-UHFFFAOYSA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N"
+      ]
+    },
+    "TCGA-PAAD|late": {
+      "fixed": [
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "ZAHQBPYQBHTECE-UHFFFAOYSA-N",
+        "HCZKYJDFEPMADG-UHFFFAOYSA-N",
+        "JGCMEBMXRHSZKX-UHFFFAOYSA-N",
+        "MFFMDFFZMYYVKS-SECBINFHSA-N",
+        "CYOHGALHFOKKQC-UHFFFAOYSA-N",
+        "NNYBQONXHNTVIJ-UHFFFAOYSA-N",
+        "BSMCAPRUBJMWDF-KRWDZBQOSA-N",
+        "ACWZRVQXLIRSDF-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "ZAHQBPYQBHTECE-UHFFFAOYSA-N",
+        "HCZKYJDFEPMADG-UHFFFAOYSA-N",
+        "JGCMEBMXRHSZKX-UHFFFAOYSA-N",
+        "MFFMDFFZMYYVKS-SECBINFHSA-N",
+        "CYOHGALHFOKKQC-UHFFFAOYSA-N",
+        "NNYBQONXHNTVIJ-UHFFFAOYSA-N",
+        "WINHZLLDWRZWRT-ATVHPVEESA-N",
+        "BSMCAPRUBJMWDF-KRWDZBQOSA-N"
+      ]
+    },
+    "TCGA-PRAD|early": {
+      "fixed": [
+        "PDMMFKSKQVNJMI-PPRDLICTSA-N",
+        "HFNKQEVNSGCOJV-OAHLLOKOSA-N",
+        "XWTYSIMOBUGWOL-UHFFFAOYSA-N",
+        "BLJRIMJGRPQVNF-JTQLQIEISA-N",
+        "AVOLMBLBETYQHX-UHFFFAOYSA-N",
+        "TZFNLOMSOLWIDK-UHFFFAOYSA-N",
+        "CMRUBVBRILWITQ-UHFFFAOYSA-N",
+        "LXMSZDCAJNLERA-ZHYRCANASA-N",
+        "NHHQJBCNYHBUSI-UHFFFAOYSA-N",
+        "MLDQJTXFUGDVEO-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "PDMMFKSKQVNJMI-PPRDLICTSA-N",
+        "HFNKQEVNSGCOJV-OAHLLOKOSA-N",
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+        "XWTYSIMOBUGWOL-UHFFFAOYSA-N",
+        "BLJRIMJGRPQVNF-JTQLQIEISA-N",
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "AVOLMBLBETYQHX-UHFFFAOYSA-N",
+        "NHHQJBCNYHBUSI-UHFFFAOYSA-N",
+        "TZFNLOMSOLWIDK-UHFFFAOYSA-N",
+        "CMRUBVBRILWITQ-UHFFFAOYSA-N"
+      ]
+    },
+    "TCGA-PRAD|late": {
+      "fixed": [
+        "RTGDFNSFWBGLEC-SYZQJQIISA-N",
+        "MKXKFYHWDHIYRV-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "HFNKQEVNSGCOJV-OAHLLOKOSA-N",
+        "HCZKYJDFEPMADG-UHFFFAOYSA-N",
+        "ZBGXUVOIWDMMJE-QHNZEKIYSA-N",
+        "FRPJXPJMRWBBIH-ZZSVNSIZSA-N",
+        "NPAGDVCDWIYMMC-IZPLOLCNSA-N",
+        "VHOGYURTWQBHIL-UHFFFAOYSA-N",
+        "ZESRJSPZRDMNHY-YFWFAHHUSA-N"
+      ],
+      "adaptive": [
+        "RTGDFNSFWBGLEC-SYZQJQIISA-N",
+        "MKXKFYHWDHIYRV-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "HFNKQEVNSGCOJV-OAHLLOKOSA-N",
+        "HCZKYJDFEPMADG-UHFFFAOYSA-N",
+        "ZBGXUVOIWDMMJE-QHNZEKIYSA-N",
+        "FRPJXPJMRWBBIH-ZZSVNSIZSA-N",
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+        "NHHQJBCNYHBUSI-UHFFFAOYSA-N",
+        "WINHZLLDWRZWRT-ATVHPVEESA-N"
+      ]
+    },
+    "TCGA-READ|early": {
+      "fixed": [
+        "RTGDFNSFWBGLEC-SYZQJQIISA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "RGCVKNLCSQQDEP-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "AHOUBRCZNHFOSL-YOEHRIQHSA-N",
+        "PWWVAXIEGOYWEE-UHFFFAOYSA-N",
+        "MKUXAQIIEYXACX-UHFFFAOYSA-N",
+        "ALEXXDVDDISNDU-KPYZGQEZSA-N",
+        "JJCFRYNCJDLXIK-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "RTGDFNSFWBGLEC-SYZQJQIISA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "WINHZLLDWRZWRT-ATVHPVEESA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+        "RGCVKNLCSQQDEP-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "AHOUBRCZNHFOSL-YOEHRIQHSA-N",
+        "PWWVAXIEGOYWEE-UHFFFAOYSA-N",
+        "MKUXAQIIEYXACX-UHFFFAOYSA-N"
+      ]
+    },
+    "TCGA-READ|late": {
+      "fixed": [
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "VGKDLMBJGBXTGI-YVEFUNNKSA-N",
+        "ZBGXUVOIWDMMJE-QHNZEKIYSA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "ZAHQBPYQBHTECE-UHFFFAOYSA-N",
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N",
+        "NNYBQONXHNTVIJ-UHFFFAOYSA-N",
+        "CYOHGALHFOKKQC-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "MOTJMGVDPWRKOC-QPVYNBJUSA-N"
+      ],
+      "adaptive": [
+        "LNPDTQAFDNKSHK-UHFFFAOYSA-N",
+        "ZBGXUVOIWDMMJE-QHNZEKIYSA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "ZAHQBPYQBHTECE-UHFFFAOYSA-N",
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N",
+        "WINHZLLDWRZWRT-ATVHPVEESA-N",
+        "VGKDLMBJGBXTGI-YVEFUNNKSA-N",
+        "BCFGMOOMADDAQU-UHFFFAOYSA-N",
+        "NNYBQONXHNTVIJ-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N"
+      ]
+    },
+    "TCGA-SKCM|early": {
+      "fixed": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "LTMHDMANZUZIPE-YUICGFAKSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "PHWBOXQYWZNQIN-UHFFFAOYSA-N",
+        "FDLYAMZZIXQODN-UHFFFAOYSA-N",
+        "DQCKKXVULJGBQN-PODIIYFMSA-N",
+        "KTEIFNKAUNYNJU-GFCCVEGCSA-N",
+        "CYOHGALHFOKKQC-UHFFFAOYSA-N",
+        "VJJPUSNTGOMMGY-MRVIYFEKSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N"
+      ],
+      "adaptive": [
+        "WDJUZGPOPHTGOT-KSVSUYAUSA-N",
+        "LTMHDMANZUZIPE-YUICGFAKSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "PHWBOXQYWZNQIN-UHFFFAOYSA-N",
+        "DQCKKXVULJGBQN-PODIIYFMSA-N",
+        "KTEIFNKAUNYNJU-GFCCVEGCSA-N",
+        "VJJPUSNTGOMMGY-MRVIYFEKSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "CYOHGALHFOKKQC-UHFFFAOYSA-N"
+      ]
+    },
+    "TCGA-SKCM|late": {
+      "fixed": [
+        "AUZONCFQVSMFAP-UHFFFAOYSA-N",
+        "VXVNYCRICCVPTD-MULYGRJNSA-N",
+        "LTMHDMANZUZIPE-QVYPYPLASA-N",
+        "OTBXOEAOVRKTNQ-UHFFFAOYSA-N",
+        "HWGQMRYQVZSGDQ-HZPDHXFCSA-N",
+        "VERWOWGGCGHDQE-UHFFFAOYSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "KDGFLJKFZUIJMX-UHFFFAOYSA-N",
+        "JGCMEBMXRHSZKX-UHFFFAOYSA-N",
+        "ODKNJVUHOIMIIZ-XVMARJQXSA-N"
+      ],
+      "adaptive": [
+        "AUZONCFQVSMFAP-UHFFFAOYSA-N",
+        "VXVNYCRICCVPTD-MULYGRJNSA-N",
+        "LTMHDMANZUZIPE-QVYPYPLASA-N",
+        "OTBXOEAOVRKTNQ-UHFFFAOYSA-N",
+        "HWGQMRYQVZSGDQ-HZPDHXFCSA-N",
+        "SUDAHWBOROXANE-SECBINFHSA-N",
+        "KDGFLJKFZUIJMX-UHFFFAOYSA-N",
+        "JGCMEBMXRHSZKX-UHFFFAOYSA-N",
+        "VERWOWGGCGHDQE-UHFFFAOYSA-N",
+        "ODKNJVUHOIMIIZ-XVMARJQXSA-N"
+      ]
+    },
+    "TCGA-STAD|early": {
+      "fixed": [
+        "ZGUGWUXLJSTTMA-UHFFFAOYSA-N",
+        "ZBBHBTPTTSWHBA-UHFFFAOYSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "SPMVMDHWKHCIDT-UHFFFAOYSA-N",
+        "JWNPDZNEKVCWMY-VQHVLOKHSA-N",
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "RBTBFTRPCNLSDE-UHFFFAOYSA-N"
+      ],
+      "adaptive": [
+        "ZGUGWUXLJSTTMA-UHFFFAOYSA-N",
+        "JWNPDZNEKVCWMY-VQHVLOKHSA-N",
+        "ZBBHBTPTTSWHBA-UHFFFAOYSA-N",
+        "NRUKOCRGYNPUPR-OQMCATNJSA-N",
+        "SPMVMDHWKHCIDT-UHFFFAOYSA-N",
+        "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "RBTBFTRPCNLSDE-UHFFFAOYSA-N"
+      ]
+    },
+    "TCGA-UCS|late": {
+      "fixed": [
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N"
+      ],
+      "adaptive": [
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N"
+      ]
+    },
+    "UCEC-EEC|late": {
+      "fixed": [
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N"
+      ],
+      "adaptive": [
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N"
+      ]
+    },
+    "UCEC-SER|late": {
+      "fixed": [
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N",
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N"
+      ],
+      "adaptive": [
+        "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+        "DUYJMQONPNNFPI-UHFFFAOYSA-N"
+      ]
+    }
+  },
+  "top_ten_hash": "5547ab284fdcad5e"
 }

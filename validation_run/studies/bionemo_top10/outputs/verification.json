@@ -10,9 +10,34 @@
     "detail": "no outcome identifier in 7 acquisition modules"
   },
   {
-    "check": "both arms have run",
-    "pass": false,
-    "detail": "present: ['fixed']"
+    "check": "arms kept separate event logs",
+    "pass": true,
+    "detail": "arm_fixed_events.jsonl, arm_adaptive_events.jsonl"
+  },
+  {
+    "check": "arms kept separate output caches",
+    "pass": true,
+    "detail": "arm_fixed vs arm_adaptive"
+  },
+  {
+    "check": "no job billed twice in fixed arm",
+    "pass": true,
+    "detail": "24 jobs, 0 duplicates"
+  },
+  {
+    "check": "no job billed twice in adaptive arm",
+    "pass": true,
+    "detail": "24 jobs, 0 duplicates"
+  },
+  {
+    "check": "fixed arm within ceilings",
+    "pass": true,
+    "detail": "24/24 jobs, 2.667/4.0 GPU-h"
+  },
+  {
+    "check": "adaptive arm within ceilings",
+    "pass": true,
+    "detail": "24/24 jobs, 2.976/4.0 GPU-h"
   },
   {
     "check": "row preservation (1497 rows, 277 entities)",
@@ -27,31 +52,31 @@
   {
     "check": "locked predictions unchanged since lock",
     "pass": true,
-    "detail": "fixed:fd818d77b79258e9==fd818d77b79258e9; adaptive:fd818d77b79258e9==fd818d77b79258e9"
+    "detail": "fixed:796bbf8521d8c49f==796bbf8521d8c49f; adaptive:e1fc2ce9fe0431cc==e1fc2ce9fe0431cc"
   },
   {
     "check": "one shared scorer, not one per arm",
-    "pass": false,
-    "detail": "scorer_is_shared=None"
+    "pass": true,
+    "detail": "scorer_is_shared=True"
   },
   {
     "check": "identical evidence gives identical scores and ranks",
-    "pass": false,
-    "detail": "identical_evidence_identical_scores=None"
+    "pass": true,
+    "detail": "identical_evidence_identical_scores=True"
   },
   {
     "check": "scoring is deterministic on repeat",
-    "pass": false,
-    "detail": "scoring_deterministic=None"
+    "pass": true,
+    "detail": "scoring_deterministic=True"
   },
   {
     "check": "folds hold out independence blocks, not taxonomic parents",
-    "pass": false,
-    "detail": "None blocks: None"
+    "pass": true,
+    "detail": "14 blocks: line-set connected components; see blocks.py"
   },
   {
     "check": "lock is final, taken after both arms ran",
-    "pass": false,
-    "detail": "stage=None"
+    "pass": true,
+    "detail": "stage=final"
   }
 ]
