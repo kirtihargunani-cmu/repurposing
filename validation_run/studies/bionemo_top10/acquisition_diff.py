@@ -79,6 +79,31 @@ def main() -> None:
         },
     }
 
+    # Where the differentiating evidence lands. The headline is a
+    # BLOCK-balanced mean, so evidence concentrated in one block moves only
+    # 1/n_blocks of it however large the within-block effect is.
+    try:
+        import blocks as _blk
+        block_of, _bl, _d = _blk.build_blocks(STUDY.parents[2])
+        cand = pd.read_csv(OUT / "candidate_table.tsv", sep="\t",
+                           low_memory=False)
+        unit_block = {u: block_of.get(p) for u, p in
+                      cand.drop_duplicates("unit")[["unit", "parent"]].values}
+        def blk_of_job(j):
+            u = sched.primary_unit.get(j)
+            return unit_block.get(u, f"?{u}")
+        rep["differentiating_by_block"] = {
+            "fixed_only": pd.Series([blk_of_job(j) for j in ok("fixed", only_f)]
+                                    ).value_counts().to_dict(),
+            "adaptive_only": pd.Series([blk_of_job(j) for j in ok("adaptive", only_a)]
+                                       ).value_counts().to_dict(),
+            "note": ("The primary mean is balanced over independence blocks, "
+                     "so evidence concentrated in one block moves only "
+                     "1/n_blocks of it."),
+        }
+    except Exception as exc:                      # never block the report
+        rep["differentiating_by_block"] = {"error": str(exc)}
+
     # per-round divergence
     rounds = {}
     for j, d in arms["adaptive"]["results"].items():
