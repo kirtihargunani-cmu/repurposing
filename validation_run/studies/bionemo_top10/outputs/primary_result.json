@@ -1,0 +1,31 @@
+{
+  "evaluable_windows": 20,
+  "independence_blocks": 5,
+  "blocks": [
+    "BRCA-Basal+BRCA-Her2+BRCA-LumA+BRCA-LumB",
+    "TCGA-COAD+TCGA-READ",
+    "TCGA-LUAD+TCGA-LUSC",
+    "TCGA-PRAD",
+    "TCGA-SKCM"
+  ],
+  "block_balanced_mean_diff_hits": 0.2,
+  "ci95_descriptive": [
+    0.0,
+    0.5
+  ],
+  "mean_fixed_hits": 6.2,
+  "mean_adaptive_hits": 6.45,
+  "mean_ndcg10_fixed": 0.6565,
+  "mean_ndcg10_adaptive": 0.6737,
+  "block_balanced_mean_diff_ndcg": 0.012,
+  "leave_one_block_out": {
+    "BRCA-Basal+BRCA-Her2+BRCA-LumA+BRCA-LumB": 0.1875,
+    "TCGA-COAD+TCGA-READ": 0.25,
+    "TCGA-LUAD+TCGA-LUSC": 0.0625,
+    "TCGA-PRAD": 0.25,
+    "TCGA-SKCM": 0.25
+  },
+  "verdict": "inconclusive",
+  "interval_note": "descriptive: bootstrap over independence blocks defined by cell-line identity, conditional on the pinned acquisition run",
+  "windows_not_topten_testable": 33
+}

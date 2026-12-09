@@ -70,19 +70,19 @@ def main() -> None:
         A("The primary comparison has not been evaluated.\n")
     elif verdict == "inconclusive":
         A(f"**Inconclusive.** Parent-balanced mean difference "
-          f"{res['parent_balanced_mean_diff_hits']:+.3f} measured top-ten drugs "
+          f"{res['block_balanced_mean_diff_hits']:+.3f} measured top-ten drugs "
           f"recovered (adaptive minus fixed), 95% interval "
           f"[{res['ci95_descriptive'][0]:+.3f}, {res['ci95_descriptive'][1]:+.3f}], "
           f"which spans zero. BioNeMo-guided acquisition neither improved nor "
           f"degraded top-ten membership detectably at this budget.\n")
     elif verdict == "better":
         A(f"**Better recovery.** Parent-balanced mean difference "
-          f"{res['parent_balanced_mean_diff_hits']:+.3f}, 95% interval "
+          f"{res['block_balanced_mean_diff_hits']:+.3f}, 95% interval "
           f"[{res['ci95_descriptive'][0]:+.3f}, {res['ci95_descriptive'][1]:+.3f}], "
           f"lower bound above zero.\n")
     else:
         A(f"**Worse recovery.** Parent-balanced mean difference "
-          f"{res['parent_balanced_mean_diff_hits']:+.3f}, 95% interval "
+          f"{res['block_balanced_mean_diff_hits']:+.3f}, 95% interval "
           f"[{res['ci95_descriptive'][0]:+.3f}, {res['ci95_descriptive'][1]:+.3f}], "
           f"upper bound below zero.\n")
 
@@ -107,7 +107,7 @@ def main() -> None:
         A("Mean difference with each parent removed, to show whether the "
           "result rests on one cancer:\n")
         A("| Parent removed | Mean diff |\n|---|---|")
-        for k, v in res.get("leave_one_parent_out", {}).items():
+        for k, v in res.get("leave_one_block_out", {}).items():
             A(f"| {k} | {v:+.3f} |")
         A("")
 
