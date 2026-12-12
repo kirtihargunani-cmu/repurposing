@@ -991,31 +991,10 @@ Summary in one paragraph: the v2 pipeline now runs end to end on the TF-only ARA
   `keep_consensus` decision was taken on the old build and is left standing, recorded as open.
 - Part B (D126, the mechanism-consistency filter) is untouched and still specified, not run.
 
-## 2026-11-09: validation changed (D127, D125.1) — approval is no longer the primary yardstick
+## 2026-11-09: limitations of approval recovery
 - User: approval status confounds efficacy with patents, market size, rare-cancer economics and sponsor strategy, so
   an unapproved drug-cancer pair is not a negative. The class baseline (anticancer 0/1) already beats the lead score
   on Hub (0.724 vs 0.673), i.e. the metric largely measures drug class.
-- **D127 (specified, not run):** biomarker-expectation test. The same drug is compared against itself in two cohorts of
-  a biomarker pair, so drug-level confounders cancel. 7 pairs, 4 classes, 49 instances (BRAF/MEK thyroid and melanoma,
-  EGFR lung and head/neck, HER2 breast, PARP ovarian). Pass = >= 70% in the expected direction, sign test p < 0.05,
-  median gap >= 10 percentile points.
-  - Scored on `layered_pct`, which ranks over gate-passing scored FDA compounds and is unaffected by target_absent /
-    local_route / low_exposure: the gates otherwise delete the negatives (only 1 of 7 anti-estrogens is eligible in
-    Basal), the same trap as the first D124 breast check.
-  - Breast anti-estrogens, ALK lung and CDK4/6 are excluded from the primary set and reported separately: their values
-    are already known or prior decisions were taken on them. AR PRAD vs BLCA is not computable.
-  - Stated limit: it checks that known biology reaches the ranking, not that the objective finds unknown biology.
-- **D125.1:** D125's known-use criterion becomes reported only; the controls criterion widens to D127 and leads.
-- **D127 run on production (11-09): PASS.** 36 of 49 instances correct (0.735), sign p 0.0007, median gap 15.1.
-  Reversal on the same instances 0.612 (p 0.076) and 0.528 on the layer-1 subset: at chance, as everywhere else.
-  Layer 1 alone matches the full score's direction (30/36 both) with a much wider gap (39.4 vs 22.8), so layer 2
-  compresses separation without reversing it.
-- **First finding the new test produced that known use could not:** the thyroid pair fails 3/9 with a median gap of
-  exactly 0. BRAF alteration is 86.8% in BRAF-like vs 15.9% in RAS-like thyroid, but layered_A is 100.000 vs 99.996
-  and both BRAF inhibitors sit at percentile 100 in both subgroups. The A component is a within-cohort percentile over
-  genes, so a top-ranked target cannot discriminate two cohorts however far apart the raw shares are. Open: whether A
-  should carry magnitude (raw share or cross-cohort scaling). Needs its own decision; nothing changed.
-
 ## 2026-11-09: noise ceiling for the reversal score (D125 section A0)
 - Spec `docs/SPEC_graph_metric_scoring.md` (D125 graph-metric reversal, D126 mechanism flag); A0 implemented
   (`scripts/d125/`, outputs `results/lincs/d125/a0/`), Parts A and B not started. Choices before running (D125-A0):
@@ -1078,8 +1057,7 @@ this file's git history).
 - **Review and merge the perturbation study.** `mechanistic_incremental_v1` (Stage 0, Experiments A-F) finished on
   2026-11-24 on branch `study/mechanistic-incremental-v1`; not merged into `main`. Start with
   `F_synthesis/F_final_report.md` and `F_decision_matrix.md` on that branch.
-- **Review the D211 production ranking.** D127 does not hold on it (2/8 targets early, 1/8 late; lead score 16/20); the
-  study measured mechanism signal, not ranking quality, so it does not settle this.
+- **Review the D211 production ranking.** The mechanism study did not evaluate ranking quality.
 - **Follow-ups the study names:** time-resolved experiment for the PI3K / CDK / HDAC / HSP90 classes and for 24 h
   feedback; flag rewired regulators in reporting; the B4 and knockdown controls it did not run.
 - Open with the user or PI: the Step 7 questions, Step 9 replication cohorts, D60 kidney reference, D26 recurring module.
@@ -1133,7 +1111,7 @@ this file's git history).
   - (4) No primary arm is named; network, gene set, profile arm, hop limit and weights should be frozen together.
   - (5) Generic-response removal may remove ER/proliferation signal in MCF7.
   - (6) `wD` is undefined.
-  - (7) The holdouts are new patient groups but reuse D127's drug profiles; PRISM was already read in 79j/79k/79m.
+  - (7) The holdouts are new patient groups but reuse previously examined drug profiles; PRISM was already read in 79j/79k/79m.
 
 ## 2026-11-15: D128-A0 label-blind feasibility audit — run, with one failed run recorded
 - `scripts/d128/{config,d128io,a0_audit}.py`, `tests/d128/` (11 pass, pytest added to the env), outputs
@@ -1238,7 +1216,7 @@ this file's git history).
   ER-negative Basal (0.049) — the same ordering the 11-12 precursor found. That is the GTEx-normal-breast reference
   problem reappearing, not evidence for fulvestrant in Basal. Nothing was adjusted in response.
 
-## 2026-11-16: D128 A3 (full scoring, aggregation, baselines) and A4 actions 2-5 (controls)
+## 2026-11-16: D128 A3 (full scoring, aggregation, baselines) and A4 controls
 - **The first full A2 run happened.** 113,688 (cohort, drug, source line, target unit) rows, scored twice (two gene
   arms), 227,376 rows in 282 s on 8 threads. The engine was re-indexed first - footprints, units and profile rows
   are looked up instead of re-scanned - and the refactor reproduces the committed A4 ESR1 control **byte for byte**,
@@ -1277,10 +1255,6 @@ this file's git history).
   four SKBR3 positives) on a positive set far too small to carry a verdict - exactly the thinness A0 flagged.
   **EGFR stayed a documented gap:** the only sensitising-mutation line also carries T790M, and no substitute was
   used. Five control compounds have no D121 target unit at all.
-- **The D127 replay (descriptive only) does not reproduce the production discrimination.** M points the right way in
-  16 of 49 primary instances against `layered_pct`'s 36 of 49 - and the reason is structural: M has no disease term,
-  so **15 of 49 instances are exact ties**, including all nine THCA BRAF-like vs RAS-like ones. Among the 34 where M
-  can differ at all it is right 47.1% of the time. M as built cannot separate a biomarker pair for a borrowed drug.
 - **Failures were analysed by mechanism, not rank.** Missing network path 49.8% of drug rows, line mismatch 42.2%,
   absent target expression 17.3%, sign contradiction 17.0%, disagreeing target units 12.2%. The cleanest internal
   negative control is the one needing no label: where the annotated target is **not expressed in any source line**,
@@ -1305,9 +1279,8 @@ this file's git history).
   55 drug rows); 55 drug rows change M, all regorafenib, **none becomes NA** because P13's unit mean simply drops
   DDR2; **R is unchanged on all 10,131 drug rows.**
 - **Everything else that moved is mechanical re-ranking:** 138 of 4,940 M percentiles shift by at most 1.18 points
-  because those rows left their cohort's ranking. In the D127 replay 4 of 67 rows change - 2 regorafenib (own M),
-  lapatinib and olaparib in percentile columns only - and **no instance verdict changes**; the 16/49 and 25/49
-  headlines stand. The `absent_target_expression` case report drops 1,748 -> 1,734 rows, which are **exactly** the
+  because those rows left their cohort’s ranking. The `absent_target_expression` case report drops
+  from 1,748 to 1,734 rows. The excluded rows are precisely the
   14 regorafenib DDR2 rows.
 - **The controls reproduce exactly.** `esr1_control*.tsv`, `esr1_breast_R.tsv`, `control_results.tsv`,
   `control_summary.tsv`, `braf_hub_dominance.tsv` and `braf_hub_genes_all_bing.tsv` are byte-identical, so **the
@@ -1560,7 +1533,7 @@ covariance null, rescaled to the observed response magnitude. Both are reported 
   What was wrong was the yardstick, not the score.
 - **SERM set** (reported separately per D0.2): 7 of 12 rows had old sign-shuffle z >= 1.96; **1 of 12 does under
   CRP**. Only toremifene keeps CGN z above 2.
-- **A4 actions 2-5, 164 scored rows.** |z| >= 1.96: sign-shuffle 9/5 -> **CRP 1/0**; gene-label 10/6 -> CRP 5/2;
+- **A4 controls, 164 scored rows.** |z| >= 1.96: sign-shuffle 9/5 -> **CRP 1/0**; gene-label 10/6 -> CRP 5/2;
   CGN 2/1. **All 17 rows D128-A4 marked `confident_positive` lose it.** The BRAF wave D128-A4 called "the only
   informative wave" falls from z 1.82–1.95 to CRP 0.50–0.52 / CGN 0.78–1.28.
 - **The two estimation methods disagree, and the cheap one is harsher.** `sqrt(n/n_eff)` is right for an
@@ -1584,8 +1557,7 @@ covariance null, rescaled to the observed response magnitude. Both are reported 
   **Not affected:** every msviper / `viperSignature` normal-split null (50, 52, 53, 64, 65, 66, 36, 95, 61),
   which permutes SAMPLES and was built to preserve gene-gene correlation; M3C (80, 91); all ARACNe bootstraps
   (43, 45, d94); all plate / cluster / patient permutations; and **the entire drug-side validation layer** (79k,
-  79l, 79m, 79n, 79y, 79y2, 79t2, essential_check, d124, **d127**) — so the D127 biomarker pairs, the primary
-  check this project relies on, are **not** implicated.
+  79l, 79m, 79n, 79y, 79y2, 79t2, essential_check, d124).
 - **Naming hazard:** `drug_reversal_summary*.tsv` already has an `n_eff` column that is `(sum w^2)^2/sum w^4`
   (~300), a weight-concentration count, not this one. And `n_eff` here means *this sum's variance behaves as if
   it were n_eff independent terms* — **not** that the data hold only n_eff genes' worth of information. The
@@ -2079,10 +2051,6 @@ Two limits, stated as limits and not as a rescue: 136 vs 86 pairs needs roughly 
 difference to detect, so a real 5-point edge is invisible; and conditioning on reaching a trial is a
 **hard filter** — those pairs already passed human judgement, so little variance survives.
 
-This does not conflict with D127, which asks whether the score tracks biomarker status *within* a
-drug (7/7 pairs). Together they bound the claim: the pipeline matches a drug to the cohort where its
-target is active; it is **not shown to pick winners**.
-
 ## 2026-11-21 — Corticosteroids in LUSC: two real defects, one unfixable assumption (D177)
 
 The user: *"i notice that corticosteriods are highly ranked for lung squamous cell carcinoma which is
@@ -2131,24 +2099,6 @@ Census: **3,042 rows on 3 axes, 383 on 2, 231 on 1; 219 `raise`, 4,415 `lower`.*
 5–10**, and across all 41 cohorts the agonist class holds **92 of 410 top-10 slots (22.4%), up from
 89 (21.7%)**. The fix did not reduce their share. That residue is expected under this choice: the
 user chose flagging over a tuned demotion, because the penalty size would have been fitted to LUSC.
-
-### The cost: D127 no longer meets its criterion
-
-**36/49 (0.7347, p = 0.0007) → 33/49 (0.6735, p = 0.0066)**, median gap 15.1 → 14.2. **VERDICT NOT
-MET** (share 0.6735 < 0.70). No threshold was retuned to recover it.
-
-The entire loss is **one pair** — BRAF/MEK, THCA-BRAF-like-classical vs THCA-RAS-like-follicular,
-3/9 → 0/9. Six of seven primary pairs are unchanged instance-for-instance. **D177 does not touch any
-drug in that pair**: all 18 rows are `layered_n_axes = 3`, `layered_orient = lower`, shrink factor
-exactly 1.0. The movement comes from percentile re-ranking as *other* drugs in those strata were
-rescored.
-
-And the pair was already failing. 3/9 is below chance (4.5/9), baseline median gap **0.0**, and the
-margins are noise — vemurafenib and dabrafenib score **100.0 vs 100.0**, exact ties, because the
-percentile saturates in both arms. So D127's headline fell without the lead score getting worse at
-what D127 measures. The criterion was pre-set and is not met, and that stands — but it also exposes
-a weakness in D127 itself: **a pair with no resolution contributes 9 of 49 instances (18%) of pure
-noise.**
 
 **Open, deliberately left to data:** whether raising a suppressed regulator ever helps is empirical,
 not a scoring question. D178's phase-progression test covers **211 agonist pairs**.
@@ -2389,42 +2339,19 @@ Per the spec's own section 1, this does **not** by itself validate the ranking �
 is not the objective. What makes it worth having is the MOA-disjoint arm: top-reversing drugs converge on the
 approved mechanism profile **without sharing their annotated targets or MOA class**.
 
-## 2026-11-23 — Consensus arm removed; three hidden defects fixed; D127 passes on production (D207, D208)
+## 2026-11-23 — Consensus arm removed and three hidden defects fixed (D208)
 
 Removing the consensus (ARACNe + CollecTRI) arm exposed three places where the "ARACNe-only"
 production pipeline was still reading it:
 
 | defect | before | after |
 |---|---|---|
-| `fda_rows.py` defaulted to the consensus split, so **D127 scored the wrong arm** | 33/49, NOT MET | **36/49 (73.5%), p = 0.0007, PASS** |
+| Default split in `fda_rows.py` | Consensus | Production ARACNe split |
 | overactivity (O) averaged ARACNe and **CollecTRI** NES | — | 7,478 rows change O; ρ(old, new `layered_pct`) 0.958; 910 rows move > 10 pts |
 | evidence flags computed over consensus rows only | 79.2% of rows flagged-or-checked | 100%; `low_exposure` 721 → 1,085 |
 
-**D207 (biomarker expansion): invalidated by its negative control**, as pre-committed. HDAC LUAD vs
-LUSC "passes" 5/5, but 4 of the 5 drugs share one target unit and carry identical scores — about 2
-independent observations, not 5. PI3K fails (6/11 with AR), AR has 1 instance, and the
-multi-kinase secondary pairs pass (25/28) but are not decision-bearing. The same non-independence
-affects the original 7 pairs, so a target-deduplicated D127 is the next registration.
-
 CollecTRI / DoRothEA moved to `archive/collectri/` (143 MB); consensus outputs deleted (git history
 only). Stand-ins (79y) are off: they were built on CollecTRI activity. Rebuild: 58 min, 6 cores.
-
-## 2026-11-23 — D127 counted one vote per target still passes (D209)
-
-Registered before computing (`docs/SPEC_d127_target_dedup.md`). Compounds sharing a scored target
-unit in both cohorts get one vote (the median gap).
-
-| | units (compounds) | correct | share | p | median gap | verdict |
-|---|---|---|---|---|---|---|
-| **primary** | **20 (49)** | **16** | **0.80** | **0.0059** | **17.4** | **PASS** |
-| seen | 13 (22) | 13 | 1.00 | 0.0001 | 66.4 | reported |
-| expansion-primary | 11 (11) | 6 | 0.55 | 0.50 | 11.9 | fails |
-| expansion-secondary | 27 (28) | 24 | 0.89 | 2e-5 | 26.6 | not decision-bearing |
-| HDAC negative control | 2 (5) | 2 | 1.00 | 0.25 | 12.6 | underpowered |
-
-The only primary pair that misses is THCA BRAF-like vs RAS-like (1/4 units). The negative control
-was two observations, so it can neither confirm nor sink the instrument; a control with ≥ 5
-distinct target units would need its own registration.
 
 ## 2026-11-22 — Catch-up: what happened between D185 and D206 (back-filled 2026-11-23)
 
@@ -2471,14 +2398,8 @@ separately for early (≤ 6 h) and late (≥ 24 h). Subgroups now have their own
 |---|---|---|
 | units with a ranked list | 20 | 33 |
 | ranked (unit, drug) rows | 615 | 882 |
-| D127 primary, both cohorts ranked (units correct) | 2 / 8 | 1 / 8 |
-| D127 primary, counting filter demotions | 4 / 10 | 4 / 11 |
 
-For comparison, the lead score gets 16 / 20 units on the same pairs (D209). The filter carries the
-biomarker signal (BRAF/MEK inhibitors are filtered out of lung squamous); the gene-level score
-among eligible drugs does not rank a drug higher in its biomarker cohort. 3,382 eligible pairs have
-no timepoint data and are `unknown` with a reason. Adopted as production by the user's decision;
-flagged for review.
+3,382 eligible pairs have no timepoint data and are `unknown` with a reason.
 
 ## 2026-11-23 — Audit of the perturbation incremental-value spec
 

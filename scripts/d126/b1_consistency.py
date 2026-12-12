@@ -77,7 +77,7 @@ def reach(adj, targets):
 
 # ---- the drugs ------------------------------------------------------------------------------------------------
 def target_genes(x):
-    """D105b evidence targets, written 'GENE:value/value', separated by | or ; (as 79t / d127 read them)."""
+    """D105b evidence targets, written 'GENE:value/value', separated by | or ; (as 79t reads them)."""
     if not isinstance(x, str):
         return []
     return [p.split(":")[0].strip() for p in re.split(r"[|;]", x) if p.strip()]

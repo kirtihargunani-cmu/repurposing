@@ -39,5 +39,12 @@
   "missing_chembl_ids": 78,
   "admet_selection": "all nonmissing production gene_rank; no top-k or positive-reversal exclusion",
   "boltz_selection": "production gene_rank <= 5 in each unit and window",
-  "execution_status": "No ADMET or Boltz predictions have been run."
+  "execution_status": "No ADMET or Boltz predictions have been run.",
+  "distributed_source_notes": {
+    "source_snapshot/79ar_gene_ranking.py": {
+      "sha256": "a2b4fe7fc372507f9c5a4e8e73377583679a797a430f0cd6f9d20a2a2db0b870",
+      "bytes": 9111,
+      "change": "Docstring shortened. The original source hash and size above describe the pinned revision."
+    }
+  }
 }

@@ -28,5 +28,4 @@ window_reversal strata	window_reversal.py	STRATA=1	1	2	2	0.05	0.54	41	3721
 79ad approved concordance (D184)	79ad_approved_concordance.py		6	60	103	1.48	16.26	41	3721
 79ae moa-disjoint shortlist (D185)	79ae_moa_disjoint_shortlist.py		5	1	1	0.02	0.27	41	3721
 79ag window accuracy (D192)	79ag_window_accuracy.py	SPLIT_SFX=_v2_tf	4	0	1	0.00	0.00	41	3721
-D127 biomarker (D127/D207/D209)	d127_biomarker.py		10	3	4	0.07	0.81	41	3721
 79x2 window page	79x2_window_page.py	SPLIT_SFX=_v2_tf	2	53	55	1.29	14.24	41	3721

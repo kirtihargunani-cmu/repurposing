@@ -4,16 +4,15 @@
 
 ## 0. Why this experiment, and what is already established
 
-The existing drug-side pipeline already has (a) tumor-versus-normal differential expression and VIPER master-regulator (MR) activities, (b) weighted/signed ARACNe, CollecTRI and DoRothEA regulons, (c) LINCS Level-5 cancer-line compound signatures, generic-response removal, cell-line weighting and drug VIPER, (d) target role / layered scores and (e) biomarker-pair benchmarks. Do **not** rebuild preprocessing. Preserve the live score and exports; run candidate scoring in a separate sandbox.
+The existing drug-side pipeline already has (a) tumor-versus-normal differential expression and VIPER master-regulator (MR) activities, (b) weighted/signed ARACNe, CollecTRI and DoRothEA regulons, (c) LINCS Level-5 cancer-line compound signatures, generic-response removal, cell-line weighting and drug VIPER and (d) target role / layered scores. Do **not** rebuild preprocessing. Preserve the live score and exports; run candidate scoring in a separate sandbox.
 
 Relevant precedents:
 - D120 measures whether the *annotated target* is dependent, altered or overactive in the cancer. It is a target-relevance score, not proof the drug engaged the target.
 - D121/D122 create the current **layered_pct** lead ranking with target units, direction and relative potency. This is the primary production comparator; do not silently replace it.
 - D125 regulator-overlap Laplacian did not clear the specified improvement bar (+0.17 vs +1.0 percentage point), so graph complexity alone is not validated.
 - D126 signed shortest-path consistency **failed** its controls: flagged **0/22** anti-estrogen/MCF7 breast rows; median mechanism coverage ~0.08; no qualifying drug cleared its broad coverage floor. It selected the top 25 *changed* regulators, missing ESR1, and should not be rerun unchanged.
-- D127 primary paired-biomarker test of **layered_pct** passed in its pre-declared set: **36/49**, share **0.7347**, sign-test p **0.0007**, median gap **15.1 percentile points**. But individual classes differ: thyroid BRAF-like vs RAS-like 3/9; SKCM vs LUSC 8/9; LUAD vs LUSC EGFR 5/8; HNSC vs LUSC EGFR 8/8; HER2 vs basal 5/6. All D127 pairs and results are *seen* development benchmarks for any new score. Do not label a rerun on them independent validation.
 
-Working scientific hypothesis: target-anchored, signed and confidence-weighted **regulon member responses** contain useful, drug-specific information beyond aggregate regulator activity and target annotation, improving mechanistic fidelity and biomarker-specific ranking without mistaking common growth arrest for on-target action.
+Working scientific hypothesis: target-anchored, signed and confidence-weighted **regulon member responses** contain useful, drug-specific information beyond aggregate regulator activity and target annotation, improving mechanistic fidelity and drug prioritization without mistaking common growth arrest for on-target action.
 
 ### Distinguish four propositions
 
@@ -36,7 +35,7 @@ Report T, M, R, and V separately until an integration rule clears an external va
 | Source-line context | results/celligner/disease_line_weights_long.tsv, stratum weights, config/celligner_tissue_keys.tsv | Reuse direct/borrowed split, weights and transfer-confidence flags |
 | Target and action | D105b evidence_targets, drug_annotations.tsv, D120 ChEMBL direct-interaction mechanism/target units | Unit/complex membership, target source, known action, selectivity/potency confidence |
 | Signed signaling prior | cached OmniPath and SIGNOR D126 tables | Signed, directed edges, provenance, degree; no inference from undirected links |
-| Existing labels | results/lincs/d127 and D122 baseline tables | Development-only controls, not independent evidence |
+| Existing labels | D122 baseline tables | Development-only controls, not independent evidence |
 | Independent functional labels | PRISM/GDSC/CTRP if available and compound/line joins verified | Not used to select model variants, calibrate gene signs, or define disease signatures |
 
 Data audit **before scoring**: check SHA/version, gene IDs (GENCODE v23/Entrez/symbol), duplicates, row/column shapes, network naming, number of targets in the directly measured 978 L1000 landmarks versus BING inferred genes, missing signs, target annotation confidence, drug-line counts, dose/time coverage, null/constant profiles, and target-genotype status in the source line. Record every exclusion, not just the remaining sample size.
@@ -101,7 +100,7 @@ This is **not** a simple cancer-type ranking benchmark. Some target-drug pairs r
 | **A2** | **BRCA-Her2 vs BRCA-Basal**, with ERBB2 amplification/protein status checked; LumA as secondary comparator | Small-molecule ERBB2 drugs, e.g. lapatinib if it has an eligible LINCS signature | ERBB2 nonamplified tumors; dual EGFR/HER2 and proliferation-only confounding | Receptor→MAPK/PI3K→TF→gene propagation; PAM50 HER2-enriched is not equivalent to confirmed amplification |
 | **A3** | **TCGA-SKCM BRAF V600E/K vs BRAF WT / NRAS-driven SKCM** (derive molecular strata); existing SKCM vs LUSC is development-only | Selective BRAF inhibitors (vemurafenib/dabrafenib where available) in mutant setting | RAS-driven/BRAF-wild-type setting, where some RAF inhibitors paradoxically activate MAPK | Mutation-conditioned sign reversal, target expression != mutant target action; distinguish BRAF from MEK inhibitors |
 | **A4** | **TCGA-LUAD EGFR exon19del/L858R vs EGFR WT/KRAS mutant** (derive molecular strata); existing LUAD vs LUSC is development-only | EGFR TKIs, e.g. gefitinib/erlotinib/osimertinib if eligible and the relevant mutation is present | KRAS-mutant/EGFR-wild-type, resistant EGFR variants where annotated | Receptor-driver specificity, resistance, context transfer and sparse target-proximal expression footprints |
-| **B1 challenge** | **THCA-BRAF-like-classical vs THCA-RAS-like-follicular** | BRAF-selective vs MEK inhibitor analyses **separately** | RAS-like disease is **not** expected to be universally MEK-insensitive | Explicit D127 failure (3/9 when pooled BRAF/MEK); distinguish mechanistic RAF paradox from shared downstream MAPK dependence |
+| **B1 challenge** | **THCA-BRAF-like-classical vs THCA-RAS-like-follicular** | BRAF-selective vs MEK inhibitor analyses **separately** | RAS-like disease is **not** expected to be universally MEK-insensitive | Distinguish mechanistic RAF paradox from shared downstream MAPK dependence |
 | **B2 challenge** | **BRCA ER-positive, RB1-intact vs RB1-deficient/high-p16** (molecular subset, not LumA vs Basal alone) | Palbociclib/ribociclib/abemaciclib where profiled | RB1 loss, bypass via cyclin E/CDK2 | Functional pathway bypass despite drug hitting CDK4/6; resistance not predictable from CDK expression alone |
 | **B3 challenge** | **TCGA-OV / BRCA-mutant or HRD-high vs HR-proficient**, with clinical context/repair status | PARP inhibitors, e.g. olaparib/niraparib when transcriptional data exist | HR-proficient or known acquired BRCA reversion if measured | Synthetic lethality and DNA-damage phenotype need not resemble return-to-healthy expression; do not interpret weak R as drug failure |
 | **C extensions** | **TCGA-PRAD** androgen receptor-driven vs AR-independent/neuroendocrine; **ALK-fusion LUAD** vs fusion-negative; other tissues once coverage audited | AR antagonists; ALK TKIs only with fusion evidence | Lineage switches, receptor absence, target fusions not captured by mutation-only annotations | Test generalization beyond breast/MAPK when cohorts and compounds are genuinely scorable |
@@ -145,13 +144,7 @@ Choose **eligible** source-line controls after audit: MCF7 anti-estrogen as mand
 
 **Stop mechanistic promotion** if the MCF7 anchor still cannot detect the ESR1 footprint *despite adequate observed coverage*. Diagnose whether biology is absent from the assay versus network/score failure before changing cutoffs.
 
-### Stage 3 — re-score original D127 pairs (development/compatibility only)
-
-Read the same exact drug/cohort instances as scripts/d127/d127_biomarker.py; report **layered_pct**, D120 target_role, current spec_mech, candidate R, candidate M and coverage with paired high-minus-low scores. Use the original D127 primary/seens labels explicitly; no new independence claim. Preserve its inclusion convention: do not exclude the expected-low cohort because target_absent/local_route/low_exposure flagged it (report end-to-end separately).
-
-Report per-class and per-pair results plus pooled descriptive metrics. **Do not tune the new score on the 49 pairs then call its D127 performance confirmatory.** Treat thyroid failure and the MCF7 control as diagnostic tests; rank changes alone are insufficient.
-
-### Stage 4 — new within-tissue molecular holdouts (first substantive validation)
+### Stage 3 — new within-tissue molecular holdouts (first substantive validation)
 
 Derive genotype/amplification-stratified patient subsets and confirm each signature and network have adequate support. Primary candidate cases: A3 BRAF mutant vs WT/NRAS SKCM and A4 activating EGFR-mutant vs EGFR WT/KRAS-mutant LUAD. Secondary: ERBB2-amplified vs nonamplified BRCA and RB1-intact vs deficient breast.
 
@@ -164,13 +157,13 @@ For each compound measured/scored in both cohorts, compare:
 
 Designate new holdouts *before reading their score outcomes*. If prior cohort/compound exploration already used a pair, mark it seen and choose a genuinely new independent validation cohort.
 
-### Stage 5 — external phenotype checks and negative controls
+### Stage 4 — external phenotype checks and negative controls
 
 Intersect eligible drugs/lines with PRISM, GDSC or CTRP, with independently verified compound and cell-line IDs. Use dose–response AUC/IC50 or viability response in **biomarker-defined** sensitive vs resistant lines; adjust for lineage and broad drug toxicity. Do not use DepMap Chronos dependency both as a model input and as proof of independent target relevance.
 
 Negative controls include: target absent or genotype incompatible, pharmacologically inactive context, unrelated drug with matched stress intensity, incorrect annotated target, reversed mechanism sign, highly promiscuous compound, pure cytotoxic/proliferation signature and a drug with high R but no mechanistic concordance. Include at least one **failure by design** (BRAF RAF paradox, ESR1 top-25 failure, RB1 loss, and PARP transcription/phenotype mismatch).
 
-### Stage 6 — robustness and prospective generalization
+### Stage 5 — robustness and prospective generalization
 
 Sensitivities: ARACNe vs CollecTRI/DoRothEA; OmniPath vs SIGNOR; 0/1/2/3-hop; landmark vs BING; leave-one-source-line-out; direct vs borrowed; leave-drug-out/leave-class-out; dose/time matching; exclude proliferation/viability-linked genes; random graph degree controls; decompose target units and binding confidence. Compare unweighted vs confidence-weighted and target-local vs all-regulon rescue. Do not promote any arm that changes sign or passes only with inferred genes or a high-degree hub unless explained and independently corroborated.
 
@@ -190,11 +183,11 @@ B0 D122 **layered_pct** lead score; B1 D120 **target_role_pct** where defined; B
 - Stratified performance for line match, transfer confidence, target genotype, L1000 feature space and cytotoxicity proxy.
 - Degree/null z-scores and results with proliferation genes removed. Flag potential target-annotation and pathway circularity.
 
-Avoid pseudo-replication: the 49 D127 compound instances are not 49 independent biological mechanisms; classes and overlapping compounds share labels. Report class-balanced macro averages and cluster bootstrap (compound, class, cohort pair). Pre-register any statistical test for a new holdout; use descriptive uncertainty for the already-seen D127 rerun.
+Avoid pseudo-replication. Report class-balanced macro averages and cluster uncertainty by compound, class and cohort. Pre-register tests on new holdouts.
 
 ### Proposed promotion policy (to freeze only after Stage 0 audit)
 
-A candidate **must** (i) have sufficient coverage for at least the four A-wave mechanisms or transparently abstain, (ii) pass both anti-estrogen and BRAF genotype/context negative controls where testable, (iii) improve an independent biomarker-conditioned paired direction metric over layered_pct by a prespecified margin with CI not indicating meaningful regression, (iv) retain the current D127 known positives and not increase unexplained pan-cancer cytostatic dominance, and (v) show supporting direction in at least one external functional screen without requiring its labels for calibration. Mark "exploratory improvement" if only development pairs improve. If early controls fail, **retain production D122** and archive the candidate analysis instead of repeated threshold tuning.
+A candidate **must** (i) have sufficient coverage for at least the four A-wave mechanisms or transparently abstain, (ii) pass both anti-estrogen and BRAF genotype/context negative controls where testable, (iii) avoid increasing unexplained pan-cancer cytostatic dominance, and (iv) show supporting direction in at least one external functional screen without using its labels for calibration. If early controls fail, **retain production D122** and archive the analysis.
 
 The exact numerical improvements/uncertainty bands and cohort counts are **open pilot decisions** and should be frozen once availability is audited, not invented after results appear. Include a hard separation between **feasibility gate** and **biological validation gate**.
 
@@ -231,20 +224,19 @@ Proposed files:
 - scripts/d128/a0_audit.py — cohort×drug×line×target coverage/eligibility and provenance;
 - scripts/d128/a1_score.py — sparse, target-anchored gene/regulon M and R with per-gene attributions;
 - scripts/d128/a2_controls.py — synthetic and experimental positive/negative controls;
-- scripts/d128/a3_d127_compat.py — exactly same D127 instances; frozen development comparisons;
-- scripts/d128/a4_genotype_pairs.py — genomic strata definition/joins and new holdouts;
-- scripts/d128/a5_external.py — independent PRISM/GDSC phenotype tests;
+- scripts/d128/a3_genotype_pairs.py — genomic strata definition/joins and new holdouts;
+- scripts/d128/a4_external.py — independent PRISM/GDSC phenotype tests;
 - scripts/d128/config.py and tests/test_d128_*.py — thresholds, paths, fixtures and null invariants.
 
 Output root: results/lincs/d128/ with:
 - coverage.tsv, eligibility.tsv, source_line_context.tsv;
 - gene_contributions.tsv.gz, regulator_contributions.tsv.gz, target_units.tsv;
 - scores_by_line.tsv, scores_by_cohort.tsv (T/M/R, coverage, abstain reason);
-- control_results.tsv, d127_seen_pairs.tsv, genotype_holdout_pairs.tsv;
+- control_results.tsv, genotype_holdout_pairs.tsv;
 - external_viability.tsv, nulls.tsv, sensitivity_arms.tsv, summary.json;
 - run_manifest.json (git SHA, data checksums, eligibility criteria, score equations, seeds, environment, timestamp and frozen hypothesis/threshold version).
 
-**Execution order:** A0 audit → freeze feasibility rules → A1 synthetic unit tests → A2 mechanistic controls → A3 D127 compatibility → freeze a single candidate formula → A4 genuinely independent patient molecular holdouts → A5 external functional validation → A6 robustness/adoption decision. Do not optimize to D127 results.
+**Execution order:** A0 audit → freeze feasibility rules → A1 synthetic unit tests → A2 mechanistic controls → freeze a single candidate formula → A3 genuinely independent patient molecular holdouts → A4 external functional validation → A5 robustness/adoption decision.
 
 ## 8. Literature anchors (not a substitute for source-specific data audit)
 

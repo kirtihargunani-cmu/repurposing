@@ -19,16 +19,12 @@ dated amendment section before the protocol is frozen. Stage 0, A, C, D and E ar
 
 ## Blocking — amend before registration
 
-**1. The spec predates the production change (D210-D212).** It cites nothing after D209, describes `rev_gene` only
+**1. The spec predates the production change (D210-D212).** It describes `rev_gene` only
 as a failed ranker (D203), and treats the layered lead score as production. Since D211, production *is* "filter on
 target evidence (T >= 50), then rank by gene-level reversal `rev_gene` per timepoint". Consequences:
 - Experiment A's question ("does perturbation add beyond target evidence?") is now the premise of the production
   ranking's second stage. The spec should say so, and its decision tree ("do not add reversal to the lead score")
   needs reframing: reversal is already in production by decision.
-- D211 already measured one of A's endpoints. On the D127 biomarker pairs, `rev_gene` within T-eligible pairs orders
-  2 of 8 target units correctly early and 1 of 8 late (`results/lincs/d127/d211_gene_summary.tsv`). The D127 pairs
-  are therefore *seen* for exactly this feature-within-filter structure, and the D127-style endpoint in A can only be
-  secondary or descriptive, never confirmatory.
 - Section 2.3 says subgroups "have historically lacked window data". Stale: D211 built subgroup timepoint runs;
   8 of 14 subgroups have data (2,402 rows, `window_reversal_strata.tsv.gz`).
 - D210 (the pipeline reproduces itself from `scripts/run_pipeline.sh`) is the provenance mechanism the spec's
@@ -39,7 +35,7 @@ outcome results". PRISM/GDSC selective sensitivity has already been tested again
 (2026-10-12), C28 (2026-11-03) and `results/lincs/sensitivity_validation_v2/` (2026-11-08) report median
 within-cohort Spearman of `rev`, `rev_mech` and related scores with selective killing of -0.06 to 0 (PRISM
 secondary, 36 groups; `t1_summary.tsv`), and D206 looked again. The amendment must declare the outcome as
-previously examined (as D127 did with its `seen` pairs) and confine confirmatory status to what is genuinely new:
+previously examined and confine confirmatory status to what is genuinely new:
 the held-out *incremental* comparison B1 vs B1+P on matched rows. A marginal P1-outcome association is not new.
 
 **3. The outcome producer already exists; do not rebuild it from scratch.** Section 2.3 and section 14 ask for the
@@ -121,7 +117,7 @@ one for this study before work starts.
     3.8x (the spec says 3.84x). `window_reversal.tsv.gz` has condition counts but no line counts (`n_lines` is in the
     regulator-contribution table).
 16. **Naming collision.** Experiments A-F include "D" and "E", which read as decision numbers (`D_network_pairs.tsv`
-    next to D127, D158). Prefix the experiments (for example `X-A` ... `X-F`) or name them.
+    next to D158). Prefix the experiments (for example `X-A` ... `X-F`) or name them.
 
 ## Verified correct
 
@@ -129,8 +125,7 @@ one for this study before work starts.
   target-contribution table match the spec.
 - Section 3's reversal and per-regulator contribution match `docs/FORMULAS.md` and the window scorer.
 - D137 (trace negative controls failed, 3 of 5 false positives), D154/D157 (per-window proliferation beta),
-  D158 (primary targets enriched, secondary at chance), D183 (closed), D206 (orphan table), D208 and D209
-  (16/20 units, p = 0.0059) are described accurately.
+  D158 (primary targets enriched, secondary at chance), D183 (closed), D206 (orphan table) and D208 are described accurately.
 - The historical both-window set reproduces from the full run: 4,128 rows, 939 drugs, 14 cohorts.
 - No unrecorded time sentinels exist in the condition index (0 negative times), so section 12.3's `-666` test passes
   trivially but should stay.

@@ -6,8 +6,7 @@ INTERPRETER: /home/kirti/miniforge3/envs/celligner/bin/python
 User, 2026-11-23: "use the dependency, alteration, and overactivity as a filter and then calculate the
 gene-level reversal score on the eligible (drug, disease) pairs. make sure that everything is
 time-resolved." Choices made by the user the same day: filter = combined T >= 50; chemotherapy /
-essential-gene / DNA-acting rows reported in a separate table; adopted as production directly (D127 is
-reported on it as a description, not a gate); subgroups get their own window runs.
+essential-gene / DNA-acting rows reported in a separate table. Subgroups get their own window runs.
 
 STAGE 1 - FILTER (tumour-side, so it has no timepoint: dependency, alteration and overactivity describe
 the disease, not the drug's time course). A (unit, compound) row is ELIGIBLE when

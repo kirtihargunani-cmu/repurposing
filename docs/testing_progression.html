@@ -18,10 +18,10 @@
 <header class="mast"><div class="wrap"><div class="eyebrow">Drug repurposing · Methodological research record</div>
 <h1>Experimental progression:<br>from drug-ranking scores to mechanism traces</h1>
 <p class="dek">A summary of successive experiments, their principal results, and the methodological decisions they motivated. Findings are separated from feasibility studies and untested designs.</p>
-<div class="scope"><span>17 experimental milestones</span><span>Five research phases</span><span>Repository state: 17 November 2026 · commit <a href="https://github.com/kirtihargunani-cmu/repurposing/commit/9b2304bb3101315ce8d230311ab602156ad4a1f4">9b2304bb</a></span></div></div></header>
+<div class="scope"><span>16 experimental milestones</span><span>Five research phases</span><span>Repository state: 17 November 2026 · commit <a href="https://github.com/kirtihargunani-cmu/repurposing/commit/9b2304bb3101315ce8d230311ab602156ad4a1f4">9b2304bb</a></span></div></div></header>
 <main id="content" class="wrap">
 <div class="summary"><section aria-labelledby="thesis"><h2 id="thesis">Principal conclusions</h2>
-<ul><li>Target-relevance rankings distinguish selected molecular subgroups, but do not establish a drug's mechanism or likely therapeutic benefit.</li>
+<ul><li>Target scores combine evidence of dependency, alteration and overactivity. Clinical benefit requires separate evidence.</li>
 <li>Signed mechanism scores are sensitive to regulator dependence, broad proliferation programs and missing target-specific observations.</li>
 <li>Mechanism traces retain numerical measurements at each link while making weak, broken and unevaluable links explicit.</li></ul></section>
 <section class="method" aria-labelledby="reading"><h2 id="reading">Interpretive conventions</h2>
@@ -37,12 +37,12 @@
 <rect x="6" y="41" width="181" height="117" rx="10"/><rect x="223" y="41" width="181" height="117" rx="10"/><rect x="440" y="41" width="181" height="117" rx="10"/><rect x="657" y="41" width="181" height="117" rx="10"/><rect x="874" y="41" width="190" height="117" rx="10"/>
 </g><g fill="#416b55" font-size="14" font-weight="700"><text x="22" y="67">01</text><text x="239" y="67">02</text><text x="456" y="67">03</text><text x="673" y="67">04</text><text x="890" y="67">05</text></g>
 <g fill="#1d2a25" font-size="15" font-weight="700"><text x="22" y="96">Data suitability</text><text x="239" y="96">Drug ranking</text><text x="456" y="96">Mechanism scores</text><text x="673" y="96">Measurement checks</text><text x="890" y="96">Evidence traces</text></g>
-<g fill="#56635a" font-size="12.5"><text x="22" y="119">D76–D77</text><text x="239" y="119">D120–D127</text><text x="456" y="119">D125–D128</text><text x="673" y="119">D129–D136</text><text x="890" y="119">TRACE T1 onward</text></g>
+<g fill="#56635a" font-size="12.5"><text x="22" y="119">D76–D77</text><text x="239" y="119">D120–D124</text><text x="456" y="119">D125, D126, D128</text><text x="673" y="119">D129–D136</text><text x="890" y="119">TRACE T1 onward</text></g>
 <g fill="#66756c" font-size="12"><text x="22" y="138">Line matching</text><text x="239" y="138">Target relevance</text><text x="456" y="138">Signed footprints</text><text x="673" y="138">Correlated evidence</text><text x="890" y="138">Explicit breakpoints</text></g>
 <text x="535" y="185" fill="#6a766d" text-anchor="middle" font-size="12.5">Progression is conceptual: some experiments overlapped in calendar time.</text>
 </svg></div><figcaption>D identifiers refer to experiment and decision records in the repository. Stages are organized by purpose rather than strict calendar ordering.</figcaption></figure>
 <div class="tools" aria-label="Timeline controls"><div class="search-wrap"><label for="query">Find an experiment</label><input id="query" type="search" placeholder="Search D128, ESR1, nulls, target, …" autocomplete="off"></div><div class="tool-buttons" role="group" aria-label="Filter research phases"><button class="phasebtn" data-phase="all" aria-pressed="true">All</button><button class="phasebtn" data-phase="foundation" aria-pressed="false">01</button><button class="phasebtn" data-phase="scoring" aria-pressed="false">02</button><button class="phasebtn" data-phase="mechanism" aria-pressed="false">03</button><button class="phasebtn" data-phase="calibration" aria-pressed="false">04</button><button class="phasebtn" data-phase="trace" aria-pressed="false">05</button><button type="button" id="print" title="Print or save as PDF">Print</button></div></div>
-<div class="showing" id="visible-count" aria-live="polite">Showing 17 milestones</div>
+<div class="showing" id="visible-count" aria-live="polite">Showing 16 milestones</div>
 <div class="body-grid"><nav class="index" aria-label="Research phase index"><h2>Research phases</h2><a href="#foundation"><span>01</span>Data suitability</a><a href="#scoring"><span>02</span>Drug ranking</a><a href="#mechanism"><span>03</span>Mechanism scoring</a><a href="#calibration"><span>04</span>Measurement validity</a><a href="#trace"><span>05</span>Mechanism traces</a><p class="aside">Each experimental record states its question, finding and methodological inference; original data and code are linked under “Sources”.</p></nav>
 <div class="contentcol"><section id="foundation" class="chapter" aria-labelledby="foundation-h">
   <div class="chapter-head"><span class="chapter-num">01</span><div><p class="chapter-kicker">Research phase · 2 experiments or milestones</p><h2 id="foundation-h">Data suitability</h2><p>Are the disease and perturbation datasets comparable?</p></div></div>
@@ -67,7 +67,7 @@
    <details><summary>Sources (2)</summary><div class="sources"><a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/scripts/77_lincs_extrapolation_test.py" target="_blank" rel="noopener noreferrer">Original benchmark</a><a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/docs/notes/settled_measurement_facts.md" target="_blank" rel="noopener noreferrer">Measurement caveats</a></div></details>
  </article></div>
 </section><section id="scoring" class="chapter" aria-labelledby="scoring-h">
-  <div class="chapter-head"><span class="chapter-num">02</span><div><p class="chapter-kicker">Research phase · 2 experiments or milestones</p><h2 id="scoring-h">Drug ranking</h2><p>Do target relevance and expression reversal distinguish known contexts?</p></div></div>
+  <div class="chapter-head"><span class="chapter-num">02</span><div><p class="chapter-kicker">Research phase · 1 experiment</p><h2 id="scoring-h">Drug ranking</h2><p>How do dependency, alteration and overactivity inform the drug ranking?</p></div></div>
   <div class="timeline"><article id="d120–d1242" class="study" data-phase="scoring" data-search="november 2026 d120–d124 · target and lead scores target relevance and pharmacology assess cancer target dependence, alteration and overactivity alongside drug action annotations. d120–d124 combined dependency, alteration, regulator activity, target units and relative chembl potency; the production score also contains proliferation handling. target relevance, biochemical binding and effective cellular engagement are separate propositions.">
    <div class="study-head"><div class="study-meta"><span class="study-code">D120–D124 · Target and lead scores</span><span aria-hidden="true">·</span><span>November 2026</span></div><span class="study-state status-implemented">Implemented</span></div>
    <h3>Target relevance and pharmacology</h3>
@@ -78,21 +78,8 @@
    </ul>
    <details><summary>Sources (3)</summary><div class="sources"><a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/scripts/79t_target_role.py" target="_blank" rel="noopener noreferrer">Target-role implementation</a><a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/scripts/79t3_lead_score.py" target="_blank" rel="noopener noreferrer">Current lead score</a><a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/results/lincs/target_role/d121/units.tsv" target="_blank" rel="noopener noreferrer">Target-unit annotations</a></div></details>
  </article>
-<article id="d1273" class="study" data-phase="scoring" data-search="november 2026 d127 · biomarker benchmark known biomarker comparisons test whether annotated drugs receive higher ranks in biomarker-relevant disease contexts. the predefined d127 set passed: 36/49 expected orderings (73.5%); median gap 15.1 percentile points; sign-test p = 0.0007. this establishes discrimination within a selected benchmark, not causal target engagement or therapeutic benefit.">
-   <div class="study-head"><div class="study-meta"><span class="study-code">D127 · Biomarker benchmark</span><span aria-hidden="true">·</span><span>November 2026</span></div><span class="study-state status-measured">Benchmark passed</span></div>
-   <h3>Known biomarker comparisons</h3>
-   <ul class="study-list">
-     <li><strong>Question.</strong> Test whether annotated drugs receive higher ranks in biomarker-relevant disease contexts.</li>
-     <li><strong>Finding.</strong> The predefined D127 set passed: 36/49 expected orderings (73.5%); median gap 15.1 percentile points; sign-test p = 0.0007.</li>
-     <li><strong>Inference.</strong> This establishes discrimination within a selected benchmark, not causal target engagement or therapeutic benefit.</li>
-   </ul>
-   <details><summary>Sources (2)</summary><div class="sources"><a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/results/lincs/d127/summary.tsv" target="_blank" rel="noopener noreferrer">D127 summary</a><a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/results/lincs/d127/pairs.tsv" target="_blank" rel="noopener noreferrer">Paired instances</a></div></details>
- </article></div>
+</div>
 </section>
-<section class="panel" aria-labelledby="scoring-chart"><h2 id="scoring-chart">Figure 2. Biomarker ordering: baseline versus mechanism score</h2>
-<p>Expected high-versus-low ordering on the 49 <em>previously seen</em> D127 compound instances.</p>
-<div class="bars"><div class="bar-item"><b>D127 layered baseline</b><div class="bar-track"><div class="bar-fill" style="width:73.47%"></div></div><span class="val">36/49</span></div><div class="bar-item"><b>D128 mechanism M</b><div class="bar-track"><div class="bar-fill muted" style="width:32.65%"></div></div><span class="val">16/49</span></div></div>
-<p class="bar-note">Descriptive comparison only. These cases are development data; a difference here does not constitute independent model validation. <a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/results/lincs/d128/a4/d127_seen_summary.tsv">Source table</a>.</p></section>
 <section id="mechanism" class="chapter" aria-labelledby="mechanism-h">
   <div class="chapter-head"><span class="chapter-num">03</span><div><p class="chapter-kicker">Research phase · 4 experiments or milestones</p><h2 id="mechanism-h">Mechanism scoring</h2><p>Can regulatory networks identify target-specific responses?</p></div></div>
   <div class="timeline"><article id="d1254" class="study" data-phase="mechanism" data-search="november 2026 d125 · graph regularization graph-based regulator correction test whether network-regularized reversal improves the existing baseline. the largest gain was +0.17 percentage points, below the predefined +1.0-point adoption criterion. added network complexity must yield measurable improvement to justify inclusion.">
@@ -125,18 +112,18 @@
    </ul>
    <details><summary>Sources (3)</summary><div class="sources"><a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/results/lincs/d128/a2/score_run.json" target="_blank" rel="noopener noreferrer">D128 A2 run</a><a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/results/lincs/d128/a3/a3_run.json" target="_blank" rel="noopener noreferrer">A3 aggregation</a><a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/docs/IMPLEMENTATION_target_mechanism_scoring.md" target="_blank" rel="noopener noreferrer">Full implementation plan</a></div></details>
  </article>
-<article id="d1287" class="study" data-phase="mechanism" data-search="16 nov 2026 d128 a4 · mechanism controls mechanism-score negative results evaluate whether signed drug-target footprints distinguish biomarker-positive and negative cohorts. d128 mechanism m showed the expected ordering in 16/49 previously seen instances; braf traces were myc-dominated; her2/egfr positive coverage was sparse. mechanism concordance alone is not an adequate substitute for the existing target-relevance baseline.">
+<article id="d1287" class="study" data-phase="mechanism" data-search="16 nov 2026 d128 a4 mechanism controls signed drug target footprints braf myc her2 egfr coverage">
    <div class="study-head"><div class="study-meta"><span class="study-code">D128 A4 · Mechanism controls</span><span aria-hidden="true">·</span><span>16 Nov 2026</span></div><span class="study-state status-notmet">Criterion not met</span></div>
    <h3>Mechanism-score negative results</h3>
    <ul class="study-list">
-     <li><strong>Question.</strong> Evaluate whether signed drug-target footprints distinguish biomarker-positive and negative cohorts.</li>
-     <li><strong>Finding.</strong> D128 mechanism M showed the expected ordering in 16/49 previously seen instances; BRAF traces were MYC-dominated; HER2/EGFR positive coverage was sparse.</li>
-     <li><strong>Inference.</strong> Mechanism concordance alone is not an adequate substitute for the existing target-relevance baseline.</li>
+     <li><strong>Question.</strong> Do the signed drug-target footprints capture target-specific effects?</li>
+     <li><strong>Finding.</strong> MYC dominated the BRAF traces. Few HER2 and EGFR positive controls had sufficient coverage.</li>
+     <li><strong>Inference.</strong> Generic growth responses can obscure the contribution of the intended target.</li>
    </ul>
-   <details><summary>Sources (3)</summary><div class="sources"><a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/results/lincs/d128/a4/d127_seen_summary.tsv" target="_blank" rel="noopener noreferrer">D127 replay</a><a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/results/lincs/d128/a4/braf_hub_dominance.tsv" target="_blank" rel="noopener noreferrer">BRAF hub attribution</a><a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/results/lincs/d128/a4/mechanism_case_reports/index.tsv" target="_blank" rel="noopener noreferrer">Mechanism failure cases</a></div></details>
+   <details><summary>Sources (2)</summary><div class="sources"><a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/results/lincs/d128/a4/braf_hub_dominance.tsv" target="_blank" rel="noopener noreferrer">BRAF hub attribution</a><a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/results/lincs/d128/a4/mechanism_case_reports/index.tsv" target="_blank" rel="noopener noreferrer">Mechanism failure cases</a></div></details>
  </article></div>
 </section>
-<section class="panel" aria-labelledby="null-chart"><h2 id="null-chart">Figure 3. Correcting for correlated gene responses</h2><p>Representative ESR1 sign-null statistic, before and after D130's correlation-preserving null.</p>
+<section class="panel" aria-labelledby="null-chart"><h2 id="null-chart">Figure 2. Correcting for correlated gene responses</h2><p>Representative ESR1 sign-null statistic, before and after D130's correlation-preserving null.</p>
 <div class="bars"><div class="bar-item"><b>Original gene-wise null</b><div class="bar-track"><div class="bar-fill muted" style="width:93.67%"></div></div><span class="val">z = 2.81</span></div><div class="bar-item"><b>Correlation-preserving null</b><div class="bar-track"><div class="bar-fill" style="width:36.33%"></div></div><span class="val">z = 1.09</span></div></div>
 <p class="bar-note">Bar lengths share a fixed reference range, z = 0–3; they do not represent probabilities. The observed mechanism score was unchanged. <a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/docs/notes/settled_measurement_facts.md">Measurement notes</a>.</p></section>
 <section id="calibration" class="chapter" aria-labelledby="calibration-h">
@@ -202,7 +189,7 @@
    <details><summary>Sources (1)</summary><div class="sources"><a href="https://github.com/kirtihargunani-cmu/repurposing/blob/main/docs/SPEC_dose_response_bmd.md" target="_blank" rel="noopener noreferrer">D136 spec</a></div></details>
  </article></div>
 </section>
-<section class="panel" id="evidence-model" aria-labelledby="trace-diagram"><h2 id="trace-diagram">Figure 4. Proposed seven-link mechanism evidence model</h2>
+<section class="panel" id="evidence-model" aria-labelledby="trace-diagram"><h2 id="trace-diagram">Figure 3. Proposed seven-link mechanism evidence model</h2>
 <p>Predictions proceed from the annotated target to an expected gene footprint before observed response is read. A weak or broken link cannot be compensated by another link's large numerical value.</p>
 <div class="trace-path" role="img" aria-label="Seven evidence links from drug-target binding to disease closure">
 <div class="trace-node"><b>L1</b><span>Drug–target</span><small>Binding evidence</small></div>

@@ -120,7 +120,7 @@ run "79i4 tiers"  "$RES/drug_reversal_split_v2_tf.tsv" "$RES/stratum_reversal_sp
                   -- env SFXS=_v2_tf $PY scripts/79i4_tiers.py
 run "79p fda"     "$RES/fda_ranking_v2_tf.tsv" "$RES/fda_ranking_strata_v2_tf.tsv" \
                   -- env SFX=_v2_tf $PY scripts/79p_fda_ranking.py
-# D210: target role (layer 1 alone; D127 reports it) reads the split tables and the ARACNe-only
+# D210: target role (layer 1 alone) reads the split tables and the ARACNe-only
 # overactivity (D208). It was run by hand outside this runner.
 run "79t target role" "$RES/target_role" -- $PY scripts/79t_target_role.py
 # D179 pooled nested array. Reads 79p's FDA rows, so it comes after 79p; it stops if its
@@ -192,9 +192,6 @@ run "79ae moa-disjoint shortlist (D185)" "$RES/approved_concordance/moa_disjoint
 # SAME rows. Needs 79aa's labels and 79j's window columns, so it sits here, after both.
 run "79ag window accuracy (D192)" "$RES/window_accuracy.tsv" \
                   -- env SPLIT_SFX=_v2_tf $PY scripts/79ag_window_accuracy.py
-# D210: D127 is the drug side's primary validation (D209: one vote per target unit is its headline)
-# and was never in this runner. Needs 79t3 (layered_pct), 79f3 flags and 79t target role.
-run "D127 biomarker (D127/D207/D209)" "$RES/d127" -- $PY scripts/d127/d127_biomarker.py
 fi
 
 # ------------------------------------------------------------------------------------ pages

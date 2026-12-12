@@ -6,7 +6,7 @@ This document accompanies [the interactive testing history](testing_progression.
 
 ## Why the output changes
 
-D127's layered score correctly ordered 36/49 known primary development biomarker pairs. D128's target-anchored mechanism M ordered 16/49. D128 also found BRAF/MYC hub dominance; D130 corrected a falsely narrow gene-independence null; D131/D133 found strong regulator dependence. A single number hides mechanisms that break because a target is absent, a cell line is mismatched, a footprint is dominated by cytotoxicity, or exposure information is missing. It remains valid to retain historical numerical metrics as diagnostics and benchmarks; it is **not** valid to relabel them causal drug suitability.
+D128 found BRAF/MYC hub dominance; D130 corrected a falsely narrow gene-independence null; D131/D133 found strong regulator dependence. A single number hides mechanisms that break because a target is absent, a cell line is mismatched, a footprint is dominated by cytotoxicity, or exposure information is missing. It remains valid to retain historical numerical metrics as diagnostics and benchmarks; it is **not** valid to relabel them causal drug suitability.
 
 ## New evidence object 1: disease–target state (L2)
 

@@ -226,13 +226,9 @@ beside the existing VIPER runs.
 
 Arms: CUR (production) vs D125 at the frozen `lambda`.
 
-**Amended 11-09 by D125.1:** criterion 3 is reported only and no longer gates adoption; criterion 1 is widened to the
-D127 biomarker-expectation test and remains the lead criterion. Criteria 2 and 4 are unchanged. The text below is as
-drafted, with the amendment noted in place.
+**D125.1.** Report known use as a descriptive measure.
 
-1. **Controls (lead criterion).** *(D125.1: widened.)* The **D127** pass rule is met on its primary set (49 instances,
-   7 biomarker pairs: share >= 70% in the expected direction, sign test p < 0.05, median gap >= 10 percentile points),
-   **and** the breast control does not regress: anti-estrogens in Basal (negative control) median `spec_mech` percentile
+1. **Breast controls.** For anti-estrogens in Basal (negative control), the median `spec_mech` percentile
    falls by >= 10 points vs CUR, and breast positive controls (anti-estrogens in LumA / LumB) do not fall. Same form and
    tolerance as D92 / D93.
 2. **Dominance.** Drugs scored in >= 33 of 41 groups with `rev > 0` in >= 80% of them: rises by <= 0.5 points vs

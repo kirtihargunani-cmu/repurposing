@@ -197,8 +197,7 @@ function draw() {
     ab.innerHTML =
       `<strong>Approval recovery for ${cur}</strong> — do drugs already approved for this cancer rank high? ` +
       `<em>This is not accuracy.</em> An unlabelled drug is <em>unknown</em>, not a negative, so a low value is ` +
-      `consistent with the pipeline finding something new. Approval is weak validation; D127 biomarker pairs is ` +
-      `the primary check.` +
+      `consistent with the pipeline finding something new. Approval recovery is a descriptive check.` +
       `<table style="margin-top:.5rem"><tr><th>window</th><th>AUC (window score)</th>` +
       `<th>AUC (pooled, same rows)</th><th>difference</th><th>labels</th></tr>` +
       `<tr><td>early</td>${cell('early')}<td class="n">${n('early')}</td></tr>` +

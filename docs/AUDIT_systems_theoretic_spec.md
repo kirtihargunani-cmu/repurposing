@@ -142,7 +142,7 @@ this work ever reaches the output. **This should be stated as a known structural
 ## 5. What is genuinely strong
 
 - §10 safeguards 1–9 are correct and bind the project's actual historical failures: seen-vs-validation
-  (D127/D128), dependence-preserving nulls (D130), annotation leakage, sampling unit, freeze
+  (D128), dependence-preserving nulls (D130), annotation leakage, sampling unit, freeze
   discipline, label-blind calibration, negative-controls-first, no cross-platform arithmetic.
 - §4.6 independently catches the NC3 confound I reported — the randomised cohort kept a
   pharmacologically compatible line — and requires randomising the **drug–target–line triple**.

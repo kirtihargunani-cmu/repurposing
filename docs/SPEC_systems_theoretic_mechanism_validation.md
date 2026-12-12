@@ -148,7 +148,7 @@ Source: docs/SPEC_dose_response_bmd.md.
 - The production, TAS-filtered drug matrix contains **73 cell lines**. Do not substitute a pre-filter count.
 - ARACNe-only is the current regulon decision; independently specified alternative network representations may be used *as sensitivity arms*, not cherry-picked to obtain a favorable result.
 - Avoid post hoc removal of genes uniquely or multiply attributed to TFs, or recomputing a drug score after deleting a major downstream regulator. The current trace procedure treats transcriptional response holistically; regulatory concentration is described, not subtracted.
-- Freeze test procedures before inspecting their holdout outcomes; label all existing D127/D128 controls as **seen/development**.
+- Freeze test procedures before inspecting their holdout outcomes; label all existing D128 controls as **seen/development**.
 
 ### 2.6 Implementation audit findings (agent, 2026-11-18)
 
@@ -221,7 +221,7 @@ Separate **binding affinity (Kd/Ki)**, **functional IC50/EC50**, **transcription
 | Genomic disease context | TCGA MC3/GISTIC and molecular strata |
 | Pharmacology | D105/D121 ChEMBL target units, D123 exposure |
 | Line matching | Celligner weights and source-line genotype/context |
-| Prior evaluation | D127–D139 and trace results |
+| Prior evaluation | D128–D139 and trace results |
 
 All joins must be audited at the correct grain. Unavailable or biologically mismatched data must remain explicitly **not evaluable**.
 
@@ -904,7 +904,7 @@ The **source-method replication** and the **biological adaptation** are separate
 
 ## 10. Statistical safeguards
 
-1. **Development versus validation:** D127/D128 cases and trace controls are *seen*; do not rebrand reruns as confirmatory.
+1. **Development versus validation:** D128 cases and trace controls are *seen*; do not rebrand reruns as confirmatory.
 2. **Dependence-preserving nulls:** Do not independently shuffle correlated genes. Use appropriate compound/target/line permutations, degree/strength matching and covariance-aware resampling.
 3. **No annotation leakage:** A supplied driver label cannot simultaneously serve as independent proof of driver recovery. Hold out the variable corresponding to the primary prediction.
 4. **Correct sampling unit:** Genes, correlated TFs and technical replicates are not independent biological trials. Report clustered uncertainty by compound, target class, line, cohort and trajectory as appropriate.

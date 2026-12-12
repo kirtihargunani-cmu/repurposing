@@ -82,8 +82,7 @@ clusters:
 3. **Agreement with mechanism labels that share no input with the filter or the score:** (a) the drug's own primary
    target ranks high in its regulator response (D158 style, enrichment over chance in the measured regulator
    universe); (b) on-target pathway moves in the expected direction (PROGENy, D99 style); (c) drugs sharing a primary
-   target unit look more alike at the gene level than matched drugs that do not; (d) D127 biomarker pairs,
-   descriptive only (already seen in D211).
+   target unit look more alike at the gene level than matched drugs that do not.
 
 The headline is a **resolvable-signal curve**: for each step, the signal as a fraction of the step's reliability
 ceiling, with intervals, separately for early and late and for groups and subgroups. A step that keeps or sharpens
@@ -194,7 +193,6 @@ This is a **baseline inventory**, not a reproduction claim. The implementing age
 | D202–D205 | Gene-level score and covariance | `rev_gene` failed ranking; isolated covariance had target-role associations, but D205 combined test was invalid due to scale/file-clobber issues | Treat covariance as explanatory only; regenerate and independently verify provenance before any quantitative claim |
 | D206 | Drug sensitivity table | Non-reproducible table: producer script/sign convention absent | Rebuild a signed, logged, unit-checked viability benchmark before using it for decisions |
 | D208 | Production cleanup | `_v2_tf` ARACNe-only; stale consensus reads and missing evidence flags repaired; archived CollecTRI/DoRothEA and stand-ins off | Fail fast on consensus suffix; preserve `SPLIT_SFX=_v2_tf` |
-| D209 | Target-deduplicated D127 | 16/20 independent target units correctly ordered (p=0.0059) on seven primary biomarker comparisons | Preserve unit-level independence; 20 units are not a broad clinical validation set |
 
 **Important independence warning:** D120 `D` uses DepMap dependency and D120 `A` uses alteration. Neither can serve as an *independent* validation outcome for a predictor that includes the same component. A positive correlation with one of those components is a mechanistic alignment check, **not** out-of-sample validation of therapeutic efficacy.
 
@@ -208,13 +206,12 @@ The paths below are observed in repository source/docs as of 2026-11-23; the age
 
 | Source | Purpose | Minimum fields / checks |
 |---|---|---|
-| `docs/DECISIONS.md`, `docs/PROGRESS.md` | Latest method decisions and negative results | D120, D127, D137, D154–D158, D169–D184, D192–D209 |
+| `docs/DECISIONS.md`, `docs/PROGRESS.md` | Latest method decisions and negative results | D120, D137, D154–D158, D169–D184, D192–D208 |
 | `config/adopted_parameters.yaml`, `scripts/check_params.py` | Adopted vs design-only settings | Verify before experimental builds |
 | `scripts/fda_rows.py` | FDA ingredient grouping and current target-gated row selection | Confirm `SPLIT_SFX=_v2_tf`; log ingredient ↔ pert_id mapping |
 | `results/lincs/dependency/gene_dep.tsv.gz`, `drug_dep.tsv.gz` | DepMap gene and drug target dependency | Cohort, gene/compound, dependency convention, screening coverage |
 | `results/lincs/target_role/` and D120/D121 outputs | Disease-target dependency/alteration/overactivity and layered units | Discover actual filenames, exact component definitions, and target-role provenance |
 | Current D122/79t/79t3 layered score outputs | Disease-target compatibility, **without reversal** | Discover actual filenames and exact raw/percentile fields; test that target unit scores are drug-independent when expected |
-| `results/lincs/d127/{instances,pairs,summary,dedup_units,dedup_pairs,dedup_summary}.tsv` | Independent biomarker-unit reference | Verify source SHA and D209 controls |
 | `results/systems_validation/integrated/window_reversal.tsv.gz` | Observed time-separated reversal | Disease/cohort, `pert_id`, `rev_early`, `rev_late`, window coverage, line/condition counts |
 | `scripts/79k_window_long.py` and its outputs | Explicit early/late/unknown long representation | Check uniqueness of `(cohort,pert_id,window)` |
 | `data/processed/lincs/drug_condition_profiles_index.tsv` | Conditions and coverage | `pert_id`, `ModelID`, `pert_dose`, `pert_time`, `n_sig`, `median_tas`, `generic_removed` |
@@ -256,7 +253,6 @@ Construct the following **read-only canonical analysis views**, stored as Parque
 - Confirm original condition and dose identifiers: a mean-of-doses or mean-of-lines is never labeled a replicate. Repeated conditions are not counted as independent experiments.
 - Audit 41 disease groups, 14 subgroups, eligible 29 window-supported cohorts, and direct/borrowed/lineage-matched coverage. Counts here are **historical**; recompute from current files. Subgroups have historically lacked window data; mark `not_evaluable` until verified.
 - Verify target role `D` truly uses held-out data if used as an outcome; if not, label it *in-sample mechanistic agreement*.
-- Reproduce independent D209 dedup unit counts as a sanity check, without treating replication as a new discovery.
 - Recompute D206 PRISM/GDSC from raw matrices with a committed producer, sign check using documented sensitive drugs, line IDs and common drug mappings; if unavailable, disable the sensitivity endpoint rather than reading its orphan table.
 
 ### 2.4 Immutable run layout
@@ -349,7 +345,6 @@ All exact decompositions pass, no silent many-to-many joins, `_v2_tf` verificati
 | Outcome | Interpretation | Independence hazard |
 |---|---|---|
 | Signed PRISM/GDSC growth sensitivity, matched to drug and line | Functional drug response under a different assay | Drug/cell overlap and assay duration differ from LINCS; no shared scoring labels permitted in feature selection |
-| D127-style same-drug paired disease/biomarker contrasts | Biological discrimination between relevant and irrelevant contexts | Layered score already built from target unit; only independent *increment* of perturbation can be credited |
 | DepMap CRISPR target dependency | Genetic vulnerability | **Do not use as independent outcome if D120 `D` is part of baseline feature set**; perform D-held-out mechanistic alignment arm only |
 | Known clinical indications/phase and trial outcomes | Weak, biased translational context | Secondary descriptive only; `no_record` ≠ negative |
 
@@ -393,7 +388,7 @@ Avoid unbounded feature selection. Feature transformations (scaling, regularizat
 
 `Δmetric = metric(B1 + P, Y_test) − metric(B1, Y_test)`.
 
-Primary metric: **within-cohort Spearman** where each cohort has at least 20 independent compound units and variation in outcome; summarize median across eligible cohorts. Also show pooled out-of-fold Spearman with cohort-stratified uncertainty, MAE or RMSE as appropriate, and calibration if predicting numeric sensitivity. For categorical biomarker contrasts use paired correct-order share and AUC with target-unit dedup; report coverage versus same-drug D127 reference. Keep per-cohort cells and do not hide sign inversions by pooling. Baseline versus augmented models on identical rows, with 95% paired, cluster-bootstrap CI for delta.
+Primary metric: **within-cohort Spearman** where each cohort has at least 20 independent compound units and variation in outcome; summarize median across eligible cohorts. Also show pooled out-of-fold Spearman with cohort-stratified uncertainty, MAE or RMSE as appropriate, and calibration if predicting numeric sensitivity. Keep per-cohort cells and do not hide sign inversions by pooling. Baseline versus augmented models on identical rows, with 95% paired, cluster-bootstrap CI for delta.
 
 **A4.3 Added-information test within matched target units.** Restrict to `(cohort,target_unit)` groups with >=2 genuinely distinct drugs/conditions and varying perturbation response. Since layered target score can be identical within unit, test whether P1/P2 predicts independent observed sensitivity differences between compounds **after accounting for shared target evidence**. Use fixed effects for `(cohort,target_unit)` or equivalent within-unit contrasts. If no independent variations remain, report `not_evaluable`; do not treat repeated identical scores as separate observations.
 
@@ -628,11 +623,11 @@ Mark `confirmed`, `supported`, `conflicting`, `unknown`, `not_tested`, `failed_c
 
 ### F2. Candidate selection for detailed explanations
 
-Select **without outcome peeking**: (i) known positive controls, (ii) high target-role/low reversal, (iii) low target-role/high reversal, (iv) target-compatible with differential early/late response, (v) plausible secondary-target case, (vi) target-absent negative, (vii) one broad cytotoxic, and (viii) top novel (no recorded indication) with adequate matched-line evidence. Select one per category per represented cohort if possible; missing category should be explicitly empty.
+Select **without outcome peeking**: (i) high target-role/low reversal, (ii) low target-role/high reversal, (iii) target-compatible with differential early/late response, (iv) plausible secondary-target case, (v) target-absent negative, (vi) one broad cytotoxic, and (vii) top novel (no recorded indication) with adequate matched-line evidence. Select one per category per represented cohort if possible; missing category should be explicitly empty.
 
 Deliver:
 - `F_mechanism_evidence.tsv.gz`: one row per `(cohort,drug,window,target_unit)` with raw evidence, direction, reliability, provenance and uncertainty; no fabricated timepoints.
-- `F_mechanism_cases.md`: worked mechanisms with network/regulator/edge contribution chain, dose/time/model coverage, positive/negative controls, alternative explanations, and falsifiable follow-up experiment.
+- `F_mechanism_cases.md`: worked mechanisms with network/regulator/edge contribution chain, dose/time/model coverage, alternative explanations, and falsifiable follow-up experiment.
 - `F_evidence_summary.tsv`: cohort-level counts of supported vs unknown vs contradictory claims, by evidence layer.
 - `F_decision_matrix.md`: for A/B/C/D/E pass/fail/inconclusive and whether an additional controlled experiment or external data is required.
 - `F_final_report.md`: executive answer to the primary question, numeric results, controls, limitations, reproducibility, and justified subsequent project decisions.
@@ -657,7 +652,7 @@ Four separate states: (1) not LINCS-tested in matched line; (2) measured but wea
 
 ### 11.4 Audit of claimed independent outcomes
 
-For each experiment, generate an `evidence_dependence_graph.tsv` with nodes = measured datasets / derived scores / labels and edges = “derived from” or “shares raw input”. If a predictor and outcome share input upstream, mark their evaluation as **consistency**, not independent validation. D120 target role and D127 layered target components, for example, are not independent of each other.
+For each experiment, generate an `evidence_dependence_graph.tsv` with nodes = measured datasets / derived scores / labels and edges = “derived from” or “shares raw input”. If a predictor and outcome share input upstream, mark their evaluation as **consistency**, not independent validation. D120 target role and layered target components, for example, are not independent of each other.
 
 ---
 
@@ -699,7 +694,6 @@ Every executable command should be wrapped in the repo's logging system (`script
 - Null/missing outcome labels never coded as negative efficacy.
 - `rev` rebuild agrees with stored score at production rounding tolerance; full edge/regulator sums agree exactly within floating-point tolerance.
 - Gene contribution normalization and sign preserved for early/late; same network and matched common feature universe.
-- D209 independent unit count reproduced on frozen D127 data; no pseudo-replication in sign tests.
 - Test fold leakage: no ingredient/pert_id or target-family collisions where held out; transformation fitted only inside train.
 - Model comparison on exactly same rows; report how many rows remain after intersection.
 - Raw PRISM/GDSC sign check, efficacy units, drug × cell-line mapping, and known positive controls.
@@ -751,12 +745,12 @@ Every figure needs a caption containing `n` independent units, axes/units, teste
 
 **Replaced by Amendment 1, A1.9 (2026-11-23). Do not use the prompt below: it asks for the PRISM/GDSC rebuild that A1.4 removes.**
 
-> Implement the repository research specification in `SPEC_Perturbation_Mechanistic_Incremental_Value.md` for `kirtihargunani-cmu/repurposing`. Start by reading the current default branch's `docs/DECISIONS.md`, `docs/PROGRESS.md`, `config/adopted_parameters.yaml`, source-producing scripts, and D208/D209 production updates. Record the repo SHA. Treat this spec as a proposed registration: commit the protocol and locked config on a new feature branch **before** looking at any new outcome results. Do not modify production scores, thresholds, current rankings, or archived regulon data. Use current ARACNe-only `_v2_tf`, re-use exact contributions and existing D183/D158/D209 outputs with verified provenance, and respect unknown/unmeasured windows. Execute Stage 0 and experiments A, B, C, then D and E, followed by synthesis F, in that order. Do not skip stages that fail: write negative-control results, coverage, uncertainty, and plain-language interpretation. Rebuild D206 sensitivity benchmarking from identifiable raw inputs or declare independent efficacy evaluation non-evaluable. Match rows across baselines and augmented models; group split by drug and target unit; leave out tissue/target families when support exists; include placebo quality-only and drug-class baselines. For each test write all required TSV/Parquet results, plots, `report.md`, `run.json`, hashes and a consolidated final report. Do not adjust acceptance thresholds after results. On completion, open a PR with exact reproduction commands and an explanation of what was established, what failed, what remains unknown, and what future experiment is warranted. **No auto-merge.**
+> Implement the repository research specification in `SPEC_Perturbation_Mechanistic_Incremental_Value.md` for `kirtihargunani-cmu/repurposing`. Start by reading the current default branch's `docs/DECISIONS.md`, `docs/PROGRESS.md`, `config/adopted_parameters.yaml`, source-producing scripts, and D208 production updates. Record the repo SHA. Treat this spec as a proposed registration: commit the protocol and locked config on a new feature branch **before** looking at any new outcome results. Do not modify production scores, thresholds, current rankings, or archived regulon data. Use current ARACNe-only `_v2_tf`, re-use exact contributions and existing D183/D158 outputs with verified provenance, and respect unknown/unmeasured windows. Execute Stage 0 and experiments A, B, C, then D and E, followed by synthesis F, in that order. Do not skip stages that fail: write negative-control results, coverage, uncertainty, and plain-language interpretation. Rebuild D206 sensitivity benchmarking from identifiable raw inputs or declare independent efficacy evaluation non-evaluable. Match rows across baselines and augmented models; group split by drug and target unit; leave out tissue/target families when support exists; include placebo quality-only and drug-class baselines. For each test write all required TSV/Parquet results, plots, `report.md`, `run.json`, hashes and a consolidated final report. Do not adjust acceptance thresholds after results. On completion, open a PR with exact reproduction commands and an explanation of what was established, what failed, what remains unknown, and what future experiment is warranted. **No auto-merge.**
 
 ---
 
 ## 15. Provenance and caveat notes
 
-This specification is based on the repository's documented methods and results inspected 2026-11-23, especially `docs/DECISIONS.md`, `docs/PROGRESS.md`, `docs/SPEC_window_imputation.md`, `docs/SPEC_covariance_correction.md`, `docs/SPEC_d127_target_dedup.md`, `docs/SPEC_target_recoverability.md`, `docs/SPEC_dose_response_bmd.md`, `docs/NOTE_proliferation_decomposition.md`, `scripts/79ac_window_imputation.py`, `scripts/79e3_window_contributions.py`, `scripts/79n_dependency.py`, `scripts/79k_window_long.py`, `scripts/79ai_programs.py`, `scripts/79ao_two_stage.py`, `scripts/79ap_covariance_correction.py`, and `scripts/d127/d127_biomarker.py`.
+This specification is based on the repository's documented methods and results inspected 2026-11-23, especially `docs/DECISIONS.md`, `docs/PROGRESS.md`, `docs/SPEC_window_imputation.md`, `docs/SPEC_covariance_correction.md`, `docs/SPEC_target_recoverability.md`, `docs/SPEC_dose_response_bmd.md`, `docs/NOTE_proliferation_decomposition.md`, `scripts/79ac_window_imputation.py`, `scripts/79e3_window_contributions.py`, `scripts/79n_dependency.py`, `scripts/79k_window_long.py`, `scripts/79ai_programs.py`, `scripts/79ao_two_stage.py`, `scripts/79ap_covariance_correction.py`.
 
 **Do not confuse planning with evidence:** no analyses specified in this file have been executed as part of its creation. Some paths in the historical documents may now be stale or removed after D208; Stage 0 must discover and verify current artifacts rather than trusting this text as an absolute file manifest. Several proposed decision thresholds are new design choices and must be accepted/frozen before the implementing agent examines outcomes. Positive findings from dependencies/target scores sharing inputs are consistency checks, not independent predictive validation. Inference from LINCS cell lines to patients is not established.

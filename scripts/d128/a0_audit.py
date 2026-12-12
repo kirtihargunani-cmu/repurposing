@@ -3,7 +3,7 @@
 
 Builds one row per (cohort, pert_id, source line, target unit) of the production lead population and labels it
 eligible / excluded / unscorable with a reason, separately for M and R. Counts only: no M or R value is computed, no
-outcome label (PRISM / GDSC values, D127 outcomes, known use) is read. Section 0 values come from config.py and are
+outcome label (PRISM / GDSC values, known use) is read. Section 0 values come from config.py and are
 NOT frozen here.
 
 Outputs results/lincs/d128/a0/:

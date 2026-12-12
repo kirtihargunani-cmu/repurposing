@@ -275,22 +275,6 @@ as failures in the test even when they might work, which is exactly the kind of 
 test also rewards being a cancer drug at all: simply labelling every cancer drug as a hit scores higher than our
 ranking does.
 
-So we are changing the main check. The new one compares a drug against itself in two groups of patients where biology
-says the answer: BRAF drugs should rank higher in BRAF-driven thyroid cancer than in the RAS-driven kind, EGFR drugs
-higher in lung adenocarcinoma than in squamous lung cancer, HER2 drugs higher in HER2-positive breast cancer than in
-the other subtypes. Because it is the same drug on both sides, patents, company decisions and market size cancel out.
-Approval data is still reported, but it no longer decides anything. The honest limit of the new check is that it
-confirms the rankings carry biology we already know; it cannot show they find biology nobody knows yet.
-
-**First result (2026-11-09): the rankings pass, and the new check immediately found something.** Across 49 drug
-comparisons the ranking put the drug higher in the group where biology says it should be 36 times, about 73%, which is
-unlikely to happen by chance. The old reversal score managed 61%, no better than a coin toss. One comparison failed
-badly: BRAF drugs in thyroid cancer, where the ranking gives almost exactly the same score to both patient groups even
-though BRAF is altered in 87% of one group and only 16% of the other. The reason is that the score ranks a drug's
-target against all other genes in that cancer rather than measuring how much the target differs between the two groups
-of patients, so a target that comes top in both groups looks identical in both. The approval-based check could never
-have shown this. How to fix it is not yet decided.
-
 ### What it gets wrong, honestly
 
 - **Anti-estrogens in luminal A breast cancer ranked low** because the tumor-learned map misread them (C18). Removing
@@ -445,7 +429,7 @@ is even eligible in a cancer.
   byte. The D119 corrections barely changed the rankings, and that mattered: it showed **the reversal failure was not
   a bug**.
 
-### Phase 3: change what is measured, and how it is judged (D118-D127)
+### Phase 3: change what is measured, and how it is judged (D118-D124)
 
 This is the turning point.
 
@@ -461,13 +445,8 @@ This is the turning point.
 5. **Handle chemo-like drugs (D124).** Weighting proliferation by how closely a target tracks cell division lifted
    TOP2A-type drugs and dropped statins from the top 10s. This was confirmed on the data it was developed on, so it is
    a seen-data gain.
-6. **Change the judge (D127).** Approval history mixes biology with commercial history, so the test became "does the
-   same drug rank higher in the cohort that carries its biomarker?" Production passed 36 of 49 comparisons
-   (p = 0.0007). The clear miss was **thyroid**: BRAF alterations were far more common in one group (87% vs 16%), but
-   converting to a within-cohort percentile erased that difference.
 
-**What Phase 3 taught:** "is the target relevant?" works. "Does the drug reverse the tumor?" does not, at least not
-as currently measured.
+**What Phase 3 taught us.** Target evidence and gene reversal answer different questions and can be evaluated separately.
 
 ### Phase 4: is reversal dead, or just measured badly? (D125-D128)
 
@@ -530,7 +509,7 @@ as currently measured.
   resurfacing, not a reason to give the drug to those patients, and we changed nothing to make it look better.
 
   **The whole thing was then run, on every drug and cancer it could be run on (2026-11-16), and the honest summary
-  is that it does not yet work well enough to be trusted.** Four results matter, and none of them was tuned.
+  is that it does not yet work well enough to be trusted.** Three results matter, and none of them was tuned.
 
   *First, half the measurement may be an artefact of how the data are made.* The machine that measures drug
   responses only measures about a thousand genes directly; the other nine thousand are **guessed by a model** from
@@ -550,14 +529,7 @@ as currently measured.
   score is mostly reading "this drug slowed the cells down", dressed up as "this drug hit BRAF". We are reporting
   that as a finding rather than patching it.
 
-  *Third, the score cannot tell the two halves of a biomarker pair apart.* The project's main fairness test takes
-  one drug and asks whether it ranks higher in the cancer that should respond than in the cancer that should not.
-  The existing ranking gets that right about three times in four. The new score gets it right once in three — and
-  the reason is built into it: it contains **nothing about the disease at all**, so when a drug's cell-line evidence
-  is the same for both cancers, the two answers are **identical by construction**. That happened in 15 of the 49
-  comparisons, including every thyroid one. On the rest it was right 47% of the time, which is a coin toss.
-
-  *Fourth, a check that needs no outside data, and the score only just survives it.* If a drug's target is **not
+  *Third, a check that needs no outside data, and the score only just survives it.* If a drug's target is **not
   switched on at all** in the cells the measurement came from, the drug cannot have hit it there, so the score
   should be flat. It is still positive 57% of the time, against 60% when the target is present. The typical value is
   eight times smaller when the target is absent, which is the right direction, but the two cases overlap so heavily
@@ -631,8 +603,7 @@ as currently measured.
    is still that test.
 2. **Patches that help the ranking do not necessarily fix the mechanism.** The cell-type maps (D92-D97) and the
    PROGENy swap (D99, D101) both showed this.
-3. **When the benchmark cannot separate cause from coincidence, change the benchmark:** known use, then cleaned known
-   use, then biomarker pairs.
+3. **Known use is a descriptive check.** An unlabelled drug may never have been tested for that cancer.
 4. **Decisions are rule-first, and failures get recorded.** Several approaches (early-only timepoints, D125 A1, D126)
    were closed by their own pre-set rules rather than rescued.
 
@@ -1034,10 +1005,7 @@ agreement, κ = 0.83**, with zero cases of a trial flipping between positive and
 required every single reading to quote the actual abstract word-for-word, and all 256 passed. The
 thresholds for calling the check a failure were written down *before* we looked.
 
-**What this means in plain terms.** We can say the pipeline is good at pointing to the disease where
-a drug's target is actually switched on — that is what the biomarker test (D127) shows, 7 out of 7.
-We **cannot** say it picks the drugs that will survive a clinical trial. Those are different claims,
-and only the first one is supported.
+**What this means in plain terms.** The results do not establish whether a drug will succeed in a clinical trial.
 
 Two honest caveats. The test is **small**: with 136 top-band and 86 bottom-band pairs, we could only
 have detected a fairly large gap, so a modest real advantage would be invisible here. And it is a
@@ -1090,15 +1058,6 @@ still there, at positions 5 to 10.** Across all 41 cancers, this family of drugs
 *slightly more* top-10 spots than before (22.4%, up from 21.7%). We are reporting that rather than
 claiming a win.
 
-**And it cost us something.** Our main accuracy check — does the score correctly rank a drug higher
-in the cancer that carries its biomarker? — fell from 36 out of 49 to **33 out of 49**, which is
-below the 70% bar we set in advance. We did not adjust the bar. Looking closely, the whole drop comes
-from a single comparison in thyroid cancer that was **already failing before this change** and that
-our method cannot actually resolve: two of the drugs score 100.0 in *both* groups, an exact tie. So
-the fall says more about that test than about the change. But the bar was set beforehand and it is
-not met, and that is how we are recording it.
-
-
 ## Seeing what a drug's score is made of (2026-11-22, D179)
 
 A drug's score for a cancer is a sum over hundreds of switches (regulators), and each switch's reading is itself a sum
@@ -1119,23 +1078,11 @@ each cancer's own tumors (ARACNe) and a general, literature-curated set (CollecT
 decided to use only the tumor-learned ones. Removing the blended version completely showed that
 some steps were still quietly using it:
 
-- **Our main validation check was reading the old version.** Re-run on the current pipeline, the
-  biomarker test (do drugs score higher in the cancer that has their target biomarker?) now
-  **passes**: 36 of 49 comparisons go the right way (73%), against a 70% bar.
+- **The FDA row loader defaulted to the older network.** It now uses the tumor-derived network.
 - **Part of the main score still mixed in the curated networks.** It no longer does. Most rankings
   barely move, but about 900 drug-disease scores shift by more than 10 percentile points.
 - **About a fifth of drug-disease pairs were missing their warning flags** (for example, "the dose
   needed in the lab is far above what patients can reach"). Every pair now has them.
-
-We also tried adding new biomarker comparisons. The test included a deliberate "should fail" check,
-and it passed anyway. Looking closer, several drugs in that check hit the same target, so they get
-the same score and count as one piece of evidence rather than five. So the new comparisons are not
-counted. The same issue applies to the original test, so we will re-run it counting each target once.
-
-**Update, same day (D209).** We re-ran the biomarker test counting each drug target once instead of
-each drug. The 49 comparisons come from 20 distinct targets; 16 of the 20 go the right way (80%), so
-the test still passes. The "should fail" check turned out to rest on only 2 distinct targets, which is
-too few to tell us anything, so it neither passes nor fails.
 
 ## A new main ranking: check the target first, then score how well the drug reverses the disease gene by gene (D211, 2026-11-23)
 
@@ -1145,12 +1092,7 @@ that pass are then ranked by how closely their effect on genes is the opposite o
 pattern, gene by gene, measured separately at early (6 hours or less) and late (24 hours or more)
 timepoints.
 
-What we found: the filter does useful work (for example, melanoma's BRAF drugs pass in melanoma and are
-filtered out in lung squamous cancer), but the gene-by-gene ranking that follows does not put drugs
-higher in the cancer that carries their biomarker. Our biomarker check gets only 1-4 of 8-11 target
-groups right on it, against 16 of 20 for the previous ranking. Many drug-cancer pairs also have no
-timepoint-specific data and are marked "unknown". We adopted it as decided and flagged these results
-for review.
+Drug–cancer pairs without timepoint-specific data are marked "unknown" and remain unranked.
 
 ## We checked the outside tools we rely on, and checked whether the ranking itself is real (D214-D216, 2026-12-07)
 

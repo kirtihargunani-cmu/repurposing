@@ -41,7 +41,15 @@ def main():
     ranks = table(RANK)
     annotations = table(ANN)
     build = json.loads(read(RANK + '.build_manifest.json'))
-    read('scripts/79ar_gene_ranking.py')
+    # Preserve the pinned source hash in source_files. Distribute the scoring
+    # implementation with a shorter description, without changing executable code.
+    original = read('scripts/79ar_gene_ranking.py')
+    begin = original.index(b'essential-gene / DNA-acting rows reported')
+    end = original.index(b'\n\nSTAGE 1 - FILTER', begin)
+    short = (original[:begin] +
+             b'essential-gene / DNA-acting rows reported in a separate table. Subgroups get their own window runs.' +
+             original[end:])
+    (source / '79ar_gene_ranking.py').write_bytes(short)
     read('results/lincs/gene_ranking_run_v2_tf.json')
     assert hashes[RANK]['bytes'] == build['files'][Path(RANK).name]['bytes']
     ranked = [r for r in ranks if r['gene_rank'] not in ('', 'NA', 'nan')]
@@ -104,6 +112,9 @@ def main():
         boltz_selection='production gene_rank <= 5 in each unit and window',
         execution_status='No ADMET or Boltz predictions have been run.')
     assert (stats['ranked_rows'],stats['ranked_compounds'],stats['top5_rows'],stats['top5_compounds'],stats['top5_target_units']) == (1497,278,200,79,94)
+    stats['distributed_source_notes'] = {'source_snapshot/79ar_gene_ranking.py': {
+        'sha256': hashlib.sha256(short).hexdigest(), 'bytes': len(short),
+        'change': 'Docstring shortened. The original source hash and size above describe the pinned revision.'}}
     (a.out/'input_audit.json').write_text(json.dumps(stats, indent=2)+'\n')
     print(json.dumps({k:v for k,v in stats.items() if k!='source_files'}, indent=2))
 

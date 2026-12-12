@@ -17,7 +17,7 @@ plus FDA status, approved indications, the known-use label for this unit (79aa l
 Inputs: gene_ranking[_chemo]<SFX>.tsv (79ar), drug/stratum split tables, drug_annotations.tsv,
         fda_ranking[_strata]<SFX>.tsv, labels/pair_labels<SFX>.tsv.gz, target_role/gene_components.tsv.gz,
         step10_v2/strata.tsv, gene_ranking_run<SFX>.json
-Output: results/lincs/gene_rankings_page/{index.html (copied template), data.json}
+Output: results/lincs/gene_rankings_page/{index.html (copied template), data/index.json, data/<unit>.json}
 """
 import json
 import os
@@ -130,10 +130,7 @@ def main():
             n_e=int(m[(m.window == "early") & m.gene_pct.notna()].ing.nunique()),
             n_l=int(m[(m.window == "late") & m.gene_pct.notna()].ing.nunique())))
     run = json.loads((RES / f"gene_ranking_run{SFX}.json").read_text())
-    d127 = RES / "d127/d211_gene_summary.tsv"
-    meta = dict(run=run, built=pd.Timestamp.now().strftime("%Y-%m-%d"),
-                d127=(lambda t: t.astype(object).where(t.notna(), None).to_dict("records"))(pd.read_csv(d127, sep="\t"))
-                if d127.exists() else [])
+    meta = dict(run=run, built=pd.Timestamp.now().strftime("%Y-%m-%d"))
     # one small index plus one file per unit, fetched when the unit is opened (the whole set is ~10 MB)
     (OUT / "data").mkdir(exist_ok=True)
     for old in (OUT / "data").glob("*.json"):

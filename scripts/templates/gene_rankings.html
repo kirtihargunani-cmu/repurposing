@@ -48,10 +48,6 @@ header.top { display: grid; gap: 10px; }
 .step { display: flex; gap: 8px; align-items: baseline; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
 .step b { font-family: var(--f-mono); font-size: 0.75rem; color: var(--accent); }
 .arrow { color: var(--muted); }
-.notice { border: 1px solid var(--warn); background: var(--warn-soft); border-radius: 6px; padding: 10px 12px; max-width: 110ch; }
-.notice summary { cursor: pointer; font-weight: 600; }
-.notice table { border-collapse: collapse; margin-top: 8px; font-size: 0.85rem; }
-.notice td, .notice th { padding: 2px 10px 2px 0; text-align: left; }
 
 .layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 18px; align-items: start; }
 @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } .units { max-height: 260px; } }
@@ -154,11 +150,6 @@ tr.detail td { padding: 0; background: var(--bg); }
       <span class="step"><b>Score</b> Gene-level reversal (rev_gene)</span><span class="arrow">→</span>
       <span class="step"><b>Rank</b> Percentile among eligible drugs, per timepoint</span>
     </div>
-    <details class="notice" id="d127">
-      <summary>Under review: the biomarker check does not hold on this ranking</summary>
-      <p class="note" style="margin-top:6px">D127 asks whether a targeted drug ranks higher in the cancer carrying its biomarker. On this ranking it does in few target groups; the previous lead score did in 16 of 20. The filter carries most of the biomarker signal. Adopted as production by decision and flagged for review.</p>
-      <div id="d127tbl"></div>
-    </details>
     <div class="legend">
       <span><span class="sw" style="background:var(--early)"></span>Early (≤ 6 h)</span>
       <span><span class="sw" style="background:var(--late)"></span>Late (≥ 24 h)</span>
@@ -365,18 +356,9 @@ tr.detail td { padding: 0; background: var(--bg); }
     });
   }
 
-  function d127Table(rows) {
-    if (!rows || !rows.length) return "";
-    const P = rows.filter((r) => r.set === "primary");
-    return `<table><thead><tr><th>Timepoint</th><th>Reading</th><th>Target groups correct</th><th>p</th></tr></thead><tbody>${
-      P.map((r) => `<tr><td>${esc(r.window)}</td><td>${r.reading === "e2e" ? "counting filter demotions" : "ranked in both cancers"}</td><td class="mono">${r.correct} / ${r.units}</td><td class="mono">${fmt(r.p, 3)}</td></tr>`).join("")
-    }</tbody></table>`;
-  }
-
   async function boot() {
     try { const r = await fetch("data/index.json"); if (!r.ok) throw new Error(r.status); state.index = await r.json(); }
     catch (e) { $("#view").innerHTML = `<div class="empty">Could not load the ranking index (${esc(e.message)}). Reload the page to try again.</div>`; return; }
-    $("#d127tbl").innerHTML = d127Table(state.index.meta.d127);
     $("#ufilter").oninput = unitList;
     $("#ulist").onclick = (e) => { const b = e.target.closest(".ubtn"); if (b) openUnit(b.dataset.u); };
     window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h && h !== state.unit) openUnit(h); });

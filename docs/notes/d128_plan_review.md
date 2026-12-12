@@ -90,7 +90,7 @@ defines (e.g. `|z|`, a capped `|z|`, or an FDR cutoff). Fix it in A0.
 - A5 means rebuilding the Step 4/6 signatures and regulator scores for each new genotype group. The data needed are
   on disk: MC3 MAF, GISTIC thresholded copy number (`data/raw/tcga_pancan/`) and TCGA subtypes.
 - But the drug-side evidence is not new. For example, BRAF inhibitors in A375 are the same drug-line profiles that
-  D127 already used; only the patient grouping is new. Label these holdouts as new patient groups only.
+  earlier analyses already used; only the patient grouping is new. Label these holdouts as new patient groups only.
 - PRISM 20Q2 has already been read in `79j`, `79k` and `79m`, and possibly in D94. A0 must work out whether it is
   still clean enough to serve as independent validation. GDSC 8.5 looks less used; check it the same way.
 

@@ -35,7 +35,7 @@ output entirely. No study was found that validated IPA-prioritized repurposing c
 | 4 | minimal off-target transcriptome perturbation | reverse the disease signature while changing the rest as little as possible ([bioRxiv 2020](https://www.biorxiv.org/content/10.1101/2020.05.13.093468v1.full.pdf)) | `spec_mech`, proliferation split (`79i`) |
 | 5 | tissue access | GBM: blood–brain-barrier penetration probability ([Transl Med 2024](https://translational-medicine.biomedcentral.com/articles/10.1186/s12967-024-06046-1)) | **not modelled** — route-of-administration flags only (`local_route`) |
 | 6 | not already tried in that indication | GBM study filtered drugs with prior GBM trials | the discovery goal; `79o`/`79o2` literature and trial columns |
-| 7 | orthogonal benchmarking before committing | signature-reversion study checked predictions against clinical trials and PRISM ([bioRxiv 2023](https://www.biorxiv.org/content/10.1101/2023.03.10.532074v1.full)) | known-use AUC (C28), D127 biomarker pairs; **A5/PRISM deliberately not read** |
+| 7 | orthogonal benchmarking before committing | signature-reversion study checked predictions against clinical trials and PRISM ([bioRxiv 2023](https://www.biorxiv.org/content/10.1101/2023.03.10.532074v1.full)) | known-use AUC (C28); **A5/PRISM deliberately not read** |
 
 ## 3. Two places this project is ahead of published practice
 

@@ -96,9 +96,7 @@ Lowering a quality floor is precisely how noise gets admitted, so the guards are
    Confirmation that the admitted data behaves as the raw matrix already shows, **not** independent
    evidence.
 3. **Known-use recovery does not fall** by more than 0.01 median AUC on either label set (C28).
-4. **The D127 biomarker pairs do not degrade** — the project's primary check per
-   `approval-is-weak-validation`.
-5. **Report what was admitted:** the TAS distribution of newly included signatures per timepoint,
+4. **Report what was admitted:** the TAS distribution of newly included signatures per timepoint,
    and how many drugs move from `late_only` to `both` in the D155 window table.
 
 ## 6. The honest risk

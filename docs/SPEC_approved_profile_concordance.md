@@ -16,12 +16,11 @@ the disease's regulators the drug moves and in which direction, summing exactly 
 **Question: do our top-ranked drugs that are NOT approved for this disease have profiles resembling the
 approved ones, beyond what reversal sign alone explains?**
 
-This is distinct from the two tests already in the project:
+This question differs from known-use recovery.
 
 | test | asks |
 |---|---|
 | known-use AUC (79l, C28) | do approved drugs *rank high*? |
-| D127 biomarker pairs | does the score rank a drug higher in the cohort carrying its biomarker? |
 | **this (D184)** | **conditional on ranking high, does a novel drug look mechanistically like what works?** |
 
 **It cannot validate the ranking on its own, and the write-up must not claim it does.** Under

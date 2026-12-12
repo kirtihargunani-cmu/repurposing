@@ -84,7 +84,6 @@ above chance, 9 significantly below (UCEC-EEC z = −7.7), because some approved
 A score that *loses* AUC by shedding proliferation may be **more** useful under
 [[discovery-is-the-goal]], not less. So:
 
-- the D127 biomarker-pair check is reported alongside and is the primary biological check;
 - a drop in AUC for `S_clean` accompanied by a rise for `S_prolif` is reported as
   **confound separation**, not as failure.
 

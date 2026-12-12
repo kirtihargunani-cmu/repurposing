@@ -22,7 +22,7 @@ older step runner [`scripts/run_v2_drug.sh`](../scripts/run_v2_drug.sh) is kept 
 | Filter | Target evidence `T` >= 50: dependency, alteration and overactivity of the drug's target in this cancer, orientation-aware (`79t3`; D120, D177, D211). Chemotherapy / DNA-acting / essential-gene drugs go to a separate table. |
 | Score | Gene-level reversal `rev_gene` (`docs/FORMULAS.md` s3), percentile among eligible drugs per (cancer, timepoint) (`79ar`, D211). No timepoint data -> `unknown` with a reason. |
 | Flags | Route, exposure, dose, plate, inactive in matched line, generic mechanism (D107, D109), shown, not removed. |
-| Validation | D127 biomarker pairs, one vote per target unit (D209). Lead score: 16/20 units. Gene-level ranking: early 2/8, late 1/8 (C30), under review. |
+| Validation | [Known-use enrichment and network proximity](../validation_run/docs/VALIDATION_RESULTS.md) are descriptive checks. |
 | Outputs | `results/lincs/gene_ranking_v2_tf.tsv`, `gene_ranking_chemo_v2_tf.tsv`, page `results/lincs/gene_rankings_page/` (D212). The lead-score FDA ranking (`fda_ranking_v2_tf.tsv`) is still built for comparison. |
 | Reproducibility | Two full runs from the same start match on content (D210). |
 
@@ -261,16 +261,7 @@ flowchart LR
   ChEMBL mechanism target is a nucleic acid join the ranking with T = 50 + rho_DNA (P - 50) (rho_DNA = median of the
   cytotoxic units). Columns layered_P, layered_rho, essential_unit, dna_acting; pages show 'scored on proliferation' /
   'DNA-acting'.
-- **Validation (D127, specified 11-09, not yet run):** the primary check is the biomarker-expectation test, not
-  known use. Same drug, two cohorts of a biomarker pair (BRAF/MEK in BRAF-like vs RAS-like thyroid and melanoma vs
-  squamous lung; EGFR in adenocarcinoma vs squamous lung and head/neck; HER2 in Her2 vs basal / luminal A breast;
-  PARP in ovarian vs squamous lung), scored on `layered_pct` with flagged rows kept, since in the low cohort they are
-  the expected-low cases. Pass = >= 70% in the expected direction, sign test p < 0.05, median gap >= 10 points.
-  Known use (79l) stays reported, with its A0 ceiling beside it (D125.1, R4).
-  Run 11-09 on production (`scripts/d127/d127_biomarker.py`): PASS, 0.735 of 49 instances, p 0.0007, gap 15.1;
-  reversal 0.612 (p 0.076). Known limitation it surfaced: `layered_A` is a within-cohort percentile over genes, so a
-  target ranked top in both cohorts of a pair cannot separate them (thyroid BRAF, 86.8% vs 15.9% of tumors, both at
-  percentile ~100).
+- **Known use (79l).** Report the result with its A0 ceiling. Treat unlabelled indications as unknown.
 - **Mechanism-consistency filter (D126): tested and closed (11-10).** `scripts/d126/b1_consistency.py` asked whether
   a signed path runs from each drug's curated main target to the 25 regulators it moves hardest, with the propagated
   sign matching. It fails its own known-failure control (0 of 22 anti-estrogen rows flagged in the MCF7 breast

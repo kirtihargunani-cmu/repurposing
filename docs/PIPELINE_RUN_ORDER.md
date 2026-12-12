@@ -30,7 +30,7 @@ is a frozen reference rather than a deletion.~~
 
 **D208 (2026-11-23) supersedes that: the consensus arm is deleted.** Every script refuses a consensus suffix
 and `collectri` / `dorothea_ABC` regulons; CollecTRI / DoRothEA artefacts live in `archive/collectri/`, outside
-the build tree. Removal exposed three steps still reading the consensus arm (`fda_rows.py` → D127; the O
+the build tree. Removal exposed three steps still reading the consensus arm (`fda_rows.py`; the O
 component's CollecTRI half; `79f3` evidence flags over consensus rows only). All three are fixed and rebuilt.
 Before a re-run: `79f3` (`STAGE=flags`, then `STAGE=exposure`) and `79f4` now read `_v2_tf`, so they belong
 before `run_pipeline.sh` whenever the split universe changes.

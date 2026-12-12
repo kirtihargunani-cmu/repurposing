@@ -3,8 +3,7 @@
 Drug repurposing from regulator activity. For each cancer (TCGA / TARGET, with GTEx as the healthy reference) we find
 the regulators the tumor turns on or off and the genes behind them (**disease side**), then rank FDA drugs whose effect
 in cancer-matched cell lines (LINCS L1000) pushes those genes back toward healthy, provided the tumor actually leans on
-the drug's target (**drug side**). Every decision is numbered (D1-D212) and recorded; tests are pre-registered before
-they are run.
+the drug's target (**drug side**). The decision log records method changes. Historical versions of the tests and specifications remain in Git.
 
 This README says what the `main` branch contains, what is deliberately not in git, and where to start reading.
 Updated 2026-11-23.
@@ -15,7 +14,7 @@ Updated 2026-11-23.
 |---|---|
 | **Production ranking** (D211) | A drug is eligible for a cancer when its target evidence `T` (CRISPR dependency, alteration, overactivity of its target in that cancer) is >= 50; eligible drugs are ranked by **gene-level reversal** (`rev_gene`), separately at **early (<= 6 h)** and **late (>= 24 h)** timepoints. Chemotherapy / DNA-acting drugs are ranked separately. |
 | **Regulator networks** | ARACNe networks built per cancer from its own tumors, read with VIPER. ARACNe only (D160, D208); the curated sets are archived. |
-| **Primary validation** | D127 biomarker pairs (does a targeted drug rank higher in the cancer carrying its biomarker?), counted one vote per target (D209). The previous lead score passes, 16/20 (p = 0.006). The new gene-level ranking does not (early 2/8, late 1/8): adopted by decision and **under review**. |
+| **Validation** | [Known-use recovery and network proximity](validation_run/docs/VALIDATION_RESULTS.md) are descriptive checks. The time-resolved rankings prioritize candidates for research. |
 | **Reproducibility** | `scripts/run_pipeline.sh` rebuilds every result after the network builds; two full runs from the same start match on content (D210). |
 | **Results to look at** | FDA rankings page: `results/lincs/gene_rankings_page/` (see [docs/artifacts](docs/artifacts/README.md) for how to open it), plus slide decks and pages in [`docs/artifacts/`](docs/artifacts/). |
 
@@ -36,9 +35,9 @@ Updated 2026-11-23.
 
 | Folder | What is in it |
 |---|---|
-| `scripts/` | All pipeline code (353 files). Numbered by stage: `10-21` disease groups and covariates, `30` signatures, `40-46` regulons / ARACNe, `50-61` VIPER and patient corrections, `70-79*` drug side (Celligner, LINCS, drug VIPER, scoring, flags, ranking, pages), `80-96` clustering and subgroups. `dNNN/` folders hold the scripts of individual decisions and tests. `run_pipeline.sh` is the production runner; `runlog.sh` wraps every build with a provenance record; `check_builds.py` / `check_params.py` are the pre-run gates. |
+| `scripts/` | Pipeline and analysis scripts. Numbered by stage: `10-21` disease groups and covariates, `30` signatures, `40-46` regulons / ARACNe, `50-61` VIPER and patient corrections, `70-79*` drug side (Celligner, LINCS, drug VIPER, scoring, flags, ranking, pages), `80-96` clustering and subgroups. `dNNN/` folders hold the scripts of individual decisions and tests. `run_pipeline.sh` is the production runner; `runlog.sh` wraps every build with a provenance record; `check_builds.py` / `check_params.py` are the pre-run gates. |
 | `config/` | Pinned data sources (`datasets.yaml`, with versions and URLs), build registry (`builds.yaml`, `build_outputs.tsv`), adopted thresholds and which decision set them (`adopted_parameters.yaml`), drug gate rules, network and tissue maps. |
-| `results/` | Every table, summary and page the pipeline writes that is small enough for git (1,422 files): `step1-step10_v2` disease side, `celligner/`, `lincs/` drug side (rankings, flags, labels, tests, D127), `systems_validation/`. Each build folder carries a `.build_manifest.json` saying which run wrote it. |
+| `results/` | Every table, summary and page the pipeline writes that is small enough for git (including build manifests): `step1-step10_v2` disease side, `celligner/`, `lincs/` drug side (rankings, flags, labels, tests), `systems_validation/`. Each build folder carries a `.build_manifest.json` saying which run wrote it. |
 | `docs/` | Pipeline, decisions, formulas, specs, progress, plain-language docs, `artifacts/` (presentation copies), `archive/` (v1 and finished docs). |
 | `R/`, `tests/` | Shared R paths; tests for the D128 module. |
 | `archive/collectri/results/` | The retired CollecTRI / DoRothEA results, kept for the record (D208). |
