@@ -24,6 +24,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cohort_targets as targets  # noqa: E402
 import prism_guard  # noqa: E402
 
 prism_guard.install()
@@ -32,8 +33,9 @@ prism_guard.selftest()
 import bionemo_boltz2_adapter as ad  # noqa: E402
 
 STUDY = Path(__file__).resolve().parent
-OUT = STUDY / "outputs"
-LOGS = STUDY / "logs"
+PILOT = STUDY / "outputs"
+OUT = targets.working_output(PILOT)
+LOGS = STUDY / "logs" if OUT == PILOT else OUT / "logs"
 SEED = 20261208
 
 MAX_STRUCTURAL = 24
@@ -116,9 +118,11 @@ class EventLog:
 # --------------------------------------------------------------------------
 
 def load_state():
-    cand = pd.read_csv(OUT / "candidate_table.tsv", sep="\t", low_memory=False)
-    acq = pd.read_csv(OUT / "acquirable_jobs.tsv", sep="\t")
-    jobs = acq.set_index("job_id")
+    if OUT != PILOT and not (OUT / "candidate_table.tsv").exists():
+        targets.materialize(PILOT, OUT)
+    cand, registry = targets.current_inputs(OUT)
+    jobs = registry[registry.job_id.isin(cand.loc[
+        cand.structure_status == "acquirable", "lead_job_id"])].set_index("job_id")
     # which cohort/windows does each acquirable job serve?
     link = (cand.dropna(subset=["lead_job_id"])
                 .groupby("lead_job_id")
@@ -206,8 +210,7 @@ def run_job(jid: str, jobs: pd.DataFrame, arm_out: Path, device: str,
         return {"status": "skipped", "reason": reason}
 
     j = jobs.loc[jid]
-    mapping = pd.read_csv(ad.RUN / "outputs/target_mapping.tsv", sep="\t").fillna("")
-    seqs = dict(zip(mapping.gene, mapping.sequence))
+    seqs = {g: v.sequence for g, v in targets.sequences().items()}
     chains = [c for c in str(j["chains"]).split("+") if c]
     missing = [c for c in chains if not seqs.get(c)]
     if missing or not isinstance(j["ligand_smiles"], str) or not j["ligand_smiles"]:

@@ -20,6 +20,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cohort_targets as targets  # noqa: E402
 import prism_guard  # noqa: E402
 
 prism_guard.install()
@@ -87,9 +88,13 @@ def sha(p: Path) -> str:
 
 
 def main() -> None:
+    if (OUT / "predictions_locked.json").exists():
+        dest = targets.working_output(OUT)
+        targets.materialize(OUT, dest)
+        print(f"Preserved the locked pilot. Wrote corrected inputs to {dest}")
+        return
     OUT.mkdir(parents=True, exist_ok=True)
 
-    jobs = pd.read_csv(VOUT / "binding_jobs.tsv", sep="\t")
     rows = pd.read_csv(VOUT / "ranked_rows_with_admet.tsv", sep="\t", low_memory=False)
 
     # Parent cancer per unit, identical to build_outcomes.py: groups are their
@@ -102,6 +107,8 @@ def main() -> None:
     pm.update(dict(s.drop_duplicates("stratum")[["stratum", "parent_group"]].values))
     rows["parent"] = rows.unit.map(pm)
     assert rows.parent.notna().all(), sorted(set(rows.unit[rows.parent.isna()]))
+
+    jobs, rules = targets.catalog(rows)
 
     # --- cached Boltz-2 artifacts: the common starting evidence ---------------
     ok, failed = {}, {}
@@ -124,9 +131,12 @@ def main() -> None:
         cache = cache.merge(conf, on="job_id", how="left")
     # A job counts as usable cached evidence only if its affinity survived; a
     # run that completed but whose artifacts are gone is not evidence.
+    for name in targets.SCORES:
+        if name not in cache:
+            cache[name] = float("nan")
+    cache = cache.loc[cache.affinity_pred_value.notna()].copy()
     cache["evidence_source"] = "cached_at_cutoff"
-    usable = set(cache.loc[cache.affinity_pred_value.notna(), "job_id"]) \
-        if "affinity_pred_value" in cache.columns else set()
+    usable = set(cache.job_id)
     cache.to_csv(OUT / "shared_cache.tsv", sep="\t", index=False)
 
     # --- acquirable action space ---------------------------------------------
@@ -136,29 +146,7 @@ def main() -> None:
     acq.to_csv(OUT / "acquirable_jobs.tsv", sep="\t", index=False)
 
     # --- common candidate table ----------------------------------------------
-    # Lead construct per entity, chosen on pre-existing cohort evidence only:
-    # the job with the most top5 rows, then most cohorts, then lowest job_id.
-    # Chosen WITHOUT reading any predicted affinity (pilot 3).
-    lead = (jobs.sort_values(["chemical_entity_id", "n_top5_rows", "job_id"],
-                             ascending=[True, False, True])
-                .drop_duplicates("chemical_entity_id"))
-    lead = lead[["chemical_entity_id", "job_id", "target_unit_id", "chains",
-                 "unit_classification", "total_residues"]]
-    lead.columns = ["chemical_entity_id", "lead_job_id", "lead_target",
-                    "lead_chains", "lead_construct_class", "lead_residues"]
-
-    cand = rows.merge(lead, on="chemical_entity_id", how="left")
-    cstruct = cache.set_index("job_id")[
-        ["affinity_pred_value", "affinity_probability_binary", "ligand_iptm",
-         "confidence_score"]]
-    cstruct.columns = ["boltz_affinity_pred_value",
-                       "boltz_affinity_probability_binary",
-                       "boltz_ligand_iptm", "boltz_confidence_score"]
-    cand = cand.merge(cstruct, left_on="lead_job_id", right_index=True, how="left")
-    cand["structure_status"] = pd.Series(
-        ["cached" if pd.notna(v) else ("acquirable" if pd.notna(j) else "no_construct")
-         for v, j in zip(cand.boltz_affinity_pred_value, cand.lead_job_id)],
-        index=cand.index)
+    cand = targets.assign(rows, jobs, rules, cache)
     cand.to_csv(OUT / "candidate_table.tsv", sep="\t", index=False)
 
     man = {
@@ -166,6 +154,9 @@ def main() -> None:
         "ranked_rows_sha": sha(VOUT / "ranked_rows_with_admet.tsv"),
         "binding_jobs_sha": sha(VOUT / "binding_jobs.tsv"),
         "target_mapping_sha": sha(VOUT / "target_mapping.tsv"),
+        "supplement_sha": sha(targets.REPAIR / "extra_targets.tsv"),
+        "review_sha": sha(VOUT / "target_unit_review.tsv"),
+        "mapping_sha": sha(Path(targets.__file__)),
         "binding_jobs_total": int(len(jobs)),
         "cached_ok_jobs": int(len(cache)),
         "cached_with_affinity": int(len(usable)),

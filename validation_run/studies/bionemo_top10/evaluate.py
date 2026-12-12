@@ -22,6 +22,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cohort_targets as targets  # noqa: E402
 import prism_guard  # noqa: E402
 
 prism_guard.install()
@@ -39,7 +40,9 @@ ROOT = STUDY.parents[2]
 def _slug(b: str) -> str:
     return re.sub(r"[^A-Za-z0-9]+", "_", b)[:80]
 
-OUT = STUDY / "outputs"
+LABELS = STUDY / "outputs"
+OUT = targets.working_output(LABELS)
+LOGS = STUDY / "logs" if OUT == LABELS else OUT / "logs"
 SEED = 20261208
 N_BOOT = 10000
 MIN_TOPTEN = 10
@@ -110,7 +113,9 @@ def lock() -> None:
     # process, opening the GDSC2 outcome table raises.
     prism_guard.blind("entity_labels_gdsc2", "gdsc2.tsv")
 
-    cand = pd.read_csv(OUT / "candidate_table.tsv", sep="\t", low_memory=False)
+    if OUT != LABELS and not (OUT / "candidate_table.tsv").exists():
+        targets.materialize(LABELS, OUT)
+    cand, _ = targets.current_inputs(OUT)
 
     block_of, block_lines, bdiag = blocks.build_blocks(ROOT)
     blocks.assert_disjoint(block_lines)
@@ -126,7 +131,7 @@ def lock() -> None:
     # construction, so no acquisition can perturb the fitted model.
     models = {}
     for b in bl:
-        lab1 = pd.read_csv(OUT / f"folds/entity_labels_gdsc1_hold_{_slug(b)}.tsv",
+        lab1 = pd.read_csv(LABELS / f"folds/entity_labels_gdsc1_hold_{_slug(b)}.tsv",
                            sep="\t")
         g1 = lab1.set_index(["unit", "chemical_entity_id"]).obs_sel
         base = cand.copy()
@@ -191,6 +196,10 @@ def lock() -> None:
             topten.setdefault(f"{u}|{w}", {})[a] = top
 
     lockrec = {
+        "target_mapping_version": 2,
+        "target_inputs": {f.name: sha(f) for f in [
+            targets.REPAIR / "extra_targets.tsv", targets.VOUT / "target_mapping.tsv",
+            targets.VOUT / "target_unit_review.tsv", targets.VOUT / "binding_jobs.tsv"]},
         "seed": SEED,
         "stage": "preliminary" if not (OUT / "arm_adaptive/budget.json").exists()
                  else "final",
@@ -209,14 +218,16 @@ def lock() -> None:
         # Everything the comparison depends on, hashed in one record.
         "input_hashes": {
             f.name: (sha_sealed(f) if "gdsc2" in f.name else sha(f))
-            for f in sorted(OUT.glob("*.tsv")) if f.is_file()},
+            for f in sorted(set(OUT.glob("*.tsv")) |
+                            {LABELS / "entity_labels_gdsc2.tsv", LABELS / "window_evaluability.tsv"})
+            if f.is_file()},
         "sealed_hash_note": ("Files matching gdsc2 are hashed out of process; "
                              "their contents never enter the lock phase. The "
                              "digest exists so a swap before unblinding is "
                              "detectable."),
         "code_hashes": {f.name: sha(f) for f in sorted(STUDY.glob("*.py"))},
         "fold_label_hashes": {
-            f.name: sha(f) for f in sorted(OUT.glob("folds/*.tsv"))},
+            f.name: sha(f) for f in sorted(LABELS.glob("folds/*.tsv"))},
         "fold_assignment": {b: sorted(cand.parent[cand.block == b].unique())
                             for b in bl},
         "arm_evidence_hashes": {
@@ -224,9 +235,9 @@ def lock() -> None:
             for a in ("fixed", "adaptive")
             if (OUT / f"arm_{a}/acquired_evidence.tsv").exists()},
         "arm_decision_log_hashes": {
-            a: sha(STUDY / f"logs/arm_{a}_events.jsonl")
+            a: sha(LOGS / f"arm_{a}_events.jsonl")
             for a in ("fixed", "adaptive")
-            if (STUDY / f"logs/arm_{a}_events.jsonl").exists()},
+            if (LOGS / f"arm_{a}_events.jsonl").exists()},
         "arm_budget": {
             a: json.loads((OUT / f"arm_{a}/budget.json").read_text())
             for a in ("fixed", "adaptive")
@@ -281,9 +292,9 @@ def evaluate() -> None:
             raise SystemExit(f"refusing to evaluate: {a} predictions changed "
                              f"since lock ({cur} != {rec['sha']})")
 
-    lab2 = pd.read_csv(OUT / "entity_labels_gdsc2.tsv", sep="\t")
+    lab2 = pd.read_csv(LABELS / "entity_labels_gdsc2.tsv", sep="\t")
     y = lab2.set_index(["unit", "chemical_entity_id"]).obs_sel
-    wv = pd.read_csv(OUT / "window_evaluability.tsv", sep="\t")
+    wv = pd.read_csv(LABELS / "window_evaluability.tsv", sep="\t")
 
     rows = []
     preds = {a: pd.read_csv(OUT / f"predictions_{a}.tsv", sep="\t")

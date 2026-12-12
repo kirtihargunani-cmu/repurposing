@@ -2,3 +2,6 @@
 outputs/smoke/
 outputs/arm_fixed/*/
 outputs/arm_adaptive/*/
+
+# Regenerated target-matched working tables and local results
+target_repair/rebuilt/

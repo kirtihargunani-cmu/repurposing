@@ -1,0 +1,25 @@
+{
+  "pilot_commit": "3f8d2a9e66da0936278051bf6114422fb9c4381f",
+  "candidates": 1497,
+  "scored_rows": 602,
+  "unique_completed_jobs": 82,
+  "original_mismatches": 152,
+  "affected_entities": 16,
+  "affected_cohorts": 20,
+  "entity_cohort_pairs": 92,
+  "single_rows": 141,
+  "single_jobs": 34,
+  "family_rows": 11,
+  "row_to_target_links": 181,
+  "matching_completed_jobs": 0,
+  "registered_inputs": 12,
+  "new_input_definitions": 28,
+  "extra_complex_rows": 4,
+  "unscored_mismatches_outside_scope": 29,
+  "additional_runs": {
+    "minimum": 35,
+    "full": 40,
+    "complex": 1,
+    "all": 41
+  }
+}
