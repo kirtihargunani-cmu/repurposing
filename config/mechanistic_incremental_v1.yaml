@@ -25,7 +25,6 @@ inputs:                            # path: run id that must match its .build_man
   results/lincs/layered_score_v2_v2_tf.tsv: 20261123T134713-3218645
   results/lincs/drug_reversal_split_v2_tf.tsv: 20261123T150138-3240574
   results/lincs/stratum_reversal_split_v2_tf.tsv: 20261123T150138-3240574
-  results/lincs/d127: 20261123T151746-3248616
   results/lincs/target_role: 20261123T145758-3239456
 upstream_consumed:                 # built before the run, consumed by it unchanged; recorded by date + checksum
   results/step6/aracne_project_v2_tf/group_mr.tsv: disease master regulators (groups)
@@ -75,7 +74,6 @@ mechanism_labels:
   a_primary_target: "drug's primary target (evidence_targets, target_source in chembl_mechanism / confirmed_annotation) that is a scored regulator; percentile in the regulator response, signed by layered_orient (lower: -activity; raise: +activity; else |activity|); steps S3 (activity), S4 (rev_contrib), S5 (rev_gene_contrib); null = target labels permuted among drugs of the same cell"
   b_progeny_pathway: "D99 on-target pathway (config/progeny_on_target.tsv) scored on the window gene profile as sum(weight x z) over PROGENy top-100 genes; share in the expected direction; null = pathway labels permuted among labelled drugs; step S1 only"
   c_shared_target: "pairs of drugs in one cell sharing a target unit (layered_genes) vs non-sharing pairs matched on condition-count stratum; similarity = cosine at S1, S3 and S5 (rev_gene_contrib vector)"
-  d_d127: descriptive only, already seen (results/lincs/d127/d211_gene_summary.tsv)
 clusters: "FDA ingredient where mapped, else pert_id; target unit for label (c)"
 
 # ---- A1.6 Experiment B noise model ----
@@ -162,5 +160,5 @@ F:
     target: "supported when C exact or down percentile >= 0.75 for a primary target; conflicting when <= 0.25; not_tested when no primary target"
     network: "supported when the primary-target regulator is context_robust in D; conflicting when rewired; not_tested otherwise"
     program: "supported when the drug is linked to a reproducibly perturbable E program; not_tested when no linked program"
-  cases: "one per category per window, chosen by rule (highest gene_pct within the category, ties by ingredient name), categories: (i) known positive control (D127 primary pair drug in its high cohort), (ii) high T / low rev_gene (T >= 75, gene_pct <= 25), (iii) low T / high rev_gene among eligible (T < 60, gene_pct >= 90), (iv) both windows with a confident B transition, (v) secondary-target drug (C secondary with measured pChEMBL), (vi) target-absent (excluded by the filter, T < 50), (vii) chemotherapy table top drug, (viii) top novel (no phase record) with >= 2 conditions; an empty category is reported empty"
+  cases: "one per category per window, chosen by rule (highest gene_pct within the category, ties by ingredient name), categories: (i) high T / low rev_gene (T >= 75, gene_pct <= 25), (ii) low T / high rev_gene among eligible (T < 60, gene_pct >= 90), (iii) both windows with a confident B transition, (iv) secondary-target drug (C secondary with measured pChEMBL), (v) target-absent (excluded by the filter, T < 50), (vi) chemotherapy table top drug, (vii) top novel (no phase record) with >= 2 conditions; an empty category is reported empty"
   outputs: [F_mechanism_evidence.tsv.gz, F_evidence_summary.tsv, F_mechanism_cases.md, F_decision_matrix.md, F_final_report.md]

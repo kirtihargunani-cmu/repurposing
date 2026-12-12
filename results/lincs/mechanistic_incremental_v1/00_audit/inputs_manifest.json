@@ -94,49 +94,6 @@
     }
    }
   },
-  "results/lincs/d127": {
-   "expected_run_id": "20261123T151746-3248616",
-   "manifest_run_id": "20261123T151746-3248616",
-   "ok": true,
-   "files": {
-    "results/lincs/d127/d211_gene_instances.tsv": {
-     "bytes": 8418,
-     "sha256": "8b57b71c05b9898810f9d61a5b431e41129e76e8f1e7c1295d6299c933f6603b"
-    },
-    "results/lincs/d127/d211_gene_summary.tsv": {
-     "bytes": 509,
-     "sha256": "42ec32b81be3e8d350f650f984d1ce4a49a6da5fe7aecadb022b3dd57dd9cd0d"
-    },
-    "results/lincs/d127/dedup_pairs.tsv": {
-     "bytes": 1258,
-     "sha256": "bdc37dd75eb8a071bb9253a3dde255d62ede89e9c4842a2e5905ed1f32c5fd06"
-    },
-    "results/lincs/d127/dedup_summary.tsv": {
-     "bytes": 295,
-     "sha256": "0994b45e45e309be3aaf0e6eb524ce6012d0684e4fb11e7566d8cd5efbf5c593"
-    },
-    "results/lincs/d127/dedup_units.tsv": {
-     "bytes": 6794,
-     "sha256": "fe6be4255fbcd10f6267569895a669921547484ba48f12e2dd1aaae335afea2f"
-    },
-    "results/lincs/d127/instances.tsv": {
-     "bytes": 17420,
-     "sha256": "6862e5a6eced4b7dd5ba1cc399a7d309a8eea1448f2dc571c81ca292c9d6eff4"
-    },
-    "results/lincs/d127/pairs.tsv": {
-     "bytes": 1560,
-     "sha256": "befe687b44247c50688ad2e9b95db03e2e33b33bf3f2c4a65b9f5ed618c9f706"
-    },
-    "results/lincs/d127/run.json": {
-     "bytes": 3766,
-     "sha256": "c853b41f4ee76363cdf2997eeadec19e2f6f457cb6a7e566846a31e939bba576"
-    },
-    "results/lincs/d127/summary.tsv": {
-     "bytes": 1276,
-     "sha256": "d202a74843b93ba427e558938871e16dc0a271cd29c887b318e22fff95e018f7"
-    }
-   }
-  },
   "results/lincs/target_role": {
    "expected_run_id": "20261123T145758-3239456",
    "manifest_run_id": "20261123T145758-3239456",

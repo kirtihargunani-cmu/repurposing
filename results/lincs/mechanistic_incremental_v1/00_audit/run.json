@@ -5,10 +5,6 @@
  "notes": [
   "79e3 SPLITHALF seeds each row with Python hash() of strings, which changes between processes (PYTHONHASHSEED), so its split-half assignment is not reproducible run to run. This study seeds with crc32(key) ^ seed instead and does not use 79e3's splithalf output."
  ],
- "d209": {
-  "units": 20,
-  "correct": 16
- },
  "unknown_eligible_by_reason": {
   "no_condition_in_lines": 2046,
   "no_window_run": 1336

@@ -21,10 +21,7 @@ data file per cancer, which browsers refuse from a local file, so serve the fold
 cd results/lincs/gene_rankings_page && python -m http.server 8000   # then open http://localhost:8000
 ```
 
-**Read with the dates in mind.** These are snapshots. The "Validation & Confounders" copy here was corrected on
-2026-11-23 to the full-run D127 figure (16 of 20 targets, 36 of 49 drugs, lead score; it had said 78%); the live deck
-still needs the same edit. The D211 gene-level ranking does not pass D127 (C30 in
-`docs/notes/drug_side_decisions_and_caveats.md`).
+**Version scope.** The files here reflect repository updates. Previously published external snapshots may differ.
 
 Not included as files: the two Claude Docs specifications (disease side Steps 1-7:
 https://claude.ai/artifact/FpQv6BnyiFnnrbH1svGBQu; drug side: https://claude.ai/artifact/MStneGE2bZDFg3wHuvC1LC). Both

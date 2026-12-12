@@ -109,21 +109,18 @@ def main():
     SUM.to_csv(OUT / "F_evidence_summary.tsv", sep="\t", index=False, float_format="%.4f")
 
     # ---- rule-chosen cases ----
-    inst = pd.read_csv(RES / "lincs/d127/instances.tsv", sep="\t")
-    pos = set(zip(inst[inst.pair_set == "primary"].high, inst[inst.pair_set == "primary"].drug.str.lower()))
     Gm = G[G.window.isin(["early", "late"])].copy()
     Ch = pd.read_csv(RES / "lincs/gene_ranking_chemo_v2_tf.tsv", sep="\t", low_memory=False)
     Ch = Ch[Ch.window.isin(["early", "late"]) & Ch.gene_pct.notna()].assign(ing=lambda d: d.fda_ingredient.fillna(d.cmap_name))
     sec = set(C[(C.role == "secondary") & C.pchembl.notna()].pert_id)
     cats = {
-        "i positive control (D127 primary pair, high cohort)": E[[(u, str(c).lower()) in pos for u, c in zip(E.unit, E.cmap_name)]],
-        "ii high target evidence, low gene-level reversal": E[(E.layered_T >= 75) & (E.gene_pct <= 25)],
-        "iii lower target evidence, high gene-level reversal": E[(E.layered_T < 60) & (E.gene_pct >= 90)],
-        "iv confident time transition": E[E.b_class.isin(["sign_reversal", "persistent_same_sign", "early_only", "late_only"])],
-        "v secondary-target drug (measured binding)": E[E.pert_id.isin(sec)],
-        "vi filtered out (T < 50)": Gm[(Gm.path == "D/A/O") & ~Gm.eligible & Gm.rev_gene.notna()].assign(gene_pct=lambda d: d.groupby(["unit", "window"]).rev_gene.rank(pct=True) * 100),
-        "vii chemotherapy table top": Ch,
-        "viii top novel, >= 2 conditions": E[E.novel & (E.n_conditions >= 2)],
+        "i high target evidence, low gene-level reversal": E[(E.layered_T >= 75) & (E.gene_pct <= 25)],
+        "ii lower target evidence, high gene-level reversal": E[(E.layered_T < 60) & (E.gene_pct >= 90)],
+        "iii confident time transition": E[E.b_class.isin(["sign_reversal", "persistent_same_sign", "early_only", "late_only"])],
+        "iv secondary-target drug (measured binding)": E[E.pert_id.isin(sec)],
+        "v filtered out (T < 50)": Gm[(Gm.path == "D/A/O") & ~Gm.eligible & Gm.rev_gene.notna()].assign(gene_pct=lambda d: d.groupby(["unit", "window"]).rev_gene.rank(pct=True) * 100),
+        "vi chemotherapy table top": Ch,
+        "vii top novel, >= 2 conditions": E[E.novel & (E.n_conditions >= 2)],
     }
     lines = ["# Worked mechanism cases (chosen by the frozen category rules, not by outcome)\n",
              "One case per category and window: the highest gene-level percentile in the category, ties by ingredient name. "

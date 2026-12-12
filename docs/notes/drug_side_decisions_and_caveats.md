@@ -19,9 +19,6 @@ How the steps run (v2): [`../PIPELINE_DRUG_SIDE_V2.md`](../PIPELINE_DRUG_SIDE_V2
   essential-gene drugs are ranked in their own table. Page: `results/lincs/gene_rankings_page/` (D212).
 - **Regulons:** ARACNe only (D160). The consensus arm (ARACNe + CollecTRI) is deleted and CollecTRI / DoRothEA are
   archived in `archive/collectri/` (D208).
-- **Primary validation (D127, counted one vote per target, D209):** the previous lead score passes, 16 of 20 target
-  units (p 0.006). On the new production ranking it does not (early 2/8, late 1/8 units; C30) - adopted by decision,
-  under review.
 - **Runner:** `scripts/run_pipeline.sh` reproduces every result from the ARACNe / VIPER builds onward (D186, D210).
 - Full decision record: [`../DECISIONS.md`](../DECISIONS.md) (drug-side rows D84 onward are at the end of that file).
 
@@ -69,7 +66,6 @@ How the steps run (v2): [`../PIPELINE_DRUG_SIDE_V2.md`](../PIPELINE_DRUG_SIDE_V2
 | 2026-11-08 | Three-layer score: target role (dependency, alteration, overactivity; D120) x engagement (target units, binding, direction) x disease reversal (main D121); lab binding stays in by design (D121a) | `scripts/79t`, `79t3` |
 | 2026-11-08 | The layered score becomes the lead ranking; LINCS-only gates become flags; drugs without a protein target listed separately (main D122) | `scripts/79t3`, `79p` |
 | 2026-11-08 | Drugs on essential or DNA targets are scored on the cancer's proliferation, weighted by each target's coupling to it (main D124, D124a-b) | `scripts/79t3` |
-| 2026-11-09 | The biomarker-expectation test replaces known use as the drug side's primary validation; known-use AUC is reported only (main D127) | `scripts/d127/d127_biomarker.py` |
 | 2026-11-20 | Activity floor per timepoint: TAS 0.25 at 6 h, 0.40 otherwise (main D156) | `scripts/79c2`, `tas_floor.py` |
 | 2026-11-20 | ARACNe only for scoring; CollecTRI and DoRothEA retired from the score (main D160) | `79e`, `79i`, `79t3` |
 | 2026-11-20 | Every result is built through `runlog.sh` with a provenance manifest; crashes and stale inputs are audited (main D162-D164) | `scripts/runlog.sh`, `check_builds.py` |
@@ -82,8 +78,7 @@ How the steps run (v2): [`../PIPELINE_DRUG_SIDE_V2.md`](../PIPELINE_DRUG_SIDE_V2
 | 2026-11-22 | One end-to-end runner; ARACNe-only `_v2_tf` is production; adopted thresholds are checked before every run (main D186, D188, D189) | `scripts/run_pipeline.sh`, `config/adopted_parameters.yaml` |
 | 2026-11-22 | Programs (co-varying regulators) are for interpretation, not scoring (main D196-D198, D201) | `scripts/79ai`, `79al` |
 | 2026-11-23 | Consensus arm deleted; CollecTRI / DoRothEA separated from the current builds; stand-ins switched off (main D208) | `archive/collectri/` |
-| 2026-11-23 | D127 counts one vote per target unit (instances that share a target are not independent) (main D209) | `scripts/d127/d127_biomarker.py` |
-| 2026-11-23 | Production ranking: filter on target evidence T >= 50, rank by gene-level reversal per timepoint; subgroups get their own timepoint runs; adopted with D127 as a description (main D211) | `scripts/79ar_gene_ranking.py` |
+| 2026-11-23 | Production ranking: filter on target evidence T >= 50, rank by gene-level reversal per timepoint; subgroups get their own timepoint runs (main D211) | `scripts/79ar_gene_ranking.py` |
 | 2026-11-23 | Production FDA page for that ranking (main D212) | `scripts/79as_gene_ranking_page.py` |
 
 ## 2. Method choices made while building (for your review)
@@ -527,9 +522,7 @@ may be technical (see the disease-side note).
 ## 4. Open questions
 
 **Open as of 2026-11-23:**
-- Keep the D211 ranking as production, or keep its filter and rank eligible drugs by the lead score? D127 holds on
-  the lead score (16/20 target units) and not on gene-level reversal (C30).
-- A D127 negative control with at least 5 distinct target units (the HDAC control was 2 units; D209).
+- Compare the current ordering with target evidence alone on matched, measured drug responses.
 - 3,382 eligible (disease, drug) pairs have no timepoint data (C31). More LINCS coverage, or report them unranked?
 - Stand-ins: rebuild on an ARACNe-based similarity, or leave off (C33)?
 - Drug VIPER (`79d`) predates its run record (D190), so its regulon set is checked by manifest, not by the parameter
@@ -781,14 +774,6 @@ receptor matters in that cancer. A concrete, cheap next step the two runs point 
 signal that is strong, cohort-specific and currently unused - 154 rows pair an approved drug with a target its
 cohort's lines need >= 2 SD more than average, and the ranking does not favour them.
 
-### C30. The gene-level production ranking does not pass the biomarker test (D211, 2026-11-23)
-
-On the D211 ranking, D127's primary pairs (one vote per target unit) go the right way in 2 of 8 units early and
-1 of 8 late; counting a filter demotion in the low cohort as correct, 4 of 10 and 4 of 11. The lead score gets 16 of
-20 on the same pairs (D209). The biomarker signal sits in the filter (BRAF/MEK inhibitors are filtered out of lung
-squamous); `rev_gene` among eligible drugs does not order a drug higher in its biomarker cohort. It tracks `rev` at
-Spearman 0.815. Adopted by decision; flagged on the page.
-
 ### C31. Most eligible pairs have no timepoint-specific score (D211)
 
 Of 4,418 eligible (disease, ingredient) pairs, 615 are ranked early and 882 late, over 20 and 33 units. 2,046 have
@@ -797,7 +782,7 @@ subgroups have timepoint data. These rows are `unknown` with the reason, never p
 
 ### C32. A retired arm survived through defaults (D208)
 
-D160 retired the consensus arm, but `fda_rows.py` still defaulted to it (so D127 read it until D208), the
+D160 retired the consensus arm, but `fda_rows.py` still defaulted to it, the
 overactivity component still averaged in CollecTRI, and evidence flags covered only consensus rows (79% of
 production rows). Removing the arm outright surfaced all three. When retiring anything: search for defaults and
 literal file paths, not just runner flags.

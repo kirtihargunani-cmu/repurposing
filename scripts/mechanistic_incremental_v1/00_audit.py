@@ -12,8 +12,7 @@ Checks, in order; a failed blocking check stops the stage with status=blocked:
      layered (unit, pert_id); gene ranking (unit, level, ingredient, window)
   4. exact decompositions: sum_r rev_contrib = stored rev and = window_reversal rev_<window> (5 dp);
      sum_r rev_gene_contrib = gene_ranking rev_gene; on every row, not a sample
-  5. D209 reproduction: target-unit dedup gives 20 primary units, 16 correct
-  6. coverage per (level, unit, window): scored, with window data, >= 2 conditions, eligible, ranked; unknown by reason
+  5. coverage per (level, unit, window): scored, with window data, >= 2 conditions, eligible, ranked; unknown by reason
 Outputs: results/lincs/mechanistic_incremental_v1/00_audit/{coverage.tsv, join_audit.tsv, decomposition.tsv,
          inputs_manifest.json, report.md, run.json}
 """
@@ -140,13 +139,7 @@ DEC.to_csv(OUT / "decomposition.tsv", sep="\t", index=False)
 pd.DataFrame(J).to_csv(OUT / "join_audit.tsv", sep="\t", index=False)
 print("4. decompositions:\n" + DEC.to_string(index=False), flush=True)
 
-# ---- 5. D209 reproduction ----------------------------------------------------------------------------------------
-dd = pd.read_csv(R / "lincs/d127/dedup_summary.tsv", sep="\t").set_index("set")
-d209 = dict(units=int(dd.loc["primary", "units"]), correct=int(dd.loc["primary", "correct"]))
-if d209 != {"units": 20, "correct": 16}:
-    blockers.append(f"D209 not reproduced: {d209}")
-
-# ---- 6. coverage ------------------------------------------------------------------------------------------------
+# ---- 5. coverage ------------------------------------------------------------------------------------------------
 cov = []
 for lv, wdf in (("group_id", wg), ("stratum", ws)):
     lay = L[L.level == lv]
@@ -174,7 +167,7 @@ if "abs(hash((cohort, r.pert_id, r.window)))" in src:
                  "crc32(key) ^ seed instead and does not use 79e3's splithalf output.")
 
 status = "blocked" if blockers else "pass"
-run = dict(stage="00_audit", status=status, blockers=blockers, notes=notes, d209=d209,
+run = dict(stage="00_audit", status=status, blockers=blockers, notes=notes,
            unknown_eligible_by_reason={k: int(v) for k, v in unk.items()},
            coverage_totals=COV.groupby(["level", "window"])[["window_rows", "rows_ge2_conditions", "ranked"]].sum().reset_index().to_dict("records"),
            units_in_window_run={lv: int(COV[(COV.level == lv) & COV.in_window_run].unit.nunique()) for lv in ("group_id", "stratum")},

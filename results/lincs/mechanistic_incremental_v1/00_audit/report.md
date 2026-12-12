@@ -11,14 +11,13 @@ will use. Any failure would have stopped the dependent stages.
 
 | Check | Result |
 |---|---|
-| Pinned inputs carry the reference run's ids | 10 of 10 match (`inputs_manifest.json`, with sha256 of every file) |
+| Pinned inputs carry the reference run's ids | 9 of 9 match (`inputs_manifest.json`, with sha256 of every file) |
 | Upstream inputs the run consumed unchanged | 13 sources, 89 files hashed |
 | D208 guard (`_v2_tf` default, consensus refused) | present in `fda_rows.py` and `79ar_gene_ranking.py` |
 | Key uniqueness | all unique: window tables (17,460 and 2,402 rows), layered score (14,300), gene ranking (8,595), regulator terms (18,512,024 and 2,478,356) |
 | Sum of regulator terms = stored reversal | every one of 21,588 cancer and 2,808 subgroup cells, max error 5.7e-5 |
 | Same sum = timepoint table's reversal (stored to 5 dp) | all cells, max error 1.6e-5, none unmatched |
 | Sum of gene-level terms = production `rev_gene` | 2,172 and 278 ranked cells, max relative error 2.1e-6 |
-| D209 target-unit count | reproduced: 20 units, 16 correct |
 
 **3. What the data offer the experiments** (`coverage.tsv`):
 

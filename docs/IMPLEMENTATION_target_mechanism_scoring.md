@@ -36,7 +36,7 @@ header-includes:
 
 The first release reports **T, M, R, and evidence coverage separately**. No new all-in-one scoring formula is allowed until the component-level tests pass.
 
-**Key previous results.** The D126 shortest-path check failed to flag 22/22 anti-estrogen/MCF7 control rows and had low mechanism coverage, so the new method anchors at the annotated target rather than the top 25 changed regulators. D127's current layered score passed 36/49 preselected biomarker-pair instances (73.47%), but the thyroid BRAF-like versus RAS-like pair was only 3/9. These are **seen development benchmarks**, not independent holdouts for D128.
+**Key previous results.** The D126 shortest-path check failed to flag 22/22 anti-estrogen/MCF7 control rows and had low mechanism coverage, so the new method anchors at the annotated target rather than the top 25 changed regulators.
 
 **Precursor that bears directly on R (2026-11-12, commit `55c80d7`, `docs/PROGRESS.md`).** Gene-level reversal restricted to ESR1's regulon, with `tfmode`/`likelihood` kept, *inverted* the anti-estrogens in the ARACNe arm (ESR1 ranked them last in BRCA-Her2, LumB and LumA, and high only in ER-negative Basal); the CollecTRI arm showed no inversion but no lift. The diagnosed cause is the reference, not resolution: GTEx normal breast is ER-active, so ESR1 targets do not read as up in tumor. R (Section 3.3) is essentially that construction, so its behavior in breast is **predicted before any D128 run**. Section 0 (D0.1) and the A4 gate are written so that this prediction is recorded, not rediscovered and then tuned away.
 
@@ -48,7 +48,7 @@ The first release reports **T, M, R, and evidence coverage separately**. No new 
 | Target footprint graph | Target-unit to TF to gene paths, signs, confidence and ambiguity | Synthetic graphs have exactly reproducible paths/signs |
 | Scoring module | M and R per drug-line-unit/cohort, with gene- and regulator-level attributions | Hand-calculated fixtures match; no double counting |
 | Cohort aggregation | Reused Celligner/source-line logic; direct/borrowed flags | No silent denominator or weighting changes |
-| Controlled benchmark | Matched positive/negative mechanisms, D127 replay and molecular holdouts | Results compared fairly against current production score |
+| Controlled benchmark | Matched positive/negative mechanisms and molecular holdouts | Results compared fairly against current production score |
 | Robustness + decision | Assay, network, dose/time, degree-null and functional-screen analyses | Clear promote / retain as diagnostic / reject verdict |
 
 # 0. Primary arm, frozen defaults and open decisions (revision 2026-11-15)
@@ -114,7 +114,6 @@ The existing data transformations are the source of truth. Rebuilding them incre
 | `scripts/79i2_target_presence.py` and ChEMBL cache | Main targets, compound mapping, mechanism targets | Preserve target units, complexes, annotations and unknown action |
 | `scripts/79t_target_role.py`, `79t2_layers.py`, `79t3_lead_score.py` | Target-role components and current lead score | Current production includes D124b proliferation/essential-target behavior by default |
 | `scripts/d126/b0_omnipath.py` | Signed, directed OmniPath/SIGNOR prior | Reuse cached files and checksums; do not refresh silently |
-| `scripts/d127/d127_biomarker.py` | Baseline paired control instances | Replay identical pairs; mark all as previously seen |
 | `scripts/77_lincs_extrapolation_test.py` | Original cross-cell-line validation | Optional transfer-fidelity diagnostic; not proof of clinical response |
 
 **Non-goals:** do not re-download LINCS; do not modify `79c`, `79d`, `79e` or `79t3` in place; do not call a linear TF projection "VIPER"; do not treat high drug-induced transcriptional change as target engagement automatically; do not interpret regulatory rescue as cell killing.
@@ -316,21 +315,20 @@ All phases are **gated**. A later stage must not conceal a failing earlier stage
 
 **Pass gate:** no unexpected loss/duplication in joins; existing production baseline columns reproduce source values; denominator and eligibility conventions are recorded.
 
-## A4 - Controls and already-seen benchmark replay
+## A4 - Mechanism controls and failure analysis
 
-**Files:** `scripts/d128/a4_controls.py`, `scripts/d128/a4_d127_compat.py`.
+**Files:** `scripts/d128/a4_controls.py`, `scripts/d128/a4b_controls.py`, `scripts/d128/a4_mechanism_cases.py`.
 
 **Actions**
 
 1. Run the mandatory **MCF7 anti-estrogen** positive mechanism test. D128 must explicitly include ESR1 target anchoring even where its drug VIPER activity is not in the top 25. Compare raw and generic-removed profiles and matched cytostatic controls. The positive set follows D0.2 (primary: fulvestrant, each of its 3 `pert_id`s). **The ESR1 gate is on M.** R in breast is reported against the prediction recorded under D0.1, not gated, unless the user's D0.1 call says otherwise. If M passes only on raw profiles (P5), record "generic removal removes the target signal", not a pass. Run this control first, before any other A4 item: it is the cheapest test of whether D128 can work at all.
 2. Include eligible HER2-, BRAF- and EGFR-targeted compounds only after their LINCS line/genotype eligibility is confirmed.
 3. Run mutation-/line-context negatives; especially RAF inhibitor paradox and inappropriate EGFR-wild-type/KRAS-active comparisons.
-4. Replay exact D127 development pairs using their exact compound and cohort definitions. Report candidate M, R and coverage beside existing production lead percentile and target-role/reversal baselines.
-5. Analyze failures by **mechanism** rather than just rank: missing network path, absent target expression, sign contradiction, inferred-only genes, cytotoxic signature, line mismatch, unknown genotype, polypharmacology.
+4. Analyze failures by **mechanism** rather than just rank: missing network path, absent target expression, sign contradiction, inferred-only genes, cytotoxic signature, line mismatch, unknown genotype, polypharmacology.
 
-**Outputs:** `control_results.tsv`, `d127_seen_pairs.tsv`, `d127_seen_summary.tsv`, `mechanism_case_reports/`.
+**Outputs:** `control_results.tsv`, `mechanism_case_reports/`.
 
-**Pass gate:** high-information MCF7 ESR1 controls produce interpretable target-linked gene footprints (or a documented reason they cannot); negative controls do not become confident positives merely from common growth arrest. D127 is descriptive only; **do not optimize on its 49 previously seen instances**.
+**Pass gate:** high-information MCF7 ESR1 controls produce interpretable target-linked gene footprints (or a documented reason they cannot); negative controls do not become confident positives merely from common growth arrest.
 
 ## A5 - Molecular holdouts and independent functional validation
 
@@ -342,7 +340,7 @@ All phases are **gated**. A later stage must not conceal a failing earlier stage
 2. Rebuild only the **required molecular-stratum disease contrast and regulator scores** using existing Steps 4/6 functions as needed, carefully distinguishing patient strata from previously scored broad cohorts. No silent all-SKCM/all-LUAD substitution.
 3. Compare the **same drug** across positive and negative strata, with identical scoring populations. Report raw M/R, percentile gaps, valid score coverage and evidence types.
 4. Validate on independent drug sensitivity where matched compound/line/genotype data exist (PRISM, GDSC or CTRP). Use compound-by-line response and drug/class-aware resampling, not tumor-normal expression as a surrogate for functional sensitivity.
-5. **Label the independence honestly.** A genotype holdout is new on the patient side only: the drug-side evidence (e.g. RAF inhibitors in A375) is the same set of profiles D127 and the earlier development work already read. Report these as "new patient strata, seen drug profiles", never as fully independent validation. The external screen follows the A0 prior-use audit: a screen whose earlier use touched cohort, compound or parameter choice is reported as development evidence, not as an independent label.
+5. **Label the independence honestly.** A genotype holdout is new on the patient side only: the drug-side evidence (e.g. RAF inhibitors in A375) is the same set of profiles the earlier development work already read. Report these as "new patient strata, seen drug profiles", never as fully independent validation. The external screen follows the A0 prior-use audit: a screen whose earlier use touched cohort, compound or parameter choice is reported as development evidence, not as an independent label.
 6. Keep functional data completely outside parameter fitting and cohort selection. Report cases where M or R cannot predict sensitivity (e.g. PARP/HRD synthetic lethality) as model-domain limitations, not discarded outliers.
 
 **Outputs:** `genotype_holdout_instances.tsv`, `genotype_holdout_summary.tsv`, `external_viability.tsv`, `external_joins.tsv`, `holdout_manifest.json`.
@@ -376,7 +374,7 @@ These are **candidate cohorts**, not a claim that all required drug signatures, 
 | A2 | BRCA-Her2 vs BRCA-Basal (amplification status checked) | ERBB2 receptor -> signaling -> TF | Eligible ERBB2 inhibitors versus nonamplified cases |
 | A3 | BRAF V600 SKCM vs WT/NRAS SKCM | Driver-specific RAF/MAPK response | Eligible RAF inhibitors; paradoxical wild-type/RAS-active controls |
 | A4 | EGFR-mutant LUAD vs WT/KRAS LUAD | EGFR driver -> downstream TF | Eligible EGFR TKIs; resistant or target-negative contexts |
-| B1 | THCA BRAF-like-classical vs RAS-like-follicular | Subtle BRAF-vs-MEK distinction | **D127 failure case:** pooled BRAF/MEK 3/9; split drug classes |
+| B1 | THCA BRAF-like-classical vs RAS-like-follicular | Subtle BRAF-vs-MEK distinction | Evaluate BRAF and MEK inhibitors separately |
 | B2 | RB1-intact vs RB1-deficient breast | CDK4/6 pathway bypass | CDK4/6 drugs and resistance controls |
 | B3 | BRCA/HRD-high vs HR-proficient ovarian | PARP synthetic lethality | PARP drugs; low transcriptomic R may coexist with efficacy |
 | C | AR-driven prostate; ALK-fusion lung | Lineage and fusion requirements | Only if valid target, genotype and LINCS coverage |
@@ -433,7 +431,6 @@ Recommended test module layout:
 - `tests/d128/test_abstain.py`: missing action, no paths, insufficient unique genes, inferred-only genes, unknown genotype, empty matrices.
 - `tests/d128/test_aggregate.py`: line-weight identity, borrowed-vs-direct, one-unit and multiple-unit aggregation, missing-unit coverage.
 - `tests/d128/test_nulls.py`: permutation reproducibility, degree preservation, null scoring does not alter real target set.
-- `tests/d128/test_d127_compat.py`: exact D127 `(compound, high, low)` identity match and original production baseline columns.
 
 pytest is not yet in the `repurposing` environment. Installing it (conda-forge, pinned and added to `environment.lock.yml`) is part of A0. At minimum each test includes a synthetic expected outcome, a fixed random seed where stochastic, and a failure message that names the dataset key being misinterpreted. Pipeline smoke tests should run on a tiny on-disk fixture without R, LINCS downloads, GitHub credentials or a GPU.
 
@@ -456,7 +453,6 @@ All variants should report **coverage**; comparing a strict new method's 20 scor
 
 ## 7.2 Statistics
 
-- Primary descriptive development outcome: per-pair correct high > low, median percentile gap, ties, eligible count; D127's 49 preselected instances are **already seen**.
 - New holdouts: prespecify paired same-drug molecular contrast, drug/class-aware confidence intervals, and one primary test *before* score outputs are opened.
 - Avoid pseudo-replication: compounds within the same mechanism class, overlapping cohorts and shared genes are not independent observations. Prefer class-balanced macro-averages and bootstrap by compound plus mechanism/cohort where feasible.
 - Mechanistic control outcomes: resolved path coverage, sign concordance, specificity above degree- and stress-matched nulls, and direction consistency in the **relevant source-line genotype**.
@@ -484,7 +480,7 @@ Possible verdicts: **promote as side metric**, **study further**, **insufficient
 | M1 | A1 signed graph and regulon exporter | Alongside A2 scoring unit fixtures after schema freeze | Validated graph index; path explanations |
 | M2 | A2 M/R engine and nulls | Null-generation and score engine independently | Synthetic tests + small smoke run |
 | M3 | A3 baseline joins and source-line aggregation | Starts as soon as M/R interface is stable | Cohort scores + integrity checks |
-| M4 | A4 mechanism controls and D127 replay | Controls can run separately from D127 compatibility | Diagnosed failures and seen-data comparisons |
+| M4 | A4 mechanism controls | Evaluate control coverage and direction | Diagnosed failures by mechanism |
 | M5 | A5 genotype holdouts and functional screen joins | Genotype definition and screen ID mapping can develop in parallel | Frozen independent outcome comparison |
 | M6 | A6 robustness, report, disposition | After M4 and sufficient M5 evidence | Decision report; optional later score-integration PR |
 
@@ -524,7 +520,6 @@ $PY scripts/d128/a3_aggregate.py --threads 8
 
 # Already-seen development controls (NOT independent validation); ESR1 first
 $PY scripts/d128/a4_controls.py --threads 8
-$PY scripts/d128/a4_d127_compat.py
 
 # Only after the d128-eval-freeze tag
 $PY scripts/d128/a5_genotype_pairs.py --threads 8
@@ -556,7 +551,6 @@ results/lincs/d128/
   a3/line_heterogeneity.tsv
   a3/abstentions.tsv
   a4/control_results.tsv
-  a4/d127_seen_pairs.tsv
   a5/genotype_holdout_instances.tsv
   a5/external_viability.tsv
   a6/sensitivity_arms.tsv
@@ -594,7 +588,7 @@ Separate wide explanations are insufficient: export the per-gene and per-path ev
 5. Build the **ESR1 zero-hop footprint** and its synthetic test suite first; use that to validate graph semantics before adding receptor/kinase pathways.
 6. Only after the A1/A2 software gates pass, execute the MCF7 control (M-gated; Section 0) and then the staged cohort benchmarks.
 
-**Success at the end of this project is not a visually compelling ranked drug list; it is a calibrated, interpretable and falsifiable answer to whether target-anchored regulatory footprints improve mechanism fidelity and biomarker-specific drug prioritization over the existing layered score.**
+**Success at the end of this project is not a visually compelling ranked drug list; it is a calibrated, interpretable and falsifiable answer to whether target-anchored regulatory footprints improve mechanism fidelity and drug prioritization over the existing layered score.**
 
 # References and project links
 

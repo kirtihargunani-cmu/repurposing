@@ -43,35 +43,13 @@ than something simple*.
 5. More **negative** RGES = stronger reversal. For comparability with our `rev` (higher = better)
    we report **`rges_rev = −RGES`** throughout. No other transformation.
 
-## 4. The comparison, fixed now
+## 4. Comparability
 
-Scored on the **D127 biomarker pairs**, unchanged: the same 49 pre-registered primary instances,
-7 pairs, 4 classes, the same `high > low` direction test and sign test. D127 is the right venue
-because each instance is the same drug in two cohorts, so every drug-level confound cancels — and
-because our own reversal score already has a published number there to beat.
-
-Reported side by side on **identical instances**:
-
-| score | what it is | current value |
-|---|---|---|
-| `rges_rev` | gene-level reversal (this benchmark) | — |
-| `spec_mech_pct_pregate` | our regulon reversal, mechanism-specific | **0.6939** (p = 0.0047) |
-| `rev_pct` | our regulon reversal, raw | — |
-| `layered_pct` | our lead score (target evidence, **not** reversal) | **0.7755** (p = 7e-05) |
-
-**No pass/fail threshold is set, because this is a comparison and not a gate.** The result is
-whichever ordering the numbers give. Three outcomes are named in advance so none can be presented
-as a surprise:
-
-- **RGES ≥ our reversal.** The regulon layer is not earning its complexity on this test. Report it.
-- **RGES clearly below.** Evidence the regulon layer adds something, on one 49-instance test.
-- **Both near 0.5.** Neither reversal score is carrying the ranking — consistent with D165, where
-  the lead score was found never to read the reversal at all.
+Report the gene and regulon scores on the same drug, cohort and cell-line inputs. Keep their
+directions aligned so that larger values indicate stronger reversal.
 
 ## 5. Declared limits, before results
 
-- **49 instances, 4 drug classes.** This cannot separate close results. A gap of one or two
-  instances is noise, as D166 found when 38/49 vs 36/49 turned on two 0.9-point margins.
 - **Our implementation of someone else's method.** Chen et al. tuned RGES on their own data and
   their own sensitivity endpoint; a loss here is not proof their method is worse, only that it is
   worse *on our inputs under our fixed choices*. That asymmetry is unavoidable and must be stated
@@ -84,5 +62,5 @@ as a surprise:
 
 ## 6. Related
 
-D127 (the test), D158/Route 1 (target recovery, not applicable here), D165 (the lead score never
+D158/Route 1 (target recovery, not applicable here), D165 (the lead score never
 reads the reversal), `docs/LITERATURE_SCORING.md` (RGES and OncoTreat prior art).

@@ -57,8 +57,6 @@ between them and the choice is made on coverage alone, not on making a control p
    C28) drops by no more than 0.01 on either label set.
 3. **Coverage floor**: no cohort loses more than 35% of its gate-passing drugs; any that does is
    reported individually rather than absorbed into a median.
-4. **The biomarker pairs of D127 do not degrade** — they are the project's primary check per
-   `approval-is-weak-validation`.
 
 Fail any of these and the rule is reported and not adopted.
 

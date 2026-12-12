@@ -8,8 +8,8 @@ User, 2026-11-22: "can we calculate accuracy with the timepoint resolved profile
 WHAT THIS IS, AND WHAT IT IS NOT. This is **approval recovery**, not accuracy. `label_phase == 0`
 is NOT a negative - the data are positive-unlabelled, and a drug unlabelled for a cohort may work
 and simply never have been trialled there. Under [[discovery-is-the-goal]] a LOW value is
-consistent with the pipeline doing its job. Approval is weak validation (D127 biomarker pairs is
-the primary check), so this number is reported, never optimised against.
+consistent with the pipeline finding something new. Report approval recovery as a descriptive
+check only. Do not optimize the ranking against it.
 
 THE ONE METHODOLOGICAL POINT. A window score exists only for the drugs measured in that window,
 and those drugs are not a random subset - they concentrate in well-assayed cohorts. Comparing a

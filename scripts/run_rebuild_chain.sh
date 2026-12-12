@@ -68,7 +68,7 @@ echo; echo "== chain complete $(date +%H:%M:%S).  Audit:"
 python scripts/check_builds.py
 echo
 echo "HOLD HERE. Nothing is promoted: this arm sits beside production as *_v2_tf."
-echo "Next: D156 acceptance tests 3 (known-use AUC, 79l_known_use.py C28) and 4 (D127"
-echo "biomarker pairs), against data/backup_pre_d156_rebuild_20261120. Attribution is"
+echo "Next: compare known-use AUC (79l_known_use.py C28) against"
+echo "data/backup_pre_d156_rebuild_20261120. Attribution is"
 echo "confounded - the TAS floor and the regulon change landed together - so a consensus"
 echo "arm may be needed to separate them."

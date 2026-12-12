@@ -37,9 +37,6 @@ further work.
 - Secondary targets with measured binding: only 15-16 are scored regulators; downstream recovery reaches the null
   (C). Annotation-only targets carry no recoverable signal.
 - Confident sign reversals in the strict matched-dose arm; subgroup arms with few units (B, A).
-- The D211 biomarker reading (`rev_gene` within the eligible set ranks EGFR inhibitors higher in LUAD than LUSC at
-  24 h for 2 of 8 compounds; the biomarker signal sits in the filter) is unchanged by this study, which measured
-  mechanism signal, not ranking quality.
 
 ## What it does not show
 

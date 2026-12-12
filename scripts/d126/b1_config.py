@@ -23,7 +23,7 @@ B52_RHO_MAX = 0.3           # |Spearman(flag rate, main-target out-degree)| at o
 B53_COVERAGE_MIN = 0.4      # mechanism_coverage floor ...
 B53_SHARE_MIN = 0.6         # ... met by at least this share of gate-passing FDA drugs
 
-ANTI_ESTROGEN_TARGETS = {"ESR1", "ESR2", "CYP19A1"}   # the class as D127 defines it
+ANTI_ESTROGEN_TARGETS = {"ESR1", "ESR2", "CYP19A1"}
 MCF7_LINE = "MCF7"
 
 # --- paths ------------------------------------------------------------------------------------------------------------
