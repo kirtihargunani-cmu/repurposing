@@ -1,6 +1,6 @@
 # Luminal A KEGG audit
 
-**Decision.** Keep the palbociclib atlas as an exploratory mechanism result. The current Luminal A atlas does not contain enough independently phenotyped drugs for a top-ten ranking comparison in either RNA window. The linked [follow-up run](../2026-12-19-luma-rna-coverage/review.json) evaluates the larger MCF7 RNA roster.
+**Purpose.** Display the biological context for a drug already ranked by D211. In the frozen early Luminal A ranking, palbociclib is #22 by gene-level reversal after the target-evidence gate. The atlas takes that rank as input and places the 6 h MCF7 RNA response alongside the tumor contrast on KEGG maps. Where available, a separate layer identifies measured phosphosites.
 
 ## What the checklist caught
 
@@ -27,11 +27,13 @@ All eight atlas RNA conditions match the frozen benchmark by Broad ID, LumA coho
 | Early | 45 | 5 | 2 + 2 = 4 | 0 + 3 = 3 |
 | Late | 59 | 2 | 1 + 0 = 1 | 1 + 1 = 2 |
 
-The ranking benchmark also needs a fixed pathway score and a fair comparison to gene reversal on the same drugs. Patient benefit and subtype-specific sensitivity are beyond this cell-line comparison.
+Assay coverage describes which map annotations can be supported. A missing growth measurement or phosphosite leaves that annotation open. Drug eligibility and order come from D211.
 
-## What becomes testable when P100 is optional
+## Current handoff
 
-The [second run](../2026-12-19-luma-rna-coverage/coverage.json) counted phenotyped chemicals at the benchmark's lowest active MCF7 dose per window. That choice can differ from the atlas dose. In the RNA roster, NCI covers **18/45 early** and **30/59 late** chemicals. PRISM covers **22/45 early** and **40/59 late**. Even direct doses alone clear the minimum of more than ten competitors in each comparison (NCI 15 and 15, PRISM 13 and 19). This supports generating the missing KEGG scores and evaluating them against D211. A paired ranking improvement remains an open question.
+For the next drug–subtype map, trace the displayed D211 rank to its source row and verify one gene from tumor contrast through drug response to phosphosite coverage. Label sign-only matches, reversals that meet the effect filters, and independent experimental evidence separately. Report which genes recur when pathways overlap.
+
+The [second run](../2026-12-19-luma-rna-coverage/coverage.json) counted dose-matched MCF7 growth and viability measurements. Its archived review proposed a KEGG ranking benchmark. That suggestion was outside the purpose of the visualization and is superseded by this handoff. Both audits used existing ranks.
 
 ## Reproduce the review
 

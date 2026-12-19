@@ -9,4 +9,10 @@ Use the research checklist for each analysis you launch, including exploratory w
 
 Use a new entry linked to the old one for a retry or revised analysis. A `started.json` without an `execution.json` identifies a launch with no recorded exit. Inspect the scheduler or build log before retrying. An exit record without a `closed.json` means scientific review is still due. Keep the existing decision log for changes to production scoring.
 
+## KEGG mechanism visualizations
+
+Start with the drug, cohort, time window and gene-reversal rank exported by D211. Keep that rank attached to the displayed condition. Use KEGG to show where tumor RNA and drug-response RNA move in opposite directions, which genes recur across pathways and which phosphosites were measured. In the run review, check the cohort, cell model, dose, time, measured versus inferred status and the denominator behind each display. Treat any missing assay as a gap in the annotation. A growth or viability readout, if available, is separate experimental context.
+
+The Luminal A coverage run proposed a pathway-to-drug scoring experiment. That proposal is superseded. The current task for KEGG runs is to verify the evidence on each map. D211 supplies the drug order.
+
 [Worked Luminal A KEGG review](docs/research_runs/2026-12-19-luma-kegg/README.md)
