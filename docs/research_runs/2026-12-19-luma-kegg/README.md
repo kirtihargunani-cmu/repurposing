@@ -29,6 +29,10 @@ All eight atlas RNA conditions match the frozen benchmark by Broad ID, LumA coho
 
 The ranking benchmark also needs a fixed pathway score and a fair comparison to gene reversal on the same drugs. Patient benefit and subtype-specific sensitivity are beyond this cell-line comparison.
 
+## What becomes testable when P100 is optional
+
+The [second run](../2026-12-19-luma-rna-coverage/coverage.json) counted phenotyped chemicals at the benchmark's lowest active MCF7 dose per window. That choice can differ from the atlas dose. In the RNA roster, NCI covers **18/45 early** and **30/59 late** chemicals. PRISM covers **22/45 early** and **40/59 late**. Even direct doses alone clear the minimum of more than ten competitors in each comparison (NCI 15 and 15, PRISM 13 and 19). This supports generating the missing KEGG scores and evaluating them against D211. A paired ranking improvement remains an open question.
+
 ## Reproduce the review
 
 The [plan](plan.json) preceded this audit of existing outputs. The [results](audit.json) include checksums of all three inputs, gene IDs traced to symbols, pathway overlaps, and every included drug–dose response or reason for missingness. The [review](review.json) records the counterexample, limits and next decision. The code and plan were published at `6c168a7985bc0712d45b567c8720a3774b88ad26`. The original audit ran from exported source files, so the recorded Git HEAD is null.

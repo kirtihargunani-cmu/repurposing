@@ -1,0 +1,52 @@
+{
+  "sha256": "1b6b6eee069237267a986229c430070bb646df49c3accd1f88011c322e45301e",
+  "coverage": [
+    {
+      "window": "early",
+      "screen": "NCI HTS384",
+      "ranked": 45,
+      "dose_matches": {
+        "outside range": 1,
+        "unmeasured": 26,
+        "direct": 15,
+        "interpolated": 3
+      },
+      "evaluable": 18
+    },
+    {
+      "window": "early",
+      "screen": "PRISM",
+      "ranked": 45,
+      "dose_matches": {
+        "interpolated": 9,
+        "unmeasured": 22,
+        "outside range": 1,
+        "direct": 13
+      },
+      "evaluable": 22
+    },
+    {
+      "window": "late",
+      "screen": "NCI HTS384",
+      "ranked": 59,
+      "dose_matches": {
+        "unmeasured": 29,
+        "interpolated": 15,
+        "direct": 15
+      },
+      "evaluable": 30
+    },
+    {
+      "window": "late",
+      "screen": "PRISM",
+      "ranked": 59,
+      "dose_matches": {
+        "unmeasured": 18,
+        "interpolated": 21,
+        "outside range": 1,
+        "direct": 19
+      },
+      "evaluable": 40
+    }
+  ]
+}
