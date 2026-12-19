@@ -27,6 +27,7 @@ Updated 2026-11-23.
 | Every decision and why (D1-D212) | [`docs/DECISIONS.md`](docs/DECISIONS.md); drug-side short list and caveats C1-C33: [`docs/notes/drug_side_decisions_and_caveats.md`](docs/notes/drug_side_decisions_and_caveats.md) |
 | The exact formulas | [`docs/FORMULAS.md`](docs/FORMULAS.md) |
 | What runs, in what order | [`docs/PIPELINE_RUN_ORDER.md`](docs/PIPELINE_RUN_ORDER.md) and [`scripts/run_pipeline.sh`](scripts/run_pipeline.sh) |
+| Lab-agent checklist before and after each analysis | [Run instructions](AGENTS.md) and [Luminal A KEGG pilot](docs/research_runs/2026-12-19-luma-kegg/README.md) |
 | Run history with all numbers | [`docs/PROGRESS.md`](docs/PROGRESS.md) |
 | Pre-registered tests | `docs/SPEC_*.md` (each committed before its run; the commit is the registration) |
 | Presentations | [`docs/artifacts/`](docs/artifacts/README.md) |

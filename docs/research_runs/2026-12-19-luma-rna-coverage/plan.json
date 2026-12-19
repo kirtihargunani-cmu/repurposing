@@ -1,0 +1,9 @@
+{
+  "decision": "Would scoring additional RNA signatures, with P100 as optional annotation, yield enough independently phenotyped Luminal A drugs to justify building a paired top-ten benchmark?",
+  "prior_run": "../2026-12-19-luma-kegg/review.json closed the atlas pilot as descriptive. Ranked MCF7 chemistry extends beyond the atlas selection.",
+  "comparison": "Use the frozen MCF7 benchmark's lowest active-dose rule per drug and window. Count distinct chemical entities separately for NCI growth and PRISM viability. Benchmark comparator is the existing D211 gene rank. This run establishes prospective coverage before any new KEGG scores are generated.",
+  "inputs": "MCF7_gate_benchmark.zip (sha256 1b6b6eee069237267a986229c430070bb646df49c3accd1f88011c322e45301e), outputs/ranked_rows.tsv and outputs/ranking_evaluation.tsv. Restrict to BRCA-LumA. Include all potency applicability states.",
+  "assumption": "The frozen rankings and per-screen dose evaluation use the same chemicals. An observed response must have a direct or interpolated dose match. Other exposure times and screens cannot act as extra drugs.",
+  "check": "Check the identity roster by window against both screen-specific tables and inspect repeated identity keys before counting. Report the direct-dose-only sensitivity alongside all dose-evaluable entities.",
+  "decision_rule": "If more than ten distinct measured chemicals compete within a single screen and window, building additional scores is feasible on coverage grounds. Record the number beyond ten and whether direct measurements alone clear that floor. This finding alone cannot change any drug rank."
+}
