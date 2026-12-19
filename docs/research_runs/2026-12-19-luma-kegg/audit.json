@@ -1,0 +1,356 @@
+{
+  "sha256": {
+    "Palbociclib_BRCA_Luminal_A_KEGG.html": "66ea19ccfa07399536c5b009a170247be11fc60d5c1d23e3ab97d9789a891e8a",
+    "Breast_Cancer_KEGG_Reversal_Atlas.html": "67431f9dcc3d12ad49416d9097802539b35664f0a0c1abb86f71be52f136f99d",
+    "MCF7_gate_benchmark.zip": "1b6b6eee069237267a986229c430070bb646df49c3accd1f88011c322e45301e"
+  },
+  "pathways": {
+    "all_tests": 5841,
+    "atlas_conditions": 33,
+    "palbo_tests": 177,
+    "within_hits_sorted": [
+      {
+        "path": "hsa04110",
+        "name": "Cell cycle",
+        "n": 44,
+        "k": 16,
+        "within_q": 0.007016771143829645,
+        "atlas_q": 0.058281466092995705,
+        "hits": [
+          "AURKB",
+          "CCNA2",
+          "CCNB2",
+          "CCNE2",
+          "CDC20",
+          "CDC25A",
+          "CDC45",
+          "CDK1",
+          "CDK4",
+          "CHEK1",
+          "HDAC2",
+          "MCM3",
+          "ORC1",
+          "PCNA",
+          "RB1",
+          "SMC3"
+        ]
+      },
+      {
+        "path": "hsa03030",
+        "name": "DNA replication",
+        "n": 10,
+        "k": 7,
+        "within_q": 0.007016771143829645,
+        "atlas_q": 0.058281466092995705,
+        "hits": [
+          "LIG1",
+          "MCM3",
+          "PCNA",
+          "POLE2",
+          "RFC2",
+          "RFC5",
+          "RPA3"
+        ]
+      },
+      {
+        "path": "hsa03440",
+        "name": "Homologous recombination",
+        "n": 18,
+        "k": 9,
+        "within_q": 0.011759473322712021,
+        "atlas_q": 0.12935420654983223,
+        "hits": [
+          "BRCA1",
+          "CDK1",
+          "CHEK1",
+          "LIG1",
+          "MCM3",
+          "MSH6",
+          "RAD51C",
+          "RPA3",
+          "TOPBP1"
+        ]
+      }
+    ],
+    "atlas_wide_hits": 0,
+    "all_luma_atlas_wide_hits": 0,
+    "paired_landmarks": 950,
+    "screened_landmarks": 129,
+    "memberships": 32,
+    "distinct_hits": 25,
+    "recurrent_hits": [
+      "CDK1",
+      "CHEK1",
+      "LIG1",
+      "MCM3",
+      "PCNA",
+      "RPA3"
+    ],
+    "overlaps": [
+      {
+        "pathways": [
+          "Cell cycle",
+          "DNA replication"
+        ],
+        "shared": [
+          "MCM3",
+          "PCNA"
+        ],
+        "jaccard": 0.09523809523809523
+      },
+      {
+        "pathways": [
+          "Cell cycle",
+          "Homologous recombination"
+        ],
+        "shared": [
+          "CDK1",
+          "CHEK1",
+          "MCM3"
+        ],
+        "jaccard": 0.13636363636363635
+      },
+      {
+        "pathways": [
+          "DNA replication",
+          "Homologous recombination"
+        ],
+        "shared": [
+          "LIG1",
+          "MCM3",
+          "RPA3"
+        ],
+        "jaccard": 0.23076923076923078
+      }
+    ],
+    "rna_ids": [
+      "LPROT004_MCF7_6H:BRD-K51313569:0.5"
+    ],
+    "companion_wells": 3,
+    "phospho_wells": [
+      "PM7-27493-016B04-3",
+      "PM7-27493-017B05-3",
+      "PM7-27493-018B06-3"
+    ],
+    "phospho_proteins": 17,
+    "pilot_cell_cycle_plotted": {
+      "paired": 44,
+      "sign_only": 31,
+      "screened": 16
+    },
+    "gene_trace": {
+      "CDK4": {
+        "tumor_z": 9.63,
+        "modz": -1.9800885,
+        "p100_sites": []
+      },
+      "RB1": {
+        "tumor_z": 9.252,
+        "modz": -1.6902548,
+        "p100_sites": []
+      }
+    }
+  },
+  "response": {
+    "conditions": [
+      {
+        "key": "BRCA-LumA/BRD-K51313569/6",
+        "name": "Palbociclib",
+        "entity": "AHJRHEGDXFFMBM-UHFFFAOYSA-N",
+        "dose_uM": 0.5,
+        "hours": 6,
+        "window": "early",
+        "gene_rank": 22,
+        "assays": {
+          "NCI HTS384": {
+            "match": "direct",
+            "response_pct": 67.2574
+          },
+          "PRISM": {
+            "match": "interpolated",
+            "response_pct": 97.01577458091742
+          }
+        }
+      },
+      {
+        "key": "BRCA-LumA/BRD-A79768653/6",
+        "name": "Sirolimus",
+        "entity": "QFJCIRLUMZQUOT-XWBLMERNSA-N",
+        "dose_uM": 1.0,
+        "hours": 6,
+        "window": "early",
+        "gene_rank": 27,
+        "assays": {
+          "NCI HTS384": {
+            "match": "unmeasured",
+            "response_pct": null
+          },
+          "PRISM": {
+            "match": "unmeasured",
+            "response_pct": null
+          }
+        }
+      },
+      {
+        "key": "BRCA-LumA/BRD-K74514084/6",
+        "name": "Pazopanib",
+        "entity": "CUIHSIWYWATEQL-UHFFFAOYSA-N",
+        "dose_uM": 40.0,
+        "hours": 6,
+        "window": "early",
+        "gene_rank": 29,
+        "assays": {
+          "NCI HTS384": {
+            "match": "interpolated",
+            "response_pct": 21.109932820809803
+          },
+          "PRISM": {
+            "match": "outside range",
+            "response_pct": null
+          }
+        }
+      },
+      {
+        "key": "BRCA-LumA/BRD-K12502280/6",
+        "name": "Fedratinib (TG-101348)",
+        "entity": "JOOXLOJCABQBSG-UHFFFAOYSA-N",
+        "dose_uM": 8.0,
+        "hours": 6,
+        "window": "early",
+        "gene_rank": 40,
+        "assays": {
+          "NCI HTS384": {
+            "match": "interpolated",
+            "response_pct": -67.20131530758914
+          },
+          "PRISM": {
+            "match": "interpolated",
+            "response_pct": 11.820869600027828
+          }
+        }
+      },
+      {
+        "key": "BRCA-LumA/BRD-K81418486/6",
+        "name": "Vorinostat",
+        "entity": "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "dose_uM": 1.0,
+        "hours": 6,
+        "window": "early",
+        "gene_rank": 41,
+        "assays": {
+          "NCI HTS384": {
+            "match": "direct",
+            "response_pct": 53.055
+          },
+          "PRISM": {
+            "match": "interpolated",
+            "response_pct": 104.81578065832973
+          }
+        }
+      },
+      {
+        "key": "BRCA-LumA/BRD-K81418486/24",
+        "name": "Vorinostat",
+        "entity": "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "dose_uM": 1.0,
+        "hours": 24,
+        "window": "late",
+        "gene_rank": 38,
+        "assays": {
+          "NCI HTS384": {
+            "match": "direct",
+            "response_pct": 53.055
+          },
+          "PRISM": {
+            "match": "interpolated",
+            "response_pct": 104.81578065832973
+          }
+        }
+      },
+      {
+        "key": "BRCA-LumA/BRD-K81418486/48",
+        "name": "Vorinostat",
+        "entity": "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+        "dose_uM": 1.0,
+        "hours": 48,
+        "window": "late",
+        "gene_rank": 38,
+        "assays": {
+          "NCI HTS384": {
+            "match": "direct",
+            "response_pct": 53.055
+          },
+          "PRISM": {
+            "match": "interpolated",
+            "response_pct": 104.81578065832973
+          }
+        }
+      },
+      {
+        "key": "BRCA-LumA/BRD-K79254416/48",
+        "name": "Decitabine",
+        "entity": "XAUDJQYHKZQPEU-KVQBGUIXSA-N",
+        "dose_uM": 10.0,
+        "hours": 48,
+        "window": "late",
+        "gene_rank": 54,
+        "assays": {
+          "NCI HTS384": {
+            "match": "unmeasured",
+            "response_pct": null
+          },
+          "PRISM": {
+            "match": "direct",
+            "response_pct": 38.64233775967336
+          }
+        }
+      }
+    ],
+    "coverage": [
+      {
+        "window": "early",
+        "source": "NCI HTS384",
+        "mcf7_ranked_entities": 45,
+        "atlas_drugs": 5,
+        "atlas_conditions": 5,
+        "matched_entities": 5,
+        "direct": 2,
+        "interpolated": 2,
+        "evaluable": 4
+      },
+      {
+        "window": "early",
+        "source": "PRISM",
+        "mcf7_ranked_entities": 45,
+        "atlas_drugs": 5,
+        "atlas_conditions": 5,
+        "matched_entities": 5,
+        "direct": 0,
+        "interpolated": 3,
+        "evaluable": 3
+      },
+      {
+        "window": "late",
+        "source": "NCI HTS384",
+        "mcf7_ranked_entities": 59,
+        "atlas_drugs": 2,
+        "atlas_conditions": 3,
+        "matched_entities": 2,
+        "direct": 1,
+        "interpolated": 0,
+        "evaluable": 1
+      },
+      {
+        "window": "late",
+        "source": "PRISM",
+        "mcf7_ranked_entities": 59,
+        "atlas_drugs": 2,
+        "atlas_conditions": 3,
+        "matched_entities": 2,
+        "direct": 1,
+        "interpolated": 1,
+        "evaluable": 2
+      }
+    ]
+  }
+}
