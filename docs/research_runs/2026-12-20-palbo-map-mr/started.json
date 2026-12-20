@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-20T17:54:25+00:00",
+  "git_head": null,
+  "command": [
+    "node",
+    "docs/research_runs/2026-12-20-palbo-map-mr/verify.cjs",
+    "data/mr_review/Palbociclib_BRCA_Luminal_A_KEGG.html",
+    "data/mr_review/group_mr.tsv",
+    "docs/research_runs/2026-12-20-palbo-map-mr/evidence.json"
+  ],
+  "plan": {
+    "decision": "Can we mark cohort-specific disease MRs on the palbociclib pathway explorer and distinguish their evidence from RNA reversal?",
+    "prior_run": "../2026-12-19-palbo-map-trace/review.json. Initial inspection already identified the BRCA-LumA Step 6 result and a gap in the locally available drug-side inputs.",
+    "comparison": "For each unique gene drawn across the seven original KEGG maps, join its exact symbol to the production BRCA-LumA msviper row. Highlight disease BH FDR < 0.05, the n_mr_fdr05 rule in group_summary.tsv. Compare activity signs only when a finite nonzero drug VIPER NES for the exact condition is available.",
+    "inputs": "repurposing at 5a11e4f888fc7ff98f410a46005d8a1116fd4db3; results/step6/aracne_project_v2_tf/group_mr.tsv and group_summary.tsv, config/group_networks.tsv. The browser consumes the seven KEGG maps in the saved Palbociclib_BRCA_Luminal_A_KEGG.html. Drug: BRD-K51313569, ACH-000019, 0.5 uM, 6 h, BRCA_LUMA condition-specific matrix.",
+    "assumption": "Grouped boxes and repeated positions can make an MR call appear to apply to the wrong gene; tumor FDR or opposite RNA may be confused with statistically significant drug opposition.",
+    "check": "Verify 1,027 unique disease regulators, the expected number passing BH, the deduplicated mapped counts and E2F family membership. Check toggle and RNA-layer behavior and both absent/available drug activity states. Exercise the exporter with controlled file fixtures for condition specificity and row ordering.",
+    "decision_rule": "Use a separate outline and an explicit named list. Without a matched drug profile, leave opposition unevaluated. With a real matched export, report descriptive activity direction; statistical evidence that opposition predicts matching needs a separate evaluation."
+  }
+}
