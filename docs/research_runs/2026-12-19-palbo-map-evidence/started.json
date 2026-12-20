@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-20T01:36:07+00:00",
+  "git_head": null,
+  "command": [
+    "node",
+    "docs/research_runs/2026-12-19-palbo-map-evidence/audit.cjs",
+    "data/kegg_audit/Palbociclib_BRCA_Luminal_A_KEGG.html",
+    "docs/research_runs/2026-12-19-palbo-map-evidence/evidence.json"
+  ],
+  "plan": {
+    "decision": "Which visual cues in the original palbociclib–Luminal A KEGG explorer give a stronger impression of mechanism than the measured RNA and phosphosite data warrant? Decide which labels or encodings merit revision.",
+    "prior_run": "../2026-12-19-luma-kegg/README.md clarifies the interpretation-only purpose. The previous audit supplied a reference count for the cell-cycle sign and magnitude screens.",
+    "comparison": "Inspect the actual default direction layer, the gene inspector, grouped KEGG boxes, phosphosite marks and the best-inferred toggle. Trace the default cell-cycle view in detail and check whether the same display rules apply across the seven maps.",
+    "inputs": "Palbociclib_BRCA_Luminal_A_KEGG.html from the saved standalone pilot, SHA-256 66ea19ccfa07399536c5b009a170247be11fc60d5c1d23e3ab97d9789a891e8a. Audit uses the map's embedded data and HTML controls. The frozen D211 rank of 22 is context from the prior run.",
+    "assumption": "A reader may interpret a gene's direction color as a large response, a box as evidence for every member, or a site marker as a treatment effect. Separate what is visible by default from information disclosed after clicking.",
+    "check": "Count unique genes, drawn boxes and measured sites separately. Compare sign-only calls against the previous exploratory magnitude criteria. Trace CDK4, RB1, a weak or discordant gene, a partly observed family and a marked site. Inspect the legend and labels before and after toggling inferred RNA. Verify the displayed times, biological contrasts and relationship of the two RNA summaries.",
+    "decision_rule": "Flag a specific visual cue if an observable counterexample, missing denominator or dependence between readouts changes its biological interpretation. Record which impression is warranted, which claim would need additional evidence, and the smallest display change to clarify it. Do not infer causal pathway activity from color, position or detection."
+  }
+}

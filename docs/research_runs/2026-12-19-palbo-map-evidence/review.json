@@ -1,0 +1,8 @@
+{
+  "evidence":"execution.json records exit 1. The selected Chromium launcher could not find its browser binary. No evidence.json was produced.",
+  "coverage":"No rendered pathways or inspectors were assessed in this attempt.",
+  "counterexample":"An installed browser launcher and Playwright package did not imply a working graphical engine.",
+  "verdict":"Failed to launch the browser. No biological claim follows from this attempt.",
+  "limits":"This attempt supplies no pixel-level or interaction evidence.",
+  "next_action":"Trace the saved explorer's exact display functions, emitted SVG/inspector markup and embedded measurements in a linked run."
+}

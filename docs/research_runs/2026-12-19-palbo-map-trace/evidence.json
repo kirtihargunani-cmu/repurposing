@@ -1,0 +1,863 @@
+{
+  "input": "Palbociclib_BRCA_Luminal_A_KEGG.html",
+  "sha256": "66ea19ccfa07399536c5b009a170247be11fc60d5c1d23e3ab97d9789a891e8a",
+  "default": {
+    "state": {
+      "path": "hsa04110",
+      "gene": "983",
+      "group": null,
+      "zoom": 1,
+      "tab": "map",
+      "layer": "dir",
+      "infer": false
+    },
+    "legend": "Potential reversal Same direction Mixed members No call Measured phosphosite",
+    "coverage": "158 mapped genes · 44 with paired RNA · 1 measured phosphosite",
+    "inspector": "CDK1 cyclin dependent kinase 1 Entrez 983 Potential RNA reversal Tumor RNA is higher, and MCF7 RNA is lower after treatment. Luminal A tumor RNA +16.56 Moderated Z · higher in Luminal A tumors MCF7 RNA · 6 h −5.06 Level 5 MODZ · directly measured landmark Companion RNA median −5.02 · 3 wells P100 phosphosites · 3 h CDK1 T161 3 / 3 wells Median plate-relative score −0.112 Individual wells PM7-27493-016B04-3 &nbsp; −0.112 PM7-27493-017B05-3 &nbsp; −0.289 PM7-27493-018B06-3 &nbsp; −0.103"
+  },
+  "maps": {
+    "hsa04110": {
+      "name": "Cell cycle",
+      "genes": 158,
+      "paired": 44,
+      "opposite": 31,
+      "aboveScreen": 16,
+      "weak": [
+        {
+          "symbol": "CCND3",
+          "z": -15.069,
+          "e": 0.0322086
+        },
+        {
+          "symbol": "SKP1",
+          "z": 11.012,
+          "e": -0.0853202
+        },
+        {
+          "symbol": "PDS5A",
+          "z": 14.948,
+          "e": -0.1518926
+        }
+      ],
+      "sites": 1,
+      "siteProteins": [
+        "CDK1"
+      ],
+      "drawnBoxes": 112,
+      "dotted": 3,
+      "partlyCalledBoxes": 20,
+      "partlyCalledGreen": 14,
+      "partialGreenExamples": [
+        {
+          "label": "MCM2 +5",
+          "members": [
+            "MCM2",
+            "MCM3",
+            "MCM4",
+            "MCM5",
+            "MCM6",
+            "MCM7"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "MCM3"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "ORC1 +5",
+          "members": [
+            "ORC1",
+            "ORC2",
+            "ORC4",
+            "ORC5",
+            "ORC6",
+            "ORC3"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "ORC1"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "SKP1 +2",
+          "members": [
+            "SKP1",
+            "CUL1",
+            "RBX1"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "SKP1"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "SKP1 +2",
+          "members": [
+            "SKP1",
+            "CUL1",
+            "RBX1"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "SKP1"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "CHEK1 +1",
+          "members": [
+            "CHEK1",
+            "CHEK2"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "CHEK1"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "SMC1A +1",
+          "members": [
+            "SMC1A",
+            "SMC1B"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "SMC1A"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "SMAD2 +1",
+          "members": [
+            "SMAD2",
+            "SMAD3"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "SMAD3"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "CDC25B +1",
+          "members": [
+            "CDC25B",
+            "CDC25C"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "CDC25B"
+          ],
+          "siteMembers": []
+        }
+      ],
+      "partialDotExamples": []
+    },
+    "hsa05224": {
+      "name": "Breast cancer",
+      "genes": 148,
+      "paired": 33,
+      "opposite": 12,
+      "aboveScreen": 4,
+      "weak": [
+        {
+          "symbol": "NRAS",
+          "z": 13.708,
+          "e": -0.0150394
+        },
+        {
+          "symbol": "DDB2",
+          "z": -8.974,
+          "e": 0.0510687
+        },
+        {
+          "symbol": "SHC1",
+          "z": -8.325,
+          "e": 0.0895386
+        }
+      ],
+      "sites": 1,
+      "siteProteins": [
+        "BRAF"
+      ],
+      "drawnBoxes": 104,
+      "dotted": 3,
+      "partlyCalledBoxes": 23,
+      "partlyCalledGreen": 8,
+      "partialGreenExamples": [
+        {
+          "label": "HRAS +2",
+          "members": [
+            "HRAS",
+            "KRAS",
+            "NRAS"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "NRAS"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "SHC1 +3",
+          "members": [
+            "SHC1",
+            "SHC2",
+            "SHC3",
+            "SHC4"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "SHC1"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "HRAS +2",
+          "members": [
+            "HRAS",
+            "KRAS",
+            "NRAS"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "NRAS"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "SHC1 +3",
+          "members": [
+            "SHC1",
+            "SHC2",
+            "SHC3",
+            "SHC4"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "SHC1"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "HRAS +2",
+          "members": [
+            "HRAS",
+            "KRAS",
+            "NRAS"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "NRAS"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "SHC1 +3",
+          "members": [
+            "SHC1",
+            "SHC2",
+            "SHC3",
+            "SHC4"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "SHC1"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "E2F1 +2",
+          "members": [
+            "E2F1",
+            "E2F2",
+            "E2F3"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "E2F2"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "HES1 +1",
+          "members": [
+            "HES1",
+            "HES5"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "HES1"
+          ],
+          "siteMembers": []
+        }
+      ],
+      "partialDotExamples": [
+        {
+          "label": "BRAF +2",
+          "members": [
+            "ARAF",
+            "BRAF",
+            "RAF1"
+          ],
+          "call": "No call",
+          "called": [],
+          "siteMembers": [
+            "BRAF"
+          ]
+        },
+        {
+          "label": "BRAF +2",
+          "members": [
+            "ARAF",
+            "BRAF",
+            "RAF1"
+          ],
+          "call": "No call",
+          "called": [],
+          "siteMembers": [
+            "BRAF"
+          ]
+        },
+        {
+          "label": "BRAF +2",
+          "members": [
+            "ARAF",
+            "BRAF",
+            "RAF1"
+          ],
+          "call": "No call",
+          "called": [],
+          "siteMembers": [
+            "BRAF"
+          ]
+        }
+      ]
+    },
+    "hsa03440": {
+      "name": "Homologous recombination",
+      "genes": 138,
+      "paired": 18,
+      "opposite": 14,
+      "aboveScreen": 9,
+      "weak": [
+        {
+          "symbol": "PDS5A",
+          "z": 14.948,
+          "e": -0.1518926
+        },
+        {
+          "symbol": "H2AZ2",
+          "z": 18.893,
+          "e": -0.3341926
+        },
+        {
+          "symbol": "RPA2",
+          "z": 9.027,
+          "e": -0.5253103
+        }
+      ],
+      "sites": 2,
+      "siteProteins": [
+        "ATRIP",
+        "CDK1"
+      ],
+      "drawnBoxes": 105,
+      "dotted": 2,
+      "partlyCalledBoxes": 6,
+      "partlyCalledGreen": 5,
+      "partialGreenExamples": [
+        {
+          "label": "RPA1 +3",
+          "members": [
+            "RPA1",
+            "RPA2",
+            "RPA3",
+            "RPA4"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "RPA1",
+            "RPA2",
+            "RPA3"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "PDS5B +1",
+          "members": [
+            "PDS5B",
+            "PDS5A"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "PDS5A"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "H2AC8 +26",
+          "members": [
+            "H2AC8",
+            "H2AC7",
+            "H2AX",
+            "H2AZ1",
+            "H2AC13",
+            "H2AC15",
+            "H2AC14",
+            "H2AC16",
+            "H2AC6",
+            "H2AC4",
+            "H2AC17",
+            "H2AC18",
+            "H2AC20",
+            "H2AC11",
+            "MACROH2A1",
+            "MACROH2A2",
+            "H2AJ",
+            "H2AB3",
+            "H2AC12",
+            "H2AC25",
+            "H2AZ2",
+            "H2AC1",
+            "H2AC21",
+            "H2AB2",
+            "H2AB1",
+            "H2AC19",
+            "H2AL3"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "H2AZ2"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "MCM2 +5",
+          "members": [
+            "MCM2",
+            "MCM3",
+            "MCM4",
+            "MCM5",
+            "MCM6",
+            "MCM7"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "MCM3"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "H2AC8 +26",
+          "members": [
+            "H2AC8",
+            "H2AC7",
+            "H2AX",
+            "H2AZ1",
+            "H2AC13",
+            "H2AC15",
+            "H2AC14",
+            "H2AC16",
+            "H2AC6",
+            "H2AC4",
+            "H2AC17",
+            "H2AC18",
+            "H2AC20",
+            "H2AC11",
+            "MACROH2A1",
+            "MACROH2A2",
+            "H2AJ",
+            "H2AB3",
+            "H2AC12",
+            "H2AC25",
+            "H2AZ2",
+            "H2AC1",
+            "H2AC21",
+            "H2AB2",
+            "H2AB1",
+            "H2AC19",
+            "H2AL3"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "H2AZ2"
+          ],
+          "siteMembers": []
+        }
+      ],
+      "partialDotExamples": [
+        {
+          "label": "CDK1 +1",
+          "members": [
+            "CDK1",
+            "CDK2"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "CDK1",
+            "CDK2"
+          ],
+          "siteMembers": [
+            "CDK1"
+          ]
+        }
+      ]
+    },
+    "hsa04115": {
+      "name": "p53 signaling pathway",
+      "genes": 75,
+      "paired": 26,
+      "opposite": 17,
+      "aboveScreen": 9,
+      "weak": [
+        {
+          "symbol": "CCND3",
+          "z": -15.069,
+          "e": 0.0322086
+        },
+        {
+          "symbol": "DDB2",
+          "z": -8.974,
+          "e": 0.0510687
+        },
+        {
+          "symbol": "BID",
+          "z": 0.285,
+          "e": -0.2498014
+        }
+      ],
+      "sites": 1,
+      "siteProteins": [
+        "CDK1"
+      ],
+      "drawnBoxes": 66,
+      "dotted": 1,
+      "partlyCalledBoxes": 5,
+      "partlyCalledGreen": 1,
+      "partialGreenExamples": [
+        {
+          "label": "CCNE1 +1",
+          "members": [
+            "CCNE1",
+            "CCNE2"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "CCNE2"
+          ],
+          "siteMembers": []
+        }
+      ],
+      "partialDotExamples": []
+    },
+    "hsa04218": {
+      "name": "Cellular senescence",
+      "genes": 157,
+      "paired": 42,
+      "opposite": 24,
+      "aboveScreen": 13,
+      "weak": [
+        {
+          "symbol": "NRAS",
+          "z": 13.708,
+          "e": -0.0150394
+        },
+        {
+          "symbol": "CCND3",
+          "z": -15.069,
+          "e": 0.0322086
+        },
+        {
+          "symbol": "ETS1",
+          "z": -7.132,
+          "e": 0.2305377
+        }
+      ],
+      "sites": 1,
+      "siteProteins": [
+        "CDK1"
+      ],
+      "drawnBoxes": 97,
+      "dotted": 1,
+      "partlyCalledBoxes": 24,
+      "partlyCalledGreen": 9,
+      "partialGreenExamples": [
+        {
+          "label": "HRAS +5",
+          "members": [
+            "HRAS",
+            "KRAS",
+            "NRAS",
+            "RRAS",
+            "RRAS2",
+            "MRAS"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "NRAS"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "CCNE1 +1",
+          "members": [
+            "CCNE1",
+            "CCNE2"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "CCNE2"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "RB1 +2",
+          "members": [
+            "RB1",
+            "RBL1",
+            "RBL2"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "RB1"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "E2F1 +4",
+          "members": [
+            "E2F1",
+            "E2F2",
+            "E2F3",
+            "E2F4",
+            "E2F5"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "E2F2"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "MAPK14 +3",
+          "members": [
+            "MAPK14",
+            "MAPK11",
+            "MAPK13",
+            "MAPK12"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "MAPK13"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "CCNE1 +1",
+          "members": [
+            "CCNE1",
+            "CCNE2"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "CCNE2"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "SMAD2 +1",
+          "members": [
+            "SMAD2",
+            "SMAD3"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "SMAD3"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "TGFBR1 +1",
+          "members": [
+            "TGFBR1",
+            "TGFBR2"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "TGFBR2"
+          ],
+          "siteMembers": []
+        }
+      ],
+      "partialDotExamples": []
+    },
+    "hsa03030": {
+      "name": "DNA replication",
+      "genes": 36,
+      "paired": 10,
+      "opposite": 9,
+      "aboveScreen": 7,
+      "weak": [
+        {
+          "symbol": "RPA2",
+          "z": 9.027,
+          "e": -0.5253103
+        },
+        {
+          "symbol": "RPA1",
+          "z": 7.097,
+          "e": -0.7118591
+        },
+        {
+          "symbol": "RPA3",
+          "z": 15.331,
+          "e": -1.5078545
+        }
+      ],
+      "sites": 0,
+      "siteProteins": [],
+      "drawnBoxes": 40,
+      "dotted": 0,
+      "partlyCalledBoxes": 3,
+      "partlyCalledGreen": 3,
+      "partialGreenExamples": [
+        {
+          "label": "RFC2 +1",
+          "members": [
+            "RFC2",
+            "RFC4"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "RFC2"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "RFC3 +1",
+          "members": [
+            "RFC3",
+            "RFC5"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "RFC5"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "RPA2 +1",
+          "members": [
+            "RPA2",
+            "RPA4"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "RPA2"
+          ],
+          "siteMembers": []
+        }
+      ],
+      "partialDotExamples": []
+    },
+    "hsa03410": {
+      "name": "Base excision repair",
+      "genes": 44,
+      "paired": 11,
+      "opposite": 6,
+      "aboveScreen": 5,
+      "weak": [
+        {
+          "symbol": "POLB",
+          "z": 14.17,
+          "e": -0.4644626
+        },
+        {
+          "symbol": "RFC2",
+          "z": 16.213,
+          "e": -2.3090546
+        },
+        {
+          "symbol": "LIG1",
+          "z": 7.543,
+          "e": -2.4244275
+        }
+      ],
+      "sites": 0,
+      "siteProteins": [],
+      "drawnBoxes": 47,
+      "dotted": 0,
+      "partlyCalledBoxes": 7,
+      "partlyCalledGreen": 2,
+      "partialGreenExamples": [
+        {
+          "label": "POLE +3",
+          "members": [
+            "POLE",
+            "POLE2",
+            "POLE3",
+            "POLE4"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "POLE2"
+          ],
+          "siteMembers": []
+        },
+        {
+          "label": "RFC1 +4",
+          "members": [
+            "RFC1",
+            "RFC2",
+            "RFC3",
+            "RFC4",
+            "RFC5"
+          ],
+          "call": "Potential reversal",
+          "called": [
+            "RFC2",
+            "RFC5"
+          ],
+          "siteMembers": []
+        }
+      ],
+      "partialDotExamples": []
+    }
+  },
+  "inspectors": {
+    "CDK4": "CDK4 cyclin dependent kinase 4 Entrez 1019 Potential RNA reversal Tumor RNA is higher, and MCF7 RNA is lower after treatment. Luminal A tumor RNA +9.63 Moderated Z · higher in Luminal A tumors MCF7 RNA · 6 h −1.98 Level 5 MODZ · directly measured landmark Companion RNA median −1.63 · 3 wells P100 phosphosites · 3 h This protein has no annotated phosphosite in the P100 panel.",
+    "CDK6": "CDK6 cyclin dependent kinase 6 Entrez 1021 Potential RNA reversal Tumor RNA is lower, and MCF7 RNA is higher after treatment. Luminal A tumor RNA −3.76 Moderated Z · lower in Luminal A tumors MCF7 RNA · 6 h +0.33 Level 5 MODZ · directly measured landmark Companion RNA median −0.06 · 3 wells P100 phosphosites · 3 h This protein has no annotated phosphosite in the P100 panel.",
+    "RB1": "RB1 RB transcriptional corepressor 1 Entrez 5925 Potential RNA reversal Tumor RNA is higher, and MCF7 RNA is lower after treatment. Luminal A tumor RNA +9.25 Moderated Z · higher in Luminal A tumors MCF7 RNA · 6 h −1.69 Level 5 MODZ · directly measured landmark Companion RNA median −2.09 · 3 wells P100 phosphosites · 3 h This protein has no annotated phosphosite in the P100 panel.",
+    "CDK1": "CDK1 cyclin dependent kinase 1 Entrez 983 Potential RNA reversal Tumor RNA is higher, and MCF7 RNA is lower after treatment. Luminal A tumor RNA +16.56 Moderated Z · higher in Luminal A tumors MCF7 RNA · 6 h −5.06 Level 5 MODZ · directly measured landmark Companion RNA median −5.02 · 3 wells P100 phosphosites · 3 h CDK1 T161 3 / 3 wells Median plate-relative score −0.112 Individual wells PM7-27493-016B04-3 &nbsp; −0.112 PM7-27493-017B05-3 &nbsp; −0.289 PM7-27493-018B06-3 &nbsp; −0.103",
+    "CCND3": "CCND3 cyclin D3 Entrez 896 Potential RNA reversal Tumor RNA is lower, and MCF7 RNA is higher after treatment. Luminal A tumor RNA −15.07 Moderated Z · lower in Luminal A tumors MCF7 RNA · 6 h +0.03 Level 5 MODZ · directly measured landmark Companion RNA median −0.32 · 3 wells P100 phosphosites · 3 h This protein has no annotated phosphosite in the P100 panel."
+  },
+  "clickedBox": {
+    "members": [
+      "MCM2",
+      "MCM3",
+      "MCM4",
+      "MCM5",
+      "MCM6",
+      "MCM7"
+    ],
+    "detail": "Genes in this box (6) MCM2 MCM3 MCM4 MCM5 MCM6 MCM7 MCM2 minichromosome maintenance complex component 2 Entrez 4171 Direction unresolved No drug RNA value in the current view. Luminal A tumor RNA +18.44 Moderated Z · higher in Luminal A tumors MCF7 RNA · 6 h A best-inferred estimate is available. Enable it above the map. P100 phosphosites · 3 h This protein has no annotated phosphosite in the P100 panel."
+  },
+  "inferred": {
+    "legend": "Potential reversal Same direction Mixed members No call Measured phosphosite",
+    "coverage": "158 mapped genes · 131 with paired RNA · 1 measured phosphosite",
+    "cellCycleInferredPairs": 87,
+    "daggerRows": 93
+  },
+  "wells": [
+    "PM7-27493-016B04-3",
+    "PM7-27493-017B05-3",
+    "PM7-27493-018B06-3"
+  ],
+  "selectionText": "The breast cancer map provides the disease context. The other six pathways were enriched among downregulated landmarks in the 6 h companion profile (within-profile BH q ≤ 0.05). This enrichment is a drug-side result. Multiple genes can share a KEGG box. Select a family member in the inspector. Colors use available members; mixed means opposite and same-direction calls coexist, or both signs occur on a single RNA layer.",
+  "companionText": "The inspector also shows the same-dose companion RNA median across three GSE101406 MCF7 wells for landmark genes. The eligible Level 5 signature and the companion wells share the LPROT experiment. Their agreement reflects related processing of the same experiment."
+}
